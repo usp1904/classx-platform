@@ -6,6 +6,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.resolve(process.env.CONTENT_SOURCE || path.join(ROOT, 'source'));
 const OUT = path.join(ROOT, 'server', 'data');
+const SUPPLEMENTS = path.join(SOURCE, 'supplements');
+const SUPPLEMENT_AUDIENCES = new Set(['teacher', 'dsc', 'upsc', 'english']);
+const SUPPLEMENT_EXAMS = new Set(['DSC_STATE', 'UPSC_CSE']);
 
 const SUBJECTS = [
   { id: 'mathematics', okf: 'mathematics_okf.json', lessonDir: 'mathematics', accent: 'indigo', icon: 'Sigma' },
@@ -97,6 +100,61 @@ const norm = (value) =>
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const ensure = (dir) => fs.mkdirSync(dir, { recursive: true });
+
+function readSupplementPacks() {
+  if (!fs.existsSync(SUPPLEMENTS)) return [];
+  const packs = [];
+  for (const file of fs.readdirSync(SUPPLEMENTS).filter((name) => name.endsWith('.json')).sort()) {
+    const data = readJson(path.join(SUPPLEMENTS, file));
+    if (!Array.isArray(data)) throw new Error(`supplement ${file} must contain an array`);
+    for (const pack of data) packs.push({ ...pack, file });
+  }
+  return packs;
+}
+
+export function buildSupplementIndex(curriculum) {
+  const chapters = new Map();
+  for (const subject of curriculum.subjects) {
+    for (const chapter of subject.chapters) {
+      chapters.set(`${subject.id}:${chapter.id}`, { subject, chapter });
+    }
+  }
+
+  const seen = new Set();
+  const packs = readSupplementPacks().map((pack) => {
+    const id = String(pack.id || '').trim();
+    const audience = String(pack.audience || '').trim();
+    const subjectId = String(pack.subjectId || '').trim();
+    const chapterId = String(pack.chapterId || '').trim();
+    const title = String(pack.title || '').trim();
+    const text = String(pack.text || '').trim();
+    const exam = pack.exam == null ? null : String(pack.exam).trim();
+    if (!id) throw new Error(`supplement ${pack.file} is missing id`);
+    if (seen.has(id)) throw new Error(`duplicate supplement id ${id}`);
+    seen.add(id);
+    if (!SUPPLEMENT_AUDIENCES.has(audience)) throw new Error(`supplement ${id} has invalid audience ${audience}`);
+    if (exam && !SUPPLEMENT_EXAMS.has(exam)) throw new Error(`supplement ${id} has invalid exam ${exam}`);
+    const target = chapters.get(`${subjectId}:${chapterId}`);
+    if (!target) throw new Error(`supplement ${id} points at unknown chapter ${subjectId}:${chapterId}`);
+    if (!title || text.length < 80) throw new Error(`supplement ${id} needs a title and at least 80 characters of text`);
+    return {
+      id,
+      audience,
+      exam,
+      subjectId,
+      subjectName: target.subject.name,
+      chapterId,
+      chapterName: target.chapter.name,
+      unitId: target.chapter.unitId,
+      title,
+      text,
+      source: String(pack.source || `ClassX authored ${audience} supplement`).trim(),
+      tags: Array.isArray(pack.tags) ? pack.tags.map(String) : [],
+    };
+  }).sort((a, b) => a.id.localeCompare(b.id));
+
+  return { generatedFrom: 'source/supplements', packs };
+}
 
 const normalizeDifficulty = (value) => {
   const difficulty = String(value || 'medium').toLowerCase();
@@ -434,6 +492,8 @@ function buildCurriculum() {
   fs.writeFileSync(path.join(OUT, 'curriculum.json'), JSON.stringify(curriculum, null, 2));
   fs.writeFileSync(path.join(OUT, 'questions.json'), JSON.stringify(allQuestions, null, 2));
   fs.writeFileSync(path.join(OUT, 'sources.json'), JSON.stringify(sourceIndex, null, 2));
+  const supplements = buildSupplementIndex(curriculum);
+  fs.writeFileSync(path.join(OUT, 'supplements.json'), JSON.stringify(supplements, null, 2));
 
   const planSource = path.join(SOURCE, 'plan', 'study-plan-ncert-2026-27.json');
   if (fs.existsSync(planSource)) {
@@ -477,6 +537,7 @@ function buildCurriculum() {
     lessons: curriculum.subjects.reduce((sum, s) => sum + s.chapters.filter((c) => c.hasContent).length, 0),
     questions: allQuestions.length,
     authored: curriculum.subjects.reduce((sum, s) => sum + s.coverage.authored, 0),
+    supplements: supplements.packs.length,
   };
   console.log('content synced', counts);
 }

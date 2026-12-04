@@ -111,14 +111,24 @@ def run_pipeline(payload: Dict[str, Any]) -> Dict[str, Any]:
     stages_list = [s.model_dump() for s in state.pipeline_stages]
 
     is_valid = bool(state.analysis and state.analysis.is_valid)
+    answerability = state.answerability or {}
+    answerable = bool(answerability.get("answerable", True)) if is_valid else False
+    grader_verdict = (
+        "INSUFFICIENT_EVIDENCE"
+        if (is_valid and not answerable)
+        else (state.grader_verdict or "REWRITE_QUERY")
+    )
     return {
-        "ok": is_valid,
+        "ok": is_valid and answerable,
         "intentMode": state.analysis.intent_mode if state.analysis else "BOARD_EXAM",
         "analysis": analysis_dict,
-        "graderVerdict": state.grader_verdict or "REWRITE_QUERY",
-        "answerLayers": layers_dict,
-        "visualAidVideo": video_dict,
+        "graderVerdict": grader_verdict,
+        "answerLayers": layers_dict if answerable else None,
+        "visualAidVideo": video_dict if answerable else None,
         "pipelineStages": stages_list,
+        "answerability": answerability or None,
+        # B6 Citation Alignment: expose exact chunks used in synthesis (empty when invalid/insufficient)
+        "usedChunks": state.used_chunks if (is_valid and answerable) else [],
     }
 
 
@@ -141,7 +151,7 @@ def run_worker_loop() -> int:
             out = {"id": req_id, "result": result}
         except Exception as exc:
             out = {"id": req_id, "result": {"ok": False, "error": str(exc)}}
-        sys.stdout.write(json.dumps(out, ensure_ascii=False) + "\n")
+        sys.stdout.write(json.dumps(out, ensure_ascii=True) + "\n")
         sys.stdout.flush()
     return 0
 

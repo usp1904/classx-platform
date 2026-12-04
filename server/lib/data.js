@@ -13,6 +13,9 @@ export const curriculum = read('curriculum.json');
 export const questions = read('questions.json');
 export const plan = fs.existsSync(path.join(DATA_DIR, 'plan.json')) ? read('plan.json') : { weeks: [] };
 export const sources = read('sources.json');
+export const supplements = fs.existsSync(path.join(DATA_DIR, 'supplements.json'))
+  ? read('supplements.json')
+  : { generatedFrom: 'source/supplements', packs: [] };
 
 export const subjects = curriculum.subjects;
 export const subjectById = new Map(subjects.map((s) => [s.id, s]));

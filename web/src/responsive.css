@@ -9,7 +9,8 @@
 }
 
 @media (max-width: 1080px) {
-  .chapter-layout, .practice-layout, .mock-layout, .tutor-layout, .planner-layout, .progress-layout { grid-template-columns: 1fr; }
+  .chapter-layout, .practice-layout, .mock-layout, .tutor-layout, .planner-layout, .progress-layout { grid-template-columns: minmax(0, 1fr); }
+  .mock-layout > *, .practice-layout > * { min-width: 0; }
   .chapter-rail, .practice-rail, .mock-rail, .tutor-context, .planner-rail, .progress-rail { position: static; }
   .chapter-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rail-cta { grid-column: span 2; }
@@ -93,7 +94,8 @@
   .chapter-rail { grid-template-columns: 1fr; }
   .rail-cta { grid-column: auto; }
   .mindmap { grid-template-columns: 1fr; }
-  .practice-rail, .mock-rail { grid-template-columns: 1fr; }
+  .practice-rail, .mock-rail { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .practice-rail > *, .mock-rail > * { min-width: 0; }
   .practice-rail .card:last-child { grid-column: auto; }
   .flashcard-rail { grid-template-columns: 1fr; }
   .planner-hero { flex-direction: column; align-items: flex-start; }

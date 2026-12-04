@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analyzer import STOP_WORDS, extract_bm25_keywords
-from .grader import resolve_chapter_slug
+from .grader import assess_answerability, resolve_chapter_slug
 from .schema import AgentState, LayeredAnswer, PipelineStage
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -41,11 +41,27 @@ _GENERIC_FILLERS = {
     "above", "below", "become", "becomes", "produces", "produce",
 }
 
+# B10: minimum worked steps and words per persona role.
+PERSONA_DEPTH_FLOORS = {
+    "student": {"words": 80, "workedSteps": 1},
+    "teacher": {"words": 120, "workedSteps": 2},
+    "parent": {"words": 40, "workedSteps": 0},
+    "aspirant": {"words": 100, "workedSteps": 2},
+}
+ELI5_DEPTH_FLOOR = {"words": 40, "workedSteps": 0}
+
+
+def _count_worked_steps(text: str) -> int:
+    marks = len(re.findall(r"\[(?:\d+(?:\.\d+)?|1\/2)\s*(?:Mark|Marks|mark|marks)\]", text))
+    numbered = len(re.findall(r"(?m)^\s*(?:\d+[.)]|Step\s+\d+[:.)-]?)\s+\S", text, re.I))
+    return max(marks, numbered)
+
 
 def validate_answer_layers(
     layers: LayeredAnswer | Dict[str, Any],
     subject: str = "science",
     requires_si_units: bool = False,
+    persona: Optional[Dict[str, Any]] = None,
 ) -> Tuple[bool, List[str]]:
     errors: List[str] = []
     if isinstance(layers, LayeredAnswer):
@@ -79,6 +95,21 @@ def validate_answer_layers(
 
     if subject == "social-science" and re.search(r"\b(jee|neet)\b", data["competitiveBridge"], re.I):
         errors.append("Humanities/Social Science Competitive Bridge must not reference JEE or NEET")
+
+    if isinstance(persona, dict):
+        role = str(persona.get("role") or "student").lower()
+        depth = str(persona.get("depth") or "board").lower()
+        floor = ELI5_DEPTH_FLOOR if depth == "eli5" else PERSONA_DEPTH_FLOORS.get(role, PERSONA_DEPTH_FLOORS["student"])
+        word_count = len(full_text.split())
+        worked_steps = _count_worked_steps(board_text)
+        if word_count < floor["words"]:
+            errors.append(
+                f"Persona depth floor not met for {role}: requires at least {floor['words']} words, got {word_count}"
+            )
+        if worked_steps < floor["workedSteps"]:
+            errors.append(
+                f"Persona depth floor not met for {role}: requires at least {floor['workedSteps']} worked steps, got {worked_steps}"
+            )
 
     return len(errors) == 0, errors
 
@@ -356,7 +387,21 @@ def _si_unit_step(query: str, chunks_text: str, subject: str) -> Tuple[bool, str
     return False, ""
 
 
-def _deterministic_synthesize(state: AgentState) -> LayeredAnswer:
+def _dedupe_used_chunks(candidates: List[Optional[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    used: List[Dict[str, Any]] = []
+    seen: set[Any] = set()
+    for candidate in candidates:
+        if not candidate:
+            continue
+        cid = candidate.get("id")
+        key = cid if cid is not None else id(candidate)
+        if key not in seen:
+            seen.add(key)
+            used.append(candidate)
+    return used
+
+
+def _deterministic_synthesize_with_used(state: AgentState) -> Tuple[LayeredAnswer, List[Dict[str, Any]]]:
     analysis = state.analysis
     subject = (analysis.okf_filters.subject if analysis else state.subject_id) or "science"
     chapter_id = (analysis.okf_filters.chapter_id if analysis else state.chapter_id) or "general-chapter"
@@ -557,15 +602,26 @@ def _deterministic_synthesize(state: AgentState) -> LayeredAnswer:
     if persona_role == "parent":
         examiners_trap = f"{examiners_trap} (Parent check: verify units and key definitions are written explicitly.)"
 
-    return LayeredAnswer(
+    layers = LayeredAnswer(
         coreIntuition=core_intuition,
         boardAnswer=board_answer,
         competitiveBridge=competitive_bridge,
         examinersTrap=examiners_trap,
     )
+    used_chunks = (
+        []
+        if (retrieval_insufficient or not chunks)
+        else _dedupe_used_chunks([textbook_chunk, sqp_chunk, exemplar_chunk])
+    )
+    return layers, used_chunks
 
 
-def _maybe_llm_synthesize(state: AgentState) -> Optional[LayeredAnswer]:
+def _deterministic_synthesize(state: AgentState) -> LayeredAnswer:
+    layers, _ = _deterministic_synthesize_with_used(state)
+    return layers
+
+
+def _maybe_llm_synthesize_with_used(state: AgentState) -> Optional[Tuple[LayeredAnswer, List[Dict[str, Any]]]]:
     if os.environ.get("CLASSX_OFFLINE_MODE") == "1":
         return None
     api_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY")
@@ -586,9 +642,11 @@ def _maybe_llm_synthesize(state: AgentState) -> Optional[LayeredAnswer]:
         )
         model = os.environ.get("TUTOR_MODEL") or os.environ.get("OPENAI_MODEL") or "gpt-4o-mini"
         llm = ChatOpenAI(api_key=api_key, base_url=base_url, model=model, temperature=0.2, timeout=15).with_structured_output(LayeredAnswer)
+        # B6: track exact [:6] context slice used by the LLM prompt so citations stay aligned
+        llm_chunks = _dedupe_used_chunks(list((state.retrieved_chunks or [])[:6]))
         context_text = "\n\n".join(
             f"[{c.get('source_type', 'NCERT')}] {c.get('content', '')[:600]}"
-            for c in (state.retrieved_chunks or [])[:6]
+            for c in llm_chunks
         )
         discipline_rule = (
             "Subject is social-science: competitiveBridge MUST connect to UPSC CSE or State DSC and MUST NOT mention JEE or NEET."
@@ -631,17 +689,49 @@ def _maybe_llm_synthesize(state: AgentState) -> Optional[LayeredAnswer]:
             f"Question: {state.query}\nContext:\n{context_text}"
         )
         layers = llm.invoke(prompt)
-        ok, _ = validate_answer_layers(layers, subject=subject, requires_si_units=requires_si)
+        ok, _ = validate_answer_layers(
+            layers,
+            subject=subject,
+            requires_si_units=requires_si,
+            persona={**persona, "role": persona_role, "depth": persona_depth or "board"},
+        )
         if ok:
-            return layers
+            used = [] if (state.grader_verdict == "REWRITE_QUERY" and not state.retrieved_chunks) else llm_chunks
+            return layers, used
     except Exception:
         return None
     return None
 
 
+def _maybe_llm_synthesize(state: AgentState) -> Optional[LayeredAnswer]:
+    res = _maybe_llm_synthesize_with_used(state)
+    return res[0] if res is not None else None
+
+
 def pedagogical_generator(state: AgentState) -> Dict[str, Any]:
     """LangGraph node: generates the 4-layer pedagogical answer grounded in retrieved OKF chunks."""
-    layers = _maybe_llm_synthesize(state) or _deterministic_synthesize(state)
+    answerability = assess_answerability(state.retrieved_chunks, analysis=state.analysis, query=state.query)
+    if not answerability["answerable"]:
+        stages = list(state.pipeline_stages)
+        stages.append(
+            PipelineStage(
+                node="answerability_gate",
+                status="failed",
+                output="INSUFFICIENT_EVIDENCE",
+            )
+        )
+        return {
+            "answer_layers": None,
+            "used_chunks": [],
+            "answerability": answerability,
+            "pipeline_stages": stages,
+        }
+
+    llm_res = _maybe_llm_synthesize_with_used(state)
+    if llm_res is not None:
+        layers, used_chunks = llm_res
+    else:
+        layers, used_chunks = _deterministic_synthesize_with_used(state)
     stages = list(state.pipeline_stages)
     stages.append(
         PipelineStage(
@@ -652,5 +742,7 @@ def pedagogical_generator(state: AgentState) -> Dict[str, Any]:
     )
     return {
         "answer_layers": layers,
+        "used_chunks": used_chunks,
+        "answerability": answerability,
         "pipeline_stages": stages,
     }

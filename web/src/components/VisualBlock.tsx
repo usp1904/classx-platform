@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { Visualization } from '../types';
+import { ConceptMap } from './ConceptMap';
 
 const palette = { forest: '#1B4332', mint: '#15803D', saffron: '#B45309', rose: '#D95D39', ink: '#18181B' };
 
@@ -208,6 +209,25 @@ function UnitCircle({ props }: { props: Record<string, unknown> }) {
   );
 }
 
+function StepVisual({ props }: { props: Record<string, unknown> }) {
+  const steps = (props.steps as string[]) || [];
+  return (
+    <div className="space-y-2">
+      {Boolean(props.problem) && (
+        <p className="text-xs text-[#52525B]">{String(props.problem)}</p>
+      )}
+      <ol className="space-y-1.5">
+        {steps.map((step, index) => (
+          <li key={index} className="flex gap-2 text-xs text-[#18181B]">
+            <span className="font-mono font-bold text-[#1B4332]">{index + 1}.</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function VisualBlock({ viz }: { viz: Visualization }) {
   const props = viz.visualizationProperties || {};
   const type = String(props.type || '');
@@ -226,7 +246,15 @@ export function VisualBlock({ viz }: { viz: Visualization }) {
       {type === 'coordinate_graph' && <CoordinateGraph props={props} />}
       {type === 'similar_triangles' && <SimilarTriangles props={props} />}
       {type === 'unit_circle' && <UnitCircle props={props} />}
-      {!['number_line', 'right_triangle', 'right_triangle_labels', 'height_distance', 'coordinate_graph', 'similar_triangles', 'unit_circle'].includes(type) && (
+      {type === 'concept_map' && (
+        <ConceptMap
+          title={String(props.title || 'Concept map')}
+          nodes={(props.nodes as { id: string; label: string; group?: string }[]) || []}
+          edges={(props.edges as [string, string][]) || []}
+        />
+      )}
+      {type === 'step_visual' && <StepVisual props={props} />}
+      {!['number_line', 'right_triangle', 'right_triangle_labels', 'height_distance', 'coordinate_graph', 'similar_triangles', 'unit_circle', 'concept_map', 'step_visual'].includes(type) && (
         <div className="empty-state small">Visual mapped but renderer not yet assigned ({type}).</div>
       )}
     </div>

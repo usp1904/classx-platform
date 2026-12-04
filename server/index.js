@@ -15,6 +15,7 @@ import { okfIndex } from './lib/okf-metadata.js';
 import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, AID_LABELS } from './lib/learning-aids.js';
 import { askTutor } from './lib/ai.js';
 import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer } from './lib/agentic-rag.js';
+import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
 import { getProgressAsync as getProgress, updateProgressAsync as updateProgress, awardXpAsync as awardXp, getBadges, getLeaderboard, getParentView, linkParent } from './lib/progress.js';
 import { sessionSet, sessionGet, sessionStoreKind } from './lib/session-store.js';
@@ -272,7 +273,13 @@ app.get('/api/health', (req, res) => {
     sessionStore: sessionStoreKind(),
     videos: catalogStats(),
     aiProvider: Boolean(process.env.OPENAI_API_KEY || process.env.openAI_API_KEY || process.env.OPENROUTER_API_KEY),
+    personaEval: personaEvalSnapshot(),
   });
+});
+
+app.get('/api/eval/persona', async (req, res) => {
+  const metrics = await getPersonaEval({ refresh: req.query.refresh === '1' });
+  res.json({ ok: metrics.ok, metrics });
 });
 
 app.get('/api/curriculum', (req, res) => {
@@ -665,11 +672,11 @@ app.get('/api/okf/topics', (req, res) => {
 });
 
 /* ---- Multimodel RAG search ---- */
-app.get('/api/search/multimodel', (req, res) => {
+app.get('/api/search/multimodel', async (req, res) => {
   const q = String(req.query.q || '').trim();
   if (!q) return res.json({ ok: true, query: '', results: [], diagnostics: null });
   const mm = getMultimodelRag();
-  const out = mm.search(q, {
+  const out = await mm.search(q, {
     subjectId: req.query.subjectId,
     chapterId: req.query.chapterId,
     limit: Number(req.query.limit) || 10,

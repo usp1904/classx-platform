@@ -14,12 +14,58 @@ from .schema import AgentState, GraderResult, OKFFilters, PipelineStage
 BASE_DIR = Path(__file__).resolve().parents[2]
 LESSONS_DIR = BASE_DIR / "server" / "data" / "lessons"
 TEXTBOOKS_DIR = BASE_DIR / "server" / "data" / "okf-textbooks" / "books"
+SUPPLEMENTS_PATH = BASE_DIR / "server" / "data" / "supplements.json"
+SUPPLEMENT_SOURCE_TYPES = {
+    "teacher": "CBSE_SQP",
+    "dsc": "NCERT_EXEMPLAR",
+    "upsc": "NCERT_EXEMPLAR",
+    "english": "NCERT_TEXTBOOK",
+}
 
 CHAPTER_ALIASES: Dict[str, str] = {
     "the-human-eye-and-the-colourful-world": "human-eye-and-colourful-world",
 }
 
 _CHAPTER_CACHE: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+_SUPPLEMENT_CACHE: Optional[List[Dict[str, Any]]] = None
+
+
+def _load_supplement_packs() -> List[Dict[str, Any]]:
+    global _SUPPLEMENT_CACHE
+    if _SUPPLEMENT_CACHE is not None:
+        return _SUPPLEMENT_CACHE
+    packs: List[Dict[str, Any]] = []
+    if SUPPLEMENTS_PATH.exists():
+        try:
+            data = json.loads(SUPPLEMENTS_PATH.read_text(encoding="utf-8"))
+            packs = data.get("packs", []) if isinstance(data, dict) else []
+        except Exception:
+            packs = []
+    _SUPPLEMENT_CACHE = packs if isinstance(packs, list) else []
+    return _SUPPLEMENT_CACHE
+
+
+def _supplement_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any]]:
+    chunks: List[Dict[str, Any]] = []
+    for pack in _load_supplement_packs():
+        if pack.get("subjectId") != subject_id or resolve_chapter_slug(pack.get("chapterId", "")) != chapter_id:
+            continue
+        source_type = SUPPLEMENT_SOURCE_TYPES.get(pack.get("audience"), "NCERT_EXEMPLAR")
+        chunks.append(
+            {
+                "id": f"{subject_id}:{chapter_id}:supplement:{pack.get('id')}",
+                "source_type": source_type,
+                "content_block_type": "concept",
+                "subject": subject_id,
+                "chapter_id": pack.get("chapterId"),
+                "title": pack.get("title", "Supplement"),
+                "content": pack.get("text", "")[:1600],
+                "audience": pack.get("audience"),
+                "exam": pack.get("exam"),
+                "source": pack.get("source"),
+            }
+        )
+    return chunks
 
 
 def resolve_chapter_slug(chapter_id: str) -> str:
@@ -53,19 +99,29 @@ def _load_chapter_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any
     tb_path = TEXTBOOKS_DIR / subject_id / f"{resolved_chapter}.md"
     if tb_path.exists():
         raw = tb_path.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
+        book_code: Optional[str] = None
         if raw.startswith("---"):
             end_idx = raw.find("\n---", 3)
             if end_idx != -1:
+                frontmatter = raw[3:end_idx]
+                m_book = re.search(r"(?m)^x-classx-book-code:\s*[\"']?([^\"'\r\n]+)[\"']?", frontmatter)
+                if m_book:
+                    book_code = m_book.group(1).strip() or None
                 raw = raw[end_idx + 4 :]
-        pages = re.split(r"(?m)^## Page (\d+).*$", raw)
-        # pages[0] is preamble; then pairs (page_num, body)
-        for idx in range(1, len(pages), 2):
-            page_num = pages[idx]
-            body = pages[idx + 1] if idx + 1 < len(pages) else ""
+        # B6 Citation Alignment: extract x-classx-book-code and printed book page (fallback pdf_page)
+        pages = re.split(r"(?m)^## Page (\d+)(?: \(book p\. (\d+)\))?.*$", raw)
+        # pages[0] is preamble; then triplets (pdf_page_str, book_page_str_or_None, body)
+        for idx in range(1, len(pages), 3):
+            pdf_page_str = pages[idx]
+            book_page_str = pages[idx + 1] if idx + 1 < len(pages) else None
+            body = pages[idx + 2] if idx + 2 < len(pages) else ""
             cleaned = re.sub(r"\n{3,}", "\n\n", body).strip()
             if len(cleaned) < 40:
                 continue
-            page_int = int(page_num) if page_num.isdigit() else None
+            pdf_page_int = int(pdf_page_str) if pdf_page_str and pdf_page_str.isdigit() else None
+            book_page_int = int(book_page_str) if book_page_str and book_page_str.isdigit() else None
+            page_int = book_page_int if book_page_int is not None else pdf_page_int
+            page_num = str(page_int) if page_int is not None else (pdf_page_str or "")
             # Split long pages along major ### subheadings or NCERT Q U E S T I O N S / E X E R C I S E S blocks
             split_pattern = r"(?m)(?=^###\s+(?!Figure\b))|(?=\bQ\s+U\s+E\s+S\s+T\s+I\s+O\s+N\s+S\b|\bE\s+X\s+E\s+R\s+C\s+I\s+S\s+E\s+S\b)"
             if len(cleaned) > 900 and re.search(split_pattern, cleaned, re.I):
@@ -110,6 +166,8 @@ def _load_chapter_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any
                             "title": f"{resolved_chapter} p{page_num}: {first_line}",
                             "content": sec_text[:1600],
                             "page": page_int,
+                            "pdf_page": pdf_page_int,
+                            "book": book_code,
                         }
                     )
             else:
@@ -132,6 +190,8 @@ def _load_chapter_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any
                         "title": f"{resolved_chapter} page {page_num}",
                         "content": cleaned[:1600],
                         "page": page_int,
+                        "pdf_page": pdf_page_int,
+                        "book": book_code,
                     }
                 )
 
@@ -249,6 +309,8 @@ def _load_chapter_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any
                     "content": _flatten_text(misc)[:1600],
                 }
             )
+
+    chunks.extend(_supplement_chunks(subject_id, resolved_chapter))
 
     _CHAPTER_CACHE[cache_key] = chunks
     return chunks
@@ -486,6 +548,73 @@ def grade_retrieval(
         source_summary=source_summary,
         relaxed_filters=retry_count > 0,
     )
+
+
+ANSWERABILITY_COVERAGE_THRESHOLD = 0.5
+
+
+def assess_answerability(
+    chunks: List[Dict[str, Any]],
+    analysis: Optional[Any] = None,
+    query: str = "",
+) -> Dict[str, Any]:
+    """B3: verify retrieved chunks cover the query terms before answering."""
+    terms: List[str] = []
+    if analysis is not None:
+        terms = [str(t).strip().lower() for t in (analysis.bm25_keywords or []) if str(t).strip()]
+    if not terms and query:
+        terms = extract_bm25_keywords(query, limit=10)
+    terms = list(dict.fromkeys(t for t in terms if len(t) >= 2))
+
+    usable = [c for c in (chunks or []) if isinstance(c, dict)]
+    if not terms or not usable:
+        return {
+            "answerable": False,
+            "coverage": 0.0,
+            "threshold": ANSWERABILITY_COVERAGE_THRESHOLD,
+            "nearestConcept": None,
+            "missingTopics": terms[:5],
+            "reason": "No query terms to verify." if not terms else "No retrieved chunks to verify.",
+        }
+
+    haystacks = []
+    for chunk in usable:
+        text = f"{chunk.get('title', '')} {chunk.get('content', '')} {chunk.get('chapterName', '')}".lower()
+        haystacks.append((chunk, text, re.sub(r"[\s-]+", "", text)))
+
+    matched = set()
+    for term in terms:
+        if any(_term_matches(term, lower, collapsed) for _chunk, lower, collapsed in haystacks):
+            matched.add(term)
+
+    coverage = len(matched) / len(terms)
+    missing_topics = [term for term in terms if term not in matched][:5]
+
+    nearest = usable[0]
+    best_overlap = -1
+    for chunk, lower, _collapsed in haystacks:
+        overlap = sum(1 for term in terms if _term_matches(term, lower, _collapsed))
+        if overlap > best_overlap:
+            best_overlap = overlap
+            nearest = chunk
+
+    return {
+        "answerable": coverage >= ANSWERABILITY_COVERAGE_THRESHOLD,
+        "coverage": round(coverage, 4),
+        "threshold": ANSWERABILITY_COVERAGE_THRESHOLD,
+        "nearestConcept": {
+            "chunkId": nearest.get("id") or nearest.get("chunkId"),
+            "title": nearest.get("title") or "Grounded syllabus concept",
+            "chapterId": nearest.get("chapter_id") or nearest.get("chapterId"),
+            "chapterName": nearest.get("chapterName"),
+        },
+        "missingTopics": missing_topics,
+        "reason": (
+            "Retrieved chunks cover the query terms."
+            if coverage >= ANSWERABILITY_COVERAGE_THRESHOLD
+            else "Retrieved chunks do not cover enough query terms."
+        ),
+    }
 
 
 def retrieval_grader(state: AgentState) -> Dict[str, Any]:

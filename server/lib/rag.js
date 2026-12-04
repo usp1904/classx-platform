@@ -1,4 +1,4 @@
-import { getLesson, getChapter, subjects, sources } from './data.js';
+import { getLesson, getChapter, subjects, sources, supplements } from './data.js';
 import { textbookChunks } from './textbook-okf.js';
 import crypto from 'node:crypto';
 
@@ -25,6 +25,9 @@ const SYNONYMS = new Map(Object.entries({
   formula: ['expression', 'equation', 'identity'],
   practice: ['exercise', 'question', 'quiz', 'test'],
   solve: ['solution', 'steps', 'worked example'],
+  slope: ['gradient', 'steepness', 'rate of change'],
+  gradient: ['slope', 'steepness'],
+  steepness: ['slope', 'gradient'],
 }));
 
 const TYPE_HINTS = [
@@ -34,6 +37,8 @@ const TYPE_HINTS = [
   { re: /\b(why|meaning|understand|concept|explain)\b/, types: ['concept', 'theorem', 'overview'] },
   { re: /\b(mistake|misconception|confus)\b/, types: ['misconception'] },
   { re: /\b(revis|summary|map|flow)\b/, types: ['mindmap', 'flowchart', 'overview'] },
+  { re: /\b(teacher|lesson plan|classroom|differentiat|rubric)\b/, types: ['supplement'] },
+  { re: /\b(dsc|upsc|pyq|state service|civil service|exam tier)\b/, types: ['supplement'] },
 ];
 
 const hash = (str) => {
@@ -461,6 +466,25 @@ class HybridIndex {
       }
     }
     for (const chunk of textbookChunks()) this.add(chunk);
+    for (const pack of supplements.packs || []) {
+      this.add({
+        subjectId: pack.subjectId,
+        subjectName: pack.subjectName,
+        chapterId: pack.chapterId,
+        chapterName: pack.chapterName,
+        unitId: pack.unitId,
+        anchor: `supplement-${pack.id}`,
+        id: `${pack.subjectId}:${pack.chapterId}:supplement:${pack.id}`,
+        docId: `supplement:${pack.id}`,
+        type: 'supplement',
+        title: pack.title,
+        text: pack.text,
+        source: pack.source,
+        audience: pack.audience,
+        exam: pack.exam,
+        tags: pack.tags,
+      });
+    }
     for (const subject of subjects) {
       const chapterIds = subject.chapters.map((c) => c.id);
       for (const chapter of subject.chapters) {
@@ -480,7 +504,7 @@ class HybridIndex {
     const expanded = new Set(base);
     for (const term of base) {
       for (const [key, values] of SYNONYMS) {
-        if (term === key || term.startsWith(key)) {
+        if (term === key || term.startsWith(key) || (term.length >= 4 && key.startsWith(term))) {
           for (const value of values) tokenize(value).forEach((t) => expanded.add(t));
         }
       }
@@ -599,24 +623,27 @@ class HybridIndex {
     }
 
     const qLexical = new Set(tokens);
+    const vectorOnlyThreshold = 0.27;
+    const maxPerChapter = Math.max(1, Number(options.maxPerChapter) || 3);
+    const maxTextbookPerChapter = Math.max(1, Number(options.maxTextbookPerChapter) || 1);
     const ranked = [...scores.entries()]
-      .map(([id, score]) => ({ ...this.chunks[id], score }))
-      .filter((item) => item.tokens.some((token) => qLexical.has(token)))
+      .map(([id, score]) => ({ id, item: this.chunks[id], score }))
+      .filter(({ id, item }) => item.tokens.some((token) => qLexical.has(token)) || vector[id] >= vectorOnlyThreshold)
       .sort((a, b) => b.score - a.score);
     const perChapter = new Map();
     const perChapterTextbook = new Map();
     const results = [];
-    for (const item of ranked) {
+    for (const { item, score } of ranked) {
       if (item.type === 'textbook') {
         const textbookCount = perChapterTextbook.get(item.chapterId) || 0;
-        if (textbookCount >= 1) continue;
+        if (textbookCount >= maxTextbookPerChapter) continue;
         perChapterTextbook.set(item.chapterId, textbookCount + 1);
       } else {
         const count = perChapter.get(item.chapterId) || 0;
-        if (count >= 3) continue;
+        if (count >= maxPerChapter) continue;
         perChapter.set(item.chapterId, count + 1);
       }
-      results.push(item);
+      results.push({ ...item, score });
       if (results.length >= limit) break;
     }
     return {
@@ -712,5 +739,6 @@ export const ragStats = () => {
     chunks: index.built ? index.chunks.length : 0,
     graphNodes: index.built ? index.conceptNodes.size : 0,
     textbookChunks: index.built ? index.chunks.filter((c) => c.type === 'textbook').length : 0,
+    supplementChunks: index.built ? index.chunks.filter((c) => c.type === 'supplement').length : 0,
   };
 };

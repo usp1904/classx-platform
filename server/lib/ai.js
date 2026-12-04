@@ -136,7 +136,7 @@ export async function askTutor({ question, mode = 'socratic', subjectId, chapter
     .filter(Boolean);
   const query = [cleanQuestion, chapter?.name, lesson?.chapter, ...cleanHistory].filter(Boolean).join(' ');
   const multimodelRag = getMultimodelRag();
-  const { results, diagnostics } = multimodelRag.search(query, {
+  const { results, diagnostics } = await multimodelRag.search(query, {
     subjectId,
     chapterId,
     limit: 7,

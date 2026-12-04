@@ -88,11 +88,41 @@
       "concept_title": "string",
       "observation_cue": "string"
     } | null,
+    "answer": "string (formatted 4-layer markdown)",
+    "sources": [
+      {
+        "chunkId": "string (subset of retrieval.usedChunkIds)",
+        "title": "string",
+        "chapterId": "string",
+        "subjectId": "string",
+        "chapter": "string",
+        "subject": "string",
+        "type": "string",
+        "anchor": "string",
+        "source": "string",
+        "page": "number | null (printed book page)",
+        "pdfPage": "number | null",
+        "book": "string | null",
+        "docId": "string",
+        "sectionPath": ["string"],
+        "chunkIndex": 0,
+        "checksum": "string (sha256 hex)"
+      }
+    ],
+    "retrieval": {
+      "engine": "'langgraph-python' | 'js-agentic-fallback'",
+      "usedChunkIds": ["string (every source.chunkId is in usedChunkIds)"],
+      "strategy": "string",
+      "candidates": 8,
+      "latencyMs": 12
+    },
+    "provider": { "mode": "string", "model": "string" },
     "pipelineStages": [
       { "node": "query_analyzer", "status": "completed", "output": "..." },
       { "node": "retrieval_grader", "status": "completed", "output": "PASS" },
       { "node": "pedagogical_generator", "status": "completed", "output": "..." }
-    ]
+    ],
+    "usedChunks": ["object[] (internal Python run_pipeline() payload mapped to sources)"]
   }
   ```
 
@@ -131,6 +161,13 @@
   - `agentic-rag-router.test.js`: Router & conditional HyDE tests.
   - `agentic-rag-grader.test.js`: Retrieval grader tests.
   - `agentic-rag-synthesizer.test.js`: 4-layer answer tests.
+  - `agentic-rag-citations.test.js`: B6 citation-subset alignment & provenance tests.
+  - `agentic-rag-answerability.test.js`: B3 low-evidence refusal and grounded-answer tests.
+  - `rag-multimodel-provider.test.js`: B4 embedding/rerank provider, batching, HyDE, and fallback tests.
+  - `retrieval-relax.test.js`: B5 synonym paraphrase and parameterised per-chapter cap tests.
+  - `persona-eval.test.mjs`: B9 per-persona golden set (chapter hits, depth floors, layer order, refusals) and metrics snapshot.
+  - `agentic-rag-visual.test.mjs`: B7 visual selection, concept-map/step-visual fallbacks, and inline visual-block answer.
+  - `corpus-expansion.test.js`: B8 supplement-pack sync determinism, audience coverage, RAG provenance, and retrieval across teacher/DSC/UPSC/English.
   - `video-grounding.test.js`: Video grounding tests.
   - `concept-video-player.test.js`: `<ConceptVideoPlayer />` tests.
   - `editorial-workspace.test.js`: Editorial design tokens & layout tests.

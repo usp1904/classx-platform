@@ -1,8 +1,9 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { getChapter, getLesson } from './data.js';
+import { getChapter, getLesson, getSubject } from './data.js';
 import { getCitations } from './rag.js';
 import { getMultimodelRag } from './rag-multimodel.js';
 import { okfIndex } from './okf-metadata.js';
@@ -385,6 +386,79 @@ export function gradeRetrieval({ intent_mode, chunks = [], threshold = 0.5, retr
   };
 }
 
+export const ANSWERABILITY_COVERAGE_THRESHOLD = 0.5;
+
+export function assessAnswerability({ analysis, chunks = [] } = {}) {
+  const terms = [...new Set(
+    (Array.isArray(analysis?.bm25_keywords) ? analysis.bm25_keywords : [])
+      .map((term) => String(term || '').toLowerCase().trim())
+      .filter((term) => term.length >= 2),
+  )];
+  const usableChunks = (Array.isArray(chunks) ? chunks : []).filter((chunk) => chunk && typeof chunk === 'object');
+
+  if (!terms.length || !usableChunks.length) {
+    return {
+      answerable: false,
+      coverage: 0,
+      threshold: ANSWERABILITY_COVERAGE_THRESHOLD,
+      nearestConcept: null,
+      missingTopics: terms.slice(0, 5),
+      reason: !terms.length ? 'No query terms to verify.' : 'No retrieved chunks to verify.',
+    };
+  }
+
+  const haystacks = usableChunks.map((chunk) => {
+    const text = `${chunk.title || ''} ${chunk.text || chunk.content || ''} ${chunk.chapterName || ''}`.toLowerCase();
+    return { chunk, lower: text, collapsed: text.replace(/[\s-]+/g, '') };
+  });
+
+  const matched = new Set();
+  for (const term of terms) {
+    if (haystacks.some(({ lower, collapsed }) => termMatches(term, lower, collapsed))) {
+      matched.add(term);
+    }
+  }
+
+  const coverage = matched.size / terms.length;
+  const missingTopics = terms.filter((term) => !matched.has(term)).slice(0, 5);
+  let nearest = haystacks[0].chunk;
+  let bestOverlap = -1;
+  for (const { chunk } of haystacks) {
+    const overlap = countTermOverlap(`${chunk.title || ''} ${chunk.text || chunk.content || ''}`, new Set(terms));
+    if (overlap > bestOverlap) {
+      bestOverlap = overlap;
+      nearest = chunk;
+    }
+  }
+
+  return {
+    answerable: coverage >= ANSWERABILITY_COVERAGE_THRESHOLD,
+    coverage: Math.round(coverage * 10000) / 10000,
+    threshold: ANSWERABILITY_COVERAGE_THRESHOLD,
+    nearestConcept: {
+      chunkId: nearest.id || nearest.chunkId || null,
+      title: nearest.title || 'Grounded syllabus concept',
+      chapterId: nearest.chapterId || null,
+      chapterName: nearest.chapterName || null,
+    },
+    missingTopics,
+    reason: coverage >= ANSWERABILITY_COVERAGE_THRESHOLD
+      ? 'Retrieved chunks cover the query terms.'
+      : 'Retrieved chunks do not cover enough query terms.',
+  };
+}
+
+function buildInsufficientEvidenceAnswer(answerability) {
+  const nearest = answerability?.nearestConcept;
+  const nearestText = nearest
+    ? `Nearest grounded concept: **${nearest.title}**${nearest.chapterName ? ` (${nearest.chapterName})` : ''}.`
+    : 'No sufficiently close grounded concept was found.';
+  const missingText = answerability?.missingTopics?.length
+    ? `Missing topic: **${answerability.missingTopics.join(', ')}**.`
+    : '';
+  return `Insufficient evidence to answer this confidently. ${nearestText} ${missingText} Try naming the exact NCERT chapter or rephrasing with a syllabus term.`.replace(/\s+/g, ' ').trim();
+}
+
 export function validateAnswerLayers(layers, options = {}) {
   const errors = [];
 
@@ -679,7 +753,20 @@ function buildSiUnitStep(question, chunksText, subject) {
   };
 }
 
-export function synthesizePedagogicalAnswer(input) {
+function dedupeChunks(chunks) {
+  const out = [];
+  const seen = new Set();
+  for (const chunk of chunks || []) {
+    if (!chunk || typeof chunk !== 'object') continue;
+    const key = chunk.id || chunk.chunkId || chunk;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(chunk);
+  }
+  return out;
+}
+
+function synthesizePedagogicalAnswerWithMeta(input) {
   const question = String(input?.question || '');
   const analysis = input?.analysis || analyzeQuery({
     question,
@@ -815,7 +902,18 @@ export function synthesizePedagogicalAnswer(input) {
     examinersTrap = `Avoid omitting qualifying NCERT conditions, sign conventions, or key definitions related to ${kw1} and ${kw2}.`;
   }
 
-  return { coreIntuition, boardAnswer, competitiveBridge, examinersTrap };
+  const usedChunks = chunks.length
+    ? dedupeChunks([tbChunk, sqpChunk, exemplarChunk])
+    : [];
+
+  return {
+    layers: { coreIntuition, boardAnswer, competitiveBridge, examinersTrap },
+    usedChunks,
+  };
+}
+
+export function synthesizePedagogicalAnswer(input) {
+  return synthesizePedagogicalAnswerWithMeta(input).layers;
 }
 
 export class VideoGroundingCatalog {
@@ -902,7 +1000,80 @@ export class PedagogicalSynthesizer {
 
 const defaultVideoCatalog = new VideoGroundingCatalog();
 
-function formatLayersAsMarkdown(layers, visualAidVideo) {
+const ANSWER_VISUAL_TYPES = new Set([
+  'number_line',
+  'right_triangle',
+  'right_triangle_labels',
+  'height_distance',
+  'coordinate_graph',
+  'similar_triangles',
+  'unit_circle',
+]);
+
+export function buildAnswerVisual({ subjectId, chapterId, analysis, lesson } = {}) {
+  const sourceLesson = lesson || (subjectId && chapterId ? getLesson(subjectId, chapterId) : null);
+  if (!sourceLesson) return null;
+
+  const terms = [...new Set(
+    (Array.isArray(analysis?.bm25_keywords) ? analysis.bm25_keywords : [])
+      .map((term) => String(term || '').toLowerCase().trim())
+      .filter((term) => term.length >= 3),
+  )];
+
+  const candidates = (Array.isArray(sourceLesson.visualizations) ? sourceLesson.visualizations : [])
+    .map((entry) => {
+      const props = (entry && entry.visualizationProperties) || {};
+      const type = String(props.type || '');
+      if (!ANSWER_VISUAL_TYPES.has(type)) return null;
+      const text = `${props.title || ''} ${entry.rendererType || ''} ${JSON.stringify(props)}`.toLowerCase();
+      const score = terms.reduce((count, term) => count + (text.includes(term) ? 1 : 0), 0);
+      return {
+        score,
+        viz: {
+          rendererType: String(entry.rendererType || type.toUpperCase()),
+          visualizationProperties: { ...props, type },
+        },
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+
+  if (candidates.length) return candidates[0].viz;
+
+  const conceptMap = sourceLesson.concept_maps;
+  if (Array.isArray(conceptMap?.nodes) && conceptMap.nodes.length) {
+    const nodeIds = new Set(conceptMap.nodes.map((node) => node.id));
+    return {
+      rendererType: 'CONCEPT_MAP',
+      visualizationProperties: {
+        title: conceptMap.title || `${sourceLesson.title || chapterId} Concept Map`,
+        type: 'concept_map',
+        nodes: conceptMap.nodes.slice(0, 9),
+        edges: (Array.isArray(conceptMap.edges) ? conceptMap.edges : [])
+          .filter(([from, to]) => nodeIds.has(from) && nodeIds.has(to))
+          .slice(0, 12),
+      },
+    };
+  }
+
+  const example = (Array.isArray(sourceLesson.worked_examples) ? sourceLesson.worked_examples : [])
+    .find((item) => Array.isArray(item?.board_mode) && item.board_mode.length);
+  if (example) {
+    return {
+      rendererType: 'STEP_VISUAL',
+      visualizationProperties: {
+        title: example.topic || `${sourceLesson.title || chapterId}: Worked Steps`,
+        type: 'step_visual',
+        problem: example.problem || '',
+        steps: example.board_mode.slice(0, 8),
+      },
+    };
+  }
+
+  return null;
+}
+
+function formatLayersAsMarkdown(layers, visualAidVideo, visualAid) {
   if (!layers) return '';
   const parts = [
     `### 1. Core Intuition (The 'Why')\n${layers.coreIntuition}`,
@@ -910,6 +1081,11 @@ function formatLayersAsMarkdown(layers, visualAidVideo) {
     `### 3. Competitive Exam Bridge\n${layers.competitiveBridge}`,
     `### 4. Examiner's Trap\n${layers.examinersTrap}`,
   ];
+  if (visualAid) {
+    parts.push(
+      `### Inline Visual\n**${visualAid.visualizationProperties?.title || 'Concept visual'}** (${visualAid.visualizationProperties?.type || visualAid.rendererType}): rendered in the answer pane.`,
+    );
+  }
   if (visualAidVideo) {
     parts.push(
       `### Visual Aid Clip\n**${visualAidVideo.concept_title}** (${visualAidVideo.start_sec}s–${visualAidVideo.end_sec}s): ${visualAidVideo.observation_cue}`,
@@ -926,9 +1102,43 @@ function mapChunkToOkfSource(chunk) {
 }
 
 function buildSupplementalLessonChunks(subjectId, chapterId, queryTerms = new Set()) {
-  const lesson = getLesson(subjectId, resolveChapterSlug(chapterId));
+  const resolvedChapter = resolveChapterSlug(chapterId);
+  const lesson = getLesson(subjectId, resolvedChapter);
   if (!lesson) return [];
+  const chapterMeta = getChapter(subjectId, resolvedChapter);
+  const subjectMeta = getSubject(subjectId);
+  const subjectName = chapterMeta?.subjectName || subjectMeta?.name || subjectId;
+  const chapterName = chapterMeta?.name || lesson.chapter || resolvedChapter;
+  const docId = `lesson:${subjectId}:${resolvedChapter}`;
+  const sourceLabel = `NCERT Class X ${subjectName} Authored Lesson`;
+  const makeChunk = ({ id, source_type, type, title, anchor, content, score, chunkIndex }) => {
+    const cleanContent = String(content || '').trim();
+    return {
+      id,
+      source_type,
+      type,
+      subjectId,
+      subjectName,
+      chapterId: resolvedChapter,
+      chapterName,
+      title,
+      anchor,
+      source: sourceLabel,
+      page: null,
+      pdfPage: null,
+      book: null,
+      docId,
+      sectionPath: [subjectName, chapterName, type, title].filter(Boolean),
+      chunkIndex,
+      checksum: crypto.createHash('sha256').update(cleanContent).digest('hex'),
+      text: cleanContent,
+      content: cleanContent,
+      score,
+    };
+  };
+
   const out = [];
+  let nextIndex = 0;
   const concepts = Array.isArray(lesson.concepts) ? lesson.concepts : [];
   const bestConcept = pickBestByOverlap(
     concepts,
@@ -936,12 +1146,17 @@ function buildSupplementalLessonChunks(subjectId, chapterId, queryTerms = new Se
     (c) => `${c?.name || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''}`,
   ).item || concepts[0];
   if (bestConcept) {
-    out.push({
-      id: `${subjectId}:${chapterId}:lesson:concept:best`,
+    const title = bestConcept.name || bestConcept.title || `${chapterName} Concept`;
+    out.push(makeChunk({
+      id: `${subjectId}:${resolvedChapter}:lesson:concept:best`,
       source_type: 'NCERT_TEXTBOOK',
-      content: `${bestConcept.name || ''} ${bestConcept.purpose || bestConcept.explanation || ''} ${bestConcept.real_life_application || ''}`.trim(),
+      type: 'concept',
+      title,
+      anchor: 'lesson-concept-best',
+      content: `${bestConcept.name || ''} ${bestConcept.purpose || bestConcept.explanation || ''} ${bestConcept.real_life_application || ''}`,
       score: 0.78,
-    });
+      chunkIndex: nextIndex++,
+    }));
   }
   const worked = Array.isArray(lesson.worked_examples) ? lesson.worked_examples : [];
   const bestWorked = pickBestByOverlap(
@@ -950,18 +1165,27 @@ function buildSupplementalLessonChunks(subjectId, chapterId, queryTerms = new Se
     (we) => `${we?.topic || ''} ${we?.problem || ''} ${[].concat(we?.board_mode || we?.solution || []).join(' ')}`,
   ).item || worked[0];
   if (bestWorked) {
-    out.push({
-      id: `${subjectId}:${chapterId}:lesson:sqp:best`,
+    const topic = bestWorked.topic || bestWorked.title || `${chapterName} Worked Example`;
+    out.push(makeChunk({
+      id: `${subjectId}:${resolvedChapter}:lesson:sqp:best`,
       source_type: 'CBSE_SQP',
-      content: `${bestWorked.problem || ''} ${[].concat(bestWorked.board_mode || bestWorked.solution || []).join(' ')}`.trim(),
+      type: 'example',
+      title: `CBSE Marking Scheme: ${topic}`,
+      anchor: 'lesson-sqp-best',
+      content: `${bestWorked.problem || ''} ${[].concat(bestWorked.board_mode || bestWorked.solution || []).join(' ')}`,
       score: 0.75,
-    });
-    out.push({
-      id: `${subjectId}:${chapterId}:lesson:exemplar:best`,
+      chunkIndex: nextIndex++,
+    }));
+    out.push(makeChunk({
+      id: `${subjectId}:${resolvedChapter}:lesson:exemplar:best`,
       source_type: 'NCERT_EXEMPLAR',
-      content: `${bestWorked.competitive_shortcut || bestWorked.speed_mode || bestWorked.problem || ''}`.trim(),
+      type: 'shortcut',
+      title: `NCERT Exemplar Bridge: ${topic}`,
+      anchor: 'lesson-exemplar-best',
+      content: `${bestWorked.competitive_shortcut || bestWorked.speed_mode || bestWorked.problem || ''}`,
       score: 0.72,
-    });
+      chunkIndex: nextIndex++,
+    }));
   }
   const misc = Array.isArray(lesson.common_misconceptions) ? lesson.common_misconceptions : [];
   const bestMisc = pickBestByOverlap(
@@ -970,14 +1194,106 @@ function buildSupplementalLessonChunks(subjectId, chapterId, queryTerms = new Se
     (m) => (typeof m === 'string' ? m : JSON.stringify(m || '')),
   ).item || misc[0];
   if (bestMisc) {
-    out.push({
-      id: `${subjectId}:${chapterId}:lesson:misconception:best`,
+    out.push(makeChunk({
+      id: `${subjectId}:${resolvedChapter}:lesson:misconception:best`,
       source_type: 'NCERT_EXEMPLAR',
+      type: 'misconception',
+      title: `${chapterName} Common Misconception`,
+      anchor: 'lesson-misconception-best',
       content: typeof bestMisc === 'string' ? bestMisc : JSON.stringify(bestMisc),
       score: 0.68,
-    });
+      chunkIndex: nextIndex++,
+    }));
   }
   return out;
+}
+
+function inferCitationType(chunk) {
+  if (chunk.type) return chunk.type;
+  const id = String(chunk.id || chunk.chunkId || '');
+  if (id.includes(':textbook:')) return 'textbook';
+  if (id.includes(':theorem:')) return 'theorem';
+  if (id.includes(':sqp_ex:') || id.includes(':exercise:')) return 'exercise';
+  if (id.includes(':sqp:')) return 'example';
+  if (id.includes(':misconception:')) return 'misconception';
+  if (id.includes(':exemplar:')) return 'shortcut';
+  const block = String(chunk.content_block_type || '').toLowerCase();
+  if (block === 'theorem' || block === 'exercise') return block;
+  if (chunk.source_type === 'CBSE_SQP') return 'example';
+  if (chunk.source_type === 'NCERT_EXEMPLAR') return 'shortcut';
+  return 'concept';
+}
+
+// B6 Citation Alignment: normalize JS HybridIndex, supplemental, and Python LangGraph
+// usedChunks into Citation[] with full provenance so sources always reflect used chunks.
+function citationsFromUsedChunks(usedChunks, { subjectId: fallbackSubjectId, chapterId: fallbackChapterId } = {}) {
+  const unique = dedupeChunks(usedChunks);
+  return unique.map((chunk, idx) => {
+    const hasFullJsMetadata =
+      chunk.id &&
+      chunk.title &&
+      chunk.chapterId &&
+      chunk.subjectId &&
+      chunk.chapterName &&
+      chunk.subjectName &&
+      chunk.type &&
+      chunk.anchor &&
+      chunk.source &&
+      chunk.docId &&
+      Array.isArray(chunk.sectionPath) &&
+      chunk.sectionPath.length > 0 &&
+      Number.isInteger(chunk.chunkIndex) &&
+      typeof chunk.checksum === 'string' &&
+      /^[a-f0-9]{64}$/.test(chunk.checksum);
+
+    if (hasFullJsMetadata) {
+      return getCitations([chunk])[0];
+    }
+
+    const subjId = String(chunk.subjectId || chunk.subject || fallbackSubjectId || 'science');
+    const rawChapId = String(chunk.chapterId || chunk.chapter_id || fallbackChapterId || 'general');
+    const resolvedChapId = resolveChapterSlug(rawChapId);
+    const chapMeta = getChapter(subjId, resolvedChapId);
+    const subjMeta = getSubject(subjId);
+    const subjectName = chunk.subjectName || chapMeta?.subjectName || subjMeta?.name || subjId;
+    const chapterName = chunk.chapterName || chapMeta?.name || resolvedChapId;
+    const type = inferCitationType(chunk);
+    const page = chunk.page ?? null;
+    const pdfPage = chunk.pdfPage ?? chunk.pdf_page ?? null;
+    const book = chunk.book ?? null;
+    const title = String(chunk.title || `${chapterName} (${type})`);
+    const id = String(chunk.id || chunk.chunkId || `${subjId}:${resolvedChapId}:${type}:${idx}`);
+    const anchor = chunk.anchor || (type === 'textbook' && page != null ? `textbook-p${page}` : `${type}-${idx}`);
+    const source = chunk.source || (type === 'textbook' ? `NCERT ${subjectName} - Textbook for Class X` : `NCERT Class X ${subjectName}`);
+    const textForChecksum = String(chunk.text || chunk.content || title || id);
+    const docId = chunk.docId || (type === 'textbook' ? `textbook:${book || subjId}:${resolvedChapId}` : `${subjId}:${resolvedChapId}`);
+    const sectionPath = Array.isArray(chunk.sectionPath) && chunk.sectionPath.length > 0
+      ? chunk.sectionPath
+      : [subjectName, chapterName, type, title].filter(Boolean);
+    const chunkIndex = Number.isInteger(chunk.chunkIndex) && chunk.chunkIndex >= 0 ? chunk.chunkIndex : idx;
+    const checksum = typeof chunk.checksum === 'string' && /^[a-f0-9]{64}$/.test(chunk.checksum)
+      ? chunk.checksum
+      : crypto.createHash('sha256').update(textForChecksum).digest('hex');
+
+    return {
+      chunkId: id,
+      title,
+      chapterId: resolvedChapId,
+      subjectId: subjId,
+      chapter: chapterName,
+      subject: subjectName,
+      type,
+      anchor,
+      source,
+      page,
+      pdfPage,
+      book,
+      docId,
+      sectionPath,
+      chunkIndex,
+      checksum,
+    };
+  });
 }
 
 const pythonWorker = {
@@ -1129,7 +1445,7 @@ function ensurePythonWorkerStarted() {
   });
 }
 
-function queryPythonWorker(payload, timeoutMs = 5000) {
+function queryPythonWorker(payload, timeoutMs = 10000) {
   ensurePythonWorkerStarted();
   if (pythonWorker.status !== 'ready') {
     return Promise.reject(new Error(`Python worker warming up (${pythonWorker.status})`));
@@ -1146,8 +1462,9 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
   if (!provider) return null;
 
   const { needsSi: requiresSiUnits } = buildSiUnitStep(question, '', subject);
-  const contextText = chunks
-    .slice(0, 6)
+  // B6: capture the exact 6-chunk slice placed in LLM context so citations never exceed used chunks
+  const llmChunks = dedupeChunks((Array.isArray(chunks) ? chunks : []).slice(0, 6));
+  const contextText = llmChunks
     .map((c, idx) => `[S${idx + 1} ${c.source_type}] ${(c.text || c.content || '').slice(0, 500)}`)
     .join('\n\n');
 
@@ -1191,7 +1508,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     const check = validateAnswerLayers(parsed, { subject, requiresSiUnits });
-    if (check.ok) return { layers: parsed, provider };
+    if (check.ok) return { layers: parsed, provider, usedChunks: llmChunks };
     return null;
   } catch {
     clearTimeout(timeout);
@@ -1214,12 +1531,13 @@ async function runAgenticRagCore({
       ok: false,
       answer: 'Your question contains prohibited patterns or instructions and cannot be processed. Please ask an educational question about the Class X syllabus.',
       sources: [],
-      retrieval: { flags: sanitization.flags, blocked: true },
+      retrieval: { flags: sanitization.flags, blocked: true, usedChunkIds: [] },
       provider: { mode: 'security-guard', model: 'input-filter' },
       intentMode: 'BOARD_EXAM',
       analysis: analyzeQuery(''),
       graderVerdict: 'REWRITE_QUERY',
       answerLayers: null,
+      visualAid: null,
       visualAidVideo: null,
       pipelineStages: [{ node: 'query_analyzer', status: 'failed', output: 'BLOCKED' }],
     };
@@ -1239,14 +1557,15 @@ async function runAgenticRagCore({
     .join(' ');
 
   const multimodelRag = getMultimodelRag();
-  let { results, diagnostics } = multimodelRag.search(searchQuery, {
+  let { results, diagnostics } = await multimodelRag.search(searchQuery, {
     subjectId: subjectId || undefined,
     chapterId: chapter ? resolvedChapter : undefined,
     limit: 8,
+    hydePassage: analysis.hyde_passage,
   });
 
   if (!results.length && (subjectId || chapterId)) {
-    const broad = multimodelRag.search(cleanQuestion, { limit: 8 });
+    const broad = await multimodelRag.search(cleanQuestion, { limit: 8, hydePassage: analysis.hyde_passage });
     results = broad.results;
     diagnostics = broad.diagnostics;
   }
@@ -1256,12 +1575,13 @@ async function runAgenticRagCore({
       ok: false,
       answer: 'I could not find grounded curriculum context for that question yet. Try naming the chapter, or ask about a topic in the Class X syllabus.',
       sources: [],
-      retrieval: diagnostics,
+      retrieval: { ...diagnostics, usedChunkIds: [] },
       provider: { mode: 'grounded-fallback', model: 'agentic-okf-v0.2' },
       intentMode: analysis.intent_mode,
       analysis,
       graderVerdict: 'REWRITE_QUERY',
       answerLayers: null,
+      visualAid: null,
       visualAidVideo: null,
       pipelineStages: [
         { node: 'query_analyzer', status: 'completed', output: analysis.intent_mode },
@@ -1270,8 +1590,7 @@ async function runAgenticRagCore({
     };
   }
 
-  const sources = getCitations(results);
-
+  // B6 Citation Alignment: defer sources derivation until the active pipeline (Python or JS) completes.
   // Attempt persistent Python LangGraph worker when warm/ready (non-blocking JS fallback while warming up)
   if (process.env.AGENTIC_RAG_PYTHON !== 'false') {
     try {
@@ -1292,17 +1611,29 @@ async function runAgenticRagCore({
           defaultVideoCatalog.isValidVideoMetadata(pyResult.visualAidVideo);
 
         if (layerCheck.ok && validVideo) {
+          const pyUsedChunks = dedupeChunks(Array.isArray(pyResult.usedChunks) ? pyResult.usedChunks : []);
+          const pySources = citationsFromUsedChunks(pyUsedChunks, {
+            subjectId: subject,
+            chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
+          });
+          const pyUsedChunkIds = pySources.map((s) => s.chunkId);
+          const pyVisual = buildAnswerVisual({
+            subjectId: subject,
+            chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
+            analysis: pyResult.analysis || analysis,
+          });
           return {
             ok: true,
             intentMode: pyResult.intentMode,
             analysis: pyResult.analysis,
             graderVerdict: pyResult.graderVerdict,
             answerLayers: pyResult.answerLayers,
+            visualAid: pyVisual,
             visualAidVideo: pyResult.visualAidVideo ?? null,
             pipelineStages: pyResult.pipelineStages || [],
-            answer: formatLayersAsMarkdown(pyResult.answerLayers, pyResult.visualAidVideo),
-            sources,
-            retrieval: { ...diagnostics, engine: 'langgraph-python' },
+            answer: formatLayersAsMarkdown(pyResult.answerLayers, pyResult.visualAidVideo, pyVisual),
+            sources: pySources,
+            retrieval: { ...diagnostics, engine: 'langgraph-python', usedChunkIds: pyUsedChunkIds },
             provider: { mode: 'langgraph-python', model: 'langgraph-okf-v0.2' },
           };
         }
@@ -1333,25 +1664,54 @@ async function runAgenticRagCore({
     pipelineStages.push({ node: 'retrieval_grader', status: 'completed', output: gradeResult.verdict });
   }
 
+  const activeChunks = gradeResult.passed_chunks.length ? gradeResult.passed_chunks : okfChunks;
+  const answerability = assessAnswerability({ analysis, chunks: activeChunks });
+  if (!answerability.answerable) {
+    pipelineStages.push({ node: 'answerability_gate', status: 'failed', output: 'INSUFFICIENT_EVIDENCE' });
+    return {
+      ok: false,
+      answer: buildInsufficientEvidenceAnswer(answerability),
+      sources: [],
+      retrieval: { ...diagnostics, engine: 'js-agentic-fallback', usedChunkIds: [], answerability },
+      provider: { mode: 'insufficient-evidence', model: 'answerability-gate' },
+      intentMode: analysis.intent_mode,
+      analysis,
+      graderVerdict: 'INSUFFICIENT_EVIDENCE',
+      answerability,
+      answerLayers: null,
+      visualAid: null,
+      visualAidVideo: null,
+      pipelineStages,
+    };
+  }
+
   const llmAttempt = await synthesizeWithLlmIfConfigured({
     question: cleanQuestion,
     analysis,
-    chunks: gradeResult.passed_chunks.length ? gradeResult.passed_chunks : okfChunks,
+    chunks: activeChunks,
     subject: analysis.okf_filters.subject,
   });
 
-  const answerLayers =
-    llmAttempt?.layers ||
-    synthesizePedagogicalAnswer({
-      question: cleanQuestion,
-      intentMode: analysis.intent_mode,
-      analysis,
-      chunks: gradeResult.passed_chunks.length ? gradeResult.passed_chunks : okfChunks,
-      subjectId: analysis.okf_filters.subject,
-      chapterId: analysis.okf_filters.chapter_id,
-      mode,
-      persona: resolvePersona({ persona, mode }),
-    });
+  const synthResult = llmAttempt
+    ? { layers: llmAttempt.layers, usedChunks: llmAttempt.usedChunks }
+    : synthesizePedagogicalAnswerWithMeta({
+        question: cleanQuestion,
+        intentMode: analysis.intent_mode,
+        analysis,
+        chunks: activeChunks,
+        subjectId: analysis.okf_filters.subject,
+        chapterId: analysis.okf_filters.chapter_id,
+        mode,
+        persona: resolvePersona({ persona, mode }),
+      });
+
+  const answerLayers = synthResult.layers;
+  const usedChunks = dedupeChunks(synthResult.usedChunks);
+  const sources = citationsFromUsedChunks(usedChunks, {
+    subjectId: resolvedSubject,
+    chapterId: resolvedChapter,
+  });
+  const usedChunkIds = sources.map((s) => s.chunkId);
 
   pipelineStages.push({ node: 'pedagogical_generator', status: 'completed', output: '4_LAYERS_GENERATED' });
 
@@ -1360,6 +1720,17 @@ async function runAgenticRagCore({
     node: 'video_grounder',
     status: 'completed',
     output: visualAidVideo ? 'ATTACHED' : 'OMITTED_CLEANLY',
+  });
+
+  const visualAid = buildAnswerVisual({
+    subjectId: resolvedSubject,
+    chapterId: resolvedChapter,
+    analysis,
+  });
+  pipelineStages.push({
+    node: 'visual_composer',
+    status: 'completed',
+    output: visualAid ? 'ATTACHED' : 'OMITTED_CLEANLY',
   });
 
   const provider = llmAttempt?.provider
@@ -1372,11 +1743,13 @@ async function runAgenticRagCore({
     analysis,
     graderVerdict: gradeResult.verdict,
     answerLayers,
+    visualAid,
     visualAidVideo,
     pipelineStages,
-    answer: formatLayersAsMarkdown(answerLayers, visualAidVideo),
+    answer: formatLayersAsMarkdown(answerLayers, visualAidVideo, visualAid),
     sources,
-    retrieval: { ...diagnostics, engine: 'js-agentic-fallback' },
+    retrieval: { ...diagnostics, engine: 'js-agentic-fallback', usedChunkIds },
     provider,
+    answerability,
   };
 }

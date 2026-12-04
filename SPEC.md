@@ -66,9 +66,19 @@ This file is the source of truth for automated checks. Every E2E assertion and d
 ## SPEC-08 Tutor grounding
 
 - Every answer includes the retrieval provider mode and citations.
+- Returned `sources` citations are derived from and are a subset of the chunks actually used by the active pipeline (Python or JS) (`sources.map(s => s.chunkId) ⊆ retrieval.usedChunkIds`).
+- Answers whose retrieved evidence falls below the answerability threshold return an explicit insufficient-evidence response with the nearest grounded concept and missing topics; they never emit a thin four-layer answer.
+- Persona answers meet minimum depth floors: the validator rejects answers below the role's required word count and worked-step count, with ELI5 using a shorter no-steps floor.
 - With no AI key, answers are labelled `grounded-fallback` and contain only retrieved curriculum material.
 - Questions outside the retrieved syllabus return an explicit boundary message, not fabricated facts.
-- A result must share at least one lexical query token; hashed-vector collisions alone never count as evidence.
+- Lexical overlap is a ranking boost, not a hard requirement. A chunk with no lexical overlap is admitted only when its vector similarity reaches `vectorOnlyThreshold` (0.27), so hashed-vector collisions do not dominate.
+- Synonym and stem-prefix expansion maps paraphrase queries (for example slope/gradient/steepness) to the expected chapter.
+- Per-chapter result caps are parameterised (`maxPerChapter`, `maxTextbookPerChapter`; defaults 3/1) so callers can request deeper context.
+- Supplement packs from `source/supplements/**` are indexed with `type: supplement` and audience-aware source types (`teacher→CBSE_SQP`, `dsc/upsc→NCERT_EXEMPLAR`, `english→NCERT_TEXTBOOK`). They are authored seed material, not parsed source documents.
+- Multimodel retrieval stays local/offline by default (`RAG_EMBEDDING_PROVIDER=local`, `RAG_RERANK_PROVIDER=none`). An OpenAI-compatible embedding provider and a provider reranker are used only when explicitly configured with credentials; failures fall back to local hashed vectors and lexical rerank without throwing.
+- When configured, the provider endpoint is actually called and its output differs from `local`; `hyde_passage` is embedded with the retrieval query.
+- A per-persona golden set (student/teacher/parent/DSC/UPSC, minimum 10 questions) checks expected chapter hits, depth floors, first-layer order, and out-of-syllabus refusals. `GET /api/eval/persona` exposes the metrics and `/api/health` includes the last snapshot.
+- Grounded answers return a renderable `visualAid` block when the chapter has one: a lesson visualization, a concept-map fragment, or a worked-step visual. The answer text includes an `Inline Visual` section and the verified video clip remains attached.
 - The fallback never presents the student's question as the answer; it gives a grounded skeleton and discloses the limit.
 - Citation links open the correct subject/chapter/anchor.
 - Out-of-syllabus claims in the UI are prohibited.
@@ -114,6 +124,7 @@ This file is the source of truth for automated checks. Every E2E assertion and d
 - Every MCQ answer index is in range.
 - Every subjective question has steps and a final answer.
 - Every source PDF exists and metadata matches disk.
+- Every supplement pack has a unique `id`, valid `audience`/`exam`, an existing `chapterId`, and non-empty `text` (>= 80 chars); `server/data/supplements.json` is deterministic.
 - Every planner week points at an existing chapter; the plan has 15 Mathematics weeks.
 - `COVERAGE.md` is regenerated from data, never hand-written.
 

@@ -294,6 +294,7 @@ export interface TutorResponse {
     latencyMs: number;
     intent: string[];
     engine?: string;
+    usedChunkIds?: string[];
     providerError?: string;
   };
   provider?: { mode: string; model: string };
@@ -301,6 +302,7 @@ export interface TutorResponse {
   analysis?: QueryAnalysis;
   graderVerdict?: 'PASS' | 'REWRITE_QUERY';
   answerLayers?: LayeredAnswer | null;
+  visualAid?: Visualization | null;
   visualAidVideo?: VisualAidVideo | null;
   pipelineStages?: PipelineStage[];
   persona?: { role: string; exam: string; depth: string; ageBand?: string | null };

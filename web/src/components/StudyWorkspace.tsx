@@ -25,6 +25,7 @@ import type {
 import { ConceptVideoPlayer } from './ConceptVideoPlayer';
 import { PipelineStatus } from './PipelineStatus';
 import { RichText } from './RichText';
+import { VisualBlock } from './VisualBlock';
 import { Badge } from './ui';
 
 export { renderStudyWorkspaceModel };
@@ -203,7 +204,7 @@ export function StudyWorkspace({
   };
 
   const fallbackCitations: Citation[] = useMemo(() => {
-    if (response?.sources && response.sources.length > 0) return response.sources;
+    if (response) return response.sources ?? [];
     if (!activeChapter || !activeSubject) return [];
     return [
       {
@@ -563,6 +564,12 @@ export function StudyWorkspace({
                   }
                 />
 
+                {response.visualAid && (
+                  <div className="mt-3">
+                    <VisualBlock viz={response.visualAid} />
+                  </div>
+                )}
+
                 {/* Meta Row disclosing provider / engine / grounding */}
                 <div className="chat-meta-row">
                   <Badge tone="mint">
@@ -574,7 +581,7 @@ export function StudyWorkspace({
                     Intent: {response.intentMode || intentMode}
                   </span>
                   <span className="font-mono">
-                    {response.sources?.length || fallbackCitations.length} citations
+                    {(response.sources ?? fallbackCitations).length} citations
                   </span>
                 </div>
               </div>

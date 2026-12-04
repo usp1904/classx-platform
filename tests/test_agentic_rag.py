@@ -707,5 +707,235 @@ def test_e2e_query_rewrite_relaxation_recovery_journey():
         assert state.answer_layers is not None
 
 
+# ============================================================================
+# Tier 5: B6 Citation Alignment & Book Page Provenance Tests
+# ============================================================================
+
+
+def test_b6_run_pipeline_returns_used_chunks_and_book_page():
+    """Verify run_pipeline returns usedChunks subset matching synthesized chunks with accurate book page."""
+    _assert_production_backend_if_required()
+    from backend.rag.graph import run_pipeline
+
+    result = run_pipeline(
+        {
+            "query": "State the laws of reflection of light",
+            "subject_id": "science",
+            "chapter_id": "light-reflection-and-refraction",
+            "intent_mode": "BOARD_EXAM",
+        }
+    )
+    assert result["ok"] is True
+    assert "usedChunks" in result, "run_pipeline must return usedChunks"
+    used_chunks = result["usedChunks"]
+    assert isinstance(used_chunks, list) and len(used_chunks) >= 1
+
+    used_ids = [c.get("id") for c in used_chunks]
+    assert all(isinstance(cid, str) and len(cid) > 0 for cid in used_ids)
+    assert len(used_ids) == len(set(used_ids)), "usedChunks must be deduplicated by id"
+
+    tb_chunk = next((c for c in used_chunks if c.get("source_type") == "NCERT_TEXTBOOK" and "page" in c), None)
+    assert tb_chunk is not None, f"Expected NCERT_TEXTBOOK chunk with page in usedChunks, got {used_ids}"
+    # Book pages for Light chapter are 134..160 (PDF pages 146..172, offset +12)
+    assert 134 <= int(tb_chunk["page"]) <= 160, f"Expected book page 134..160, got {tb_chunk['page']}"
+    assert tb_chunk.get("pdf_page") and int(tb_chunk["pdf_page"]) > int(tb_chunk["page"])
+    assert tb_chunk.get("book") == "jesc1"
+
+
+def test_b6_pedagogical_generator_empty_chunks_returns_empty_used_chunks():
+    """Verify retrieval_insufficient / empty retrieved_chunks produces empty used_chunks."""
+    _assert_production_backend_if_required()
+    from backend.rag.synthesizer import pedagogical_generator
+
+    state = AgentState(
+        query="Explain an unindexed topic",
+        subject_id="science",
+        chapter_id="chemical-reactions-and-equations",
+        grader_verdict="REWRITE_QUERY",
+        retrieved_chunks=[],
+    )
+    out = pedagogical_generator(state)
+    assert out.get("used_chunks") == []
+
+
+def test_b6_pedagogical_generator_llm_path_slices_to_six_chunks(monkeypatch):
+    """Verify LLM synthesis path records at most 6 retrieved_chunks as used_chunks."""
+    _assert_production_backend_if_required()
+    from backend.rag import synthesizer
+
+    eight_chunks = [
+        {
+            "id": f"chunk-{i}",
+            "source_type": "NCERT_TEXTBOOK" if i % 2 == 0 else "CBSE_SQP",
+            "content": f"Chunk {i} Ohm's law V = IR.",
+            "score": 0.95 - i * 0.01,
+        }
+        for i in range(8)
+    ]
+    sample_layers = LayeredAnswer(
+        coreIntuition="Like water pressure pushing water through a pipe.",
+        boardAnswer="**Ohm's law** relates **potential difference** and current [1 Mark].",
+        competitiveBridge="JEE Main non-ohmic elements.",
+        examinersTrap="Forgetting constant temperature condition.",
+    )
+    monkeypatch.setattr(
+        synthesizer,
+        "_maybe_llm_synthesize_with_used",
+        lambda st: (sample_layers, list((st.retrieved_chunks or [])[:6])),
+        raising=False,
+    )
+    # Also ensure fallback path isn't taken if _maybe_llm_synthesize is called
+    monkeypatch.setattr(synthesizer, "_maybe_llm_synthesize", lambda st: sample_layers)
+
+    state = AgentState(
+        query="State Ohm's law",
+        subject_id="science",
+        chapter_id="electricity",
+        grader_verdict="PASS",
+        retrieved_chunks=eight_chunks,
+    )
+    out = synthesizer.pedagogical_generator(state)
+    assert "used_chunks" in out
+    assert len(out["used_chunks"]) <= 6
+    assert [c["id"] for c in out["used_chunks"]] == [f"chunk-{i}" for i in range(6)]
+
+
+# ============================================================================
+# Tier 5: B3 Answerability Gate
+# ============================================================================
+
+
+def test_b3_run_pipeline_refuses_low_evidence(monkeypatch):
+    """Verify low-evidence retrieval returns insufficient evidence, not a thin answer."""
+    _assert_production_backend_if_required()
+    from backend.rag import grader
+    from backend.rag.graph import run_pipeline
+
+    unrelated = [
+        {
+            "id": "unrelated-tb",
+            "source_type": "NCERT_TEXTBOOK",
+            "type": "textbook",
+            "title": "Electricity - page 184",
+            "content": "Chlorophyll absorbs light and carbon dioxide is fixed during photosynthesis.",
+            "chapter_id": "electricity",
+            "score": 0.9,
+        },
+        {
+            "id": "unrelated-sqp",
+            "source_type": "CBSE_SQP",
+            "type": "example",
+            "title": "Unrelated marking scheme",
+            "content": "State the chemical equation for photosynthesis in green leaves.",
+            "chapter_id": "electricity",
+            "score": 0.85,
+        },
+        {
+            "id": "unrelated-exemplar",
+            "source_type": "NCERT_EXEMPLAR",
+            "type": "shortcut",
+            "title": "Unrelated exemplar",
+            "content": "Explain the role of stomata in gas exchange.",
+            "chapter_id": "electricity",
+            "score": 0.8,
+        },
+    ]
+
+    monkeypatch.setattr(grader._DEFAULT_RETRIEVER, "retrieve", lambda **kwargs: unrelated)
+
+    result = run_pipeline(
+        {
+            "query": "What is the capital of France?",
+            "subject_id": "science",
+            "chapter_id": "electricity",
+            "intent_mode": "BOARD_EXAM",
+        }
+    )
+
+    assert result["ok"] is False
+    assert result["answerLayers"] is None
+    assert result["usedChunks"] == []
+    assert result["answerability"]["answerable"] is False
+    assert "france" in result["answerability"]["missingTopics"]
+    assert result["graderVerdict"] == "INSUFFICIENT_EVIDENCE"
+
+
+# ============================================================================
+# Tier 5: B10 Persona Depth Floor
+# ============================================================================
+
+
+def _b10_layers(board_answer: str) -> LayeredAnswer:
+    return LayeredAnswer(
+        coreIntuition="Like water pressure pushing water through a pipe.",
+        boardAnswer=board_answer,
+        competitiveBridge="JEE Main: non-ohmic devices have a non-linear V-I curve.",
+        examinersTrap="Forgetting the constant-temperature condition for Ohm's law.",
+    )
+
+
+def test_b10_validate_answer_layers_rejects_shallow_persona_answer():
+    """Verify the validator rejects answers below the persona's worked-step and word floor."""
+    _assert_production_backend_if_required()
+    from backend.rag.synthesizer import validate_answer_layers
+
+    shallow = _b10_layers("**Ohm's law** states V = IR [1 Mark].")
+    ok, errors = validate_answer_layers(shallow, persona={"role": "teacher", "depth": "board"})
+    assert ok is False
+    assert any("depth floor" in err.lower() for err in errors), errors
+
+
+def test_b10_validate_answer_layers_accepts_depth_appropriate_persona_answer():
+    """Verify a worked, sufficiently long answer passes the persona depth floor."""
+    _assert_production_backend_if_required()
+    from backend.rag.synthesizer import validate_answer_layers
+
+    steps = " ".join(
+        [
+            "1. **Ohm's law** states that the **potential difference** across a conductor is directly proportional to the current through it at constant temperature, so V = IR [1 Mark].",
+            "2. The resistance **R** is the ratio V/I; its SI unit is the ohm, and for a metallic wire it increases with length and decreases with cross-sectional area [1 Mark].",
+            "3. For a **non-ohmic** device such as a semiconductor diode, the V-I graph is non-linear, so the ratio V/I is not constant and dynamic resistance must be used instead [1 Mark].",
+            "Mention the qualifying condition that temperature and physical state must remain unchanged, then state the final relation clearly for full credit.",
+        ]
+    )
+    adequate = _b10_layers(steps)
+    ok, errors = validate_answer_layers(adequate, persona={"role": "teacher", "depth": "board"})
+    assert ok is True, errors
+
+
+def test_b10_eli5_override_allows_short_answer_without_worked_steps():
+    """Verify ELI5 depth uses a shorter floor and does not demand worked steps."""
+    _assert_production_backend_if_required()
+    from backend.rag.synthesizer import validate_answer_layers
+
+    short = _b10_layers("**Ohm's law** is like a narrow pipe: more push gives more flow, if the pipe stays the same [1 Mark].")
+    ok, errors = validate_answer_layers(short, persona={"role": "student", "depth": "eli5"})
+    assert ok is True, errors
+
+
+# ============================================================================
+# Tier 5: B8 Corpus Expansion
+# ============================================================================
+
+
+def test_b8_supplement_chunks_are_indexed_for_every_target_audience():
+    """Verify teacher/DSC/UPSC/English supplements load into the Python retriever."""
+    _assert_production_backend_if_required()
+    from backend.rag.grader import _load_chapter_chunks
+
+    cases = [
+        ("mathematics", "quadratic-equations", "teacher"),
+        ("social-science", "sectors-of-the-indian-economy", "dsc"),
+        ("social-science", "federalism", "upsc"),
+        ("english", "formal-letter", "english"),
+    ]
+    for subject_id, chapter_id, audience in cases:
+        chunks = _load_chapter_chunks(subject_id, chapter_id)
+        supplements = [chunk for chunk in chunks if ":supplement:" in chunk.get("id", "")]
+        assert supplements, f"no supplement chunks for {subject_id}:{chapter_id}"
+        assert any(chunk.get("audience") == audience for chunk in supplements)
+        assert all(chunk.get("source_type") in {"NCERT_TEXTBOOK", "CBSE_SQP", "NCERT_EXEMPLAR"} for chunk in supplements)
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main(["-v", __file__]))

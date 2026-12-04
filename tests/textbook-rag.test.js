@@ -26,9 +26,9 @@ test('retrieval surfaces textbook page citations', (t) => {
   assert.ok(Number.isInteger(textbook.page) && textbook.page > 0, 'expected a book page number');
 });
 
-test('tutor multimodel path keeps textbook page metadata', (t) => {
+test('tutor multimodel path keeps textbook page metadata', async (t) => {
   if (!hasBundle()) return t.skip('OKF textbook bundle not generated locally');
-  const { results } = getMultimodelRag().search('laws of reflection angle of incidence', {
+  const { results } = await getMultimodelRag().search('laws of reflection angle of incidence', {
     subjectId: 'science',
     chapterId: 'light-reflection-and-refraction',
     limit: 7,

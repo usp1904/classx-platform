@@ -108,6 +108,8 @@ class AgentState(BaseModel):
     analysis: Optional[QueryAnalysis] = None
     retrieved_chunks: List[Dict[str, Any]] = Field(default_factory=list)
     pruned_chunks: List[Dict[str, Any]] = Field(default_factory=list)
+    used_chunks: List[Dict[str, Any]] = Field(default_factory=list)
+    answerability: Optional[Dict[str, Any]] = None
     grader_verdict: Optional[Literal["PASS", "REWRITE_QUERY"]] = None
     grader_reason: Optional[str] = None
     answer_layers: Optional[LayeredAnswer] = None

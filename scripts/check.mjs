@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { curriculum, questions, sources, getStats } from '../server/lib/data.js';
+import { curriculum, questions, sources, supplements, getStats } from '../server/lib/data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -62,10 +62,21 @@ for (const subject of curriculum.subjects) {
 if (!sources.length) fail('sources.json is empty');
 if (!Array.isArray(sources)) fail('sources.json should be an array');
 
+const supplementPacks = supplements.packs || [];
+if (!supplementPacks.length) fail('supplements.json has no packs');
+const supplementIds = new Set();
+for (const pack of supplementPacks) {
+  if (!pack.id || supplementIds.has(pack.id)) fail(`supplement id missing or duplicated: ${pack.id}`);
+  supplementIds.add(pack.id);
+  if (!['teacher', 'dsc', 'upsc', 'english'].includes(pack.audience)) fail(`supplement ${pack.id} has invalid audience`);
+  if (!chapterKeys.has(`${pack.subjectId}:${pack.chapterId}`)) fail(`supplement ${pack.id} points at unknown chapter`);
+  if (!pack.title || String(pack.text || '').length < 80) fail(`supplement ${pack.id} is missing title or text`);
+}
+
 if (errors.length) {
   console.error(`check failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`check ok: ${stats.subjects} subjects, ${stats.chapters} chapters, ${stats.questions} questions (${stats.mcqs} MCQs), ${sources.length} sources`);
+console.log(`check ok: ${stats.subjects} subjects, ${stats.chapters} chapters, ${stats.questions} questions (${stats.mcqs} MCQs), ${sources.length} sources, ${supplementPacks.length} supplement packs`);

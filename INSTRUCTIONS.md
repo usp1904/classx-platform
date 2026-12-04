@@ -36,8 +36,8 @@ npm run build
 npm start                      # http://localhost:8787/api/health
 ```
 
-Expected: 4 subjects, 67 chapters, 2569 questions, full test suite green (350 tests as of
-2026-11-26), and clean production/static builds. If `npm test` hangs: it is a synchronous
+Expected: 4 subjects, 67 chapters, 2569 questions, 14 supplement packs, full test suite green
+(375 JS + 28 Python tests as of 2026-12-04), and clean production/static builds. If `npm test` hangs: it is a synchronous
 loop, not a slow test. The last known one was `splitIntoChunks()` in `server/lib/rag.js`
 (fixed). Re-introducing a tail-overlap loop will hang the tutor tests again.
 
@@ -180,7 +180,7 @@ Verified outcomes:
 - [x] `[COMPLETED]` **Deterministic Asset Manifest**: PDF `manifest.generatedAt` now derives deterministically from PDF file `mtimes`.
 - [x] `[COMPLETED]` **Textbook RAG Test Suite**: Authored `tests/textbook-rag.test.js` verifying textbook page citation retrieval, multimodel mapper metadata preservation, grounded answers with citations, and refusal when no match exists. Test suite grew from 166 to 170 passing tests.
 - [x] `[COMPLETED]` **Phase 1 Provenance & Chunk Contract**: Added `docId`, `sectionPath`, `chunkIndex`, and SHA-256 `checksum` to every chunk in `server/lib/rag.js`, surfaced in `getCitations()`, `server/lib/rag-multimodel.js`, `/api/search`, and `web/src/types.ts`. Authored `tests/rag-provenance.test.js` confirming 100% chunk coverage, 0 duplicate `(docId, chunkIndex)` pairs across the entire index, and complete tutor citation provenance preservation. Test suite grew to 174 passing tests.
-- [ ] `[INCOMPLETE]` **Phase 3 Real Embeddings**: External/ONNX embedding provider behind `RAG_EMBEDDING_PROVIDER` switch with fallback to local hashed vectors.
+- [x] `[COMPLETED]` **Phase 3 Real Embeddings**: OpenAI-compatible embeddings behind `RAG_EMBEDDING_PROVIDER` with batching, timeout, and local fallback; provider/hybrid rerank with `RAG_RERANK_PROVIDER`; `hyde_passage` wired into retrieval. `tests/rag-multimodel-provider.test.js` proves endpoint use, non-local output, and fallback.
 
 ### Summary of Changed Files in the Sync Passes
 
@@ -230,13 +230,20 @@ Verified outcomes:
 - [ ] `[INCOMPLETE]` **Cloudflare Pages**: `classx-platform.pages.dev` returns NXDOMAIN. The CI job skips because `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are not set as repository secrets (optional `CLOUDFLARE_ZONE_ID` / `CLOUDFLARE_CUSTOM_DOMAIN` for a custom domain). Add them on the account/GitHub side, then re-run `deploy.yml`.
 - [ ] `[INCOMPLETE]` **Docker parity**: local Docker daemon unavailable, so `npm run verify:sync:docker` was not run locally; the Render Docker build from `7be1259` passed its healthcheck.
 
+## 7h. Session Update — 2026-11-27 (B6 Citation Alignment)
+
+- [x] `[COMPLETED]` **Python `usedChunks` & book page alignment**: `backend/rag/schema.py` adds `used_chunks` to `AgentState`; `backend/rag/grader.py` parses `## Page <pdf> (book p. <book>)` and `x-classx-book-code` so textbook chunks carry accurate book `page`, `pdf_page`, and `book`; `backend/rag/synthesizer.py` tracks deduplicated `used_chunks` (`[tb, sqp, exemplar]` in deterministic mode, `[:6]` in LLM mode, `[]` when retrieval is insufficient); `backend/rag/graph.py` returns `usedChunks` from `run_pipeline()`.
+- [x] `[COMPLETED]` **JS `sources` & `usedChunkIds` alignment**: `server/lib/agentic-rag.js` removes premature pre-pipeline `getCitations(results)`, enriches `buildSupplementalLessonChunks()` with complete `Citation` + SHA-256 provenance fields, and derives `sources` and `retrieval.usedChunkIds` after the active pipeline (`langgraph-python` or `js-agentic-fallback`) completes.
+- [x] `[COMPLETED]` **Frontend empty-sources guard**: `web/src/types.ts` adds optional `usedChunkIds?: string[]` on `TutorResponse.retrieval`; `web/src/components/StudyWorkspace.tsx` returns `response.sources ?? []` when a response is present instead of fabricating a synthetic `page: 1` citation.
+- [x] `[COMPLETED]` **Citation-subset gate**: Added `tests/agentic-rag-citations.test.js` (7 tests) and B6 tests in `tests/test_agentic_rag.py` (+3 tests, 23/23 total) verifying `sources.map(s => s.chunkId) ⊆ retrieval.usedChunkIds` across JS normal, grader-pruned, `REWRITE_QUERY` supplemental, LLM 6-chunk slice, empty/blocked, and Python LangGraph paths. Logged in §15.5.
+
 ## 8. Master Deliverables Checklist (Completed vs Incomplete)
 
 To eliminate ambiguity and prevent agent rework, all deliverables are categorized and tagged with explicit `[COMPLETED]` and `[INCOMPLETE]` status markers:
 
 ### 8.1 Core Platform, Curriculum & Offline Data
 - [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 52 full authored lessons, 15 syllabus maps, 2569 questions (1505 MCQs, 1064 subjective).
-- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 350/350 tests passing (`node --test tests/*.test.js tests/*.test.mjs`) across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, workflow, and docs contracts.
+- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 375/375 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 28/28 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, workflow, and docs contracts.
 - [x] `[COMPLETED]` **TypeScript Compilation**: `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) clean with 0 compilation errors across 177 source files.
 - [x] `[COMPLETED]` **Production Bundling**: `npm run build` and `npm run build:static` compile clean; initial JS is ~319 kB raw / ~97 kB gzip with lazy routes, and the knowledge hub loads only on the video lesson route.
 - [x] `[COMPLETED]` **Docker Parity & Sync Gate**: `scripts/sync-verify.mjs` validates commit SHA equality between Git HEAD and `/api/health.commit`; Docker daemon is unavailable in the current environment, so re-run `npm run verify:sync:docker` on a Docker-capable machine.
@@ -274,16 +281,16 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 - [x] `[COMPLETED]` **Phase 0 Baseline**: In-memory BM25 postings, 512-dim hashed vectors, hybrid RRF fusion, and concept co-occurrence graph.
 - [x] `[COMPLETED]` **Phase 1: Provenance & Chunk Contract**: Added `docId`, `sectionPath`, `chunkIndex`, and SHA-256 `checksum` to every chunk in `server/lib/rag.js`, surfaced in `getCitations()`, `server/lib/rag-multimodel.js`, `/api/search`, and `web/src/types.ts`.
 - [x] `[COMPLETED (text)]` **Phase 2: Multimodal Ingestion**: Authoring PDF asset manifests (`sha256`, page counts) and text extraction pipelines for source PDFs. OCR/vision out of scope. Reconciled with the §10 status table (DONE (text)) and §7f.
-- [ ] `[INCOMPLETE]` **Phase 3: Real Embeddings**: External/ONNX embedding provider behind `RAG_EMBEDDING_PROVIDER` switch with fallback to local hashed vectors.
+- [x] `[COMPLETED]` **Phase 3: Real Embeddings**: OpenAI-compatible embeddings behind `RAG_EMBEDDING_PROVIDER` with batching, timeout, local fallback; provider/hybrid rerank behind `RAG_RERANK_PROVIDER`; `hyde_passage` wired into retrieval.
 - [ ] `[INCOMPLETE]` **Phase 4: Query Planning & Graph Traversal**: Extending `TYPE_HINTS` into structured `{ intent, chapters, needsGraph }` and multi-hop graph query decomposition.
-- [ ] `[INCOMPLETE]` **Phase 5: Grounding & Validation Gates**: Post-generation claim-citation verification and dynamic answerability threshold.
+- [ ] `[INCOMPLETE]` **Phase 5: Grounding & Validation Gates**: B6 citation alignment, B3 answerability gate, and B10 depth floor DONE; post-generation claim-citation verification pending.
 - [ ] `[INCOMPLETE]` **Phase 6: Observability & Evaluation**: Golden benchmark test set (10 questions) and aggregate latency/score telemetry on `/api/health`.
 - [ ] `[INCOMPLETE]` **Phase 7: Control Plane**: Multi-tenant/RBAC and moderation layer.
 
 ### 8.6 Automated Verification Suites & Operating Standards
 - [x] `[COMPLETED]` **Master Verification Suite (`tests/verification.test.mjs`)**: Automated test suite verifying skill package syntax, frontmatter, CLI execution, layout non-overlapping integrity, and checklist tags.
 - [x] `[COMPLETED]` **Skill Tool Verification (`skills/classx-knowledge-rag/scripts/verify-rag.mjs`)**: 14/14 automated tests passing.
-- [x] `[COMPLETED]` **Canonical Platform Verification Gates**: `npm test` (350/350 pass), `npm run typecheck` (0 errors), `node scripts/check.mjs` (0 errors), `npm run build` (clean bundle).
+- [x] `[COMPLETED]` **Canonical Platform Verification Gates**: `npm test` (375/375 JS pass; 28/28 Python), `npm run typecheck` (0 errors), `node scripts/check.mjs` (0 errors; 14 supplement packs), `npm run build` (clean bundle).
 
 ## 9. Hard rules
 
@@ -301,7 +308,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 
 ### Phase 0 — Baseline (done)
 1. `npm test`, `npm run check`, `npm run verify:sync:docker`.
-2. Gate: full test suite green (166/166 as of 2026-11-24), Docker `/api/health.commit == HEAD` when Docker is available.
+2. Gate: full test suite green (371 JS + 27 Python as of 2026-12-03), Docker `/api/health.commit == HEAD` when Docker is available.
 
 ### Phase 1 — Provenance and chunk contract
 1. Add `docId`, `sectionPath`, `chunkIndex`, `checksum` to every chunk in `server/lib/rag.js`.
@@ -316,10 +323,11 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 4. Gate: `npm run check` + idempotent `npm run sync` (second run changes nothing).
 
 ### Phase 3 — Real embeddings behind the existing provider switch
-1. Implement `openai` (or local ONNX) in `server/lib/rag-multimodel.js` only when `RAG_EMBEDDING_PROVIDER` is set and a key exists.
-2. Add batching + timeout + fallback to `local`; never block boot.
-3. Add an offline test that fakes the provider and asserts the fallback path.
-4. Gate: default env (`local`, no network) still passes all tests AND a test proves the configured provider output differs from `local` and that the provider endpoint was actually called; a no-op alias (`openai` -> `local` in `server/lib/rag-multimodel.js:33-34`) must fail this gate.
+**Status: DONE 2026-12-03.**
+1. `openai`/`custom` in `server/lib/rag-multimodel.js` call an OpenAI-compatible `/embeddings` endpoint only when `RAG_EMBEDDING_PROVIDER` is set and a key exists.
+2. Batching (`RAG_EMBEDDING_BATCH_SIZE`), timeout (`RAG_EMBEDDING_TIMEOUT_MS`), and fallback to `local`; boot is never blocked.
+3. `tests/rag-multimodel-provider.test.js` fakes the provider and asserts the fallback path plus the successful remote path.
+4. Gate: default env (`local`, no network) still passes all tests AND the configured provider output differs from `local`, the provider endpoint is actually called, `hyde_passage` is embedded with the query, and the provider reranker/fallback is exercised.
 
 ### Phase 4 — Query planning and graph traversal
 1. Extend `TYPE_HINTS` into an explicit planner result: `{ intent, chapters, needsGraph }`.
@@ -333,25 +341,25 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 
 ### Phase 6 — Observability and evaluation
 1. Log per-query latency, candidate count, and top score to `/api/health` aggregates (no PII).
-2. Add a small golden set under `tests/` with expected chapter hits per persona (student/teacher/parent/DSC/UPSC); minimum 10 questions.
-3. Gate: `npm test` (including `tests/agentic-rag-*.test.js`); metrics visible in health or a dedicated read-only endpoint; the persona golden set is part of the suite.
+2. Add a small golden set with expected chapter hits per persona (student/teacher/parent/DSC/UPSC); minimum 10 questions. DONE: 14 cases in `server/lib/persona-eval.js`.
+3. Gate: `npm test` (including `tests/agentic-rag-*.test.js`); metrics visible in health or a dedicated read-only endpoint; the persona golden set is part of the suite. DONE: `tests/persona-eval.test.mjs`, `/api/eval/persona`, `/api/health.personaEval`.
 
 ### Phase 7 — Control plane (only if deployment requires it)
 1. Multi-tenant/RBAC, quotas, moderation, retention: each needs an owner decision before code.
 2. Keep `guest` behavior for the public app; authenticated users are pinned to their session id.
 3. Gate: security review + Docker parity + Render smoke (`/api/health`, one deep link, one API read).
 
-### Current phase status (2026-11-24)
+### Current phase status (2026-12-03)
 
 | Phase | Status | Next action |
 |-------|--------|-------------|
 | 0 Baseline | DONE | none |
 | 1 Provenance/chunk contract | DONE | docId, sectionPath, chunkIndex, sha256 checksum on all chunks + search/citations |
 | 2 Multimodal ingestion | DONE (text) | PDF text extraction -> OKF v0.2 bundle + `source/textbooks/manifest.json`; OCR/vision still out of scope |
-| 3 Real embeddings | PENDING | start here: needs provider/cost/latency decision |
-| 4 Query planning/graph | PENDING | extend `TYPE_HINTS` into planner result |
-| 5 Validation gates | PENDING | citation existence check + answerability threshold |
-| 6 Observability/eval | PENDING | golden set + metrics surface |
+| 3 Real embeddings | DONE | opt-in OpenAI-compatible provider + batching/timeout/local fallback; provider/hybrid rerank; HyDE wired |
+| 4 Query planning/graph | PARTIAL | B5 retrieval relax DONE; extend `TYPE_HINTS` into planner result + graph expansion pending |
+| 5 Validation gates | PARTIAL | B6 citation alignment + B3 answerability gate + B10 depth floor DONE; post-generation claim-citation verifier pending |
+| 6 Observability/eval | PARTIAL | B9 golden set + `/api/eval/persona` DONE; per-query latency/candidate/top-score health aggregates pending |
 | 7 Control plane | PENDING | only after product/security decision |
 
 Full alignment is **not** achieved. Missing layers and reasons are in `AGENTS.md` ("Alignment verdict").
@@ -387,28 +395,28 @@ The platform passes its structural gates but does not yet satisfy its users. The
 | No persona model (role/exam/depth) | mode enum `server/index.js:344,358,377` | Teacher/parent/DSC/UPSC unserved |
 | Corpus is Class X NCERT only | `server/lib/textbook-okf.js`; `backend/rag/synthesizer.py:15` | DSC/UPSC cannot be answered |
 | Canned answers by topic | `backend/rag/synthesizer.py:32`, `:355-362` | Repetitive, not question-specific |
-| Fake semantic retrieval | `server/lib/rag-multimodel.js:33-34` | Paraphrase questions miss |
-| Rerank stub | `server/lib/rag-multimodel.js:49-61` | Wrong chunk ordering |
-| Hard lexical gate | `server/lib/rag.js:601-604` | Empty result on synonyms |
-| Per-chapter caps strip depth | `server/lib/rag.js:606-621` | Thin context |
-| No answerability gate | `backend/rag/graph.py:19-24` | Confident thin answers |
-| Citation/evidence mismatch | `server/lib/agentic-rag.js:744,774` | Page badges can be wrong |
+| Fake semantic retrieval | Fixed in B4 (`server/lib/rag-multimodel.js`: OpenAI-compatible `/embeddings`, batching, timeout, local fallback) | Paraphrase questions still limited by corpus and local fallback |
+| Rerank stub | Fixed in B4 (`server/lib/rag-multimodel.js`: provider `/rerank` + embedding/lexical fallback) | None when configured; lexical fallback offline |
+| Hard lexical gate | Fixed in B5 (`server/lib/rag.js`: lexical overlap is a boost; vector-only chunks need `vectorOnlyThreshold` 0.27) | Synonym/paraphrase queries no longer hard-drop |
+| Per-chapter caps strip depth | Fixed in B5 (`server/lib/rag.js`: `maxPerChapter` / `maxTextbookPerChapter` options, defaults 3/1) | Callers can raise caps for deep context |
+| No answerability gate | Fixed in B3 (`assessAnswerability` in `server/lib/agentic-rag.js`; `assess_answerability` in `backend/rag/grader.py`) | Low-evidence questions return explicit insufficient-evidence, not a thin four-layer answer |
+| Citation/evidence mismatch | Fixed in B6 (`server/lib/agentic-rag.js` post-synthesis `citationsFromUsedChunks`; `backend/rag/graph.py` `usedChunks`; `backend/rag/grader.py` book `page`) | Page badges & used-chunk subset enforced |
 | Client sends no scope | `web/src/screens/DoubtTutor.tsx:23-29` | Analyzer guesses wrong chapter |
-| Visuals never composed into answer | `server/lib/agentic-rag.js:415-472,826` | No in-answer diagram/step visual |
-| Depth validator is shallow | `backend/rag/synthesizer.py:322-326` | Two-line answers pass |
+| Visuals never composed into answer | Fixed in B7 (`buildAnswerVisual` in `server/lib/agentic-rag.js`; `VisualBlock` renders lesson visual, concept-map, or worked-step fallbacks) | In-answer visual block + video clip |
+| Depth validator is shallow | Fixed in B10 (`PERSONA_DEPTH_FLOORS` / `ELI5_DEPTH_FLOOR` in `backend/rag/synthesizer.py`) | Two-line persona answers are rejected |
 
 ### 13.2 Build work packages (what to build -> how -> gate)
 
 - **B1 Thread persona + mode through the agentic path.** Accept `{role, exam, depth, ageBand}`; pass it into `formatLayersAsMarkdown`, both LLM prompts, and the Python synthesizer. Files: `server/lib/agentic-rag.js`, `server/lib/ai.js`, `backend/rag/synthesizer.py`, `server/index.js`, `web/src/screens/DoubtTutor.tsx`. Gate: one test per mode asserting layer order/depth changes.
 - **B2 Persona depth budgets + composer.** New `server/lib/persona-composer.js`: ELI5 = short + analogy + micro-example; Student = worked step ladder; Teacher = lesson plan + common errors + differentiation; Parent = plain summary + progress link; DSC/UPSC = exam tier + PYQ framing. Gate: unit test per persona.
-- **B3 Answerability gate (Phase 5).** Below threshold, return insufficient-evidence + nearest grounded concept + explicit missing topic; never emit a thin four-layer answer. Files: `backend/rag/grader.py`, `server/lib/agentic-rag.js`. Gate: low-evidence test.
-- **B4 Real embeddings + rerank.** Implement `openai`/local ONNX in `server/lib/rag-multimodel.js` behind `RAG_EMBEDDING_PROVIDER` with batching + timeout + local fallback; replace the rerank stub with a cross-encoder/provider rerank; wire `hyde_passage` into retrieval. Gate: fake-provider fallback test; default local/offline still green.
-- **B5 Retrieval relax.** Make the lexical gate a boost, not a hard drop; raise/parameterise per-chapter caps; extend the synonym map. File: `server/lib/rag.js`. Gate: paraphrase query test.
-- **B6 Citation alignment.** Derive `sources` from the chunks actually used by the active pipeline (Python or JS). File: `server/lib/agentic-rag.js`. Gate: citation chunk ids are a subset of used chunk ids.
-- **B7 Inline visual composition.** Attach a diagram spec / step visual / concept-map fragment plus video clip into the answer layers. Files: `server/lib/agentic-rag.js`, `web/src/screens/DoubtTutor.tsx`; reuse `viz-generator` output. Gate: answer contains a valid visual block.
-- **B8 Corpus expansion.** Add DSC/UPSC/teacher/English sources under `source/**`, extend `scripts/sync-content.mjs`, index them in `server/lib/rag.js` and the Python retriever. Gate: `npm run check` counts + idempotent sync.
-- **B9 Golden-set eval per persona.** `tests/persona-eval.test.mjs` with expected depth/step/citation/refusal per persona; surface metrics on `/api/health`. Gate: eval passes in CI.
-- **B10 Depth floor in validator.** Require a minimum number of worked steps + words per persona in `validate_answer_layers`. Gate: shallow answers are rejected.
+- **B3 Answerability gate (Phase 5). DONE 2026-12-03.** Below threshold, return insufficient-evidence + nearest grounded concept + explicit missing topic; never emit a thin four-layer answer. Files: `backend/rag/grader.py`, `backend/rag/{schema,synthesizer,graph}.py`, `server/lib/agentic-rag.js`. Gate: low-evidence test.
+- **B4 Real embeddings + rerank. DONE 2026-12-03.** `openai` OpenAI-compatible embeddings behind `RAG_EMBEDDING_PROVIDER` with batching + timeout + local fallback in `server/lib/rag-multimodel.js`; provider `/rerank` behind `RAG_RERANK_PROVIDER` with embedding/lexical fallback; `hyde_passage` wired into retrieval. Gate: `tests/rag-multimodel-provider.test.js` (endpoint called, output != `local`, HyDE embedded, fallback paths); default local/offline green.
+- **B5 Retrieval relax. DONE 2026-12-03.** Lexical overlap is a boost (vector-only candidates need similarity ≥ 0.27); per-chapter caps are `maxPerChapter` / `maxTextbookPerChapter` (defaults 3/1); synonym map adds `slope` / `gradient` / `steepness` and stem-prefix matching. Gate: `tests/retrieval-relax.test.js` (synonym paraphrase + cap parameterisation).
+- **B6 Citation alignment.** Derive `sources` from the chunks actually used by the active pipeline (Python or JS). Files: `server/lib/agentic-rag.js`, `backend/rag/schema.py`, `backend/rag/grader.py`, `backend/rag/synthesizer.py`, `backend/rag/graph.py`, `web/src/types.ts`, `web/src/components/StudyWorkspace.tsx`, `tests/agentic-rag-citations.test.js`, `tests/test_agentic_rag.py`. Gate: citation chunk ids are a subset of used chunk ids.
+- **B7 Inline visual composition. DONE 2026-12-03.** `buildAnswerVisual` selects a lesson visualization, else a concept-map fragment, else a worked-step visual; `runAgenticRag` returns `visualAid` and appends an `Inline Visual` section, with the video clip still attached. `StudyWorkspace` renders it through `VisualBlock`. Gate: `tests/agentic-rag-visual.test.mjs`.
+- **B8 Corpus expansion. DONE 2026-12-04.** Added 14 authored supplement packs under `source/supplements/**` (teacher/DSC/UPSC/English), `buildSupplementIndex()` in `scripts/sync-content.mjs` writes deterministic `server/data/supplements.json`, and `server/lib/rag.js` + `backend/rag/grader.py` index them with audience-aware source types. Gate: `npm run check` counts + idempotent sync (`tests/corpus-expansion.test.js`).
+- **B9 Golden-set eval per persona. DONE 2026-12-03.** `server/lib/persona-eval.js` holds a 14-question golden set (student/teacher/parent/DSC/UPSC) covering chapter hits, depth floors, layer order, and out-of-syllabus refusals. `tests/persona-eval.test.mjs` runs it; `/api/eval/persona` returns cached metrics and `/api/health` includes `personaEval`. Gate: eval in CI.
+- **B10 Depth floor in validator. DONE 2026-12-03.** Require a minimum number of worked steps + words per persona in `validate_answer_layers`. Gate: shallow answers are rejected.
 
 ### 13.3 Sequence checklist (do not skip gates)
 
@@ -416,14 +424,14 @@ The canonical, dependency-ordered execution (with phase mapping and how-to) is �
 
 - [x] 1. Thread persona/mode (B1). Gate: mode tests.
 - [x] 2. Persona composer + depth budgets (B2). Gate: persona tests.
-- [ ] 3. Citation alignment (B6). Gate: citation-subset test.
-- [ ] 4. Answerability gate (B3). Gate: low-evidence test.
-- [ ] 5. Retrieval relax (B5). Gate: paraphrase test.
-- [ ] 6. Real embeddings + rerank (B4). Gate: fallback test, offline green.
-- [ ] 7. Depth floor (B10). Gate: shallow-reject test.
-- [ ] 8. Inline visuals (B7). Gate: visual-block test.
-- [ ] 9. Golden-set eval (B9). Gate: eval in CI.
-- [ ] 10. Corpus expansion (B8). Gate: check + sync idempotent.
+- [x] 3. Citation alignment (B6). Gate: citation-subset test.
+- [x] 4. Answerability gate (B3). Gate: low-evidence test.
+- [x] 5. Retrieval relax (B5). Gate: paraphrase test.
+- [x] 6. Real embeddings + rerank (B4). Gate: fallback test, offline green.
+- [x] 7. Depth floor (B10). Gate: shallow-reject test.
+- [x] 8. Inline visuals (B7). Gate: visual-block test.
+- [x] 9. Golden-set eval (B9). Gate: eval in CI.
+- [x] 10. Corpus expansion (B8). Gate: check + sync idempotent.
 - [ ] 11. Re-run `npm run verify` + `verify:sync:docker`; update §8.5 and the §10 phase table.
 
 Order rationale: fix behaviour and quality before corpus spend; add the eval before expansion so improvement is measurable.
@@ -533,18 +541,18 @@ Legend: "proposed Phase 8.x" = not covered by Phase 0–7; registered here as ne
 | 1 | proposed Phase 8.1 | B1 | Thread persona + mode (`role, exam, depth, ageBand`) through the agentic path | `server/lib/agentic-rag.js`, `server/lib/ai.js`, `backend/rag/synthesizer.py`, `server/index.js`, `web/src/screens/DoubtTutor.tsx` | one test per mode asserts layer order/depth changes |
 | 2 | proposed Phase 8.2 | B2 | Persona composer + per-persona depth budgets | proposed `server/lib/persona-composer.js` | unit test per persona |
 | 3 | Phase 5 | B3 | Answerability gate: below threshold return insufficient-evidence + nearest concept + explicit gap | `backend/rag/grader.py`, `server/lib/agentic-rag.js` | low-evidence test asserts refusal |
-| 4 | Phase 5 | B6 | Citation alignment: `sources` must come from chunks actually used | `server/lib/agentic-rag.js` | citation ids are a subset of used ids |
+| 4 | Phase 5 | B6 | Citation alignment: `sources` must come from chunks actually used | `server/lib/agentic-rag.js`, `backend/rag/{schema,grader,synthesizer,graph}.py`, `web/src/components/StudyWorkspace.tsx`, `tests/agentic-rag-citations.test.js` | citation ids are a subset of used ids |
 | 5 | Phase 5 | B10 | Depth floor in validator (min worked steps/words per persona) | `backend/rag/synthesizer.py` `validate_answer_layers` | shallow answers rejected |
-| 6 | Phase 3 | B4 | Real embeddings behind `RAG_EMBEDDING_PROVIDER` + replace rerank stub + wire `hyde_passage` | `server/lib/rag-multimodel.js` | provider output != `local`; endpoint called; offline fallback green |
-| 7 | Phase 4 (extension) | B5 | Retrieval relax: lexical gate as boost, dynamic per-chapter caps, synonym map | `server/lib/rag.js` | paraphrase query test |
-| 8 | Phase 6 | B9 | Per-persona golden-set evaluation + metrics surface | proposed `tests/persona-eval.test.mjs`, `/api/health` | eval runs in CI |
-| 9 | proposed Phase 8.3 | B7 | Inline visual composition (diagram/step visual/concept-map + video in the answer) | `server/lib/agentic-rag.js`, `web/src/screens/DoubtTutor.tsx` | answer contains a valid visual block |
-| 10 | proposed Phase 8.4 | B8 | Corpus expansion: DSC/UPSC/teacher/English sources | `source/**`, `scripts/sync-content.mjs`, `server/lib/rag.js`, Python retriever | `npm run check` counts + idempotent sync |
+| 6 | Phase 3 | B4 | **DONE 2026-12-03.** Real embeddings behind `RAG_EMBEDDING_PROVIDER` + provider rerank + `hyde_passage` wiring | `server/lib/rag-multimodel.js` | provider output != `local`; endpoint called; offline fallback green |
+| 7 | Phase 4 (extension) | B5 | **DONE 2026-12-03.** Retrieval relax: lexical gate as boost, dynamic per-chapter caps, synonym map | `server/lib/rag.js` | paraphrase query test |
+| 8 | Phase 6 | B9 | **DONE 2026-12-03.** Per-persona golden-set evaluation + metrics surface | `server/lib/persona-eval.js`, `tests/persona-eval.test.mjs`, `/api/eval/persona`, `/api/health` | eval runs in CI |
+| 9 | proposed Phase 8.3 | B7 | **DONE 2026-12-03.** Inline visual composition (diagram/step visual/concept-map + video in the answer) | `server/lib/agentic-rag.js`, `web/src/components/{StudyWorkspace,VisualBlock}.tsx` | answer contains a valid visual block |
+| 10 | proposed Phase 8.4 | B8 | **DONE 2026-12-04.** Corpus expansion: DSC/UPSC/teacher/English supplement packs indexed in JS + Python | `source/supplements/**`, `scripts/sync-content.mjs`, `server/lib/{data,rag}.js`, `backend/rag/grader.py`, `scripts/check.mjs`, `tests/corpus-expansion.test.js` | `npm run check` counts + idempotent sync |
 | 11 | all | — | Full verify + parity | run §2 + §14.1 | `npm run verify` + `verify:sync:docker` green |
 
 ### 15.3 When to implement what (rules)
 
-- Persona steps (1, 2, 9) and canonical steps 3–5 ship before Phase 3 even though Phase 3 is the oldest PENDING, because persona satisfaction is the success criterion and these are prerequisites.
+- Persona steps (1, 2, 9) and canonical steps 3–5 shipped before Phase 3 even though Phase 3 was the oldest pending item, because persona satisfaction is the success criterion and these are prerequisites.
 - Phase 7 (control plane) stays last and only after an explicit owner decision (§10:328-331); it is not in this order.
 - If the owner prefers pipeline-first, swap steps 1–2 with steps 6–8 and record the decision in this section before editing code.
 - One step per commit; one drift class; update the §10 status table, the §13.3 checkbox, this §15 step, and `AGENTS.md` `Last verified` in the same session.
@@ -565,3 +573,12 @@ Legend: "proposed Phase 8.x" = not covered by Phase 0–7; registered here as ne
 - **Known pre-existing red, not B1** — `npm test` = `326/329`. `tests/editorial-workspace.test.js` `T1-F6-01`, `T1-F6-02`, `T3-F6-01` fail because `web/src/styles.css` has no warm-paper tokens (`--canvas` is `#f8fafc`, expected `#FAF9F6`; no `--hl-yellow/--hl-mint/--hl-coral`, `--accent-forest`, `--accent-terracotta`). This is an unimplemented editorial-workspace theme, tracked separately; do not weaken the tests to pass.
 - **B1b (2026-11-25)** — `server/index.js:340,348,375,383` accept `persona` on `/api/tutor` and `/api/rag/analyze` and forward it to `runAgenticRag`; `server/index.js:362` also forwards it to the `askTutor` fallback. `server/lib/ai.js:36-43` adds `modeFromPersona()` and `:131` derives `effectiveMode`, so `persona.depth` drives the provider prompt (`:172`) and both fallback layers (`:192,201`). Tests: `tests/agentic-rag-persona.test.js` +2. Gate: agentic `68/68`, `node --check` clean, `typecheck` exit 0.
 - **B2 (2026-11-26)** — Added `server/lib/persona-composer.js` (`DEPTH_DIRECTIVES`, `ROLE_COMPOSITIONS`, `composePersonaAnswer`) giving each persona a section shape + guidance (ELI5 = analogy + micro-example; student = worked step ladder; teacher = lesson plan + common errors + differentiation; parent = plain summary + progress link; aspirant = exam tier + PYQ framing). `buildAnswerPlan()` in `server/lib/agentic-rag.js:161` now attaches `composition`. Tests: `tests/persona-composer.test.js` (8 cases). Gate: agentic suite `76/76` green; `node --check` clean. Still open: consume `composition` in the answer pipeline (B3+).
+- **B6 (2026-11-27)** — Implemented active-pipeline citation alignment across Python LangGraph (`backend/rag/schema.py`, `grader.py`, `synthesizer.py`, `graph.py`), JS agentic RAG (`server/lib/agentic-rag.js`), and React UI (`web/src/types.ts`, `web/src/components/StudyWorkspace.tsx`). `runAgenticRag` now derives `sources` and `retrieval.usedChunkIds` after the active pipeline finishes (`pyResult.usedChunks` on `langgraph-python`, deduplicated `[tb, sqp, exemplar]` or LLM `slice(0, 6)` on `js-agentic-fallback`, `[]` on empty/blocked); `buildSupplementalLessonChunks` attaches full `Citation` + SHA-256 provenance; Python `grader.py` parses book `page` (`pdf_page`, `book`); `StudyWorkspace.tsx` no longer fabricates a `page: 1` citation when `response.sources` is `[]`. Tests: `tests/agentic-rag-citations.test.js` (7 cases) + `tests/test_agentic_rag.py` (+3 cases, 23/23 green). Note: executed from §13.3 item 3; Phase 5 remains PENDING for B3 (answerability gate) and B10 (depth floor).
+
+- **B3 (2026-12-03)** — Added a coverage-based answerability gate in JS (`assessAnswerability`, `ANSWERABILITY_COVERAGE_THRESHOLD=0.5` in `server/lib/agentic-rag.js`) and Python (`assess_answerability` in `backend/rag/grader.py`; `AgentState.answerability`; refusal in `synthesizer.py`; `run_pipeline` returns `ok:false`, `answerLayers:null`, `usedChunks:[]`, `graderVerdict=INSUFFICIENT_EVIDENCE`, nearest grounded concept, and explicit `missingTopics`). Tests: `tests/agentic-rag-answerability.test.js` (2) + `test_b3_run_pipeline_refuses_low_evidence`. Fixed the Python worker's Windows cp1252 crash with `ensure_ascii=True` and made the worker citation test deterministic via `CLASSX_OFFLINE_MODE=1`. Gates: `npm test` 359/359, Python `24/24`, `typecheck`, `check` (4/67/2569). Next canonical step: B10 depth floor (§15.2 step 5).
+- **B10 (2026-12-03)** — Added `PERSONA_DEPTH_FLOORS` and `ELI5_DEPTH_FLOOR` in `backend/rag/synthesizer.py`; `validate_answer_layers(..., subject, requires_si_units, persona)` now enforces minimum words and worked steps per role (student 80/1, teacher 120/2, parent 40/0, aspirant 100/2, ELI5 40/0). Worked steps count mark anchors or numbered/`Step N` lines. The Python LLM synthesis path passes the active persona and falls back to deterministic synthesis when the LLM output is too shallow. Tests: +3 B10 cases, Python `27/27` green. Next canonical step: B4 real embeddings + rerank (§15.2 step 6).
+- **B4 (2026-12-03)** — `server/lib/rag-multimodel.js` now resolves `RAG_EMBEDDING_PROVIDER` per search: `openai` calls an OpenAI-compatible `/embeddings` endpoint with batching (`RAG_EMBEDDING_BATCH_SIZE`), timeout (`RAG_EMBEDDING_TIMEOUT_MS`), and local hashed-vector fallback without blocking boot. `RAG_RERANK_PROVIDER` calls a Cohere/Jina-compatible `/rerank` endpoint (`RAG_RERANK_BASE_URL`, `RAG_RERANK_API_KEY`, `RAG_RERANK_MODEL`) and falls back to embedding/lexical rerank. `analysis.hyde_passage` is now passed into retrieval and embedded with the query. `search()` is async; callers in `server/index.js`, `server/lib/ai.js`, and `server/lib/agentic-rag.js` await it. Tests: `tests/rag-multimodel-provider.test.js` (4 cases: batching/non-local output, failure fallback, HyDE + endpoint call, rerank provider + fallback). Gates: `npm test` 363/363, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B5 retrieval relax (§15.2 step 7).
+- **B5 (2026-12-03)** — `server/lib/rag.js` lexical gate is now a boost instead of a hard drop: chunks with lexical overlap rank normally, and vector-only chunks need similarity ≥ `0.27`. Per-chapter caps are parameterised (`maxPerChapter`, `maxTextbookPerChapter`; defaults 3/1). Synonym map adds `slope`/`gradient`/`steepness` and expansion now matches stem-prefixed keys (`steepnes` → `steepness`). Tests: `tests/retrieval-relax.test.js` (synonym paraphrase reaches Coordinate Geometry; raised caps admit more same-chapter chunks). Gates: `npm test` 365/365, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B9 golden-set eval (§15.2 step 8).
+- **B9 (2026-12-03)** — Added `server/lib/persona-eval.js` with a 14-question golden set across student/teacher/parent/DSC/UPSC. Each case checks expected chapter hit, answerability refusal, persona depth floor, and first-layer order; metrics include overall pass, hit rate, refusal rate, depth/order rates, and per-persona pass rates. `tests/persona-eval.test.mjs` gates it in `npm test`; `GET /api/eval/persona` returns cached metrics (`?refresh=1` recomputes) and `/api/health` exposes the last snapshot. Gates: `npm test` 367/367, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B7 inline visual composition (§15.2 step 9).
+- **B7 (2026-12-03)** — `server/lib/agentic-rag.js` now builds `visualAid` for every grounded answer: a renderable lesson visualization first, then a concept-map fragment, then a worked-step visual. The response appends an `Inline Visual` section, keeps the verified video clip, and adds a `visual_composer` pipeline stage. `web/src/components/VisualBlock.tsx` renders `concept_map` via `ConceptMap` and `step_visual` as numbered steps; `StudyWorkspace.tsx` shows the block under the active answer layer. Tests: `tests/agentic-rag-visual.test.mjs` (visual selection, concept-map fallback, step-visual fallback, pipeline answer contains a valid block). Gates: `npm test` 371/371, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B8 corpus expansion (§15.2 step 10).
+- **B8 (2026-12-04)** — Added `source/supplements/{teacher,dsc,upsc,english}.json` (14 authored packs: teacher 3, DSC 3, UPSC 3, English 5). `scripts/sync-content.mjs` exports `buildSupplementIndex(curriculum)`, validates audience/exam/chapter/text, and writes deterministic `server/data/supplements.json`; `scripts/check.mjs` validates the same contract. `server/lib/rag.js` indexes packs as `supplement` chunks (6171 total) and `backend/rag/grader.py` maps `teacher→CBSE_SQP`, `dsc/upsc→NCERT_EXEMPLAR`, `english→NCERT_TEXTBOOK`. Tests: `tests/corpus-expansion.test.js` (4 cases) + Python B8 case. Gates: `npm test` 375/375, `npm run typecheck`, `npm run check` (4/67/2569 + 14 packs), `verification.test.mjs` 22/22, `npm run verify` green (Chrome/Edge/Firefox e2e); `npm run sync` is idempotent for `supplements.json`. Fixed a 15px mobile mock-rail overflow with `minmax(0,1fr)` + `min-width:0` in `web/src/responsive.css`. Next canonical step: §15.2 step 11 Docker parity (needs a clean tree/commit).
