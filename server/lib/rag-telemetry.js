@@ -1,0 +1,79 @@
+const MAX_SAMPLES = 200;
+const samples = [];
+
+function numberOrZero(value) {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : 0;
+}
+
+function percentile(values, p) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+  return Math.round(sorted[index] * 100) / 100;
+}
+
+function average(values) {
+  if (!values.length) return 0;
+  return Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 100) / 100;
+}
+
+export function recordRagMetric({
+  latencyMs = 0,
+  candidates = 0,
+  topScore = 0,
+  engine = 'unknown',
+  answerable = true,
+  claimDrops = 0,
+} = {}) {
+  const sample = {
+    latencyMs: Math.max(0, numberOrZero(latencyMs)),
+    candidates: Math.max(0, numberOrZero(candidates)),
+    topScore: Math.min(1, Math.max(0, numberOrZero(topScore))),
+    engine: String(engine || 'unknown').slice(0, 64),
+    answerable: answerable !== false,
+    claimDrops: Math.max(0, numberOrZero(claimDrops)),
+    at: Date.now(),
+  };
+  samples.push(sample);
+  if (samples.length > MAX_SAMPLES) samples.splice(0, samples.length - MAX_SAMPLES);
+  return sample;
+}
+
+export function ragMetricsSnapshot() {
+  if (!samples.length) {
+    return {
+      status: 'not-run',
+      window: MAX_SAMPLES,
+      samples: 0,
+      endpoint: '/api/health',
+    };
+  }
+
+  const latencies = samples.map((sample) => sample.latencyMs);
+  const candidates = samples.map((sample) => sample.candidates);
+  const scores = samples.map((sample) => sample.topScore);
+  const engines = samples.reduce((counts, sample) => {
+    counts[sample.engine] = (counts[sample.engine] || 0) + 1;
+    return counts;
+  }, {});
+
+  return {
+    status: 'ok',
+    window: MAX_SAMPLES,
+    samples: samples.length,
+    avgLatencyMs: average(latencies),
+    p95LatencyMs: percentile(latencies, 95),
+    avgCandidates: average(candidates),
+    avgTopScore: average(scores),
+    answerRate: Math.round((samples.filter((sample) => sample.answerable).length / samples.length) * 1000) / 1000,
+    claimDrops: samples.reduce((sum, sample) => sum + sample.claimDrops, 0),
+    engines,
+    lastSampleAt: new Date(samples[samples.length - 1].at).toISOString(),
+    endpoint: '/api/health',
+  };
+}
+
+export function resetRagMetrics() {
+  samples.length = 0;
+}

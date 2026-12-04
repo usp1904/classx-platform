@@ -11,6 +11,8 @@ import { sanitizePromptInput } from './security.js';
 import { isValidVideoId } from './youtube.js';
 import { resolveProvider } from './ai.js';
 import { composePersonaAnswer } from './persona-composer.js';
+import { verifyGroundedLayers } from './grounding-verifier.js';
+import { recordRagMetric } from './rag-telemetry.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -166,8 +168,17 @@ export function buildAnswerPlan(persona) {
 
 export async function runAgenticRag(options = {}) {
   const persona = resolvePersona(options);
+  const startedAt = Date.now();
   const result = await runAgenticRagCore(options);
-  return { ...result, persona, answerPlan: buildAnswerPlan(persona) };
+  const telemetry = recordRagMetric({
+    latencyMs: Date.now() - startedAt,
+    candidates: result.retrieval?.candidateCount ?? result.retrieval?.candidates,
+    topScore: result.retrieval?.topScore ?? result.retrieval?.results?.[0]?.score,
+    engine: result.retrieval?.engine || result.provider?.mode || 'unknown',
+    answerable: result.answerability ? result.answerability.answerable !== false : Boolean(result.ok),
+    claimDrops: result.groundingValidation?.droppedClaims,
+  });
+  return { ...result, persona, answerPlan: buildAnswerPlan(persona), ragTelemetry: telemetry };
 }
 
 export function analyzeQuery(input) {
@@ -1612,6 +1623,10 @@ async function runAgenticRagCore({
 
         if (layerCheck.ok && validVideo) {
           const pyUsedChunks = dedupeChunks(Array.isArray(pyResult.usedChunks) ? pyResult.usedChunks : []);
+          const { layers: pyLayers, validation: pyValidation } = verifyGroundedLayers(pyResult.answerLayers, {
+            groundingChunks: pyUsedChunks,
+            citationChunks: pyUsedChunks,
+          });
           const pySources = citationsFromUsedChunks(pyUsedChunks, {
             subjectId: subject,
             chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
@@ -1622,19 +1637,26 @@ async function runAgenticRagCore({
             chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
             analysis: pyResult.analysis || analysis,
           });
+          const pyStages = [...(pyResult.pipelineStages || [])];
+          pyStages.push({
+            node: 'claim_verifier',
+            status: 'completed',
+            output: pyValidation.ok ? 'SUPPORTED' : `DROPPED_${pyValidation.droppedClaims}`,
+          });
           return {
             ok: true,
             intentMode: pyResult.intentMode,
             analysis: pyResult.analysis,
             graderVerdict: pyResult.graderVerdict,
-            answerLayers: pyResult.answerLayers,
+            answerLayers: pyLayers,
             visualAid: pyVisual,
             visualAidVideo: pyResult.visualAidVideo ?? null,
-            pipelineStages: pyResult.pipelineStages || [],
-            answer: formatLayersAsMarkdown(pyResult.answerLayers, pyResult.visualAidVideo, pyVisual),
+            pipelineStages: pyStages,
+            answer: formatLayersAsMarkdown(pyLayers, pyResult.visualAidVideo, pyVisual),
             sources: pySources,
             retrieval: { ...diagnostics, engine: 'langgraph-python', usedChunkIds: pyUsedChunkIds },
             provider: { mode: 'langgraph-python', model: 'langgraph-okf-v0.2' },
+            groundingValidation: pyValidation,
           };
         }
       }
@@ -1705,8 +1727,11 @@ async function runAgenticRagCore({
         persona: resolvePersona({ persona, mode }),
       });
 
-  const answerLayers = synthResult.layers;
   const usedChunks = dedupeChunks(synthResult.usedChunks);
+  const { layers: answerLayers, validation: groundingValidation } = verifyGroundedLayers(synthResult.layers, {
+    groundingChunks: activeChunks,
+    citationChunks: usedChunks,
+  });
   const sources = citationsFromUsedChunks(usedChunks, {
     subjectId: resolvedSubject,
     chapterId: resolvedChapter,
@@ -1714,6 +1739,11 @@ async function runAgenticRagCore({
   const usedChunkIds = sources.map((s) => s.chunkId);
 
   pipelineStages.push({ node: 'pedagogical_generator', status: 'completed', output: '4_LAYERS_GENERATED' });
+  pipelineStages.push({
+    node: 'claim_verifier',
+    status: 'completed',
+    output: groundingValidation.ok ? 'SUPPORTED' : `DROPPED_${groundingValidation.droppedClaims}`,
+  });
 
   const visualAidVideo = defaultVideoCatalog.groundTopic(analysis.okf_filters.topic_tag);
   pipelineStages.push({
@@ -1751,5 +1781,6 @@ async function runAgenticRagCore({
     retrieval: { ...diagnostics, engine: 'js-agentic-fallback', usedChunkIds },
     provider,
     answerability,
+    groundingValidation,
   };
 }

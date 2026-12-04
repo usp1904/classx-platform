@@ -653,6 +653,8 @@ class HybridIndex {
         expandedTerms: tokens.slice(0, 24),
         strategy: chapterId ? 'tree-filter + bm25 + hashed-vector + rrf' : 'bm25 + hashed-vector + graph-boost + rrf',
         candidates: this.chunks.length,
+        candidateCount: results.length,
+        topScore: Math.round((Number(results[0]?.score) || 0) * 10000) / 10000,
         latencyMs: Math.round((performance.now() - started) * 10) / 10,
         intent: hintedTypes,
       },

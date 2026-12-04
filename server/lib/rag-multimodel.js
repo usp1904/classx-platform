@@ -311,6 +311,8 @@ export class MultimodelRag {
       diagnostics: {
         ...diagnostics,
         strategy: `multimodel-${embedding.provider}+okf-metadata+rerank-${rerankMode}`,
+        candidateCount: aligned.length,
+        topScore: Math.round((Number(aligned[0]?.score) || 0) * 10000) / 10000,
         hyde: Boolean(options.hydePassage),
         embedding: {
           provider: embedding.provider,

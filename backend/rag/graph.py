@@ -11,6 +11,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .analyzer import query_analyzer
 from .grader import query_rewriter, retrieval_grader, retrieve_chunks
+from .grounding import verify_grounded_layers
 from .schema import AgentState
 from .synthesizer import pedagogical_generator
 from .video import video_grounder
@@ -118,6 +119,22 @@ def run_pipeline(payload: Dict[str, Any]) -> Dict[str, Any]:
         if (is_valid and not answerable)
         else (state.grader_verdict or "REWRITE_QUERY")
     )
+
+    grounding_validation = None
+    if answerable and layers_dict:
+        layers_dict, grounding_validation = verify_grounded_layers(
+            layers_dict,
+            grounding_chunks=state.retrieved_chunks,
+            citation_chunks=state.used_chunks,
+        )
+        stages_list.append(
+            {
+                "node": "claim_verifier",
+                "status": "completed",
+                "output": "SUPPORTED" if grounding_validation["ok"] else f"DROPPED_{grounding_validation['droppedClaims']}",
+            }
+        )
+
     return {
         "ok": is_valid and answerable,
         "intentMode": state.analysis.intent_mode if state.analysis else "BOARD_EXAM",
@@ -127,6 +144,7 @@ def run_pipeline(payload: Dict[str, Any]) -> Dict[str, Any]:
         "visualAidVideo": video_dict if answerable else None,
         "pipelineStages": stages_list,
         "answerability": answerability or None,
+        "groundingValidation": grounding_validation,
         # B6 Citation Alignment: expose exact chunks used in synthesis (empty when invalid/insufficient)
         "usedChunks": state.used_chunks if (is_valid and answerable) else [],
     }

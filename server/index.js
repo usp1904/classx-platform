@@ -16,6 +16,7 @@ import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, 
 import { askTutor } from './lib/ai.js';
 import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer } from './lib/agentic-rag.js';
 import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
+import { ragMetricsSnapshot } from './lib/rag-telemetry.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
 import { getProgressAsync as getProgress, updateProgressAsync as updateProgress, awardXpAsync as awardXp, getBadges, getLeaderboard, getParentView, linkParent } from './lib/progress.js';
 import { sessionSet, sessionGet, sessionStoreKind } from './lib/session-store.js';
@@ -274,6 +275,7 @@ app.get('/api/health', (req, res) => {
     videos: catalogStats(),
     aiProvider: Boolean(process.env.OPENAI_API_KEY || process.env.openAI_API_KEY || process.env.OPENROUTER_API_KEY),
     personaEval: personaEvalSnapshot(),
+    ragTelemetry: ragMetricsSnapshot(),
   });
 });
 
