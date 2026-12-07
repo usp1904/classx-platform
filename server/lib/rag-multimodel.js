@@ -1,4 +1,4 @@
-import { getIndex as getBaseIndex } from './rag.js';
+import { getIndex as getBaseIndex, projectChunk } from './rag.js';
 import { okfIndex, okfAlignResult, okfFilter } from './okf-metadata.js';
 
 const EMBEDDING_DIM = 512;
@@ -288,23 +288,8 @@ export class MultimodelRag {
       ok: true,
       query,
       results: aligned.map((r) => ({
-        id: r.id,
-        title: r.title,
+        ...projectChunk(r),
         text: r.text.slice(0, 1200),
-        type: r.type,
-        subjectId: r.subjectId,
-        subjectName: r.subjectName,
-        chapterId: r.chapterId,
-        chapterName: r.chapterName,
-        anchor: r.anchor,
-        source: r.source,
-        page: r.page ?? null,
-        pdfPage: r.pdfPage ?? null,
-        book: r.book ?? null,
-        docId: r.docId,
-        sectionPath: r.sectionPath,
-        chunkIndex: r.chunkIndex,
-        checksum: r.checksum,
         score: Math.round(r.score * 10000) / 10000,
         okf: r.okf,
       })),

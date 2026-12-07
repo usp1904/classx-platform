@@ -1,6 +1,6 @@
 # ClassX Coverage Audit
 
-Generated 2026-11-21T15:50:24.395Z from `server/data`.
+Generated 2026-12-07T14:50:32.044Z from `server/data`.
 
 Legend: `[x]` authored and verified by structure, `[~]` starter notes, `[ ]` syllabus map only. A tick is structural coverage, not a claim of pedagogical completeness.
 

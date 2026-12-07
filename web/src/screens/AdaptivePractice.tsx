@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock3, FileQuestion, Flame, Layers3, Play, RotateCcw, Target, Trophy, Zap, ChevronDown, ChevronUp, TrendingUp } from 'lucide-react';
 import { Badge, Button, Card, ProgressBar, SectionHeader, Stat } from '../components/ui';
 import { api } from '../api';
 import { useApp } from '../lib/store';
+import { useSubjectChapter } from '../lib/useSubjectChapter';
 import type { PracticeQuestion } from '../types';
 
 const difficultyOptions = [
@@ -17,11 +18,8 @@ const countOptions = [5, 10, 15, 20];
 
 export default function AdaptivePractice() {
   const { curriculum, progress, recordPractice } = useApp();
-  const [params, setParams] = useSearchParams();
-  const initialSubject = params.get('subject') || 'mathematics';
+  const [params] = useSearchParams();
   const initialChapter = params.get('chapter') || '';
-  const [subjectId, setSubjectId] = useState(initialSubject);
-  const [chapterId, setChapterId] = useState(initialChapter);
   const [difficulty, setDifficulty] = useState('simple');
   const [count, setCount] = useState(10);
   const [runKey, setRunKey] = useState(0);
@@ -33,42 +31,12 @@ export default function AdaptivePractice() {
   const [accuracy, setAccuracy] = useState(0);
   const [currentDifficulty, setCurrentDifficulty] = useState('simple');
 
-  const subject = curriculum?.subjects.find((item) => item.id === subjectId) || curriculum?.subjects[0];
-  const chapterOptions = useMemo(() => (subject?.chapters || []).filter((chapter) => chapter.stats.quizzes > 0), [subject]);
-  const activeChapter = chapterOptions.find((chapter) => chapter.id === chapterId);
+  const { subjectId, chapterId, subject, chapterOptions, activeChapter, chooseSubject, chooseChapter } = useSubjectChapter({
+    onReset: () => { setStarted(false); setResult(null); setSession(null); },
+    onInvalidChapter: () => setStarted(false),
+  });
 
   const chapterAccuracy = useMemo(() => accuracy, [accuracy]);
-
-  useEffect(() => {
-    if (!chapterId) return;
-    if (chapterOptions.length && !chapterOptions.some((chapter) => chapter.id === chapterId)) {
-      setChapterId('');
-      setStarted(false);
-    }
-  }, [chapterId, chapterOptions]);
-
-  const chooseSubject = (id: string) => {
-    setSubjectId(id);
-    setChapterId('');
-    setStarted(false);
-    setResult(null);
-    setSession(null);
-    const next = new URLSearchParams(params);
-    next.set('subject', id);
-    next.delete('chapter');
-    setParams(next, { replace: true });
-  };
-
-  const chooseChapter = (id: string) => {
-    setChapterId(id);
-    setStarted(false);
-    setResult(null);
-    setSession(null);
-    const next = new URLSearchParams(params);
-    next.set('subject', subjectId);
-    if (id) next.set('chapter', id); else next.delete('chapter');
-    setParams(next, { replace: true });
-  };
 
   const launch = async () => {
     setStarted(true);
@@ -114,7 +82,7 @@ export default function AdaptivePractice() {
   if (!started) {
     return (
       <div className="space-y-4">
-        <SectionHeader title="Adaptive Practice" description="Difficulty adjusts to your accuracy — Simple → Medium → Complex"/>
+        <SectionHeader as="h1" title="Adaptive Practice" description="Difficulty adjusts to your accuracy — Simple → Medium → Complex"/>
         <div className="grid gap-4">
           <div className="card p-4">
             <div className="flex justify-between items-start mb-3">
@@ -188,7 +156,7 @@ export default function AdaptivePractice() {
     const nextDiff = pct >= 80 ? 'complex' : pct >= 60 ? 'medium' : 'simple';
     return (
       <div className="space-y-4">
-        <SectionHeader title="Practice complete" description="Review your results and adaptive placement"/>
+        <SectionHeader as="h1" title="Practice complete" description="Review your results and adaptive placement"/>
         <div className="grid grid-cols-3 gap-4">
           <Stat label="Score" value={`${correct} / ${attempted}`} icon={<CheckCircle2 size={20} className="text-[#1B4332]"/>} tone="mint"/>
           <Stat label="Accuracy" value={`${pct}%`} icon={<TrendingUp size={20} className="text-[#B45309]"/>} tone="saffron"/>
@@ -216,7 +184,7 @@ export default function AdaptivePractice() {
 
   return (
     <div className="space-y-4">
-      <SectionHeader title={`Adaptive set · ${session?.meta?.count || count} questions`} description={`Difficulty: ${currentDifficulty.toUpperCase()} · Chapter: ${activeChapter?.name || ''}`}/>
+      <SectionHeader as="h1" title={`Adaptive set · ${session?.meta?.count || count} questions`} description={`Difficulty: ${currentDifficulty.toUpperCase()} · Chapter: ${activeChapter?.name || ''}`}/>
       <div className="grid gap-4">
         {session?.questions.map((q: PracticeQuestion, i: number) => (
           <Card key={q.id} className="p-4">

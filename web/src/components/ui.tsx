@@ -80,12 +80,12 @@ export function ProgressBar({ value, tone = 'forest', height = 8 }: { value: num
   );
 }
 
-export function SectionHeader({ eyebrow, title, action, description }: { eyebrow?: string; title: string; description?: string; action?: React.ReactNode }) {
+export function SectionHeader({ eyebrow, title, action, description, as: Heading = 'h2' }: { eyebrow?: string; title: string; description?: string; action?: React.ReactNode; as?: 'h1' | 'h2' }) {
   return (
     <div className="section-header">
       <div>
         {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-        <h2>{title}</h2>
+        <Heading>{title}</Heading>
         {description && <p>{description}</p>}
       </div>
       {action}

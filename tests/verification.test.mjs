@@ -302,3 +302,31 @@ test('Documentation & Progress Tracking: INSTRUCTIONS.md audit & checklist', asy
     assert.ok(incompleteMatches.length >= 5, `Must have >= 5 [INCOMPLETE] tags (found ${incompleteMatches.length})`);
   });
 });
+test('Primary screen layout: overflow containment and h1 landmarks', async (t) => {
+  await t.test('Learning aids grid and primary screens avoid horizontal overflow and missing h1', () => {
+    const learningAids = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'screens', 'LearningAids.tsx'), 'utf8');
+    assert.ok(learningAids.includes('md:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0'), 'Learning aids grid must constrain min-content width');
+    assert.ok(learningAids.includes('transition-colors min-w-0'), 'Learning aid cards must allow shrinking');
+
+    const ui = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'components', 'ui.tsx'), 'utf8');
+    assert.ok(ui.includes('as: Heading ='), 'SectionHeader must support an as prop for h1/h2');
+
+    for (const screen of ['AdaptivePractice', 'OKFMetadataBrowser', 'RAGSearchViewer', 'ParentDashboard', 'OfflineStatus']) {
+      const src = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'screens', `${screen}.tsx`), 'utf8');
+      assert.ok(src.includes('as="h1"'), `${screen} must render a primary h1`);
+    }
+
+    const workspace = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'components', 'StudyWorkspace.tsx'), 'utf8');
+    assert.ok(workspace.includes('<h1'), 'StudyWorkspace must render a primary h1 for /tutor');
+
+    const rag = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'screens', 'RAGSearchViewer.tsx'), 'utf8');
+    assert.ok(rag.includes('flex gap-2 flex-wrap'), 'RAG subject chips must wrap on narrow screens');
+
+    const parent = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'screens', 'ParentDashboard.tsx'), 'utf8');
+    assert.ok(parent.includes('flex gap-2 items-end flex-wrap'), 'Parent controls must wrap on narrow screens');
+
+    const offline = fs.readFileSync(path.join(projectRoot, 'web', 'src', 'screens', 'OfflineStatus.tsx'), 'utf8');
+    assert.ok(offline.includes('grid grid-cols-2 md:grid-cols-4 gap-4'), 'Offline stats must be 2-up on mobile');
+  });
+
+});

@@ -30,6 +30,16 @@ function sessionKey(id) {
   return `classx:sess:${id}`;
 }
 
+function persistSession(session) {
+  if (isRedisReady()) {
+    sessionSet(session.id, session, TTL_SECONDS).catch(() => {});
+  } else {
+    // in-memory fallback (single-instance dev)
+    global.__practiceSessions ||= new Map();
+    global.__practiceSessions.set(session.id, session);
+  }
+}
+
 export function startPractice({ subjectId = 'mathematics', chapterId, count = 12, difficulty }) {
   let pool = getQuestions({ subjectId, chapterId, type: 'mcq', difficulty: difficulty || undefined });
   if (pool.length < count && difficulty) pool = getQuestions({ subjectId, chapterId, type: 'mcq' });
@@ -44,13 +54,7 @@ export function startPractice({ subjectId = 'mathematics', chapterId, count = 12
     chapterId: chapterId || null,
     durationMin: Math.max(5, Math.ceil(picked.length * 1.2)),
   };
-  if (isRedisReady()) {
-    sessionSet(session.id, session, TTL_SECONDS).catch(() => {});
-  } else {
-    // in-memory fallback (single-instance dev)
-    global.__practiceSessions ||= new Map();
-    global.__practiceSessions.set(session.id, session);
-  }
+  persistSession(session);
   return {
     ok: true,
     sessionId: session.id,

@@ -29,7 +29,7 @@ export default function RAGSearchViewer() {
 
   return (
     <div className="space-y-4">
-      <SectionHeader title="Multimodel RAG Search" description="Hybrid lexical + vector + OKF metadata alignment + rerank"/>
+      <SectionHeader as="h1" title="Multimodel RAG Search" description="Hybrid lexical + vector + OKF metadata alignment + rerank"/>
       <div className="card p-4 space-y-4">
         <div className="relative">
           <Search size={18} className="absolute left-3 top-3 text-muted" />
@@ -44,7 +44,7 @@ export default function RAGSearchViewer() {
             <ArrowRight size={16} />
           </Button>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Button variant={!subjectId ? 'primary' : 'ghost'} size="sm" onClick={() => setSubjectId('')}>All subjects</Button>
           {subjects.map((s) => (
             <Button key={s} variant={subjectId === s ? 'primary' : 'ghost'} size="sm" onClick={() => setSubjectId(s)}>

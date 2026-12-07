@@ -6,6 +6,7 @@ import {
   AlertTriangle, CheckCircle2, Search,
 } from 'lucide-react';
 import { Badge, Button, Card, SectionHeader } from '../components/ui';
+import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { api } from '../api';
 import { useApp } from '../lib/store';
 import type { LearningAidsData } from '../types';
@@ -311,32 +312,7 @@ export default function LearningAids() {
 
       {/* Chapter Selector & Search Toolbar */}
       <Card className="p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="select-wrap compact-select">
-            <select
-              value={subjectId}
-              onChange={(e) => {
-                const newSub = curriculum?.subjects?.find((s) => s.id === e.target.value);
-                const firstCh = newSub?.chapters?.[0]?.id || 'real-numbers';
-                navigate(`/learning-aids/${e.target.value}/${firstCh}`);
-              }}
-            >
-              {curriculum?.subjects?.map((sub) => (
-                <option key={sub.id} value={sub.id}>{sub.name}</option>
-              ))}
-            </select>
-          </div>
-          <div className="select-wrap compact-select">
-            <select
-              value={chapterId}
-              onChange={(e) => navigate(`/learning-aids/${subjectId}/${e.target.value}`)}
-            >
-              {currentSubject?.chapters?.map((ch) => (
-                <option key={ch.id} value={ch.id}>{ch.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <ChapterSwitcher basePath="learning-aids" subjectId={subjectId} chapterId={chapterId} />
 
         <div className="search-box max-w-xs">
           <Search size={16} />
@@ -399,7 +375,7 @@ export default function LearningAids() {
       )}
 
       {/* 30 Aids Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
         {filteredAids.map((aid) => {
           const isExpanded = expandedAid === aid.id;
           const groupInfo = GROUP_LABELS[aid.group] || { label: aid.group, icon: Menu, color: 'text-[#52525B]' };
@@ -408,26 +384,26 @@ export default function LearningAids() {
           return (
             <Card
               key={aid.id}
-              className={`transition-colors ${isExpanded ? 'border-[#1B4332] md:col-span-2 lg:col-span-3' : ''}`}
+              className={`transition-colors min-w-0 ${isExpanded ? 'border-[#1B4332] md:col-span-2 lg:col-span-3' : ''}`}
             >
               <div
-                className="flex items-start justify-between gap-3 cursor-pointer p-4"
+                className="flex items-start justify-between gap-3 cursor-pointer p-4 min-w-0"
                 onClick={() => setExpandedAid(isExpanded ? null : aid.id)}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD] flex items-center justify-center shrink-0 mt-0.5">
                     <GroupIcon size={18} className={groupInfo.color} />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-bold text-[#18181B]">{aid.label}</span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 mb-1 min-w-0">
+                      <span className="text-sm font-bold text-[#18181B] break-words">{aid.label}</span>
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FAF9F6] border border-[#E4E2DD] text-[#52525B] uppercase">{aid.id}</span>
                     </div>
-                    <span className="text-xs text-[#52525B] block">{groupInfo.label}</span>
+                    <span className="text-xs text-[#52525B] block break-words">{groupInfo.label}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Badge tone={aid.hasContent ? 'mint' : 'neutral'} className="text-[10px]">
                     {aid.hasContent ? 'Ready' : 'Pending'}
                   </Badge>

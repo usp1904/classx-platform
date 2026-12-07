@@ -1,37 +1,6 @@
+import type { YouTubeValidation } from '../types';
+
 export type YouTubeEmbedMode = 'standard' | 'education';
-
-export interface YouTubePlayerConfig {
-  ok: boolean;
-  educationEnabled: boolean;
-  educationBase: string | null;
-  educationToken: string | null;
-  origin: string | null;
-}
-
-export interface YouTubeValidation {
-  ok: boolean;
-  videoId: string;
-  validated: boolean;
-  reason: string | null;
-  verifiedBy?: string;
-  title?: string;
-  author?: string;
-  thumbnailUrl?: string | null;
-  embeddable?: boolean;
-  publicVideo?: boolean;
-  ageRestricted?: boolean;
-  regionBlocked?: boolean;
-  regionCode?: string;
-}
-
-export interface YouTubeSearchItem {
-  videoId: string;
-  title: string;
-  channel: string;
-  publishedAt: string | null;
-  thumbnail: string | null;
-  duration: string | null;
-}
 
 const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 

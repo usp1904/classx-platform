@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock3, FileQuestion, Flame, Layers3, Play, RotateCcw, Target, Trophy, Zap } from 'lucide-react';
 import { Badge, Button, Card, ProgressBar, SectionHeader, Segmented, Stat } from '../components/ui';
 import { PracticeRunner } from '../components/PracticeRunner';
 import { useApp } from '../lib/store';
+import { useSubjectChapter } from '../lib/useSubjectChapter';
 
 const difficultyOptions = [
   { id: 'mixed', label: 'Mixed' },
@@ -16,52 +17,23 @@ const countOptions = [5, 10, 15, 20];
 
 export default function Practice() {
   const { curriculum, progress, recordPractice } = useApp();
-  const [params, setParams] = useSearchParams();
-  const initialSubject = params.get('subject') || 'mathematics';
+  const [params] = useSearchParams();
   const initialChapter = params.get('chapter') || '';
   const rawCount = Number(params.get('count'));
   const initialCount = Number.isFinite(rawCount) && rawCount >= 1 ? Math.min(20, Math.floor(rawCount)) : 10;
-  const [subjectId, setSubjectId] = useState(initialSubject);
-  const [chapterId, setChapterId] = useState(initialChapter);
   const [difficulty, setDifficulty] = useState('mixed');
   const [count, setCount] = useState(initialCount);
   const [runKey, setRunKey] = useState(0);
   const [started, setStarted] = useState(Boolean(initialChapter));
   const [last, setLast] = useState<{ percentage: number; score: number; total: number } | null>(null);
 
-  const subject = curriculum?.subjects.find((item) => item.id === subjectId) || curriculum?.subjects[0];
-  const chapterOptions = useMemo(() => (subject?.chapters || []).filter((chapter) => chapter.stats.quizzes > 0), [subject]);
-  const activeChapter = chapterOptions.find((chapter) => chapter.id === chapterId);
+  const { subjectId, chapterId, subject, chapterOptions, activeChapter, chooseSubject, chooseChapter } = useSubjectChapter({
+    onReset: () => { setStarted(false); setLast(null); },
+    onInvalidChapter: () => setStarted(false),
+  });
+
   const totalMcqs = subject?.chapters.reduce((sum, chapter) => sum + chapter.stats.quizzes, 0) || 0;
   const accuracy = progress.practice.answered ? Math.round((progress.practice.correct / progress.practice.answered) * 100) : 0;
-
-  useEffect(() => {
-    if (!chapterId) return;
-    if (chapterOptions.length && !chapterOptions.some((chapter) => chapter.id === chapterId)) {
-      setChapterId('');
-      setStarted(false);
-    }
-  }, [chapterId, chapterOptions]);
-
-  const chooseSubject = (id: string) => {
-    setSubjectId(id);
-    setChapterId('');
-    setStarted(false);
-    setLast(null);
-    const next = new URLSearchParams(params);
-    next.set('subject', id);
-    next.delete('chapter');
-    setParams(next, { replace: true });
-  };
-
-  const chooseChapter = (id: string) => {
-    setChapterId(id);
-    setStarted(false);
-    const next = new URLSearchParams(params);
-    next.set('subject', subjectId);
-    if (id) next.set('chapter', id); else next.delete('chapter');
-    setParams(next, { replace: true });
-  };
 
   const launch = () => {
     setStarted(true);

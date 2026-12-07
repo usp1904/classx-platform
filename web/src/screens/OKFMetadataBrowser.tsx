@@ -44,7 +44,7 @@ export default function OKFMetadataBrowser() {
 
   return (
     <div className="space-y-4">
-      <SectionHeader title="OKF Syllabus Metadata" description="Open Knowledge Format alignment for retrieval and chapter organization"/>
+      <SectionHeader as="h1" title="OKF Syllabus Metadata" description="Open Knowledge Format alignment for retrieval and chapter organization"/>
       <div className="grid grid-cols-4 gap-4">
         <Stat label="Topics" value={stats?.topicCount || topics.length} icon={<BookOpen size={20} className="text-[#1B4332]"/>} tone="forest"/>
         <Stat label="Tags" value={stats?.tagCount || allTags.length} icon={<Tag size={20} className="text-[#B45309]"/>} tone="saffron"/>

@@ -709,15 +709,15 @@ export function getConceptGraph(subjectId, chapterId) {
   return { title: chapter?.name || lesson?.chapter || 'Chapter map', nodes, edges, source: lesson ? 'Derived from lesson concepts' : 'Derived from syllabus topics' };
 }
 
-export function getCitations(results) {
-  return results.map((r) => ({
-    chunkId: r.id,
+export function projectChunk(r) {
+  return {
+    id: r.id,
     title: r.title,
-    chapterId: r.chapterId,
-    subjectId: r.subjectId,
-    chapter: r.chapterName,
-    subject: r.subjectName,
     type: r.type,
+    subjectId: r.subjectId,
+    subjectName: r.subjectName,
+    chapterId: r.chapterId,
+    chapterName: r.chapterName,
     anchor: r.anchor,
     source: r.source,
     page: r.page ?? null,
@@ -727,7 +727,31 @@ export function getCitations(results) {
     sectionPath: r.sectionPath,
     chunkIndex: r.chunkIndex,
     checksum: r.checksum,
-  }));
+  };
+}
+
+export function getCitations(results) {
+  return results.map((r) => {
+    const p = projectChunk(r);
+    return {
+      chunkId: p.id,
+      title: p.title,
+      chapterId: p.chapterId,
+      subjectId: p.subjectId,
+      chapter: p.chapterName,
+      subject: p.subjectName,
+      type: p.type,
+      anchor: p.anchor,
+      source: p.source,
+      page: p.page,
+      pdfPage: p.pdfPage,
+      book: p.book,
+      docId: p.docId,
+      sectionPath: p.sectionPath,
+      chunkIndex: p.chunkIndex,
+      checksum: p.checksum,
+    };
+  });
 }
 
 export function getSourcePdfs() {

@@ -18,8 +18,8 @@ export default function ParentDashboard() {
 
   return (
     <div className="space-y-4">
-      <SectionHeader title="Parent Dashboard" description="Read-only view of your child's ClassX progress"/>
-      <div className="flex gap-2 items-end">
+      <SectionHeader as="h1" title="Parent Dashboard" description="Read-only view of your child's ClassX progress"/>
+      <div className="flex gap-2 items-end flex-wrap">
         <input
           className="border border-[#E4E2DD] rounded-xl px-4 py-2.5 bg-[#FAF9F6] text-[#18181B] focus:border-[#1B4332] focus:outline-none text-sm"
           placeholder="Child user id (default: guest)"

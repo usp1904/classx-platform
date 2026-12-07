@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Network, AlertCircle, Lightbulb, BookOpen, Layers, ArrowRight } from 'lucide-react';
 import { Button, Badge, Card } from '../components/ui';
+import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { api } from '../api';
 import { useApp } from '../lib/store';
 
@@ -120,32 +121,7 @@ export default function ConceptMapVisualizer() {
 
       {/* Chapter Switcher Toolbar */}
       <Card className="p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="select-wrap compact-select">
-            <select
-              value={subjectId}
-              onChange={(e) => {
-                const newSub = curriculum?.subjects?.find((s) => s.id === e.target.value);
-                const firstCh = newSub?.chapters?.[0]?.id || 'real-numbers';
-                navigate(`/concept-map/${e.target.value}/${firstCh}`);
-              }}
-            >
-              {curriculum?.subjects?.map((sub) => (
-                <option key={sub.id} value={sub.id}>{sub.name}</option>
-              ))}
-            </select>
-          </div>
-          <div className="select-wrap compact-select">
-            <select
-              value={chapterId}
-              onChange={(e) => navigate(`/concept-map/${subjectId}/${e.target.value}`)}
-            >
-              {currentSubject?.chapters?.map((ch) => (
-                <option key={ch.id} value={ch.id}>{ch.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <ChapterSwitcher basePath="concept-map" subjectId={subjectId} chapterId={chapterId} />
 
         <div className="flex items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => navigate(`/courses/${subjectId}/${chapterId}`)}>

@@ -33,10 +33,11 @@ export default function OfflineStatusIndicator() {
   return (
     <Card className="p-4">
       <SectionHeader
+        as="h1"
         title="Offline / PWA & Mock API Status"
         description="Client-side mock layer + Service worker + IndexedDB cache for offline & static deployment"
       />
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Stat
           label="Network"
           value={online ? 'Online' : 'Offline'}

@@ -276,7 +276,7 @@ export function StudyWorkspace({
           <div className="eyebrow">
             <BookOpen size={12} /> Class X Syllabus
           </div>
-          <h2 className="mt-1 text-lg font-semibold text-[#18181B]">Workbook Index</h2>
+          <h1 className="mt-1 text-lg font-semibold text-[#18181B]">Workbook Index</h1>
         </div>
 
         <div className="mb-4 space-y-2">
