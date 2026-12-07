@@ -1,6 +1,6 @@
 # ClassX Platform - Enterprise Docker build
 
-FROM node:26-alpine AS builder
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS builder
 WORKDIR /app
 ARG GIT_SHA=dev
 ENV NODE_OPTIONS=--max-old-space-size=512
@@ -10,12 +10,18 @@ ENV VITE_API_BASE_URL=/api
 COPY . .
 RUN npm run build && npm prune --omit=dev
 
-FROM node:26-alpine AS runner
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
 WORKDIR /app
 ARG GIT_SHA=dev
+ARG VERSION=1.0.0
 ENV NODE_ENV=production
 ENV NODE_OPTIONS=--max-old-space-size=512
 ENV GIT_SHA=${GIT_SHA}
+LABEL org.opencontainers.image.title="ClassX Platform" \
+      org.opencontainers.image.description="CBSE Class X study platform with grounded tutor and RAG" \
+      org.opencontainers.image.source="https://github.com/usp1904/classx-platform" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${GIT_SHA}"
 COPY --chown=node:node --from=builder /app/server ./server
 COPY --chown=node:node --from=builder /app/package.json ./package.json
 COPY --chown=node:node --from=builder /app/package-lock.json ./package-lock.json

@@ -11,6 +11,16 @@ services:
         GIT_SHA: ${GIT_SHA:-dev}
     container_name: classx-api
     restart: always
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "8787:8787"
     env_file:
@@ -47,6 +57,13 @@ services:
     image: nginx:alpine
     container_name: classx-nginx
     restart: always
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "80:80"
     volumes:
