@@ -41,6 +41,30 @@ const TYPE_HINTS = [
   { re: /\b(dsc|upsc|pyq|state service|civil service|exam tier)\b/, types: ['supplement'] },
 ];
 
+// Phase 4: bounded one-hop chapter expansion for multi-hop queries.
+// Neighbours are chapters that share a unit; total additions are capped by maxNeighbors.
+export function expandGraphChapters(subjectId, chapterIds = [], maxNeighbors = 2) {
+  const list = Array.isArray(chapterIds) ? chapterIds : [];
+  const input = [...new Set(list.filter(Boolean))];
+  const subject = subjects.find((s) => s.id === subjectId);
+  if (!subject) return input;
+  const byId = new Map(subject.chapters.map((c) => [c.id, c]));
+  const out = new Set(input);
+  let added = 0;
+  for (const id of input) {
+    const chapter = byId.get(id);
+    if (!chapter) continue;
+    for (const neighbor of subject.chapters) {
+      if (added >= maxNeighbors) break;
+      if (neighbor.id === id || neighbor.unitId !== chapter.unitId || out.has(neighbor.id)) continue;
+      out.add(neighbor.id);
+      added += 1;
+    }
+    if (added >= maxNeighbors) break;
+  }
+  return [...out];
+}
+
 const hash = (str) => {
   let h = 2166136261;
   for (let i = 0; i < str.length; i += 1) {
@@ -568,8 +592,9 @@ class HybridIndex {
     const tokens = this.expandQuery(normalized);
     const subjectId = options.subjectId || null;
     const chapterId = options.chapterId || null;
+    const chapters = Array.isArray(options.chapters) && options.chapters.length ? new Set(options.chapters) : null;
     const limit = Math.min(Math.max(Number(options.limit) || 8, 1), 30);
-    const filter = (chunk) => (!subjectId || chunk.subjectId === subjectId) && (!chapterId || chunk.chapterId === chapterId);
+    const filter = (chunk) => (!subjectId || chunk.subjectId === subjectId) && (!chapterId || chunk.chapterId === chapterId) && (!chapters || chapters.has(chunk.chapterId));
     const softFilter = (chunk) => !subjectId || chunk.subjectId === subjectId;
 
     let bm25 = this.bm25(tokens, filter);

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getChapter, getLesson, getSubject } from './data.js';
-import { getCitations } from './rag.js';
+import { getCitations, expandGraphChapters } from './rag.js';
 import { getMultimodelRag } from './rag-multimodel.js';
 import { okfIndex } from './okf-metadata.js';
 import { sanitizePromptInput } from './security.js';
@@ -181,6 +181,8 @@ export async function runAgenticRag(options = {}) {
   return { ...result, persona, answerPlan: buildAnswerPlan(persona), ragTelemetry: telemetry };
 }
 
+const MULTI_HOP_RE = /\b(compare|contrast|difference between|relation between|relationship between|link between|interplay|connection between|both)\b/i;
+
 export function analyzeQuery(input) {
   const rawQuery = typeof input === 'string' ? input : (input?.question || '');
   const { sanitized, isBlocked } = sanitizePromptInput(rawQuery, { maxLength: 2000 });
@@ -199,6 +201,7 @@ export function analyzeQuery(input) {
     bm25_keywords: [],
     hyde_passage: '',
     is_valid: false,
+    plan: { intent: 'BOARD_EXAM', chapters: [], needsGraph: false },
   });
 
   if (isBlocked || !trimmed) {
@@ -314,6 +317,18 @@ export function analyzeQuery(input) {
     source_type: intent_mode === 'COMPETITIVE_BRIDGE' ? 'NCERT_EXEMPLAR' : 'NCERT_TEXTBOOK',
   };
 
+  const planChapters = new Set();
+  if (explicitChapterSlug) planChapters.add(explicitChapterSlug);
+  if (chapter_id && chapter_id !== 'general-chapter') planChapters.add(chapter_id);
+  const multiHop = MULTI_HOP_RE.test(trimmed);
+  if (multiHop) {
+    for (const rule of TOPIC_RULES) {
+      if (rule.re.test(trimmed)) planChapters.add(rule.chapterId);
+    }
+  }
+  const chapters = [...planChapters].slice(0, 4);
+  const plan = { intent: intent_mode, chapters, needsGraph: multiHop || chapters.length > 1 };
+
   return {
     intent_mode,
     target_exam,
@@ -321,6 +336,7 @@ export function analyzeQuery(input) {
     bm25_keywords,
     hyde_passage,
     is_valid: true,
+    plan,
   };
 }
 
@@ -1568,9 +1584,15 @@ async function runAgenticRagCore({
     .join(' ');
 
   const multimodelRag = getMultimodelRag();
+  const graphChapters =
+    analysis.plan?.needsGraph && resolvedSubject
+      ? expandGraphChapters(resolvedSubject, [resolvedChapter, ...(analysis.plan.chapters || [])].filter(Boolean), 2)
+      : null;
+  const useGraphScope = Boolean(graphChapters && graphChapters.length > 1);
   let { results, diagnostics } = await multimodelRag.search(searchQuery, {
     subjectId: subjectId || undefined,
-    chapterId: chapter ? resolvedChapter : undefined,
+    chapterId: useGraphScope ? undefined : chapter ? resolvedChapter : undefined,
+    chapters: useGraphScope ? graphChapters : undefined,
     limit: 8,
     hydePassage: analysis.hyde_passage,
   });

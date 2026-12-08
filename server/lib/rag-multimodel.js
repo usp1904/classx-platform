@@ -240,6 +240,7 @@ export class MultimodelRag {
     const { results, diagnostics } = this.base.search(query, {
       subjectId: options.subjectId,
       chapterId: options.chapterId,
+      chapters: options.chapters,
       limit,
     });
 
