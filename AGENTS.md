@@ -11,6 +11,14 @@ Repo root is `C:\Users\Admin` (the project is untracked there; do not commit unr
 2. **Minimum change.** Build only what was asked. If 200 lines can be 50, write 50; if 3 suffice, write 3. No unrequested features, files, or abstractions.
 3. **Touch only the lines this needs.** Make the specific edit required. No drive-by refactors, renames, reformatting, or unrelated cleanup.
 4. **Bug = test first.** Do not patch a bug directly. Write a test that reproduces it (red), then make it pass (green). Never weaken or delete an existing check to pass.
+5. **Evidence over assertion.** Prefer tests, logs, metrics, traces, and reproductions over opinions. A passing compile is not proof; success is demonstrated, not declared.
+6. **Root cause, not symptom.** Fix why the failure occurred; never patch to hide it. Reproduce before fix: observe the failure, capture a failing trace or case, then implement.
+7. **Never weaken the gates.** No skipped tests, disabled safeguards, or lowered thresholds for convenience. Fix `source/**` or `server/lib/**` and regenerate.
+8. **Stop & escalate.** Ambiguous scope, an unexpected red gate, or a security finding: stop and ask; do not guess and proceed.
+9. **Leave it reviewable.** Keep reasoning explicit; prefer small, one-concern commits a human can review.
+
+### Elephant/Goldfish loop
+Elephant = this working session with full context and memory. Goldfish = a fresh-context subagent given only a problem doc, design doc, or diff. Use the asymmetry as a cheap correctness test: if a cold reader lands elsewhere, the doc or the assumption is wrong, not the goldfish. Capture a bug as a failing test before fixing; review the diff independently before commit. Source: `C:\Users\Admin\src\elephant-goldfish` (no opencode adapter is installed; map its stages onto the existing `.agents/skills` + `google-skills` routers in `INSTRUCTIONS.md` §14, do not add a parallel framework).
 
 ## Stack
 - Node 26, Express 4, React 18, Vite 6, TypeScript 5, KaTeX, lucide-react.
@@ -82,10 +90,10 @@ Target reference: 8-layer production multimodal GraphRAG (connectors → ingesti
 | 4 Graph + indexes | BM25 postings, 512-dim hashed vectors, concept co-occurrence graph, in-memory only; no vector DB/object store | partial |
 | 5 Query understanding | tokenizer, synonym expansion, `TYPE_HINTS` intent, chapter filters; no LLM planner or decomposition | partial |
 | 6 Hybrid retrieval | BM25 + vector RRF fusion, title/chapter boosts, graph neighbor boost, parameterised per-chapter caps, lexical boost + vector-only threshold, expanded synonyms; opt-in OpenAI-compatible embeddings + provider/HyDE rerank with local fallback | partial |
-| 7 Grounded generation | OpenAI-compatible provider call + `grounded-fallback` with B6 used-chunk citation alignment (`sources ⊆ usedChunkIds`), B3 answerability gate, and B10 persona depth floor; no claim-level verifier or moderation | partial |
+| 7 Grounded generation | OpenAI-compatible provider call + `grounded-fallback` with B6 used-chunk citation alignment (`sources ⊆ usedChunkIds`), B3 answerability gate, B10 persona depth floor, and B11 post-generation claim verifier (`server/lib/grounding-verifier.js` drops unsupported claims); no moderation | partial |
 | 8 Experience & delivery | SPA search/tutor/chapter UI; inline `visualAid` block (lesson visual, concept map, or worked steps) + verified video; no LMS, SSO, roles | partial |
 | Control plane | session auth (bcrypt), rate limit, security headers, secrets in env/`.secrets`; no multi-tenant, RBAC, KMS, moderation | partial |
-| Observability | `/api/health`, RAG `diagnostics.latencyMs`, B9 persona golden set + `/api/eval/persona`; no Recall@K, traces, A/B, drift | partial |
+| Observability | `/api/health` (`ragTelemetry` from `server/lib/rag-telemetry.js`: avg/p95 latency, candidates, top score, answer rate, claim drops, engine mix over a 200-sample window), RAG `diagnostics.latencyMs`, B9 persona golden set + `/api/eval/persona`; no Recall@K, traces, A/B, drift | partial |
 
 Rules for agents:
 - Never claim a layer exists because the target diagram shows it. Update the row only after code + test exist.
@@ -94,7 +102,7 @@ Rules for agents:
 - Do not hand-edit generated data; fix `source/**`, then `npm run sync`.
 - At the end of a pipeline change, update the `Last verified` entry and the matching phase status in `INSTRUCTIONS.md`.
 
-### Alignment verdict (2026-11-19): NOT fully aligned
+### Alignment verdict (updated 2026-12-08): NOT fully aligned
 
 The system is a working local GraphRAG subset, not the production multimodal agentic platform in the reference image. Gaps and why:
 
@@ -106,9 +114,9 @@ The system is a working local GraphRAG subset, not the production multimodal age
 | Vector DB/object store, entity-resolution graph, incremental updates, deletion propagation (L4) | Index is in-memory BM25 + 512-dim hashed vectors + chapter co-occurrence/authorsed concept maps. Qdrant was removed (undici advisories, Render free has no services). |
 | LLM query planner, decomposition, tool routing (L5) | Heuristic `TYPE_HINTS` + synonym expansion only. Provider key is optional and cost-bearing; fallback must work offline. |
 | Image/table indices (L6) | No multimodal assets in the index. Real embeddings + provider rerank are opt-in via `RAG_EMBEDDING_PROVIDER` / `RAG_RERANK_PROVIDER`; default remains local hashed vectors with lexical rerank. |
-| Claim-citation verifier, moderation (L7) | B6 enforces `sources ⊆ usedChunkIds` and B3 refuses low-evidence answers across Python & JS pipelines; claim-level verifier and moderation remain missing. |
+| Claim-citation verifier, moderation (L7) | B6 enforces `sources ⊆ usedChunkIds`, B3 refuses low-evidence answers across Python & JS pipelines, and B11 (`server/lib/grounding-verifier.js`) drops unsupported post-generation claims; moderation remains missing. |
 | Multi-tenant/RBAC, KMS, quotas, audit, retention (control plane) | App is single-tenant public; auth is session-based with bcrypt and a rate limit. |
-| Recall@K, traces, A/B, drift (observability) | B9 adds a per-persona golden set and `/api/eval/persona`; `/api/health` still has only runtime counters and per-query latency diagnostics, with no telemetry backend. |
+| Recall@K, traces, A/B, drift (observability) | B9 adds a per-persona golden set + `/api/eval/persona`; `/api/health.ragTelemetry` aggregates latency/candidates/top-score/answer-rate/claim-drops over a 200-sample in-memory window. No Recall@K, external trace backend, A/B, or drift detection. |
 
 Graph harness status: authored concept maps + one-hop chapter-neighbor boost. No entity/relation extraction, graph versioning, or graph-specific evaluation. Treat "optimised graph harness" as pending, not delivered.
 
@@ -209,6 +217,7 @@ Then smoke-test the API: `/api/health`, `/api/curriculum`, a chapter, `/api/exam
 - `npm install` reports 3 vulnerabilities (1 low, 2 moderate). Check with `npm audit` before changing dependencies; do not force-fix blindly.
 
 ## Last verified
+2026-12-08 (docs reconciled to HEAD `c00fc63`, docs-only): Reconciled capability docs with code shipped after the previous entry. `59dd9d8` adds the post-generation claim verifier (`server/lib/grounding-verifier.js`, `tests/grounding-verifier.test.js`) and RAG telemetry (`server/lib/rag-telemetry.js`, `tests/rag-telemetry.test.js`, surfaced as `/api/health.ragTelemetry`); `c3307d4` dedupes shared UI/logic and adds a11y landmarks; `c00fc63` pins the Docker base digest, adds OCI labels, and hardens containers. Updated Layer 7, Observability, and Alignment-verdict rows here; phase status moved in `INSTRUCTIONS.md` §8.5/§10/§15.5. Source behaviour unchanged; gates were not re-run for this read-only docs reconcile, so do not read this entry as gate or Docker/Render parity proof.
 2026-12-04 (Docker parity + Render smoke): Pushed `21fc749`; `npm run verify:sync:docker` all PASS (`classx-platform:verify-21fc7496f878` healthy, commit `21fc7496f878`, version 1.0.0). Render `https://classx-platform.onrender.com/api/health` and `/` return 200 at commit `21fc7496f878`; `POST /api/rag/analyze` returns `graderVerdict=PASS` with 3 sources, and health reports 4391 chunks (4377 curriculum + 14 supplements; the gitignored textbook OKF bundle is not deployed). Remaining gaps: Phase 4/5/6 partial, Cloudflare secrets/DNS, full browser QA.
 2026-12-04 (B8 corpus expansion): Added `source/supplements/{teacher,dsc,upsc,english}.json` with 14 authored packs (teacher 3, DSC 3, UPSC 3, English 5). `scripts/sync-content.mjs` now exports `buildSupplementIndex(curriculum)`, validates audience/exam/chapter/text, and writes deterministic `server/data/supplements.json`. `server/lib/rag.js` indexes packs as `supplement` chunks (6171 total); `backend/rag/grader.py` loads the same packs and maps `teacher→CBSE_SQP`, `dsc/upsc→NCERT_EXEMPLAR`, `english→NCERT_TEXTBOOK`. `scripts/check.mjs` validates the packs. Tests: `tests/corpus-expansion.test.js` (4 cases) + Python B8 case, 375 JS / 28 Python. Idempotent `npm run sync` produces the same supplements hash. Gates: `npm test` 375/375, `npm run typecheck`, `npm run check` (4/67/2569 + 14 packs), `verification.test.mjs` 22/22, `npm run verify` green (Chrome/Edge/Firefox e2e). Also fixed 15px mock-rail mobile overflow via `minmax(0,1fr)` + `min-width:0` in `web/src/responsive.css`. Next canonical step: §15.2 step 11 Docker parity (blocked by uncommitted tree).
 2026-12-03 (B7 inline visual composition): `buildAnswerVisual` in `server/lib/agentic-rag.js` selects a renderable lesson visualization, else a concept-map fragment, else a worked-step visual; grounded answers now return `visualAid` plus an `Inline Visual` section and the verified video clip. `VisualBlock` renders `concept_map` through `ConceptMap` and `step_visual` as numbered steps; `StudyWorkspace` displays it under the active answer layer. Tests: `tests/agentic-rag-visual.test.mjs` (4 cases). Gates: `npm test` 371/371, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B8 corpus expansion (§15.2 step 10).

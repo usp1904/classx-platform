@@ -283,8 +283,8 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 - [x] `[COMPLETED (text)]` **Phase 2: Multimodal Ingestion**: Authoring PDF asset manifests (`sha256`, page counts) and text extraction pipelines for source PDFs. OCR/vision out of scope. Reconciled with the §10 status table (DONE (text)) and §7f.
 - [x] `[COMPLETED]` **Phase 3: Real Embeddings**: OpenAI-compatible embeddings behind `RAG_EMBEDDING_PROVIDER` with batching, timeout, local fallback; provider/hybrid rerank behind `RAG_RERANK_PROVIDER`; `hyde_passage` wired into retrieval.
 - [ ] `[INCOMPLETE]` **Phase 4: Query Planning & Graph Traversal**: Extending `TYPE_HINTS` into structured `{ intent, chapters, needsGraph }` and multi-hop graph query decomposition.
-- [ ] `[INCOMPLETE]` **Phase 5: Grounding & Validation Gates**: B6 citation alignment, B3 answerability gate, and B10 depth floor DONE; post-generation claim-citation verification pending.
-- [ ] `[INCOMPLETE]` **Phase 6: Observability & Evaluation**: Golden benchmark test set (10 questions) and aggregate latency/score telemetry on `/api/health`.
+- [x] `[COMPLETED]` **Phase 5: Grounding & Validation Gates**: B6 citation alignment, B3 answerability gate, B10 depth floor, and B11 post-generation claim verifier (`server/lib/grounding-verifier.js`, `tests/grounding-verifier.test.js`) DONE. Moderation stays in Phase 7 (control plane).
+- [x] `[COMPLETED]` **Phase 6: Observability & Evaluation**: B9 persona golden set (14 cases) and `/api/health.ragTelemetry` aggregates (`server/lib/rag-telemetry.js`, `tests/rag-telemetry.test.js`: latency avg/p95, candidates, top score, answer rate, claim drops, engine mix over a 200-sample window) DONE. Recall@K, external traces, A/B, and drift detection remain out of scope.
 - [ ] `[INCOMPLETE]` **Phase 7: Control Plane**: Multi-tenant/RBAC and moderation layer.
 
 ### 8.6 Automated Verification Suites & Operating Standards
@@ -334,15 +334,15 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 2. Add one-hop graph expansion for multi-hop questions; cap expansion.
 3. Gate: new test for a multi-chapter query plus the existing unrelated-topic refusal test.
 
-### Phase 5 — Grounding and validation gates
-1. After generation, verify each citation id exists in the retrieved set; drop unsupported claims.
-2. Add an answerability threshold: below it, return the grounded skeleton plus "insufficient evidence".
+### Phase 5 — Grounding and validation gates (DONE 2026-12-08)
+1. After generation, verify each citation id exists in the retrieved set; drop unsupported claims. Implemented in `server/lib/grounding-verifier.js` (`verifyGroundedLayers`), gated by `tests/grounding-verifier.test.js`.
+2. Add an answerability threshold: below it, return the grounded skeleton plus "insufficient evidence". Implemented as B3.
 3. Gate: `tests/tutor.test.js` still green, the `tests/agentic-rag-*.test.js` suite is green, and one low-evidence test asserts an "insufficient evidence" response.
 
-### Phase 6 — Observability and evaluation
-1. Log per-query latency, candidate count, and top score to `/api/health` aggregates (no PII).
+### Phase 6 — Observability and evaluation (DONE 2026-12-08)
+1. Log per-query latency, candidate count, and top score to `/api/health` aggregates (no PII). Implemented in `server/lib/rag-telemetry.js` (200-sample ring buffer) and surfaced as `/api/health.ragTelemetry`; also tracks answer rate, claim drops, and engine mix.
 2. Add a small golden set with expected chapter hits per persona (student/teacher/parent/DSC/UPSC); minimum 10 questions. DONE: 14 cases in `server/lib/persona-eval.js`.
-3. Gate: `npm test` (including `tests/agentic-rag-*.test.js`); metrics visible in health or a dedicated read-only endpoint; the persona golden set is part of the suite. DONE: `tests/persona-eval.test.mjs`, `/api/eval/persona`, `/api/health.personaEval`.
+3. Gate: `npm test` (including `tests/agentic-rag-*.test.js`); metrics visible in health or a dedicated read-only endpoint; the persona golden set is part of the suite. DONE: `tests/persona-eval.test.mjs`, `tests/rag-telemetry.test.js`, `/api/eval/persona`, `/api/health.personaEval`, `/api/health.ragTelemetry`.
 
 ### Phase 7 — Control plane (only if deployment requires it)
 1. Multi-tenant/RBAC, quotas, moderation, retention: each needs an owner decision before code.
@@ -358,8 +358,8 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 | 2 Multimodal ingestion | DONE (text) | PDF text extraction -> OKF v0.2 bundle + `source/textbooks/manifest.json`; OCR/vision still out of scope |
 | 3 Real embeddings | DONE | opt-in OpenAI-compatible provider + batching/timeout/local fallback; provider/hybrid rerank; HyDE wired |
 | 4 Query planning/graph | PARTIAL | B5 retrieval relax DONE; extend `TYPE_HINTS` into planner result + graph expansion pending |
-| 5 Validation gates | PARTIAL | B6 citation alignment + B3 answerability gate + B10 depth floor DONE; post-generation claim-citation verifier pending |
-| 6 Observability/eval | PARTIAL | B9 golden set + `/api/eval/persona` DONE; per-query latency/candidate/top-score health aggregates pending |
+| 5 Validation gates | DONE | B6 citation alignment + B3 answerability gate + B10 depth floor + B11 claim verifier (`grounding-verifier.js`) DONE; moderation is Phase 7 |
+| 6 Observability/eval | DONE | B9 golden set + `/api/eval/persona` + `/api/health.ragTelemetry` aggregates DONE; Recall@K/traces/A-B/drift remain out of scope |
 | 7 Control plane | PENDING | only after product/security decision |
 
 Full alignment is **not** achieved. Missing layers and reasons are in `AGENTS.md` ("Alignment verdict").
@@ -498,6 +498,7 @@ Prevents discrepancy: one source of truth per concern; route each task to the mi
 ### 14.4 Anti-discrepancy rules
 
 - One source of truth: `SPEC.md` = acceptance, `AGENTS.md` = capability matrix, `INSTRUCTIONS.md` §10 = phase status, §13 = build plan. Cross-link; never duplicate.
+- Durable operating rules (assumptions-first, evidence over assertion, reproduce-before-fix, never weaken gates, stop & escalate) and the Elephant/Goldfish loop live in `AGENTS.md` "Execution rules"; this file owns phase status, runbooks, and the canonical execution order. Do not copy the rules here.
 - Never edit generated files (`server/public`, `server/data`, `artifacts`, `okf-textbooks`) to pass a check; fix `source/**` or `server/lib/**` and regenerate.
 - One drift class per commit; run §14.1 step 2 before pushing.
 - A capability exists only after code + test; update the matrix row only then.
@@ -583,3 +584,4 @@ Legend: "proposed Phase 8.x" = not covered by Phase 0–7; registered here as ne
 - **B7 (2026-12-03)** — `server/lib/agentic-rag.js` now builds `visualAid` for every grounded answer: a renderable lesson visualization first, then a concept-map fragment, then a worked-step visual. The response appends an `Inline Visual` section, keeps the verified video clip, and adds a `visual_composer` pipeline stage. `web/src/components/VisualBlock.tsx` renders `concept_map` via `ConceptMap` and `step_visual` as numbered steps; `StudyWorkspace.tsx` shows the block under the active answer layer. Tests: `tests/agentic-rag-visual.test.mjs` (visual selection, concept-map fallback, step-visual fallback, pipeline answer contains a valid block). Gates: `npm test` 371/371, `npm run typecheck`, `npm run check` (4/67/2569). Next canonical step: B8 corpus expansion (§15.2 step 10).
 - **B8 (2026-12-04)** — Added `source/supplements/{teacher,dsc,upsc,english}.json` (14 authored packs: teacher 3, DSC 3, UPSC 3, English 5). `scripts/sync-content.mjs` exports `buildSupplementIndex(curriculum)`, validates audience/exam/chapter/text, and writes deterministic `server/data/supplements.json`; `scripts/check.mjs` validates the same contract. `server/lib/rag.js` indexes packs as `supplement` chunks (6171 total) and `backend/rag/grader.py` maps `teacher→CBSE_SQP`, `dsc/upsc→NCERT_EXEMPLAR`, `english→NCERT_TEXTBOOK`. Tests: `tests/corpus-expansion.test.js` (4 cases) + Python B8 case. Gates: `npm test` 375/375, `npm run typecheck`, `npm run check` (4/67/2569 + 14 packs), `verification.test.mjs` 22/22, `npm run verify` green (Chrome/Edge/Firefox e2e); `npm run sync` is idempotent for `supplements.json`. Fixed a 15px mobile mock-rail overflow with `minmax(0,1fr)` + `min-width:0` in `web/src/responsive.css`. Next canonical step: §15.2 step 11 Docker parity (needs a clean tree/commit).
 - **Step 11 Docker parity + Render smoke (2026-12-04)** — Committed and pushed `21fc749` to `origin/main`; `npm run verify:sync:docker` all PASS (image healthy, commit `21fc7496f878`, v1.0.0). Render `/api/health` and `/` return 200 at commit `21fc7496f878`; `POST /api/rag/analyze` returns `graderVerdict=PASS` with 3 sources. Render indexes 4391 chunks (4377 curriculum + 14 supplements) because `server/data/okf-textbooks/` is gitignored and not redistributed; local 6171 includes the optional textbook bundle. Remaining gaps: Phase 4/5/6 partial, Cloudflare secrets/DNS, browser QA.
+- **Docs reconcile (2026-12-08)** — Reconciled `AGENTS.md` + this file with code shipped after `21fc749`: `59dd9d8` claim verifier (`server/lib/grounding-verifier.js`, `tests/grounding-verifier.test.js`) + RAG telemetry (`server/lib/rag-telemetry.js`, `tests/rag-telemetry.test.js`, `/api/health.ragTelemetry`); `c3307d4` UI/logic dedupe + a11y; `c00fc63` Docker hardening. §8.5 and §10 Phase 5 + Phase 6 marked DONE; durable capability rows live in `AGENTS.md`. Docs-only pass: gates were not re-run.
