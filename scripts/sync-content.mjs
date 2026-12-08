@@ -176,6 +176,20 @@ function readLessons(dir) {
     });
 }
 
+// Optional first-class notes + exam-question packs live beside the lessons,
+// keyed by chapter id. Missing packs are allowed; validation is in check.mjs.
+function readNotes(dir) {
+  if (!dir) return new Map();
+  const abs = path.join(SOURCE, 'notes', dir);
+  if (!fs.existsSync(abs)) return new Map();
+  const map = new Map();
+  for (const file of fs.readdirSync(abs).filter((name) => name.endsWith('.json'))) {
+    const data = readJson(path.join(abs, file));
+    if (data && typeof data === 'object') map.set(path.basename(file, '.json'), data);
+  }
+  return map;
+}
+
 function matchLesson(lessons, topicName) {
   const target = norm(topicName);
   if (!target) return null;
@@ -433,14 +447,18 @@ function buildCurriculum() {
 
     const lessonDirOut = path.join(OUT, 'lessons', spec.id);
     ensure(lessonDirOut);
+    const notesByChapter = readNotes(spec.lessonDir);
     for (const chapter of chapters) {
       if (!chapter.lessonId) continue;
       const lesson = spec.id === 'mathematics'
         ? lessons.find((l) => l.slug === chapter.lessonId)
         : lessons.find((l) => matchLesson([l], chapter.name));
       if (!lesson) continue;
+      const notePack = notesByChapter.get(chapter.id) || null;
       const payload = {
         ...lesson.data,
+        ...(notePack?.notes ? { notes: notePack.notes } : {}),
+        ...(Array.isArray(notePack?.exam_questions) ? { exam_questions: notePack.exam_questions } : {}),
         id: chapter.id,
         chapterId: chapter.id,
         subjectId: spec.id,

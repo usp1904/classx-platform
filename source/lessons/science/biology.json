@@ -25,76 +25,76 @@
   ],
   "concepts": [
     {
-      "name": "Autotrophic and Heterotrophic Nutrition",
-      "real_life_application": "A mango tree makes its own food from sunlight, while a human depends on plants and animals for ready-made food.",
-      "purpose": "Autotrophic nutrition uses light energy, carbon dioxide, and water to make glucose inside chloroplasts. Heterotrophic nutrition obtains ready-made organic food by ingestion, absorption, or parasitism.",
-      "day_to_day_usage": [
-        "Green leaves photosynthesise in sunlight and release oxygen",
-        "Cuscuta (amarbel) draws food from a host plant",
-        "Mushrooms absorb nutrients from decaying organic matter",
-        "Human beings ingest cooked food and digest it in the alimentary canal",
-        "Lichens show a partnership between an alga and a fungus"
-      ]
+      "id": "nutrition-photosynthesis",
+      "title": "Nutrition and Photosynthesis",
+      "explanation": "Nutrition is the process by which organisms obtain food and energy. Autotrophs such as green plants make their own food by photosynthesis; heterotrophs depend on other organisms. Photosynthesis uses carbon dioxide and water in the presence of chlorophyll and sunlight to produce glucose and oxygen: 6CO2 + 6H2O → C6H12O6 + 6O2. It occurs mainly in the chloroplasts of leaf mesophyll cells. Stomata admit carbon dioxide and release oxygen, while the xylem supplies water. The glucose formed is used for respiration, stored as starch, or converted to sucrose for transport. Photosynthesis converts light energy into chemical energy, forming the base of almost every food chain. Without it, neither the oxygen nor the organic matter needed by heterotrophs would exist.",
+      "key_points": [
+        "Photosynthesis: 6CO2 + 6H2O → C6H12O6 + 6O2 using chlorophyll and sunlight.",
+        "Autotrophs make their own food; heterotrophs depend on others.",
+        "Stomata exchange gases; xylem supplies water to leaves.",
+        "Glucose is used for respiration, stored as starch, or exported as sucrose."
+      ],
+      "real_life_example": "A mango tree in the sun makes its own food by photosynthesis, while the cattle grazing below depend on plants for energy."
     },
     {
-      "name": "Human Digestive System and Enzymes",
-      "real_life_application": "Chewing rice for a while makes it taste sweet because salivary amylase starts breaking starch into sugar.",
-      "purpose": "The alimentary canal breaks large food molecules into absorbable nutrients using mechanical action, hydrochloric acid, bile, and specific enzymes that work at particular pH values.",
-      "day_to_day_usage": [
-        "Salivary amylase digests starch in the mouth",
-        "Pepsin digests proteins in the acidic stomach",
-        "Bile from the liver emulsifies fats in the small intestine",
-        "Trypsin and lipase act in the alkaline small intestine",
-        "Villi and microvilli increase the surface area for absorption"
-      ]
+      "id": "human-digestion",
+      "title": "Human Digestive System",
+      "explanation": "Digestion breaks large food molecules into small, absorbable ones. It begins in the mouth, where teeth grind food and salivary amylase digests starch into maltose. The oesophagus moves the bolus to the stomach by peristalsis. In the stomach, hydrochloric acid provides an acidic medium and pepsin digests proteins. The small intestine receives bile from the liver and pancreatic juice from the pancreas; bile emulsifies fats, while pancreatic and intestinal enzymes digest carbohydrates, proteins, and fats. Villi increase the surface area for absorption of glucose, amino acids, and fatty acids. The large intestine absorbs water and salts, and the rectum stores undigested waste. Digestive enzymes are specific in action, so each food type needs its own enzyme and optimum pH.",
+      "key_points": [
+        "Salivary amylase digests starch in the mouth.",
+        "Pepsin digests proteins in the acidic stomach.",
+        "Bile emulsifies fats; pancreatic and intestinal enzymes complete digestion.",
+        "Villi absorb nutrients; the large intestine absorbs water."
+      ],
+      "real_life_example": "Eating a chapati: chewing mixes it with saliva, the stomach churns it with acid, and the small intestine absorbs the released glucose."
     },
     {
-      "name": "Respiration: Aerobic, Anaerobic, and ATP",
-      "real_life_application": "Sprinting makes muscles ache because glucose is broken down faster than oxygen can be supplied, producing lactic acid.",
-      "purpose": "Respiration releases energy from glucose as ATP. Aerobic respiration uses oxygen and yields much more energy, while anaerobic respiration yields less energy and produces lactic acid in muscles or ethanol and carbon dioxide in yeast.",
-      "day_to_day_usage": [
-        "Breathing supplies oxygen to alveoli for gas exchange",
-        "Strenuous exercise causes lactic acid build-up and cramps",
-        "Yeast ferments sugar in dough and in brewing",
-        "Mitochondria are the main site of aerobic respiration",
-        "Roots respire using air spaces present in the soil"
-      ]
+      "id": "respiration-atp",
+      "title": "Respiration and ATP",
+      "explanation": "Respiration releases energy from food and stores it as ATP. Aerobic respiration uses oxygen to break down glucose completely into carbon dioxide and water, releasing a large amount of energy: C6H12O6 + 6O2 → 6CO2 + 6H2O + energy. It begins in the cytoplasm and is completed in the mitochondria. Anaerobic respiration breaks glucose only partly, producing lactic acid in muscles or ethanol and carbon dioxide in yeast, and releases much less energy. ATP is the immediate energy currency of the cell; it powers muscle contraction, transport, and synthesis. During vigorous exercise, oxygen supply falls short and muscles use anaerobic respiration, causing lactic acid build-up and fatigue. Oxygen debt is the extra oxygen needed after exercise to remove lactic acid.",
+      "key_points": [
+        "Aerobic respiration: glucose + oxygen → carbon dioxide + water + energy.",
+        "Mitochondria are the main site of aerobic respiration.",
+        "Anaerobic respiration releases less energy; muscles make lactic acid.",
+        "ATP is the cell’s energy currency."
+      ],
+      "real_life_example": "A sprinter’s leg muscles use aerobic respiration at first, then switch to anaerobic respiration and accumulate lactic acid, causing cramps."
     },
     {
-      "name": "Transportation in Humans: Heart, Blood, and Blood Vessels",
-      "real_life_application": "A cut first bleeds and then clots, and a pulse at the wrist is the throb of blood pushed by the heart.",
-      "purpose": "Double circulation sends oxygenated blood through the left side of the heart to the body and deoxygenated blood through the right side to the lungs. Arteries, veins, and capillaries differ in wall thickness, valves, and function.",
-      "day_to_day_usage": [
-        "Checking the pulse at the wrist reflects the heartbeat rate",
-        "A sphygmomanometer measures blood pressure",
-        "Platelets form clots to stop bleeding",
-        "Haemoglobin carries oxygen in red blood cells",
-        "Lymph returns tissue fluid and absorbs digested fats"
-      ]
+      "id": "human-transport",
+      "title": "Human Transport System",
+      "explanation": "The human transport system uses blood, vessels, and the heart. Blood carries oxygen, nutrients, hormones, and waste. Red blood cells contain haemoglobin, which binds oxygen in the lungs and releases it in tissues. The heart is a four-chambered muscular pump: the right side sends deoxygenated blood to the lungs and the left side sends oxygenated blood to the body. Arteries carry blood away from the heart, veins carry it back, and capillaries allow exchange with tissues. The double circulation keeps oxygenated and deoxygenated blood separate and maintains high pressure for efficient delivery. Valves prevent backflow. A blockage in a coronary artery can cause a heart attack because part of the heart muscle is deprived of oxygen and nutrients.",
+      "key_points": [
+        "Heart: four chambers; right to lungs, left to body.",
+        "Arteries away from heart, veins toward heart, capillaries exchange.",
+        "Haemoglobin binds and releases oxygen.",
+        "Double circulation keeps oxygenated and deoxygenated blood separate."
+      ],
+      "real_life_example": "During a race, your heart beats faster to send oxygenated blood to muscles and carry carbon dioxide back to the lungs."
     },
     {
-      "name": "Transportation in Plants: Xylem, Phloem, and Transpiration",
-      "real_life_application": "Water rises from roots to the highest leaves, and removing a ring of bark stops food from reaching the roots.",
-      "purpose": "Xylem transports water and minerals upward by root pressure and transpiration pull. Phloem transports soluble food in both directions using energy. Transpiration cools leaves and drives the water column.",
-      "day_to_day_usage": [
-        "Watering plants keeps the transpiration stream active",
-        "Cut flowers wilt when transpiration exceeds water uptake",
-        "Girdling a tree starves roots because phloem is removed",
-        "Desert plants reduce transpiration with sunken stomata",
-        "Sugarcane juice moves through phloem"
-      ]
+      "id": "plant-transport",
+      "title": "Transport in Plants",
+      "explanation": "Plants have two transport tissues: xylem and phloem. Xylem carries water and dissolved minerals from the roots upward to the stem and leaves. Root pressure, capillary action, and transpiration pull help this movement, especially in tall trees. Phloem carries sucrose and other soluble organic products from the leaves, where they are made by photosynthesis, to growing parts and storage organs. This movement is called translocation and requires energy. Transpiration is the loss of water vapour through stomata and creates the pull that lifts water. It also cools the leaves. However, excessive transpiration can wilt a plant. The relationship between xylem and phloem is a division of labour: xylem supplies water, phloem distributes food.",
+      "key_points": [
+        "Xylem transports water and minerals upward from roots.",
+        "Phloem translocates sucrose from leaves to growing and storage parts.",
+        "Transpiration pull drives water movement in tall plants.",
+        "Transpiration also cools leaves but can cause wilting if excessive."
+      ],
+      "real_life_example": "Water rises from the roots of a tall banyan tree to its leaves, while sugar made in the leaves is sent to its roots for storage."
     },
     {
-      "name": "Excretion: Nephron, Urine Formation, Dialysis, and Plant Excretion",
-      "real_life_application": "Kidneys filter blood and make urine, and dialysis performs part of that filtering job when the kidneys fail.",
-      "purpose": "Nephrons filter blood at the glomerulus, reabsorb useful substances, and secrete wastes to form urine. Dialysis uses a selectively permeable membrane and a concentration gradient. Plants excrete oxygen, carbon dioxide, water vapour, resins, and gums.",
-      "day_to_day_usage": [
-        "Drinking water helps the kidneys dilute urine",
-        "Dialysis patients have wastes removed by a machine",
-        "Urine colour and volume give clues about hydration",
-        "Resins and gums are stored in old xylem",
-        "Stomata release water vapour and oxygen"
-      ]
+      "id": "excretion-nephron",
+      "title": "Excretion and the Nephron",
+      "explanation": "Excretion removes harmful metabolic wastes. Humans excrete urea, excess salts, and water through the kidneys. The functional unit of the kidney is the nephron. Blood enters the nephron through the glomerulus, where pressure filters water, glucose, amino acids, salts, and urea into a tubule. Useful substances are then reabsorbed into the blood, while urea and excess water remain. The filtrate forms urine, which passes to the bladder and is expelled through the urethra. Reabsorption is essential because the body must not lose glucose or useful salts. In dialysis, an artificial kidney removes urea from the blood when the kidneys fail. The kidneys therefore maintain water and salt balance as well as excrete nitrogenous waste.",
+      "key_points": [
+        "Kidneys excrete urea, salts, and excess water.",
+        "Glomerular filtration followed by selective reabsorption forms urine.",
+        "Urethra and bladder store and expel urine.",
+        "Dialysis performs kidney function when kidneys fail."
+      ],
+      "real_life_example": "A person with kidney failure has blood cleaned by dialysis several times a week, replacing the filtration and reabsorption done by nephrons."
     }
   ],
   "theorems": [

@@ -37,9 +37,9 @@ import { PracticeRunner } from '../components/PracticeRunner';
 import { VisualBlock } from '../components/VisualBlock';
 import { ConceptMap } from '../components/ConceptMap';
 
-type TabId = 'learn' | 'theorems' | 'examples' | 'practice' | 'revision' | 'visuals';
+type TabId = 'learn' | 'notes' | 'theorems' | 'examples' | 'practice' | 'revision' | 'visuals';
 
-const tabIds: TabId[] = ['learn', 'theorems', 'examples', 'practice', 'revision', 'visuals'];
+const tabIds: TabId[] = ['learn', 'notes', 'theorems', 'examples', 'practice', 'revision', 'visuals'];
 
 function topicNames(topics: unknown[] | undefined) {
   return (topics || [])
@@ -205,6 +205,72 @@ function WorkedExamples({ lesson }: { lesson: Lesson }) {
           </div>
         </Card>
       ))}
+    </div>
+  );
+}
+
+function Notes({ lesson }: { lesson: Lesson }) {
+  const notes = lesson.notes;
+  const questions = lesson.exam_questions || [];
+  if (!notes && questions.length === 0) {
+    return <Card className="empty-state small"><h3>Notes not authored yet</h3><p>This chapter is still a syllabus map. Authored notes and mark-weighted exam answers appear here once added.</p></Card>;
+  }
+  return (
+    <div className="lesson-stack">
+      {notes?.overview && (
+        <Card className="lesson-card">
+          <div className="eyebrow">Chapter notes</div>
+          <h3>{lesson.title}</h3>
+          <div className="note-body"><RichText text={notes.overview} /></div>
+        </Card>
+      )}
+      {notes?.sections?.map((section, index) => (
+        <Card key={section.id || index} className="lesson-card" id={`note-${section.id || index}`}>
+          <div className="lesson-card-head">
+            <span className="lesson-index">{String(index + 1).padStart(2, '0')}</span>
+            <div><div className="eyebrow">Note</div><h3>{section.title}</h3></div>
+          </div>
+          <div className="note-body"><RichText text={section.body} /></div>
+          {section.key_points && section.key_points.length > 0 && (
+            <ul className="usage-list">{section.key_points.map((point, i) => <li key={i}>{point}</li>)}</ul>
+          )}
+          {section.memory_hook && <Callout tone="mint" title="Never forget">{section.memory_hook}</Callout>}
+        </Card>
+      ))}
+      {notes?.formula_sheet && notes.formula_sheet.length > 0 && (
+        <Card className="lesson-card">
+          <div className="eyebrow">Formula sheet</div>
+          <div className="formula-grid">
+            {notes.formula_sheet.map((row, index) => (
+              <div key={index} className="formula-row">
+                <strong>{row.name}</strong>
+                <span><RichText text={row.formula} /></span>
+                {row.note && <small>{row.note}</small>}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+      {questions.length > 0 && (
+        <Card className="lesson-card">
+          <div className="eyebrow">Exam questions · mark-weighted</div>
+          {questions.map((question) => (
+            <div key={question.id} className="exam-question">
+              <div className="exam-q-head">
+                <Badge tone="saffron">{question.marks} mark{question.marks === 1 ? '' : 's'}</Badge>
+                <p>{question.question}</p>
+              </div>
+              <ol>
+                {question.answer_steps?.map((step, i) => (
+                  <li key={i}>{step.text} <em>[{step.marks} Mark]</em></li>
+                ))}
+              </ol>
+              {question.final_answer && <div className="answer-chip"><CheckCircle2 size={15} /> {question.final_answer}</div>}
+              {question.memory_hook && <Callout tone="mint" title="Never forget">{question.memory_hook}</Callout>}
+            </div>
+          ))}
+        </Card>
+      )}
     </div>
   );
 }
@@ -403,6 +469,7 @@ export default function ChapterPage() {
   const lesson = detail?.lesson || null;
   const tabs = useMemo(() => ([
     { id: 'learn' as const, label: 'Learn', count: lesson?.concepts?.length },
+    { id: 'notes' as const, label: 'Notes', count: (lesson?.notes?.sections?.length || 0) + (lesson?.exam_questions?.length || 0) },
     { id: 'theorems' as const, label: 'Theorems', count: lesson?.theorems?.length },
     { id: 'examples' as const, label: 'Examples', count: (lesson?.worked_examples?.length || 0) + Math.max(0, lesson?.stats?.exercises || 0) },
     { id: 'practice' as const, label: 'Practice', count: lesson?.stats?.quizzes },
@@ -472,6 +539,7 @@ export default function ChapterPage() {
         <section className="chapter-content">
           {!lesson && <SyllabusOnly detail={detail} />}
           {lesson && tab === 'learn' && <Concepts lesson={lesson} />}
+          {lesson && tab === 'notes' && <Notes lesson={lesson} />}
           {lesson && tab === 'theorems' && (
             <div className="lesson-stack">
               {lesson.theorems?.length ? lesson.theorems.map((theorem, index) => <TheoremCard key={index} theorem={theorem} index={index} />) : <Card className="empty-state small"><h3>No theorems in this chapter</h3><p>This chapter is concept- and application-led. Switch to Learn or Examples.</p></Card>}

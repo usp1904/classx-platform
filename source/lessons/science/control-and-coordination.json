@@ -25,76 +25,76 @@
   ],
   "concepts": [
     {
-      "name": "Neuron, Synapse, and Nerve Impulse",
-      "real_life_application": "When you touch a hot utensil, the signal from your fingertips reaches your spinal cord in a fraction of a second because neurons conduct electrical impulses across synapses.",
-      "purpose": "A neuron is the structural and functional unit of the nervous system. Its dendrites receive signals, the cell body integrates them, and the axon carries the impulse away. Because neurons do not touch, the axon terminal releases neurotransmitters into the synaptic cleft; these chemicals bind receptors on the next neuron and start a new electrical impulse there.",
-      "day_to_day_usage": [
-        "Feeling the temperature of water before stepping into a bath",
-        "Blinking when dust particles approach the eye",
-        "Sensing pressure when you hold a pen or a cricket bat",
-        "Feeling pain after accidentally biting your tongue",
-        "Recognising the smell of food and salivating before eating"
-      ]
+      "id": "nervous-system-neuron",
+      "title": "Nervous System and the Neuron",
+      "explanation": "The nervous system coordinates rapid responses. It has two parts: the central nervous system (brain and spinal cord) and the peripheral nervous system (nerves). The neuron is its structural and functional unit. A neuron has a cell body, dendrites that receive impulses, and a long axon that carries the impulse away. The axon is covered by myelin, which speeds conduction. An impulse is an electrical change across the neuron membrane, created by movement of sodium and potassium ions. At a synapse, the impulse triggers chemicals called neurotransmitters that cross the gap and start a new impulse in the next neuron. This one-way chemical bridge ensures signals travel in one direction. Neurons do not touch; the tiny gap is essential for controlled communication.",
+      "key_points": [
+        "CNS = brain + spinal cord; PNS = nerves.",
+        "Neuron: dendrites receive, axon transmits.",
+        "Myelin speeds impulse conduction.",
+        "Synapse uses neurotransmitters for one-way transmission."
+      ],
+      "real_life_example": "Touching a hot pan sends an electrical impulse along sensory neurons, and a response races back along motor neurons in a fraction of a second."
     },
     {
-      "name": "Reflex Action and Reflex Arc",
-      "real_life_application": "Pulling your hand away from a hot pan, blinking at a sudden flash, and coughing when food enters the windpipe are reflex actions that protect the body.",
-      "purpose": "A reflex action is a rapid, automatic response to a stimulus that does not require conscious thought. The pathway is receptor → sensory neuron → spinal cord (relay neuron) → motor neuron → effector. The spinal cord can complete the circuit before the brain registers the sensation.",
-      "day_to_day_usage": [
-        "Withdrawing the hand from a hot vessel",
-        "Blinking when an object suddenly comes near the eye",
-        "Sneezing to clear irritants from the nasal passage",
-        "Knee-jerk response during a medical examination",
-        "Coughing to clear the airway"
-      ]
+      "id": "reflex-arc",
+      "title": "Reflex Action and Reflex Arc",
+      "explanation": "A reflex action is a rapid, automatic response to a stimulus that does not need conscious thought. The pathway is called a reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector muscle. The spinal cord acts as the coordinating centre, so the brain is not needed for the immediate movement, although it receives the sensation afterwards. This saves time and protects the body from injury. Examples include pulling the hand away from a hot object, blinking when something approaches the eye, and the knee-jerk response. Reflexes are involuntary and stereotyped. A reflex arc does not involve the thinking part of the brain, which is why we react before we feel pain.",
+      "key_points": [
+        "Reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector.",
+        "Spinal cord coordinates the reflex; the brain is informed later.",
+        "Reflexes are fast, automatic, and protective.",
+        "Examples: withdrawing from heat, blinking, knee jerk."
+      ],
+      "real_life_example": "Your hand jerks away from a hot iron before you consciously feel the heat, because the spinal cord completes the reflex arc first."
     },
     {
-      "name": "Human Nervous System: CNS and PNS",
-      "real_life_application": "The brain and spinal cord form the control centre, while nerves carry instructions to muscles in the arms, legs, heart, and gut.",
-      "purpose": "The central nervous system (CNS) consists of the brain and spinal cord. The peripheral nervous system (PNS) consists of cranial and spinal nerves that connect the CNS to receptors and effectors. The skull, vertebral column, meninges, and cerebrospinal fluid protect the CNS.",
-      "day_to_day_usage": [
-        "Moving a hand to write or catch a ball",
-        "Maintaining posture while standing in a moving bus",
-        "Breathing and heartbeat continuing during sleep",
-        "Feeling touch, pressure, heat, and cold on the skin",
-        "Digesting food without consciously controlling the gut"
-      ]
+      "id": "brain-spinal-cord",
+      "title": "Brain and Spinal Cord",
+      "explanation": "The brain is the main control centre. The forebrain includes the cerebrum, which controls thinking, memory, and voluntary movement, and the hypothalamus, which regulates temperature, hunger, and hormones. The midbrain controls reflexes of the eye and ear. The hindbrain includes the cerebellum for balance and coordination and the medulla for breathing, heartbeat, and blood pressure. The spinal cord carries impulses between the brain and the body and also coordinates reflexes. It is protected by the vertebral column, while the brain is protected by the skull and cerebrospinal fluid. Injury to the medulla can be fatal because it controls involuntary life processes. The brain and spinal cord together form the central nervous system.",
+      "key_points": [
+        "Cerebrum: thinking, memory, voluntary movement.",
+        "Cerebellum: balance and coordination; medulla: breathing and heartbeat.",
+        "Hypothalamus regulates temperature, hunger, and hormones.",
+        "Spinal cord relays impulses and coordinates reflexes."
+      ],
+      "real_life_example": "A cricketer’s cerebellum coordinates the swing, the cerebrum decides the shot, and the medulla keeps breathing steady throughout."
     },
     {
-      "name": "Coordination in Plants: Tropisms",
-      "real_life_application": "A potted plant kept near a window grows toward the light, and roots grow downward into the soil and toward moist patches.",
-      "purpose": "Plants respond to stimuli by directional growth called tropism. Phototropism is growth toward or away from light, geotropism is growth in response to gravity, hydrotropism is growth toward water, chemotropism is growth toward a chemical, and thigmotropism is growth in response to touch.",
-      "day_to_day_usage": [
-        "Houseplants bending toward a sunny window",
-        "Roots spreading toward a leaking pipe or moist soil",
-        "Tendrils of a pea plant curling around a support",
-        "Pollen tube growing toward the ovule after pollination",
-        "Moss growing on the shaded side of a wall"
-      ]
+      "id": "plant-tropisms",
+      "title": "Plant Coordination and Tropisms",
+      "explanation": "Plants coordinate responses without a nervous system, using chemical signals and growth movements called tropisms. A tropism is a directional growth response to a stimulus. Phototropism is growth toward light, caused by auxin collecting on the shaded side and elongating cells there, so the shoot bends toward light. Geotropism is growth in response to gravity: roots grow downward (positive geotropism) and shoots grow upward (negative geotropism). Hydrotropism makes roots grow toward water. Thigmotropism is a response to touch, as in a tendril coiling around a support. These slow movements help plants obtain light, water, and anchorage. They are growth-mediated and irreversible, unlike the quick reflex actions of animals.",
+      "key_points": [
+        "Tropism is directional growth in response to a stimulus.",
+        "Phototropism: shoots bend toward light due to auxin.",
+        "Roots show positive geotropism; shoots negative geotropism.",
+        "Hydrotropism responds to water; thigmotropism to touch."
+      ],
+      "real_life_example": "A potted plant kept near a window bends toward the light, and its roots grow down into the soil and toward a water source."
     },
     {
-      "name": "Plant Growth Regulators",
-      "real_life_application": "Farmers use gibberellins to increase stem length in sugarcane and ethylene to ripen bananas and mangoes uniformly.",
-      "purpose": "Plant hormones are chemical messengers that control growth and development. Auxin promotes cell elongation and apical dominance, gibberellin promotes stem elongation and seed germination, cytokinin promotes cell division, abscisic acid inhibits growth and closes stomata, and ethylene promotes fruit ripening and leaf fall.",
-      "day_to_day_usage": [
-        "Ripening bananas with ethylene gas",
-        "Rooting of cuttings using auxin-based powders",
-        "Keeping cut flowers fresh by limiting ethylene",
-        "Weed control using synthetic auxins",
-        "Seed dormancy broken before sowing"
-      ]
+      "id": "plant-hormones",
+      "title": "Plant Hormones",
+      "explanation": "Plant hormones are chemical messengers that regulate growth and development. Auxin promotes cell elongation and controls phototropism and geotropism; it is produced at shoot tips. Gibberellin promotes stem elongation, seed germination, and flowering. Cytokinin promotes cell division and delays ageing of leaves. Abscisic acid is a stress hormone that closes stomata and promotes dormancy and leaf fall. Ethylene promotes fruit ripening and senescence. These hormones often act together or in opposition, so a tiny change in balance can redirect growth. Unlike animal hormones, plant hormones are not made in specialised glands; they are produced by growing tissues and travel short distances. Understanding them explains pruning, ripening, and how plants survive drought.",
+      "key_points": [
+        "Auxin: cell elongation, phototropism, geotropism.",
+        "Gibberellin: stem growth, germination, flowering.",
+        "Cytokinin: cell division; abscisic acid: stress and dormancy.",
+        "Ethylene: fruit ripening and senescence."
+      ],
+      "real_life_example": "Farmers ripen bananas with ethylene gas, and pruning removes auxin-producing tips to make a plant bushier."
     },
     {
-      "name": "Animal Hormones and Negative Feedback",
-      "real_life_application": "Adrenaline speeds up the heart during fear, insulin controls blood sugar after a meal, and thyroxine regulates the body's energy use.",
-      "purpose": "Hormones are chemical messengers secreted by endocrine glands directly into the blood and act on specific target organs. The pituitary is the master gland, the thyroid secretes thyroxine, the adrenal medulla secretes adrenaline, and the pancreatic islets secrete insulin and glucagon. Negative feedback keeps these levels stable: the output of a process opposes the original change, restoring the normal set point.",
-      "day_to_day_usage": [
-        "Feeling alert and energetic during a frightening situation",
-        "Blood sugar staying normal after eating rice or sweets",
-        "Iodised salt preventing thyroid enlargement",
-        "Growth spurts during adolescence",
-        "Thyroxine levels falling when they rise too high"
-      ]
+      "id": "animal-hormones-feedback",
+      "title": "Animal Hormones and Feedback",
+      "explanation": "Animal hormones are chemical messengers secreted by endocrine glands directly into the blood. They travel to target organs and regulate growth, metabolism, reproduction, and stress. The pituitary is the master gland; it controls other glands and growth. The thyroid regulates metabolism, the pancreas controls blood sugar through insulin and glucagon, the adrenal glands prepare the body for stress, and the gonads produce sex hormones. Hormone levels are controlled by negative feedback: when a level rises too high, it inhibits further secretion. For example, rising blood glucose triggers insulin, which lowers glucose and reduces further insulin release. This keeps internal conditions stable. Unlike nervous responses, hormonal responses are slower but longer lasting and affect many organs at once.",
+      "key_points": [
+        "Endocrine glands secrete hormones directly into blood.",
+        "Pituitary is the master gland; thyroid controls metabolism.",
+        "Pancreas: insulin lowers and glucagon raises blood glucose.",
+        "Negative feedback keeps hormone levels stable."
+      ],
+      "real_life_example": "After a sugary meal, insulin is released to lower blood glucose; as glucose falls, insulin secretion slows—negative feedback in action."
     }
   ],
   "theorems": [

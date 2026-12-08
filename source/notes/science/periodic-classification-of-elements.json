@@ -1,0 +1,163 @@
+{
+  "notes": {
+    "overview": "Periodic classification tells the story of how chemists brought order to the elements. It starts with Dobereiner's triads and Newlands' law of octaves, moves to Mendeleev's table and its gaps, and settles on the modern periodic law based on atomic number. The chapter explains groups and periods, how the position of an element predicts its properties, and the trends of atomic radius, valency, metallic character, and electronegativity. It also handles anomalies and the special position of hydrogen. Exam questions expect you to compare the early models, state the modern periodic law, and predict a property from an element's position, so keep each trend paired with its reason.",
+    "sections": [
+      {
+        "id": "periodic-c1",
+        "title": "Early Attempts: Dobereiner's Triads and Newlands' Law of Octaves",
+        "body": "Dobereiner arranged elements in triads, groups of three with similar properties, where the atomic mass of the middle element was roughly the average of the other two. His triads included lithium, sodium, potassium. Newlands arranged known elements by increasing atomic mass and found that every eighth element resembled the first, like notes in music, calling it the law of octaves. Both attempts were limited: Dobereiner could identify only a few triads, and Newlands' law worked only up to calcium and ignored later-discovered elements. These early models are still examined because they show the logic, and the failure, of classifying by atomic mass alone. Their value is historical but their limitations are a frequent short-answer question.",
+        "key_points": [
+          "Dobereiner's triads grouped similar elements; middle mass ≈ average.",
+          "Newlands' law of octaves: every eighth element resembles the first.",
+          "Both worked only for limited sets of light elements.",
+          "Classifying by atomic mass alone failed."
+        ],
+        "memory_hook": "Triads of three, octaves of eight; both relied on atomic mass and both ran out of scope."
+      },
+      {
+        "id": "periodic-c2",
+        "title": "Mendeleev's Periodic Table and Its Limitations",
+        "body": "Mendeleev arranged elements by increasing atomic mass and placed those with similar properties in the same group, leaving gaps for undiscovered elements. He boldly predicted the properties of gallium, scandium, and germanium, and his predictions proved accurate when those elements were found. His work is important because it turned classification into a predictive tool. However, the table had limitations: hydrogen's position was uncertain, isotopes were unknown, and some elements had to be placed out of strict mass order, such as cobalt before nickel, to keep similar properties together. These anomalies were resolved only when the modern table used atomic number instead of atomic mass. Mendeleev's table is the bridge from mass-based to number-based classification.",
+        "key_points": [
+          "Mendeleev used atomic mass and left gaps for unknown elements.",
+          "He predicted properties of gallium, scandium, and germanium.",
+          "Limitations: hydrogen's position, isotopes, forced ordering.",
+          "Anomalies were resolved by using atomic number."
+        ],
+        "memory_hook": "Mendeleev left gaps and guessed right; later the table switched from mass to atomic number."
+      },
+      {
+        "id": "periodic-c3",
+        "title": "Modern Periodic Law, Groups, Periods, and Position of Hydrogen",
+        "body": "The modern periodic law states that the properties of elements are a periodic function of their atomic number. The modern table has 18 groups and 7 periods. Elements in the same group have the same number of valence electrons, which is why they have similar properties; elements in the same period have the same number of shells. The position of an element, given by its electronic configuration, predicts its behaviour. Hydrogen is special: it has one valence electron like the alkali metals but needs one electron like the halogens, so it is placed separately and not with either family. Understanding the periodic law as a function of atomic number, not mass, is the central idea of the chapter and a common one-mark answer.",
+        "key_points": [
+          "Modern periodic law: properties are a function of atomic number.",
+          "18 groups and 7 periods.",
+          "Same group = same valence electrons; same period = same shells.",
+          "Hydrogen is placed separately because of its dual behaviour."
+        ],
+        "memory_hook": "Groups share valence electrons, periods share shells; atomic number is the modern ordering key."
+      },
+      {
+        "id": "periodic-c4",
+        "title": "Periodic Trends: Atomic Radius and Metallic Character",
+        "body": "Atomic radius decreases across a period from left to right because the nuclear charge increases while electrons are added to the same shell, pulling them closer. Down a group, atomic radius increases because new shells are added. Metallic character decreases across a period because elements lose electrons less easily as nuclear pull strengthens near the right, so non-metals dominate on the right. Down a group, metallic character increases because the outer electron is farther from the nucleus and easier to lose. Sodium on the left is a metal; chlorine on the right is a non-metal. These two trends, radius and metallic character, are the foundation for predicting chemical behaviour from position, and exam questions often ask you to compare two elements.",
+        "key_points": [
+          "Atomic radius decreases across a period; increases down a group.",
+          "Metallic character decreases across a period; increases down a group.",
+          "Reason: changing nuclear pull and number of shells.",
+          "Left elements metallic, right elements non-metallic."
+        ],
+        "memory_hook": "Across a period the nucleus pulls tighter (smaller, less metallic); down a group new shells win (larger, more metallic)."
+      },
+      {
+        "id": "periodic-c5",
+        "title": "Valency and Electronegativity Trends",
+        "body": "Valency is the combining capacity of an element, determined by its outer electrons. Across a period, valency rises from 1 to 4 and then falls back to 0 for the noble gases. Down a group, valency stays the same because the number of valence electrons does not change. Electronegativity is the tendency to attract a shared pair of electrons. It increases across a period because the smaller atom with stronger nuclear pull holds electrons more tightly, and it decreases down a group for the opposite reason. Fluorine is the most electronegative element. These trends explain bond polarity and reactivity, so valency and electronegativity are often asked together as property predictions based on position.",
+        "key_points": [
+          "Valency rises then falls across a period; constant down a group.",
+          "Electronegativity increases across a period; decreases down a group.",
+          "Fluorine is the most electronegative element.",
+          "Stronger nuclear pull tightens electron holding."
+        ],
+        "memory_hook": "Valency follows the group, not the period; electronegativity climbs toward fluorine."
+      },
+      {
+        "id": "periodic-c6",
+        "title": "Anomalies, Exceptions, and the Position of Hydrogen",
+        "body": "The modern table is not perfectly regular, and the exceptions carry exam marks. Hydrogen is placed separately, not with the alkali metals or halogens, because it shows both behaviours. Some element properties vary irregularly across a transition series, such as the lanthanides and actinides. The noble gases are kept in group 18 with zero valency because their shells are complete and they are almost inert. Certain pairs like cobalt and nickel required mass reordering in Mendeleev's table, resolved by atomic number. Recognising that the periodic table is a model with exceptions helps you answer both the definition questions and the prediction questions. The key is to know the trend first, then name the exception.",
+        "key_points": [
+          "Hydrogen is separate due to its dual behaviour.",
+          "Noble gases have zero valency (complete shells).",
+          "Transition elements show irregular property variation.",
+          "Trends plus exceptions give full marks."
+        ],
+        "memory_hook": "Learn the trend, then name the exception—hydrogen and the noble gases are the classic two."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "Atomic radius", "formula": "Decreases across period →, increases down group ↓", "note": "More nuclear pull vs more shells." },
+      { "name": "Metallic character", "formula": "Decreases across period, increases down group", "note": "Ease of losing electrons." },
+      { "name": "Valency", "formula": "Constant down a group, rises then falls across a period", "note": "From valence electrons." },
+      { "name": "Electronegativity", "formula": "Increases across period, decreases down group", "note": "Fluorine highest." }
+    ],
+    "quick_revision": [
+      "Dobereiner: triads; Newlands: octaves; both relied on atomic mass.",
+      "Mendeleev left gaps and predicted gallium, scandium, germanium.",
+      "Modern law: properties are a function of atomic number.",
+      "18 groups, 7 periods; group = valence electrons, period = shells.",
+      "Atomic radius down↑, across↓; metallic character down↑, across↓.",
+      "Valency constant down a group; electronegativity highest at fluorine."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "pce-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "State the modern periodic law.",
+      "answer_steps": [
+        { "text": "The **modern periodic law** states that the **properties of elements are a periodic function of their atomic number**.", "marks": 1 }
+      ],
+      "final_answer": "Properties are a periodic function of atomic number.",
+      "memory_hook": "Atomic number, not mass, is the ordering key.",
+      "keywords": ["modern periodic law", "atomic number", "periodic"]
+    },
+    {
+      "id": "pce-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Why is hydrogen placed separately in the periodic table?",
+      "answer_steps": [
+        { "text": "Hydrogen has **one valence electron like alkali metals** but needs **one electron like halogens**, so it shows dual behaviour and is placed separately.", "marks": 1 }
+      ],
+      "final_answer": "Its dual behaviour fits neither the alkali metals nor the halogens.",
+      "memory_hook": "Hydrogen both gives and takes one electron.",
+      "keywords": ["hydrogen", "dual behaviour", "alkali metals", "halogens"]
+    },
+    {
+      "id": "pce-q3",
+      "marks": 3,
+      "type": "long",
+      "question": "Explain why atomic radius decreases across a period but increases down a group.",
+      "answer_steps": [
+        { "text": "Across a period, electrons are added to the **same shell** while **nuclear charge increases**, so the nucleus pulls electrons closer and the radius decreases. [1 Mark]", "marks": 1 },
+        { "text": "Down a group, **new shells are added**, so the outermost electron is farther from the nucleus and the radius increases. [1 Mark]", "marks": 1 },
+        { "text": "Thus nuclear pull dominates across a period, while added shells dominate down a group. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Across: stronger nuclear pull shrinks; down: more shells enlarge.",
+      "memory_hook": "Across a period the nucleus wins; down a group the shells win.",
+      "keywords": ["atomic radius", "period", "group", "nuclear charge", "shells"]
+    },
+    {
+      "id": "pce-q4",
+      "marks": 3,
+      "type": "long",
+      "question": "Compare Mendeleev's periodic table with the modern periodic table.",
+      "answer_steps": [
+        { "text": "**Mendeleev** arranged elements by **atomic mass** and left gaps for undiscovered elements, predicting their properties. [1 Mark]", "marks": 1 },
+        { "text": "The **modern table** arranges elements by **atomic number**, which resolved the anomalies of Mendeleev's order (such as cobalt and nickel). [1 Mark]", "marks": 1 },
+        { "text": "Both place elements with similar properties in the same group, but only the modern table is consistent with isotopes and known electronic configurations. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Mendeleev used atomic mass; modern uses atomic number; the switch resolved anomalies.",
+      "memory_hook": "Mass-based gave gaps and guesses; number-based gave order and consistency.",
+      "keywords": ["Mendeleev", "modern periodic table", "atomic mass", "atomic number"]
+    },
+    {
+      "id": "pce-q5",
+      "marks": 5,
+      "type": "long",
+      "question": "Using the periodic table, explain the trends of atomic radius, metallic character, valency, and electronegativity across a period and down a group.",
+      "answer_steps": [
+        { "text": "**Atomic radius**: decreases across a period (more nuclear pull, same shell) and increases down a group (more shells). [1 Mark]", "marks": 1 },
+        { "text": "**Metallic character**: decreases across a period (harder to lose electrons) and increases down a group (outer electron farther, easier to lose). [1 Mark]", "marks": 1 },
+        { "text": "**Valency**: rises from 1 to 4 then falls to 0 across a period, and stays constant down a group because valence electrons do not change. [1 Mark]", "marks": 1 },
+        { "text": "**Electronegativity**: increases across a period (stronger nuclear pull) and decreases down a group; fluorine is highest. [1 Mark]", "marks": 1 },
+        { "text": "All trends follow from **nuclear charge versus number of shells**, which is why position predicts properties. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Across a period: radius↓, metallic↓, electronegativity↑, valency rises then falls. Down a group: radius↑, metallic↑, electronegativity↓, valency constant.",
+      "memory_hook": "Across a period the nucleus tightens everything; down a group new shells loosen everything.",
+      "keywords": ["atomic radius", "metallic character", "valency", "electronegativity", "periodic trends"]
+    }
+  ]
+}

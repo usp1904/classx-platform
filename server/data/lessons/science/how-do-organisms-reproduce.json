@@ -25,76 +25,76 @@
   ],
   "concepts": [
     {
-      "name": "Asexual Reproduction and Its Types",
-      "real_life_application": "A single potato tuber can grow into many identical potato plants, and a piece of Spirogyra can grow into a new filament without any seeds.",
-      "purpose": "Asexual reproduction is the production of new individuals from a single parent without the fusion of gametes. Because no meiosis or fertilisation is involved, the offspring are generally genetically similar to the parent.",
-      "day_to_day_usage": [
-        "Growing sugarcane, potato, rose, and Bryophyllum from vegetative parts",
-        "Yeast multiplying rapidly in bread dough and fermenting batter",
-        "Hydra forming buds in a freshwater aquarium",
-        "Fungus growing on stale bread and releasing spores into the air",
-        "Amoeba dividing into two daughter cells in pond water"
-      ]
+      "id": "reproduction-importance",
+      "title": "Reproduction and Its Importance",
+      "explanation": "Reproduction is the biological process by which organisms produce new individuals of their own kind. It ensures continuity of the species, not the immortality of an individual. Organisms reproduce asexually, sexually, or both. Asexual reproduction uses one parent and produces genetically similar offspring, while sexual reproduction uses two parents and produces variation. Variation is important because it helps a species adapt to changing environments and survive diseases. Reproduction also maintains population size and replaces individuals that die. In many organisms, reproduction is timed with favourable seasons. Unlike growth and repair, reproduction is not essential for the survival of an individual, but it is essential for the survival of the species.",
+      "key_points": [
+        "Reproduction produces new individuals and continues the species.",
+        "Asexual reproduction uses one parent; sexual uses two.",
+        "Sexual reproduction creates variation for adaptation.",
+        "Reproduction is essential for species survival, not individual survival."
+      ],
+      "real_life_example": "A single bacterium divides into two within minutes, while a mango tree produces seeds that can grow into new trees far away."
     },
     {
-      "name": "DNA Copying, Variation, and Continuity of Life",
-      "real_life_application": "Children resemble their parents because DNA is copied and passed on, but siblings are not identical because some variation occurs.",
-      "purpose": "Reproduction requires copying of DNA so that the new individual receives the genetic instructions for life. DNA copying is not perfectly error-free; small differences called variations arise. Variation is the raw material for adaptation and evolution.",
-      "day_to_day_usage": [
-        "Explaining why siblings share some features but are not identical",
-        "Understanding why some bacteria survive a course of antibiotics",
-        "Selecting desirable traits in crops and livestock",
-        "Studying inherited diseases in a family",
-        "Understanding why sexual reproduction generates more variation than asexual reproduction"
-      ]
+      "id": "asexual-reproduction",
+      "title": "Asexual Reproduction",
+      "explanation": "Asexual reproduction produces offspring from a single parent without gametes. In binary fission, a parent cell divides into two, as in Amoeba and bacteria. In budding, a small bud grows on the parent and separates, as in yeast and Hydra. In fragmentation, a multicellular organism breaks into pieces that grow into new individuals, as in Spirogyra. In regeneration, a lost body part regrows, as in Planaria. In spore formation, specialised cells called spores germinate into new individuals, as in Rhizopus. Asexual reproduction is fast and energy-efficient, but it produces genetically similar offspring with little variation. This makes a whole population vulnerable to the same disease or environmental change.",
+      "key_points": [
+        "Binary fission: Amoeba, bacteria.",
+        "Budding: yeast, Hydra; fragmentation: Spirogyra.",
+        "Regeneration: Planaria; spore formation: Rhizopus.",
+        "Asexual reproduction is fast but produces little variation."
+      ],
+      "real_life_example": "A piece of Spirogyra left in pond water grows into a new filament, and a yeast cell buds off a new cell in a fermenting batter."
     },
     {
-      "name": "Sexual Reproduction in Flowering Plants",
-      "real_life_application": "Mango trees produce flowers that are pollinated by insects, leading to mangoes and seeds that can grow into new trees.",
-      "purpose": "Sexual reproduction involves the fusion of male and female gametes. In flowering plants, the flower contains male parts (stamens) and female parts (carpels). Pollination transfers pollen, fertilisation forms a zygote, and the ovule and ovary develop into the seed and fruit.",
-      "day_to_day_usage": [
-        "Growing vegetables and fruits from seeds",
-        "Beekeeping and bee pollination improving crop yield",
-        "Understanding why some flowers attract insects with colour and scent",
-        "Saving seeds from healthy plants for the next season",
-        "Recognising that fruit forms only after successful fertilisation in most plants"
-      ]
+      "id": "vegetative-propagation",
+      "title": "Vegetative Propagation",
+      "explanation": "Vegetative propagation is asexual reproduction in plants using vegetative parts such as roots, stems, or leaves. A potato tuber has buds (eyes) that grow into new plants. A Bryophyllum leaf produces plantlets on its notched margins. Sugarcane and rose are propagated by stem cuttings, and ginger by rhizomes. These new plants are genetically similar to the parent and can be produced quickly. It is useful for plants that do not produce viable seeds or take years to flower, such as bananas and sugarcane. However, because there is no variation, the crop is vulnerable to disease. Farmers combine vegetative propagation with grafting and tissue culture to multiply desirable varieties while managing this risk.",
+      "key_points": [
+        "Vegetative propagation uses roots, stems, or leaves.",
+        "Potato: tubers; Bryophyllum: leaf plantlets; sugarcane: stem cuttings.",
+        "Produces genetically similar plants quickly.",
+        "No variation means disease can spread through the whole crop."
+      ],
+      "real_life_example": "Farmers plant potato tubers with eyes and sugarcane stem cuttings, producing whole fields identical to the parent plant."
     },
     {
-      "name": "Human Male Reproductive System",
-      "real_life_application": "The male reproductive system produces sperm and the hormone testosterone, which supports male secondary sexual characteristics.",
-      "purpose": "The testes lie in the scrotum, where a slightly lower temperature supports sperm production. Sperm travel through the vas deferens, receive secretions from accessory glands, and leave the body through the urethra.",
-      "day_to_day_usage": [
-        "Understanding puberty-related changes such as voice deepening and facial hair",
-        "Recognising the importance of hygiene during adolescence",
-        "Learning how sperm are adapted for swimming and fertilisation",
-        "Understanding why the testes are located outside the body cavity",
-        "Discussing reproductive health with a qualified doctor or teacher"
-      ]
+      "id": "flowering-plant-reproduction",
+      "title": "Reproduction in Flowering Plants",
+      "explanation": "Flowers are the reproductive organs of angiosperms. The stamen has an anther and filament and produces pollen, while the carpel has a stigma, style, and ovary containing ovules. Pollination transfers pollen from anther to stigma, by wind, water, insects, or animals. Self-pollination occurs within the same flower or plant; cross-pollination occurs between different plants and produces more variation. After pollination, a pollen tube grows through the style to the ovule, where fertilisation forms a zygote. The ovule becomes the seed and the ovary becomes the fruit. Seeds disperse by wind, water, animals, or explosion, reducing competition with the parent. Germination needs water, oxygen, and suitable temperature.",
+      "key_points": [
+        "Stamen produces pollen; carpel contains stigma, style, and ovary.",
+        "Pollination transfers pollen to the stigma; cross-pollination creates variation.",
+        "Fertilisation forms a zygote; ovule → seed, ovary → fruit.",
+        "Dispersal reduces competition; germination needs water, oxygen, and warmth."
+      ],
+      "real_life_example": "A bee carries pollen between flowers, and after fertilisation the ovary of the flower grows into the mango fruit around the seed."
     },
     {
-      "name": "Human Female Reproductive System, Menstruation, and Development",
-      "real_life_application": "The female reproductive system produces eggs, supports fertilisation, and nourishes the developing foetus during pregnancy.",
-      "purpose": "The ovaries release eggs, the fallopian tubes carry the egg, and the uterus supports implantation and development. Menstruation occurs when the thickened uterine lining breaks down because fertilisation has not occurred. The placenta exchanges materials between mother and foetus.",
-      "day_to_day_usage": [
-        "Understanding the menstrual cycle and maintaining menstrual hygiene",
-        "Recognising that fertilisation normally occurs in the fallopian tube",
-        "Learning why the placenta is essential during pregnancy",
-        "Understanding the need for regular antenatal check-ups",
-        "Avoiding myths and stigma about menstruation"
-      ]
+      "id": "human-reproductive-systems",
+      "title": "Human Reproductive Systems",
+      "explanation": "Human reproduction is sexual and involves male and female reproductive systems. The male system includes testes, which produce sperms and testosterone, and ducts that carry sperms. The female system includes ovaries, which produce eggs and hormones, fallopian tubes for fertilisation, the uterus for development, and the vagina. In males, sperms are produced continuously after puberty; in females, one egg is released roughly every 28 days during the menstrual cycle. Hormones from the pituitary and gonads control these cycles. The reproductive systems become functional at puberty, when secondary sexual characteristics develop. Understanding the anatomy and hormonal control is essential for explaining fertilisation, pregnancy, and reproductive health.",
+      "key_points": [
+        "Testes produce sperms and testosterone.",
+        "Ovaries produce eggs and female hormones.",
+        "Fallopian tubes are the site of fertilisation; uterus supports development.",
+        "Puberty activates the reproductive systems through hormones."
+      ],
+      "real_life_example": "Puberty changes in boys and girls are driven by testosterone and oestrogen, which also make the reproductive systems functional."
     },
     {
-      "name": "Reproductive Health, Contraception, and STDs",
-      "real_life_application": "Awareness of contraception helps families plan pregnancies, while condom use reduces the spread of sexually transmitted diseases.",
-      "purpose": "Reproductive health means physical, mental, and social well-being in matters of reproduction. Contraception prevents unwanted pregnancy through barrier, hormonal, intrauterine, or surgical methods. STDs spread mainly through unprotected sexual contact and some also through infected blood or from mother to child.",
-      "day_to_day_usage": [
-        "Using condoms correctly for protection against pregnancy and many STDs",
-        "Seeking medical advice before choosing a contraceptive method",
-        "Understanding that female foeticide is illegal and unethical",
-        "Getting early diagnosis and treatment for STDs",
-        "Rejecting misinformation about reproduction and contraception"
-      ]
+      "id": "fertilisation-health",
+      "title": "Fertilisation, Development, and Reproductive Health",
+      "explanation": "Fertilisation is the fusion of a sperm and an egg to form a zygote, usually in the fallopian tube. The zygote divides repeatedly and travels to the uterus, where it implants in the lining. The embryo develops protected by the placenta, which exchanges gases, nutrients, and wastes between mother and embryo. Gestation in humans lasts about nine months. Reproductive health means physical and social well-being related to the reproductive system. It includes hygiene, awareness of sexually transmitted infections, and access to contraception and medical care. Preventing infections and avoiding harmful substances during pregnancy protect both mother and child. Adolescent awareness and informed choices are part of reproductive health, not separate from it.",
+      "key_points": [
+        "Fertilisation: sperm + egg → zygote, normally in the fallopian tube.",
+        "Zygote implants in the uterus; placenta exchanges materials.",
+        "Human gestation is about nine months.",
+        "Reproductive health includes hygiene, infection prevention, and informed choices."
+      ],
+      "real_life_example": "Antenatal check-ups monitor the placenta and the developing baby, while hygiene and vaccination protect the mother and child."
     }
   ],
   "theorems": [
@@ -1454,6 +1454,237 @@
     "Menstruation means a woman is pregnant — FALSE: menstruation occurs when the egg is not fertilised and the uterine lining is shed.",
     "Contraceptives protect against all STDs — FALSE: barrier methods such as condoms reduce the risk of many STDs, but no method gives complete protection.",
     "The mother alone determines the sex of the child — FALSE: the father's sperm carries either an X or a Y chromosome, and female foeticide is illegal and unethical."
+  ],
+  "notes": {
+    "overview": "Reproduction ensures that a species continues even though individuals die. Organisms reproduce asexually with one parent or sexually with two. Asexual modes include fission, budding, fragmentation, regeneration, spore formation, and vegetative propagation; they are fast but produce little variation. Sexual reproduction in flowering plants and humans uses gametes, fertilisation, and development. The exam asks you to name the mode, compare asexual and sexual reproduction, trace fertilisation, and explain reproductive health. Learn each mode with its example, because one correct example often carries the mark.",
+    "sections": [
+      {
+        "id": "reproduction-importance",
+        "title": "Reproduction and Its Importance",
+        "body": "Reproduction is the biological process by which organisms produce new individuals of their own kind. It ensures continuity of the species, not the immortality of an individual. Organisms reproduce asexually, sexually, or both. Asexual reproduction uses one parent and produces genetically similar offspring, while sexual reproduction uses two parents and produces variation. Variation is important because it helps a species adapt to changing environments and survive diseases. Reproduction also maintains population size and replaces individuals that die. In many organisms, reproduction is timed with favourable seasons. Unlike growth and repair, reproduction is not essential for the survival of an individual, but it is essential for the survival of the species.",
+        "key_points": [
+          "Reproduction produces new individuals and continues the species.",
+          "Asexual reproduction uses one parent; sexual uses two.",
+          "Sexual reproduction creates variation for adaptation.",
+          "Reproduction is essential for species survival, not individual survival."
+        ],
+        "memory_hook": "The individual can survive without reproducing; the species cannot. Reproduction is a species-level survival tool."
+      },
+      {
+        "id": "asexual-reproduction",
+        "title": "Asexual Reproduction",
+        "body": "Asexual reproduction produces offspring from a single parent without gametes. In binary fission, a parent cell divides into two, as in Amoeba and bacteria. In budding, a small bud grows on the parent and separates, as in yeast and Hydra. In fragmentation, a multicellular organism breaks into pieces that grow into new individuals, as in Spirogyra. In regeneration, a lost body part regrows, as in Planaria. In spore formation, specialised cells called spores germinate into new individuals, as in Rhizopus. Asexual reproduction is fast and energy-efficient, but it produces genetically similar offspring with little variation. This makes a whole population vulnerable to the same disease or environmental change.",
+        "key_points": [
+          "Binary fission: Amoeba, bacteria.",
+          "Budding: yeast, Hydra; fragmentation: Spirogyra.",
+          "Regeneration: Planaria; spore formation: Rhizopus.",
+          "Asexual reproduction is fast but produces little variation."
+        ],
+        "memory_hook": "Match the mode to the organism: Amoeba splits, Hydra buds, Spirogyra fragments, Planaria regenerates, Rhizopus spores."
+      },
+      {
+        "id": "vegetative-propagation",
+        "title": "Vegetative Propagation",
+        "body": "Vegetative propagation is asexual reproduction in plants using vegetative parts such as roots, stems, or leaves. A potato tuber has buds (eyes) that grow into new plants. A Bryophyllum leaf produces plantlets on its notched margins. Sugarcane and rose are propagated by stem cuttings, and ginger by rhizomes. These new plants are genetically similar to the parent and can be produced quickly. It is useful for plants that do not produce viable seeds or take years to flower, such as bananas and sugarcane. However, because there is no variation, the crop is vulnerable to disease. Farmers combine vegetative propagation with grafting and tissue culture to multiply desirable varieties while managing this risk.",
+        "key_points": [
+          "Vegetative propagation uses roots, stems, or leaves.",
+          "Potato: tubers; Bryophyllum: leaf plantlets; sugarcane: stem cuttings.",
+          "Produces genetically similar plants quickly.",
+          "No variation means disease can spread through the whole crop."
+        ],
+        "memory_hook": "Potato eyes, Bryophyllum leaf notches, sugarcane cuttings: a body part becomes a new plant."
+      },
+      {
+        "id": "flowering-plant-reproduction",
+        "title": "Reproduction in Flowering Plants",
+        "body": "Flowers are the reproductive organs of angiosperms. The stamen has an anther and filament and produces pollen, while the carpel has a stigma, style, and ovary containing ovules. Pollination transfers pollen from anther to stigma, by wind, water, insects, or animals. Self-pollination occurs within the same flower or plant; cross-pollination occurs between different plants and produces more variation. After pollination, a pollen tube grows through the style to the ovule, where fertilisation forms a zygote. The ovule becomes the seed and the ovary becomes the fruit. Seeds disperse by wind, water, animals, or explosion, reducing competition with the parent. Germination needs water, oxygen, and suitable temperature.",
+        "key_points": [
+          "Stamen produces pollen; carpel contains stigma, style, and ovary.",
+          "Pollination transfers pollen to the stigma; cross-pollination creates variation.",
+          "Fertilisation forms a zygote; ovule → seed, ovary → fruit.",
+          "Dispersal reduces competition; germination needs water, oxygen, and warmth."
+        ],
+        "memory_hook": "Pollen to stigma is pollination; sperm to egg is fertilisation; ovule becomes seed, ovary becomes fruit."
+      },
+      {
+        "id": "human-reproductive-systems",
+        "title": "Human Reproductive Systems",
+        "body": "Human reproduction is sexual and involves male and female reproductive systems. The male system includes testes, which produce sperms and testosterone, and ducts that carry sperms. The female system includes ovaries, which produce eggs and hormones, fallopian tubes for fertilisation, the uterus for development, and the vagina. In males, sperms are produced continuously after puberty; in females, one egg is released roughly every 28 days during the menstrual cycle. Hormones from the pituitary and gonads control these cycles. The reproductive systems become functional at puberty, when secondary sexual characteristics develop. Understanding the anatomy and hormonal control is essential for explaining fertilisation, pregnancy, and reproductive health.",
+        "key_points": [
+          "Testes produce sperms and testosterone.",
+          "Ovaries produce eggs and female hormones.",
+          "Fallopian tubes are the site of fertilisation; uterus supports development.",
+          "Puberty activates the reproductive systems through hormones."
+        ],
+        "memory_hook": "Testes make sperm, ovaries make eggs; the fallopian tube is the meeting point, the uterus is the nursery."
+      },
+      {
+        "id": "fertilisation-health",
+        "title": "Fertilisation, Development, and Reproductive Health",
+        "body": "Fertilisation is the fusion of a sperm and an egg to form a zygote, usually in the fallopian tube. The zygote divides repeatedly and travels to the uterus, where it implants in the lining. The embryo develops protected by the placenta, which exchanges gases, nutrients, and wastes between mother and embryo. Gestation in humans lasts about nine months. Reproductive health means physical and social well-being related to the reproductive system. It includes hygiene, awareness of sexually transmitted infections, and access to contraception and medical care. Preventing infections and avoiding harmful substances during pregnancy protect both mother and child. Adolescent awareness and informed choices are part of reproductive health, not separate from it.",
+        "key_points": [
+          "Fertilisation: sperm + egg → zygote, normally in the fallopian tube.",
+          "Zygote implants in the uterus; placenta exchanges materials.",
+          "Human gestation is about nine months.",
+          "Reproductive health includes hygiene, infection prevention, and informed choices."
+        ],
+        "memory_hook": "Fertilisation in the tube, implantation in the uterus, exchange through the placenta, birth after nine months."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Fertilisation",
+        "formula": "Sperm + egg → zygote",
+        "note": "Usually in the fallopian tube; implants in the uterus."
+      },
+      {
+        "name": "Pollination vs fertilisation",
+        "formula": "Pollen → stigma (pollination); sperm + egg → zygote (fertilisation)",
+        "note": "Pollination is transfer; fertilisation is fusion."
+      }
+    ],
+    "quick_revision": [
+      "Reproduction ensures species continuity, not individual survival.",
+      "Asexual: fission, budding, fragmentation, regeneration, spores, vegetative propagation.",
+      "Asexual is fast but low variation; sexual gives variation.",
+      "Pollination transfers pollen; fertilisation forms a zygote.",
+      "Ovule becomes seed; ovary becomes fruit.",
+      "Human gestation is about nine months."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "rep-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "Why is reproduction essential for a species?",
+      "answer_steps": [
+        {
+          "text": "Reproduction produces new individuals and ensures **continuity of the species**; without it, the species would die out when existing individuals die.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "It continues the species across generations.",
+      "memory_hook": "Individuals die; the species survives only if it reproduces.",
+      "keywords": [
+        "reproduction",
+        "species",
+        "continuity"
+      ]
+    },
+    {
+      "id": "rep-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Name the mode of asexual reproduction in (i) Hydra and (ii) Spirogyra.",
+      "answer_steps": [
+        {
+          "text": "**Hydra** reproduces by **budding**, and **Spirogyra** reproduces by **fragmentation**.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Hydra: budding; Spirogyra: fragmentation.",
+      "memory_hook": "Hydra buds, Spirogyra fragments.",
+      "keywords": [
+        "budding",
+        "fragmentation",
+        "Hydra",
+        "Spirogyra"
+      ]
+    },
+    {
+      "id": "rep-q3",
+      "marks": 3,
+      "type": "long",
+      "question": "Differentiate between asexual and sexual reproduction.",
+      "answer_steps": [
+        {
+          "text": "**Asexual reproduction** involves **one parent**, no gamete fusion, and produces genetically similar offspring, e.g. budding in Hydra. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Sexual reproduction** involves **two parents**, gamete fusion, and produces offspring with **variation**, e.g. seed formation in a flowering plant. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Asexual reproduction is faster and needs less energy, while sexual reproduction creates variation that helps the species adapt. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Asexual: one parent, similar offspring, fast. Sexual: two parents, variation, slower.",
+      "memory_hook": "Asexual = clone; sexual = mix.",
+      "keywords": [
+        "asexual reproduction",
+        "sexual reproduction",
+        "variation",
+        "gametes"
+      ]
+    },
+    {
+      "id": "rep-q4",
+      "marks": 3,
+      "type": "long",
+      "question": "What is vegetative propagation? Give two examples and one advantage and one disadvantage.",
+      "answer_steps": [
+        {
+          "text": "**Vegetative propagation** is asexual reproduction in plants using vegetative parts such as roots, stems, leaves, or buds. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Examples: **potato tubers** with eyes and **Bryophyllum leaves** with plantlets. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Advantage: desirable plants multiply quickly without seeds. Disadvantage: offspring are genetically similar, so a disease can destroy the whole crop. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Asexual plant reproduction from vegetative parts (potato tuber, Bryophyllum leaf); fast multiplication but no variation.",
+      "memory_hook": "A body part becomes a new plant—fast, but no genetic variety.",
+      "keywords": [
+        "vegetative propagation",
+        "potato",
+        "Bryophyllum",
+        "variation"
+      ]
+    },
+    {
+      "id": "rep-q5",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe fertilisation and development in humans, from sperm and egg to implantation and placenta.",
+      "answer_steps": [
+        {
+          "text": "**Fertilisation** is the fusion of a sperm and an egg to form a **zygote**, usually in the fallopian tube. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The zygote divides repeatedly and travels to the **uterus**, where it implants in the lining. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The embryo develops and is protected by the **placenta**, which exchanges gases, nutrients, and wastes with the mother. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Gestation in humans lasts about **nine months**, during which the embryo grows into a foetus. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Reproductive health, including hygiene and antenatal care, protects both mother and child during this period. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Fertilisation in the fallopian tube → zygote → implantation in uterus → placenta exchange → about nine months of gestation.",
+      "memory_hook": "Tube → uterus → placenta → nine months.",
+      "keywords": [
+        "fertilisation",
+        "zygote",
+        "implantation",
+        "placenta",
+        "gestation"
+      ]
+    }
   ],
   "id": "how-do-organisms-reproduce",
   "chapterId": "how-do-organisms-reproduce",

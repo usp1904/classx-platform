@@ -1302,6 +1302,248 @@
       "CBSE Class X Science syllabus 2026-27, Chemical Substances - Nature and Behaviour"
     ]
   },
+  "notes": {
+    "overview": "Metals and non-metals compares two great families of elements. Metals are shiny, conduct electricity and heat, and are malleable and ductile; non-metals are dull, poor conductors, and brittle. The chapter follows metals from their properties to their reactions with oxygen, water, and acids, then uses the reactivity series to explain displacement and extraction. It covers ionic bonding in metal compounds, the steps of metallurgy including electrolytic refining, and the problems of corrosion and the value of alloys. Exam questions reward a property matched to a use, a reaction matched to a product, and the correct place of a metal in the reactivity series.",
+    "sections": [
+      {
+        "id": "physical-properties",
+        "title": "Physical Properties of Metals and Non-metals",
+        "body": "Metals are generally hard, shiny, and lustrous. They are malleable, so they can be beaten into thin sheets, and ductile, so they can be drawn into wires. They conduct heat and electricity well. Non-metals are usually dull, brittle, and poor conductors, except graphite, which conducts electricity. The exception list is part of the learning: mercury is a liquid metal, and bromine is a liquid non-metal. Metals have high melting points except mercury and gallium, while non-metals often have low melting points. These properties, not a single test, decide how each element is used. For example, copper is used for wires because it is ductile and conductive, while sulphur is used where it must not conduct. Understanding both the rule and its exceptions prevents careless exam marks.",
+        "key_points": [
+          "Metals: shiny, malleable, ductile, good conductors.",
+          "Non-metals: dull, brittle, poor conductors (except graphite).",
+          "Exceptions: mercury and bromine are liquids; graphite conducts.",
+          "Properties decide uses, e.g. copper for wires."
+        ],
+        "memory_hook": "Metals are malleable and ductile conductors; non-metals are not—except graphitic carbon and liquid mercury/bromine."
+      },
+      {
+        "id": "chemical-properties",
+        "title": "Chemical Properties of Metals and Non-metals",
+        "body": "Most metals react with oxygen to form basic oxides, such as magnesium oxide; some metals like sodium react vigorously, while gold does not react at all. Metals react with water to produce hydrogen: sodium reacts with cold water, while iron reacts only with steam. Metals react with dilute acids to give a salt and hydrogen, though metals below hydrogen in the series do not. Non-metals react with oxygen to form acidic oxides: carbon gives carbon dioxide, and sulphur gives sulphur dioxide. Non-metals react with metals to form ionic compounds, such as sodium chloride. The vigour of a metal's reaction follows its position in the reactivity series. Writing a balanced equation for each reaction type is a frequent exam requirement.",
+        "key_points": [
+          "Metal + oxygen → basic oxide; non-metal + oxygen → acidic oxide.",
+          "Metal + water → hydrogen; sodium cold, iron steam.",
+          "Metal + dilute acid → salt + hydrogen (above hydrogen in series).",
+          "Non-metal + metal → ionic compound."
+        ],
+        "memory_hook": "Metals make basic oxides, non-metals make acidic oxides; reactivity follows the series."
+      },
+      {
+        "id": "reactivity-series-displacement",
+        "title": "Reactivity Series and Displacement Reactions",
+        "body": "The reactivity series ranks metals from most to least reactive: potassium, sodium, calcium, magnesium, aluminium, zinc, iron, tin, lead, copper, silver, gold. A more reactive metal displaces a less reactive one from its compound. For example, zinc placed in copper sulphate solution displaces copper: Zn + CuSO4 → ZnSO4 + Cu, and the blue colour fades. This is a displacement reaction and also a redox reaction, because one metal is oxidised and the other reduced. The series predicts whether a reaction occurs at all: copper cannot displace zinc. It also explains extraction, because metals near the bottom, like gold and silver, occur free in nature while reactive metals are found as compounds. Learning the order and one example of displacement covers most exam questions.",
+        "key_points": [
+          "Order: K Na Ca Mg Al Zn Fe Sn Pb Cu Ag Au.",
+          "More reactive metal displaces less reactive one.",
+          "Zn + CuSO4 → ZnSO4 + Cu is a classic displacement.",
+          "Series predicts reaction feasibility and metal extraction method."
+        ],
+        "memory_hook": "K-Na-Ca-Mg-Al-Zn-Fe-Sn-Pb-Cu-Ag-Au; the strong knock out the weak."
+      },
+      {
+        "id": "ionic-bonding",
+        "title": "Ionic Bonding in Metal Compounds",
+        "body": "An ionic bond forms when a metal transfers electrons to a non-metal, creating positively and negatively charged ions that attract. Sodium loses one electron to become Na+ and chlorine gains one to become Cl-, and the two ions form sodium chloride. Metals donate electrons because they have few outer electrons; non-metals accept them because they need a full outer shell. The resulting compound is held together by strong electrostatic attraction and usually has a high melting point. Ionic compounds conduct electricity when molten or dissolved, because the ions become free to move, but not when solid, because the ions are fixed in a lattice. This explains why molten sodium chloride conducts but a dry crystal does not. Ionic bonding is the bridge between metallic and non-metallic behavior.",
+        "key_points": [
+          "Ionic bond: metal donates electrons, non-metal accepts.",
+          "Na → Na+, Cl → Cl-, forming NaCl.",
+          "Ionic compounds have high melting points.",
+          "They conduct when molten/dissolved but not when solid."
+        ],
+        "memory_hook": "Metal gives electrons, non-metal takes them; ions lock in a lattice, so solid doesn't conduct but molten does."
+      },
+      {
+        "id": "extraction-metallurgy",
+        "title": "Extraction of Metals and Electrolytic Refining",
+        "body": "Metals are extracted from their ores according to reactivity. Very reactive metals like sodium and aluminium are extracted by electrolysis of molten salts, because they cannot be reduced by carbon. Moderately reactive metals like zinc and iron are reduced from their oxides using carbon, as in iron extraction in a blast furnace. Least reactive metals like gold occur free or are recovered with little effort. The process includes concentrating the ore, converting it to an oxide, reducing the oxide, and refining. Electrolytic refining uses an anode of impure metal and a cathode of pure metal; metal dissolves from the anode and deposits on the cathode. The choice of method depends on reactivity, not preference, and that link is a frequent exam point.",
+        "key_points": [
+          "Very reactive metals: electrolysis of molten ore.",
+          "Moderately reactive: reduction with carbon.",
+          "Least reactive: found free or easily reduced.",
+          "Electrolytic refining: impure anode, pure cathode."
+        ],
+        "memory_hook": "High reactivity = electrolysis, medium = carbon, low = found free. Refine with an electrolytic cell."
+      },
+      {
+        "id": "corrosion-alloys",
+        "title": "Corrosion and Alloys",
+        "body": "Corrosion is the slow wearing away of metals by moisture, air, and acids; rusting of iron needs both oxygen and water to form hydrated iron oxide. Prevention includes painting, oiling, galvanising with zinc, and electroplating; galvanising works because zinc corrodes first and protects the iron beneath. An alloy is a mixture of a metal with other elements to improve its properties. Steel is iron with carbon; stainless steel adds chromium to resist rust; brass is copper with zinc; bronze is copper with tin. Alloys are usually harder and more corrosion-resistant than pure metals, which is why tools, utensils, and structures use them. Anodic protection and alloying are the two big answers to corrosion, and exam questions reward knowing what each protects and why.",
+        "key_points": [
+          "Corrosion: slow wearing of metals; rusting needs oxygen and water.",
+          "Prevent with paint, galvanising, electroplating.",
+          "Alloy: metal mixed with other elements for better properties.",
+          "Brass = Cu+Zn; bronze = Cu+Sn; stainless steel adds Cr."
+        ],
+        "memory_hook": "Rust needs oxygen and water; galvanising sacrifices zinc so the iron survives."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Metal + oxygen",
+        "formula": "2Mg + O2 → 2MgO",
+        "note": "Basic oxide."
+      },
+      {
+        "name": "Metal + acid",
+        "formula": "Zn + 2HCl → ZnCl2 + H2",
+        "note": "Salt + hydrogen."
+      },
+      {
+        "name": "Displacement",
+        "formula": "Zn + CuSO4 → ZnSO4 + Cu",
+        "note": "More reactive metal displaces less reactive."
+      },
+      {
+        "name": "Iron extraction",
+        "formula": "Fe2O3 + 3CO → 2Fe + 3CO2",
+        "note": "Reduction with carbon monoxide."
+      }
+    ],
+    "quick_revision": [
+      "Metals: shiny, malleable, ductile conductors; non-metals opposite (except graphite).",
+      "Metals form basic oxides; non-metals form acidic oxides.",
+      "Reactivity: K Na Ca Mg Al Zn Fe Sn Pb Cu Ag Au.",
+      "Ionic bond: metal donates electrons to non-metal.",
+      "Extract: electrolysis (reactive), carbon (medium), free (unreactive).",
+      "Alloys: brass Cu+Zn, bronze Cu+Sn, stainless steel Fe+Cr."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "mnm-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "Why is graphite a good conductor of electricity even though it is a non-metal?",
+      "answer_steps": [
+        {
+          "text": "**Graphite** has free delocalised electrons in each layer, so it conducts electricity, unlike most non-metals.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "It has free delocalised electrons.",
+      "memory_hook": "Graphite: carbon layers with mobile electrons.",
+      "keywords": [
+        "graphite",
+        "conductor",
+        "delocalised electrons"
+      ]
+    },
+    {
+      "id": "mnm-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "What is an alloy?",
+      "answer_steps": [
+        {
+          "text": "An **alloy** is a mixture of a **metal with other elements** made to improve properties such as hardness or corrosion resistance, e.g. brass (copper + zinc).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "A metal mixed with other elements to improve properties.",
+      "memory_hook": "Alloy = metal plus partners.",
+      "keywords": [
+        "alloy",
+        "brass",
+        "properties"
+      ]
+    },
+    {
+      "id": "mnm-q3",
+      "marks": 3,
+      "type": "long",
+      "question": "Explain why sodium is extracted by electrolysis but iron is extracted with carbon.",
+      "answer_steps": [
+        {
+          "text": "**Sodium** is very reactive, so it cannot be reduced by carbon; it is extracted by **electrolysis** of molten sodium chloride. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Iron** is moderately reactive, so its oxide can be **reduced by carbon** (carbon monoxide) in a blast furnace. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The extraction method depends on the **position of the metal in the reactivity series**. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Reactivity decides: very reactive → electrolysis; moderately reactive → carbon reduction.",
+      "memory_hook": "Electrolysis for the very reactive; carbon for the middling metals.",
+      "keywords": [
+        "sodium",
+        "iron",
+        "electrolysis",
+        "carbon reduction",
+        "reactivity series"
+      ]
+    },
+    {
+      "id": "mnm-q4",
+      "marks": 3,
+      "type": "long",
+      "question": "Describe what happens when a zinc strip is placed in copper sulphate solution and write the equation.",
+      "answer_steps": [
+        {
+          "text": "Zinc is more reactive than copper, so it **displaces** copper from the solution: **Zn + CuSO4 → ZnSO4 + Cu**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The blue colour of copper sulphate **fades** and a reddish-brown deposit of **copper** forms on the zinc. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "This is a **displacement and redox** reaction: zinc is oxidised, copper is reduced. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Zinc displaces copper; blue fades, copper deposits; Zn + CuSO4 → ZnSO4 + Cu.",
+      "memory_hook": "More reactive zinc kicks copper out and takes its place.",
+      "keywords": [
+        "displacement",
+        "zinc",
+        "copper sulphate",
+        "redox"
+      ]
+    },
+    {
+      "id": "mnm-q5",
+      "marks": 5,
+      "type": "long",
+      "question": "Explain how corrosion damages metals and describe three methods to prevent rusting.",
+      "answer_steps": [
+        {
+          "text": "**Corrosion** is the slow wearing away of a metal by moisture, air, and acids. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Rusting** of iron forms hydrated iron oxide when both **oxygen and water** are present, and it flakes off to expose more iron. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Painting or oiling** creates a barrier that keeps out air and water. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Galvanising** with zinc coats the iron; zinc corrodes first and protects the iron beneath. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Alloying**, as in chromium in stainless steel, makes the metal more corrosion-resistant. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Corrosion wears metals; prevent rust by painting/oiling, galvanising, and alloying.",
+      "memory_hook": "Rust needs oxygen and water; block them, sacrifice zinc, or alloy with chromium.",
+      "keywords": [
+        "corrosion",
+        "rusting",
+        "galvanising",
+        "alloy",
+        "oxygen",
+        "water"
+      ]
+    }
+  ],
   "chapterId": "metals-and-non-metals",
   "subjectId": "science",
   "subjectName": "Science",

@@ -1,0 +1,164 @@
+{
+  "notes": {
+    "overview": "Acids, bases, and salts is a chemistry of taste, touch, and universal indicator. Acids release hydrogen ions in water, bases release hydroxide ions, and salts form when the two neutralise. The chapter teaches indicators and the pH scale, the reactions of acids with metals and carbonates, and the important salts used in daily life: bleaching powder, baking soda, washing soda, and plaster of Paris. It ends with the chlor-alkali process that turns brine into useful chemicals. Learn the pH value of common substances and the name of each salt's formula, because exam questions almost always ask for an example plus a use.",
+    "sections": [
+      {
+        "id": "acids-bases-indicators",
+        "title": "Acids, Bases and Indicators",
+        "body": "An acid is a substance that produces hydrogen ions, H+, when dissolved in water; a base produces hydroxide ions, OH-. Acids taste sour and turn blue litmus red; bases taste bitter, feel soapy, and turn red litmus blue. Indicators detect acids and bases by a colour change. Litmus, methyl orange, and phenolphthalein are common synthetic indicators; turmeric and red cabbage are natural indicators. Strong acids such as hydrochloric acid ionise completely, while weak acids such as acetic acid ionise only partly. Similarly, a strong base such as sodium hydroxide ionises fully, while ammonium hydroxide is weak. The degree of ionisation decides the strength, not the concentration, because concentration means how much is dissolved, while strength means how fully it ionises.",
+        "key_points": [
+          "Acid releases H+ in water; base releases OH-.",
+          "Acids turn blue litmus red; bases turn red litmus blue.",
+          "Strong acids ionise completely; weak acids only partly.",
+          "Strength is about ionisation, concentration is about amount dissolved."
+        ],
+        "memory_hook": "Acid = H+, base = OH-; blue-to-red means acid, red-to-blue means base."
+      },
+      {
+        "id": "ph-scale",
+        "title": "The pH Scale",
+        "body": "The pH scale measures how acidic or basic a solution is, from 0 to 14. A pH below 7 is acidic, exactly 7 is neutral, and above 7 is basic. The scale is logarithmic, so each step of one unit means a tenfold change in hydrogen-ion concentration. Lemon juice is about pH 2, pure water is 7, and soap is about pH 10. pH matters in the body, in soil, and in industry. Our stomach uses hydrochloric acid at about pH 1.5 to digest food, and tooth decay begins when mouth pH falls below 5.5. Soil pH decides which crops grow well; farmers add lime to raise acidic soil or gypsum to treat basic soil. Buffer solutions resist a change in pH when small amounts of acid or base are added.",
+        "key_points": [
+          "pH below 7 acidic, 7 neutral, above 7 basic.",
+          "Scale is logarithmic: one unit means tenfold change in H+.",
+          "Stomach acid ~pH 1.5; tooth decay below pH 5.5.",
+          "Soil pH affects crops; lime and gypsum adjust it."
+        ],
+        "memory_hook": "7 is the middle; lower is acid, higher is base; each step is ten times stronger."
+      },
+      {
+        "id": "acid-reactions-metals-carbonates",
+        "title": "Reactions of Acids with Metals, Carbonates and Bicarbonates",
+        "body": "Acids react with metals to release hydrogen gas and form a salt. For example, zinc with dilute hydrochloric acid gives zinc chloride and hydrogen: Zn + 2HCl → ZnCl2 + H2. Acids react with metal carbonates and bicarbonates to release carbon dioxide, which turns limewater milky. Sodium carbonate with hydrochloric acid gives sodium chloride, water, and carbon dioxide. Baking soda, sodium hydrogen carbonate, reacts with acid to release carbon dioxide and is used in baking and in antacids. Not all metals react: copper and silver do not displace hydrogen from dilute acids because they are less reactive than hydrogen. The vigour of the reaction follows the reactivity series. Testing gas with a burning splint or limewater confirms hydrogen or carbon dioxide.",
+        "key_points": [
+          "Acid + metal → salt + hydrogen gas.",
+          "Acid + carbonate/bicarbonate → salt + water + carbon dioxide.",
+          "Carbon dioxide turns limewater milky.",
+          "Less reactive metals like copper and silver do not react with dilute acids."
+        ],
+        "memory_hook": "Metal gives hydrogen (pop test); carbonate gives carbon dioxide (milky limewater)."
+      },
+      {
+        "id": "neutralisation-water-of-crystallisation",
+        "title": "Neutralisation and Water of Crystallisation",
+        "body": "Neutralisation is the reaction of an acid and a base to form salt and water. For example, hydrochloric acid with sodium hydroxide gives sodium chloride and water: HCl + NaOH → NaCl + H2O. This reaction releases heat, so it is exothermic. The reaction of an acid with a metal oxide or hydroxide is also a neutralisation because the oxide acts as a base. Neutralisation is used in antacids to relieve acidity and in treating acidic soil with lime. The reaction of an acid with a carbonate produces carbon dioxide in addition to salt and water. Some salts contain a fixed number of water molecules in their crystal, called water of crystallisation. Copper sulphate pentahydrate, CuSO4·5H2O, is blue; on heating it loses water and turns white, showing the role of water of crystallisation.",
+        "key_points": [
+          "Acid + base → salt + water; this is neutralisation.",
+          "Neutralisation is exothermic.",
+          "Antacids and liming of soil are neutralisation uses.",
+          "Water of crystallisation gives a salt its crystal colour: CuSO4·5H2O is blue."
+        ],
+        "memory_hook": "Acid + base = salt + water; heat comes out. Hydrated blue copper sulphate turns white on heating."
+      },
+      {
+        "id": "important-salts",
+        "title": "Bleaching Powder, Baking Soda, Washing Soda and Plaster of Paris",
+        "body": "Bleaching powder, CaOCl2, is made by passing chlorine over slaked lime; it is used to bleach cloth, disinfect water, and sterilise. Baking soda, NaHCO3, is a mild base used in baking, in antacids, and in fire extinguishers. On heating it releases carbon dioxide: 2NaHCO3 → Na2CO3 + H2O + CO2. Washing soda, Na2CO3·10H2O, is a hydrate used to soften hard water and make glass and soap. Plaster of Paris, CaSO4·½H2O, is made by heating gypsum at 373 K; on mixing with water it sets hard as gypsum and is used for casts and moulds. Each salt has a distinct formula and use, and exam questions reward matching the name, formula, and one precise application.",
+        "key_points": [
+          "Bleaching powder CaOCl2: bleach and disinfect.",
+          "Baking soda NaHCO3: baking, antacid, fire extinguisher.",
+          "Washing soda Na2CO3·10H2O: softens hard water.",
+          "Plaster of Paris CaSO4·½H2O: casts and moulds, sets to gypsum."
+        ],
+        "memory_hook": "Bleach = CaOCl2, bake = NaHCO3, wash = Na2CO3·10H2O, cast = CaSO4·½H2O."
+      },
+      {
+        "id": "chlor-alkali-process",
+        "title": "The Chlor-Alkali Process",
+        "body": "The chlor-alkali process electrolyses concentrated brine, sodium chloride solution, to produce three important chemicals. At the cathode, hydrogen gas is released; at the anode, chlorine gas is released; and sodium hydroxide remains in solution: 2NaCl + 2H2O → 2NaOH + Cl2 + H2. The name chlor-alkali comes from chlorine and alkali, sodium hydroxide. Chlorine is used to make PVC, disinfect water, and make bleaches; hydrogen is used in fuels and to make ammonia for fertilisers; sodium hydroxide is used in soap, paper, and detergents. The gases must be kept apart because chlorine and hydrogen can react explosively in light. The process is a clean example of electrolysis producing several useful products at once.",
+        "key_points": [
+          "Electrolysis of brine gives NaOH, Cl2, and H2.",
+          "Cathode: hydrogen; anode: chlorine; solution: sodium hydroxide.",
+          "Chlorine makes PVC and disinfects; hydrogen makes ammonia; NaOH makes soap.",
+          "Keep chlorine and hydrogen apart to avoid explosion."
+        ],
+        "memory_hook": "Chlor-alkali = chlorine + alkali (NaOH) from brine, with hydrogen as the bonus."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "Acid + metal", "formula": "Zn + 2HCl → ZnCl2 + H2", "note": "Hydrogen gas released." },
+      { "name": "Acid + carbonate", "formula": "Na2CO3 + 2HCl → 2NaCl + H2O + CO2", "note": "Carbon dioxide released." },
+      { "name": "Neutralisation", "formula": "HCl + NaOH → NaCl + H2O", "note": "Salt + water; exothermic." },
+      { "name": "Chlor-alkali", "formula": "2NaCl + 2H2O → 2NaOH + Cl2 + H2", "note": "Electrolysis of brine." },
+      { "name": "Water of crystallisation", "formula": "CuSO4·5H2O", "note": "Blue hydrated salt; white when anhydrous." }
+    ],
+    "quick_revision": [
+      "Acid gives H+, base gives OH-; litmus tells which.",
+      "pH: below 7 acid, 7 neutral, above 7 base.",
+      "Acid + metal → hydrogen; acid + carbonate → carbon dioxide.",
+      "Neutralisation: acid + base → salt + water, releases heat.",
+      "Bleaching powder CaOCl2, baking soda NaHCO3, washing soda Na2CO3·10H2O, plaster of Paris CaSO4·½H2O.",
+      "Chlor-alkali: brine gives NaOH, Cl2, H2."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "abs-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is a neutralisation reaction?",
+      "answer_steps": [
+        { "text": "A **neutralisation reaction** is the reaction between an **acid and a base** that produces **salt and water**; it is exothermic.", "marks": 1 }
+      ],
+      "final_answer": "Acid + base → salt + water.",
+      "memory_hook": "Opposites cancel to salt and water.",
+      "keywords": ["neutralisation", "acid", "base", "salt"]
+    },
+    {
+      "id": "abs-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "What does a pH of 7 indicate?",
+      "answer_steps": [
+        { "text": "A pH of **7** indicates a **neutral** solution, such as pure water.", "marks": 1 }
+      ],
+      "final_answer": "The solution is neutral.",
+      "memory_hook": "7 is the middle.",
+      "keywords": ["pH", "neutral", "water"]
+    },
+    {
+      "id": "abs-q3",
+      "marks": 3,
+      "type": "long",
+      "question": "Why does the reaction of zinc with dilute hydrochloric acid produce a gas, and how would you test it?",
+      "answer_steps": [
+        { "text": "Zinc is more reactive than hydrogen, so it reacts with the acid: **Zn + 2HCl → ZnCl2 + H2**, releasing **hydrogen gas**. [1 Mark]", "marks": 1 },
+        { "text": "Bring a **burning splint** to the gas; hydrogen burns with a **pop** sound. [1 Mark]", "marks": 1 },
+        { "text": "The salt formed is **zinc chloride**, left in solution. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Zinc displaces hydrogen (pop test); zinc chloride remains.",
+      "memory_hook": "Metal above hydrogen in the series reacts; hydrogen pops.",
+      "keywords": ["zinc", "hydrochloric acid", "hydrogen", "pop test"]
+    },
+    {
+      "id": "abs-q4",
+      "marks": 3,
+      "type": "long",
+      "question": "Name one use each of bleaching powder, baking soda, and plaster of Paris.",
+      "answer_steps": [
+        { "text": "**Bleaching powder (CaOCl2)**: used to **bleach cloth** and **disinfect water**. [1 Mark]", "marks": 1 },
+        { "text": "**Baking soda (NaHCO3)**: used in **baking** and as an **antacid**. [1 Mark]", "marks": 1 },
+        { "text": "**Plaster of Paris (CaSO4·½H2O)**: used for **casts and moulds**; it sets hard on adding water. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Bleaching powder: bleaching/disinfection; baking soda: baking/antacid; plaster of Paris: casts/moulds.",
+      "memory_hook": "Bleach, bake, cast—match the name to the job.",
+      "keywords": ["bleaching powder", "baking soda", "plaster of Paris"]
+    },
+    {
+      "id": "abs-q5",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the chlor-alkali process: the raw material, the products at each electrode, and one use of each product.",
+      "answer_steps": [
+        { "text": "The raw material is **concentrated brine** (sodium chloride solution), which is **electrolysed**. [1 Mark]", "marks": 1 },
+        { "text": "At the **cathode**, **hydrogen gas** is released; at the **anode**, **chlorine gas** is released. [1 Mark]", "marks": 1 },
+        { "text": "**Sodium hydroxide** remains in solution; the equation is **2NaCl + 2H2O → 2NaOH + Cl2 + H2**. [1 Mark]", "marks": 1 },
+        { "text": "**Chlorine** is used to make PVC and disinfect water; **hydrogen** is used to make ammonia for fertilisers. [1 Mark]", "marks": 1 },
+        { "text": "**Sodium hydroxide** is used to make **soap and detergents** and in paper making. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Brine electrolysis: cathode H2, anode Cl2, solution NaOH; used for fuels/ammonia, PVC/disinfection, and soap/paper.",
+      "memory_hook": "Chlor-alkali = chlorine + alkali (NaOH) from brine, hydrogen as bonus.",
+      "keywords": ["chlor-alkali", "brine", "electrolysis", "sodium hydroxide", "chlorine", "hydrogen"]
+    }
+  ]
+}

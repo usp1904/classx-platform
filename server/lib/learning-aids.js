@@ -190,7 +190,7 @@ function buildScienceExperiments(lesson, chapterName) {
   concepts.forEach((c, i) => {
     const name = c.name || c.title || `Concept ${i + 1}`;
     const explanation = c.explanation || c.key_points?.[0] || '';
-    const realLife = c.real_life_application || '';
+    const realLife = c.real_life_example || c.real_life_application || '';
     const dayToDay = c.day_to_day_usage || [];
 
     experiments.push({
@@ -423,6 +423,7 @@ export function buildLearningAids(subjectId, chapterId) {
   const exercises = lesson && lesson.exercises ? Object.values(lesson.exercises).flatMap((g) => g.problems || []) : [];
   const quizzes = lesson && lesson.quizzes ? Object.values(lesson.quizzes).flat() : [];
   const misconceptions = (lesson && lesson.common_misconceptions) || [];
+  const examQuestions = Array.isArray(lesson?.exam_questions) ? lesson.exam_questions : [];
   const shortcuts = (lesson && lesson.vedic_math_shortcuts) || [];
   const mindMaps = (lesson && lesson.mind_maps) || null;
   const conceptMaps = (lesson && lesson.concept_maps) || null;
@@ -447,7 +448,7 @@ export function buildLearningAids(subjectId, chapterId) {
     title: c.name || c.title || 'Key Concept',
     explanation: c.explanation || c.purpose || c.key_points?.[0] || '',
     eli5: eli5(c.explanation || c.purpose || '', subjectId),
-    realLife: c.real_life_application || '',
+    realLife: c.real_life_example || c.real_life_application || '',
   }));
 
   // ---- Big Picture ----
@@ -463,7 +464,7 @@ export function buildLearningAids(subjectId, chapterId) {
   // ---- Why It Matters ----
   const whyitmatters = concepts.slice(0, 5).map((c) => ({
     concept: c.name || c.title || 'Concept',
-    reason: c.real_life_application || c.purpose || 'This concept helps build foundational knowledge for board exams and real-life applications.',
+    reason: c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '',
   }));
 
   // ---- Cheat Sheet ----
@@ -480,6 +481,15 @@ export function buildLearningAids(subjectId, chapterId) {
 
   // ---- Exam Notes ----
   const examnotes = [
+    ...examQuestions.map((q, index) => ({
+      id: q.id || `exam-q-${index + 1}`,
+      type: `Exam Question (${q.marks} mark${q.marks === 1 ? '' : 's'})`,
+      marks: q.marks,
+      content: `Q: ${q.question}`,
+      steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
+      answer: q.final_answer || '',
+      memoryHook: q.memory_hook || '',
+    })),
     ...theorems.slice(0, 2).map((t) => ({ type: 'Theorem', content: `Theorem: ${t.name} — ${t.statement || ''}` })),
     ...exercises.slice(0, 3).map((e) => ({ type: 'Practice Question', content: `Q: ${e.question}` })),
     ...misconceptions.slice(0, 2).map((m) => ({ type: 'Common Mistake', content: `Avoid: ${m.misconception || m}. Correct: ${m.correction || ''}` })),
@@ -628,10 +638,10 @@ export function buildLearningAids(subjectId, chapterId) {
   }
 
   // ---- Cause & Effect ----
-  const causeeffect = concepts.filter((c) => c.real_life_application).map((c) => ({
+  const causeeffect = concepts.map((c) => ({
     cause: c.name || c.title || 'Concept',
-    effect: c.real_life_application || 'Real-world application',
-  }));
+    effect: c.real_life_example || c.real_life_application || c.explanation || c.key_points?.[0] || '',
+  })).filter((row) => row.effect);
 
   // ---- Process Breakdown ----
   const processbreakdown = flowcharts.length ? {
@@ -684,8 +694,8 @@ export function buildLearningAids(subjectId, chapterId) {
   const storymethodwithmemoryhooks = concepts.slice(0, 5).map((c) => ({
     id: c.name || c.title || 'hook',
     hook: c.name || c.title || 'Concept',
-    story: c.real_life_application || c.purpose || '',
-    memoryHook: c.day_to_day_usage?.[0] || 'Associate this concept with something you see daily.',
+    story: c.real_life_example || c.real_life_application || c.purpose || c.explanation || '',
+    memoryHook: c.day_to_day_usage?.[0] || c.key_points?.[1] || c.key_points?.[0] || c.real_life_example || '',
   }));
 
   // ---- Concept Connections ----
@@ -736,6 +746,14 @@ export function buildLearningAids(subjectId, chapterId) {
           correctIndex: 0,
           explanation: `In the CBSE Class X curriculum, ${c.name || c.title} is an essential assessment benchmark.`,
         })),
+    examQuestions: examQuestions.map((q, index) => ({
+      id: q.id || `exam-q-${index + 1}`,
+      question: q.question,
+      marks: q.marks,
+      steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
+      answer: q.final_answer || '',
+      memoryHook: q.memory_hook || '',
+    })),
   };
 
   const aidData = {

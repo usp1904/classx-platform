@@ -159,6 +159,37 @@ export interface Misconception {
   [key: string]: unknown;
 }
 
+export interface NoteSection {
+  id: string;
+  title: string;
+  body: string;
+  key_points?: string[];
+  memory_hook?: string;
+}
+
+export interface ChapterNotes {
+  overview: string;
+  sections: NoteSection[];
+  formula_sheet?: { name: string; formula: string; note?: string }[];
+  quick_revision?: string[];
+}
+
+export interface ExamAnswerStep {
+  text: string;
+  marks: number;
+}
+
+export interface ExamQuestion {
+  id: string;
+  marks: number;
+  type?: string;
+  question: string;
+  answer_steps: ExamAnswerStep[];
+  final_answer?: string;
+  memory_hook?: string;
+  keywords?: string[];
+}
+
 export interface Lesson {
   id: string;
   chapter: string;
@@ -182,6 +213,8 @@ export interface Lesson {
   flowcharts?: { title?: string; steps?: FlowStep[] }[];
   visualizations?: Visualization[];
   common_misconceptions?: (string | Misconception)[];
+  notes?: ChapterNotes;
+  exam_questions?: ExamQuestion[];
   advanced_extensions?: { book?: string; topics?: string[] };
   competitive_bridge_extensions?: { book?: string; topics?: string[] };
   stats?: ChapterStats;

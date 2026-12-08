@@ -793,6 +793,27 @@ function dedupeChunks(chunks) {
   return out;
 }
 
+const MARK_VERB_RULES = [
+  { marks: 5, re: /\b(derive|prove|construction and working|working and construction|in detail|elaborate|discuss|compare|difference between|distinguish between|critically)\b/i },
+  { marks: 3, re: /\b(explain|describe|why|how|justify|examine|analyse|analyze|comment on|account for|calculate|find|determine|solve|compute)\b/i },
+  { marks: 1, re: /\b(define|state|name|list|write|what is|what are|give|mention|identify)\b/i },
+];
+
+// Decide how much answer the question actually asks for. Explicit "(5 marks)"
+// wins; otherwise the command verb sets the weight; default is a 3-mark answer.
+export function parseTargetMarks(input) {
+  const question = String(input || '');
+  const explicit = question.match(/\b(\d{1,2})\s*marks?\b/i);
+  if (explicit) {
+    const value = parseInt(explicit[1], 10);
+    return Math.min(6, Math.max(1, Number.isFinite(value) ? value : 3));
+  }
+  for (const rule of MARK_VERB_RULES) {
+    if (rule.re.test(question)) return rule.marks;
+  }
+  return 3;
+}
+
 function synthesizePedagogicalAnswerWithMeta(input) {
   const question = String(input?.question || '');
   const analysis = input?.analysis || analyzeQuery({
@@ -856,6 +877,24 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   );
   const matchedMisc = matchedMiscRes.item || (chunks.length === 0 ? lesson?.common_misconceptions?.[0] : null);
 
+  // Authored exam questions are the gold standard: when the student's requested
+  // mark weight matches an authored question, its model answer wins.
+  const requestedMarks = parseTargetMarks(question);
+  const markMatchedQuestions = (lesson?.exam_questions || []).filter((q) => Number(q?.marks) === requestedMarks);
+  const matchedExamRes = pickBestByOverlap(
+    markMatchedQuestions,
+    queryTerms,
+    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
+    termWeights,
+  );
+  const normalizeQuestion = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const askedNorm = normalizeQuestion(question);
+  const exactExam = markMatchedQuestions.find((q) => {
+    const candidate = normalizeQuestion(q?.question);
+    return candidate && askedNorm && (candidate === askedNorm || candidate.includes(askedNorm) || askedNorm.includes(candidate));
+  });
+  const matchedExam = exactExam || (matchedExamRes.score >= 2 ? matchedExamRes.item : null);
+
   const tbChunk = pickBestChunk(chunks, 'NCERT_TEXTBOOK', queryTerms, termWeights) || chunks[0] || null;
   const sqpChunk = pickBestChunk(chunks, 'CBSE_SQP', queryTerms, termWeights);
   const exemplarChunk = pickBestChunk(chunks, 'NCERT_EXEMPLAR', queryTerms, termWeights);
@@ -879,6 +918,9 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       ? `Imagine ${kw1} in ${chapterLabel} like a simple everyday seesaw where changing one side shifts the other predictably.`
       : `Think of ${kw1} and ${kw2} in ${chapterLabel} like a balanced everyday system where changing one factor produces a clear, measurable shift.`;
   }
+  if (matchedExam?.memory_hook) {
+    coreIntuition = `${coreIntuition} Never forget: ${matchedExam.memory_hook}`;
+  }
 
   const tbRaw = tbChunk?.text || tbChunk?.content || matchedConcept?.purpose || matchedConcept?.explanation || `Core NCERT principle linking ${kw1}, ${kw2}, and ${kw3}.`;
   const tbText = extractRelevantExcerpt(tbRaw, queryTerms, 520, termWeights) || `Core NCERT principle linking ${kw1} and ${kw2}.`;
@@ -889,21 +931,74 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   const chunksText = chunks.map((c) => c.text || c.content || '').join(' ');
   const { needsSi, line: siLine } = buildSiUnitStep(question, chunksText, subject);
 
-  let { text: step1, bolded: b1 } = boldFirstOccurrence(tbText, [kw1, kw2]);
-  if (b1 === 0) step1 = `**${kw1}** and **${kw2}**: ${tbText}`;
-  else if (b1 === 1) step1 = `${step1} (involving **${kw2}**)`;
-
-  let { text: step2, bolded: b2 } = boldFirstOccurrence(sqpText, [kw3]);
-  if (b2 === 0) step2 = `Applying **${kw3}**: ${sqpText}`;
-
-  const step3 = (needsSi && siLine)
+  const targetMarks = requestedMarks;
+  const isNumericalQuestion = /\b\d+(?:\.\d+)?\s*(?:m\/s|cm|mm|m|km|v|a|ohm|dioptre|d|w|j|hz|n|pa|k|°c)\b/i.test(question)
+    || /\b(calculate|find|compute|how much|determine the value)\b/i.test(question);
+  const kwA = kw2 || kw1;
+  const kwB = kw3 || kw2 || kw1;
+  const finalStep = (needsSi && siLine)
     ? siLine
-    : `State qualifying NCERT conditions and conclude clearly using **${kw2}** and **${kw3}** [1 Mark].`;
+    : `State qualifying NCERT conditions and conclude clearly using **${kwA}** and **${kwB}**`;
+
+  const stripMarkTags = (text) => String(text || '').replace(/\[(?:\d+(?:\.\d+)?|1\/2)\s*(?:Mark|Marks|mark|marks)\]\.?/gi, '').trim();
+  const sentencesOf = (text) => String(text || '')
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => stripMarkTags(part))
+    .filter((part) => part.length >= 18);
+
+  // Build a sentence pool from the real lesson content so a 5-mark question can
+  // draw five distinct, grounded steps instead of repeating three one-liners.
+  const conceptPoints = Array.isArray(matchedConcept?.key_points) ? matchedConcept.key_points : [];
+  const workedSteps = Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : [];
+  const seen = new Set();
+  const stepPool = [];
+  const candidates = [
+    ...sentencesOf(tbText),
+    ...conceptPoints,
+    ...sentencesOf(sqpText),
+    ...sentencesOf(matchedConcept?.explanation),
+    ...(matchedConcept?.real_life_example ? [matchedConcept.real_life_example] : []),
+    ...workedSteps,
+    finalStep,
+  ];
+  for (const raw of candidates) {
+    const clean = stripMarkTags(raw);
+    if (!clean) continue;
+    const dedupeKey = clean.toLowerCase().replace(/\s+/g, ' ');
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    stepPool.push(clean);
+  }
 
   const rubricNote = personaRole === 'teacher' ? ' (Rubric: award step marks for keyword definitions and stated conditions.)' : '';
-  let boardAnswer = `1. ${step1} [1 Mark].\n2. ${step2} [1 Mark].\n3. ${step3}${rubricNote}`;
-  if ((boardAnswer.match(/\*\*([^*]+)\*\*/g) || []).length < 3) {
-    boardAnswer = `**${kw1}** (${kw2}) — ${boardAnswer}`;
+  let boardAnswer;
+  if (matchedExam && Array.isArray(matchedExam.answer_steps) && matchedExam.answer_steps.length > 0) {
+    // Use the authored, mark-matched model answer verbatim (minus embedded tags,
+    // which are re-applied once per step so the totals stay honest).
+    boardAnswer = matchedExam.answer_steps.map((step, index) => {
+      const stepMarks = Number(step?.marks) || 1;
+      const text = stripMarkTags(step?.text) || finalStep;
+      return `${index + 1}. ${text} [${stepMarks} Mark].`;
+    }).join('\n');
+    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && kw1) boardAnswer = `**${kw1}**: ${boardAnswer}`;
+    boardAnswer += rubricNote;
+  } else {
+    const kwCycle = [kw1, kw2, kw3].filter(Boolean);
+    const boardSteps = [];
+    for (let i = 0; i < targetMarks; i += 1) {
+      // STEM numericals must close on the SI-unit conclusion, however few marks
+      // there are, so the last step always carries the unit statement.
+      const useSiConclusion = isNumericalQuestion && needsSi && siLine && i === targetMarks - 1;
+      let text = stripMarkTags(useSiConclusion ? siLine : (stepPool[i] || finalStep));
+      const kw = kwCycle[i % Math.max(1, kwCycle.length)] || kw1;
+      let bolded = boldFirstOccurrence(text, [kw]).text;
+      if (!/\*\*[^*]+\*\*/.test(bolded) && kw) bolded = `**${kw}**: ${bolded}`;
+      boardSteps.push(`${i + 1}. ${bolded} [1 Mark].`);
+    }
+    boardAnswer = `${boardSteps.join('\n')}${rubricNote}`;
+    if ((boardAnswer.match(/\*\*([^*]+)\*\*/g) || []).length < 2) {
+      boardAnswer = `**${kw1}** (${kw2}) — ${boardAnswer}`;
+    }
   }
 
   let competitiveBridge;

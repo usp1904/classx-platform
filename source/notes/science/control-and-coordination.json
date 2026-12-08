@@ -1,0 +1,161 @@
+{
+  "notes": {
+    "overview": "Control and coordination explains how the body and plants respond to change. In animals, neurons carry electrical impulses, the spinal cord handles fast reflexes, and the brain controls complex behaviour. Hormones provide slower, longer-lasting chemical control. In plants, growth movements called tropisms and hormones such as auxin coordinate responses to light, gravity, water, and touch. The exam asks you to trace pathways and match structures to functions. Learn the reflex arc and the brain regions as diagrams, and remember the feedback idea: a rise in a substance triggers a response that lowers it.",
+    "sections": [
+      {
+        "id": "nervous-system-neuron",
+        "title": "Nervous System and the Neuron",
+        "body": "The nervous system coordinates rapid responses. It has two parts: the central nervous system (brain and spinal cord) and the peripheral nervous system (nerves). The neuron is its structural and functional unit. A neuron has a cell body, dendrites that receive impulses, and a long axon that carries the impulse away. The axon is covered by myelin, which speeds conduction. An impulse is an electrical change across the neuron membrane, created by movement of sodium and potassium ions. At a synapse, the impulse triggers chemicals called neurotransmitters that cross the gap and start a new impulse in the next neuron. This one-way chemical bridge ensures signals travel in one direction. Neurons do not touch; the tiny gap is essential for controlled communication.",
+        "key_points": [
+          "CNS = brain + spinal cord; PNS = nerves.",
+          "Neuron: dendrites receive, axon transmits.",
+          "Myelin speeds impulse conduction.",
+          "Synapse uses neurotransmitters for one-way transmission."
+        ],
+        "memory_hook": "Dendrites receive, axon sends. The synapse is the hand-off gap, not a touch."
+      },
+      {
+        "id": "reflex-arc",
+        "title": "Reflex Action and Reflex Arc",
+        "body": "A reflex action is a rapid, automatic response to a stimulus that does not need conscious thought. The pathway is called a reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector muscle. The spinal cord acts as the coordinating centre, so the brain is not needed for the immediate movement, although it receives the sensation afterwards. This saves time and protects the body from injury. Examples include pulling the hand away from a hot object, blinking when something approaches the eye, and the knee-jerk response. Reflexes are involuntary and stereotyped. A reflex arc does not involve the thinking part of the brain, which is why we react before we feel pain.",
+        "key_points": [
+          "Reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector.",
+          "Spinal cord coordinates the reflex; the brain is informed later.",
+          "Reflexes are fast, automatic, and protective.",
+          "Examples: withdrawing from heat, blinking, knee jerk."
+        ],
+        "memory_hook": "R-S-S-M-E: Receptor, Sensory neuron, Spinal cord, Motor neuron, Effector. The brain is a late subscriber."
+      },
+      {
+        "id": "brain-spinal-cord",
+        "title": "Brain and Spinal Cord",
+        "body": "The brain is the main control centre. The forebrain includes the cerebrum, which controls thinking, memory, and voluntary movement, and the hypothalamus, which regulates temperature, hunger, and hormones. The midbrain controls reflexes of the eye and ear. The hindbrain includes the cerebellum for balance and coordination and the medulla for breathing, heartbeat, and blood pressure. The spinal cord carries impulses between the brain and the body and also coordinates reflexes. It is protected by the vertebral column, while the brain is protected by the skull and cerebrospinal fluid. Injury to the medulla can be fatal because it controls involuntary life processes. The brain and spinal cord together form the central nervous system.",
+        "key_points": [
+          "Cerebrum: thinking, memory, voluntary movement.",
+          "Cerebellum: balance and coordination; medulla: breathing and heartbeat.",
+          "Hypothalamus regulates temperature, hunger, and hormones.",
+          "Spinal cord relays impulses and coordinates reflexes."
+        ],
+        "memory_hook": "Cerebrum thinks, cerebellum balances, medulla breathes. Three C’s of the brain."
+      },
+      {
+        "id": "plant-tropisms",
+        "title": "Plant Coordination and Tropisms",
+        "body": "Plants coordinate responses without a nervous system, using chemical signals and growth movements called tropisms. A tropism is a directional growth response to a stimulus. Phototropism is growth toward light, caused by auxin collecting on the shaded side and elongating cells there, so the shoot bends toward light. Geotropism is growth in response to gravity: roots grow downward (positive geotropism) and shoots grow upward (negative geotropism). Hydrotropism makes roots grow toward water. Thigmotropism is a response to touch, as in a tendril coiling around a support. These slow movements help plants obtain light, water, and anchorage. They are growth-mediated and irreversible, unlike the quick reflex actions of animals.",
+        "key_points": [
+          "Tropism is directional growth in response to a stimulus.",
+          "Phototropism: shoots bend toward light due to auxin.",
+          "Roots show positive geotropism; shoots negative geotropism.",
+          "Hydrotropism responds to water; thigmotropism to touch."
+        ],
+        "memory_hook": "Photo = light, Geo = gravity, Hydro = water, Thigmo = touch. The stimulus names the tropism."
+      },
+      {
+        "id": "plant-hormones",
+        "title": "Plant Hormones",
+        "body": "Plant hormones are chemical messengers that regulate growth and development. Auxin promotes cell elongation and controls phototropism and geotropism; it is produced at shoot tips. Gibberellin promotes stem elongation, seed germination, and flowering. Cytokinin promotes cell division and delays ageing of leaves. Abscisic acid is a stress hormone that closes stomata and promotes dormancy and leaf fall. Ethylene promotes fruit ripening and senescence. These hormones often act together or in opposition, so a tiny change in balance can redirect growth. Unlike animal hormones, plant hormones are not made in specialised glands; they are produced by growing tissues and travel short distances. Understanding them explains pruning, ripening, and how plants survive drought.",
+        "key_points": [
+          "Auxin: cell elongation, phototropism, geotropism.",
+          "Gibberellin: stem growth, germination, flowering.",
+          "Cytokinin: cell division; abscisic acid: stress and dormancy.",
+          "Ethylene: fruit ripening and senescence."
+        ],
+        "memory_hook": "Auxin bends, gibberellin grows tall, cytokinin divides, abscisic acid stops, ethylene ripens."
+      },
+      {
+        "id": "animal-hormones-feedback",
+        "title": "Animal Hormones and Feedback",
+        "body": "Animal hormones are chemical messengers secreted by endocrine glands directly into the blood. They travel to target organs and regulate growth, metabolism, reproduction, and stress. The pituitary is the master gland; it controls other glands and growth. The thyroid regulates metabolism, the pancreas controls blood sugar through insulin and glucagon, the adrenal glands prepare the body for stress, and the gonads produce sex hormones. Hormone levels are controlled by negative feedback: when a level rises too high, it inhibits further secretion. For example, rising blood glucose triggers insulin, which lowers glucose and reduces further insulin release. This keeps internal conditions stable. Unlike nervous responses, hormonal responses are slower but longer lasting.",
+        "key_points": [
+          "Endocrine glands secrete hormones directly into blood.",
+          "Pituitary is the master gland; thyroid controls metabolism.",
+          "Pancreas: insulin lowers and glucagon raises blood glucose.",
+          "Negative feedback keeps hormone levels stable."
+        ],
+        "memory_hook": "Negative feedback is a thermostat: too high, switch off; too low, switch on."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "Reflex arc", "formula": "Receptor → sensory neuron → spinal cord → motor neuron → effector", "note": "Brain is informed after the response." },
+      { "name": "Negative feedback", "formula": "Rise in signal → response → fall in signal → reduced secretion", "note": "Keeps internal conditions stable." }
+    ],
+    "quick_revision": [
+      "Neuron: dendrites receive, axon transmits, synapse uses neurotransmitters.",
+      "Reflex arc uses the spinal cord, not the thinking brain.",
+      "Cerebrum thinks, cerebellum balances, medulla controls heartbeat and breathing.",
+      "Phototropism is caused by auxin on the shaded side.",
+      "Ethylene ripens fruit; abscisic acid closes stomata.",
+      "Insulin lowers blood glucose through negative feedback."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "cc-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "Define reflex action.",
+      "answer_steps": [
+        { "text": "A **reflex action** is a rapid, automatic, involuntary response to a stimulus, coordinated by the spinal cord without waiting for conscious thought.", "marks": 1 }
+      ],
+      "final_answer": "A fast, automatic, involuntary response coordinated by the spinal cord.",
+      "memory_hook": "Reflex = reaction before thinking.",
+      "keywords": ["reflex action", "involuntary", "spinal cord"]
+    },
+    {
+      "id": "cc-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "State the function of the cerebellum.",
+      "answer_steps": [
+        { "text": "The **cerebellum** maintains **balance, posture, and coordination** of voluntary movements.", "marks": 1 }
+      ],
+      "final_answer": "Balance, posture, and coordination of movement.",
+      "memory_hook": "Cerebellum = balancing act.",
+      "keywords": ["cerebellum", "balance", "coordination"]
+    },
+    {
+      "id": "cc-q3",
+      "marks": 3,
+      "type": "long",
+      "question": "Trace the pathway of a reflex arc when a hand touches a hot object.",
+      "answer_steps": [
+        { "text": "The **receptor** in the skin detects heat and generates an impulse. [1 Mark]", "marks": 1 },
+        { "text": "The impulse travels along the **sensory neuron** to the **spinal cord**, which acts as the coordinating centre. [1 Mark]", "marks": 1 },
+        { "text": "The **motor neuron** carries the response to the **effector muscle**, which contracts and pulls the hand away; the brain registers the pain afterwards. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Receptor → sensory neuron → spinal cord → motor neuron → effector muscle.",
+      "memory_hook": "R-S-S-M-E; the spinal cord is the shortcut, the brain is the report.",
+      "keywords": ["reflex arc", "sensory neuron", "motor neuron", "spinal cord"]
+    },
+    {
+      "id": "cc-q4",
+      "marks": 3,
+      "type": "long",
+      "question": "Explain phototropism and geotropism with the role of auxin.",
+      "answer_steps": [
+        { "text": "**Phototropism** is growth toward light: **auxin** collects on the shaded side, elongates those cells more, and the shoot bends toward the light. [1 Mark]", "marks": 1 },
+        { "text": "**Geotropism** is growth in response to gravity: roots grow downward (positive) and shoots grow upward (negative). [1 Mark]", "marks": 1 },
+        { "text": "Both are growth-mediated tropisms controlled by auxin distribution, not by a nervous system. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Auxin on the shaded side bends the shoot toward light; gravity directs roots down and shoots up.",
+      "memory_hook": "Auxin runs away from light, so the shaded side grows longer and the shoot turns toward the light.",
+      "keywords": ["phototropism", "geotropism", "auxin"]
+    },
+    {
+      "id": "cc-q5",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the human nervous system and state one function each of the cerebrum, cerebellum, medulla, and spinal cord.",
+      "answer_steps": [
+        { "text": "The **nervous system** has the **central nervous system** (brain and spinal cord) and the **peripheral nervous system** (nerves). [1 Mark]", "marks": 1 },
+        { "text": "**Cerebrum** (forebrain): thinking, memory, and voluntary movement. [1 Mark]", "marks": 1 },
+        { "text": "**Cerebellum** (hindbrain): balance, posture, and coordination. [1 Mark]", "marks": 1 },
+        { "text": "**Medulla** (hindbrain): controls involuntary actions such as breathing, heartbeat, and blood pressure. [1 Mark]", "marks": 1 },
+        { "text": "**Spinal cord**: relays impulses between brain and body and coordinates reflex actions. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "CNS + PNS; cerebrum thinks, cerebellum balances, medulla runs involuntary life processes, spinal cord relays and reflexes.",
+      "memory_hook": "Cerebrum thinks, cerebellum balances, medulla breathes, spinal cord relays.",
+      "keywords": ["nervous system", "cerebrum", "cerebellum", "medulla", "spinal cord"]
+    }
+  ]
+}

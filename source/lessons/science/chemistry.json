@@ -24,76 +24,76 @@
   ],
   "concepts": [
     {
-      "name": "Chemical Reaction and Its Observable Evidence",
-      "real_life_application": "Milk turning sour in summer, iron nails rusting during the monsoon, and a matchstick burning are all chemical reactions happening around you.",
-      "purpose": "A chemical reaction rearranges atoms to form new substances with new properties. We detect it through a change in state, colour, temperature, gas evolution, or precipitate formation.",
-      "day_to_day_usage": [
-        "Milk souring: lactose is converted to lactic acid by bacteria",
-        "Rusting of a bicycle chain: iron reacts with oxygen and moisture",
-        "Baking soda + lemon juice: bubbles of carbon dioxide make the batter rise",
-        "Burning LPG: hydrocarbon reacts with oxygen, releasing heat and light",
-        "Silver jewellery blackening: silver reacts with hydrogen sulphide in air"
-      ]
+      "id": "chemical-reactions",
+      "title": "Chemical Reactions and Evidence",
+      "explanation": "A chemical reaction converts reactants into products with new properties. Evidence includes a change in colour, formation of a precipitate, evolution of a gas, or a change in temperature. For example, magnesium burns in oxygen with a white flame to form magnesium oxide, and iron nails in copper sulphate solution turn copper-coloured. In a reaction, atoms are neither created nor destroyed; they are rearranged. A chemical equation uses symbols and formulae to show this rearrangement. The arrow points from reactants to products. State symbols (s), (l), (g), and (aq) describe the physical states of substances. Reversible reactions use a double arrow. A reaction may be exothermic or endothermic, releasing or absorbing heat. Reactants must be mixed, heated, or catalysed to react at a useful rate.",
+      "key_points": [
+        "Evidence: colour change, precipitate, gas, or temperature change.",
+        "Atoms are rearranged, not created or destroyed.",
+        "Equations use formulae; state symbols show physical states.",
+        "Exothermic reactions release heat; endothermic absorb heat."
+      ],
+      "real_life_example": "Rust forming on a bicycle chain or a baked cake changing colour and texture are everyday chemical reactions."
     },
     {
-      "name": "Chemical Equations and Balancing",
-      "real_life_application": "A recipe must balance ingredients; a chemical equation must balance atoms so that no matter is created or destroyed.",
-      "purpose": "A chemical equation is a shorthand for a reaction. Reactants are written on the left and products on the right, with state symbols (s), (l), (g), and (aq). Balancing uses coefficients, never subscripts, because subscripts define the substance itself.",
-      "day_to_day_usage": [
-        "Reading medicine labels that describe reactions in the body",
-        "Understanding why a gas stove flame needs the right air-fuel mixture",
-        "Checking industrial process sheets for raw material ratios",
-        "Studying fertiliser production in agriculture",
-        "Interpreting safety data sheets in a laboratory"
-      ]
+      "id": "balancing-equations",
+      "title": "Balancing Chemical Equations",
+      "explanation": "A balanced chemical equation has the same number of atoms of each element on both sides, following the law of conservation of mass. Balance by inspection: start with the element that appears in the fewest compounds, then balance oxygen and hydrogen last. Use only whole-number coefficients and never change subscripts, because that changes the substance itself. For example, Fe + H2O → Fe3O4 + H2 is balanced as 3Fe + 4H2O → Fe3O4 + 4H2. Check each element after every change. Balanced equations show mole ratios, which are needed for stoichiometric calculations. State symbols are added after balancing. An unbalanced equation gives wrong quantities and is marked incomplete in exams.",
+      "key_points": [
+        "Same number of each atom on both sides: law of conservation of mass.",
+        "Change coefficients, never subscripts.",
+        "Balance metals first, oxygen and hydrogen last.",
+        "Balanced equations give mole ratios for calculations."
+      ],
+      "real_life_example": "An industrial plant must balance the amount of iron ore and steam it feeds so that no reactant is wasted and no excess remains."
     },
     {
-      "name": "Combination and Decomposition Reactions",
-      "real_life_application": "Quicklime added to water releases heat (combination); limestone is heated in a kiln to make cement (decomposition).",
-      "purpose": "In a combination reaction two or more reactants form one product. In a decomposition reaction one compound breaks into two or more simpler substances, usually driven by heat, light, or electricity.",
-      "day_to_day_usage": [
-        "Whitewashing walls with slaked lime, which later reacts with CO2",
-        "Heating baking soda to make it act as a leavening agent",
-        "Electrolysis of water to obtain hydrogen fuel",
-        "Photographic films darkening in sunlight",
-        "Heating limestone to manufacture cement"
-      ]
+      "id": "combination-decomposition",
+      "title": "Combination and Decomposition Reactions",
+      "explanation": "In a combination reaction, two or more reactants combine to form a single product. For example, calcium oxide reacts with water to form calcium hydroxide, releasing heat. In a decomposition reaction, one compound breaks into two or more simpler substances when heated, exposed to light, or passed through an electric current. Thermal decomposition of calcium carbonate on heating gives calcium oxide and carbon dioxide; electrolysis of water gives hydrogen and oxygen. Many decomposition reactions need energy, which is why they are endothermic. The reverse relationship matters: a combination reaction often releases energy, while decomposition absorbs it. Recognising the number of products and reactants is the quickest way to classify a reaction. Balancing and state symbols still apply.",
+      "key_points": [
+        "Combination: many reactants → one product.",
+        "Decomposition: one compound → two or more simpler substances.",
+        "Decomposition usually needs heat, light, or electricity.",
+        "Combination is often exothermic; decomposition is endothermic."
+      ],
+      "real_life_example": "Quicklime (calcium oxide) is mixed with water to make slaked lime for whitewashing; heating slaked lime or limestone reverses the process."
     },
     {
-      "name": "Displacement and Double Displacement Reactions",
-      "real_life_application": "An iron nail dipped in copper sulphate solution becomes coated with copper because iron is more reactive than copper.",
-      "purpose": "A more reactive metal displaces a less reactive metal from its salt solution. In a double displacement reaction the ions of two compounds exchange partners, often producing a precipitate.",
-      "day_to_day_usage": [
-        "Separating metals using the reactivity series",
-        "Adding alum to muddy water to coagulate impurities",
-        "Testing for chloride ions using silver nitrate",
-        "Making toothpaste that deposits fluoride on enamel",
-        "Treating wastewater by precipitation"
-      ]
+      "id": "displacement-reactions",
+      "title": "Displacement and Double Displacement Reactions",
+      "explanation": "In a displacement reaction, a more reactive element displaces a less reactive element from its compound. Iron placed in copper sulphate solution displaces copper: Fe + CuSO4 → FeSO4 + Cu. The more reactive metal loses electrons more readily and takes the place of the less reactive one. In a double displacement reaction, two compounds exchange ions and often form a precipitate. For example, sodium sulphate solution and barium chloride solution give barium sulphate precipitate and sodium chloride: Na2SO4 + BaCl2 → BaSO4↓ + 2NaCl. The downward arrow marks a precipitate. The reactivity series predicts whether a displacement will occur. If the metal is less reactive than the one in the compound, no reaction happens.",
+      "key_points": [
+        "Displacement: more reactive element replaces a less reactive one.",
+        "Fe + CuSO4 → FeSO4 + Cu is a classic displacement.",
+        "Double displacement: ions exchange; a precipitate may form.",
+        "The reactivity series predicts displacement feasibility."
+      ],
+      "real_life_example": "Iron nails left in blue copper sulphate solution turn reddish-brown as iron displaces copper; the blue colour fades."
     },
     {
-      "name": "Oxidation, Reduction, and Redox Reactions",
-      "real_life_application": "A cut apple turns brown due to oxidation; bleach removes colour by oxidation; antioxidants in food slow oxidation.",
-      "purpose": "Oxidation is gain of oxygen or loss of hydrogen or loss of electrons. Reduction is gain of hydrogen or loss of oxygen or gain of electrons. Both always occur together, so the reaction is called redox.",
-      "day_to_day_usage": [
-        "Antioxidants in packaged food prevent spoilage",
-        "Rusting of iron is an oxidation reaction",
-        "Extraction of iron from haematite in a blast furnace is reduction",
-        "Bleaching action of chlorine is oxidation",
-        "Respiration is a slow oxidation that releases energy"
-      ]
+      "id": "oxidation-reduction",
+      "title": "Oxidation, Reduction, and Redox",
+      "explanation": "Oxidation is the loss of electrons or addition of oxygen; reduction is the gain of electrons or loss of oxygen. In the reaction ZnO + C → Zn + CO, zinc oxide loses oxygen and is reduced, while carbon gains oxygen and is oxidised. When one substance is oxidised, another is reduced, so the combined process is called a redox reaction. Oxidation and reduction always occur together. Oxidation can also be defined as an increase in oxidation number, and reduction as a decrease. In the reaction of copper with oxygen, copper is oxidised to copper oxide. Understanding electron transfer explains batteries, corrosion, and bleaching. The substance that gets oxidised is the reducing agent; the one that gets reduced is the oxidising agent.",
+      "key_points": [
+        "Oxidation: loss of electrons or gain of oxygen.",
+        "Reduction: gain of electrons or loss of oxygen.",
+        "Redox reactions pair oxidation with reduction.",
+        "Reducing agent is oxidised; oxidising agent is reduced."
+      ],
+      "real_life_example": "A cut apple turns brown because substances in it are oxidised by oxygen in the air; lemon juice slows this oxidation."
     },
     {
-      "name": "Corrosion and Rancidity",
-      "real_life_application": "Iron gates rust, silver ornaments tarnish, and butter becomes rancid when left open.",
-      "purpose": "Corrosion is the slow eating away of metals by moisture, oxygen, and acids. Rancidity is the oxidation of fats and oils, producing unpleasant smell and taste.",
-      "day_to_day_usage": [
-        "Painting or galvanising iron to prevent rust",
-        "Storing chips in nitrogen-filled packets",
-        "Keeping cooked food in airtight containers",
-        "Adding antioxidants such as vitamin E to edible oils",
-        "Refrigerating butter and ghee"
-      ]
+      "id": "corrosion-rancidity",
+      "title": "Corrosion and Rancidity",
+      "explanation": "Corrosion is the gradual eating away of metals by moisture, air, and acids. Rusting of iron needs both oxygen and water; hydrated iron oxide forms a flaky brown layer that weakens the metal. Prevent rusting by painting, oiling, galvanising with zinc, or alloying with chromium to make stainless steel. Rancidity is the oxidation of fats and oils in food, producing an unpleasant smell and taste. It is slowed by antioxidants, airtight containers, refrigeration, and flushing packets with nitrogen. Both corrosion and rancidity are oxidation processes. Understanding them lets us preserve bridges, machines, and packaged food. The common thread is that oxygen and moisture are the enemies to control.",
+      "key_points": [
+        "Corrosion: metal is eaten away by air, moisture, and acids.",
+        "Rusting needs both oxygen and water.",
+        "Prevent rust by painting, galvanising, or alloying.",
+        "Rancidity is oxidation of fats; prevent with antioxidants and airtight storage."
+      ],
+      "real_life_example": "An unpainted iron gate rusts in the monsoon, while chips sealed with nitrogen stay crisp for months instead of turning rancid."
     }
   ],
   "theorems": [
@@ -1226,30 +1226,107 @@
   "concept_maps": {
     "title": "How Reaction Types Connect — Concept Map",
     "nodes": [
-      { "id": "n1", "label": "Chemical Reaction", "group": "foundation" },
-      { "id": "n2", "label": "Balanced Equation", "group": "foundation" },
-      { "id": "n3", "label": "Combination", "group": "type" },
-      { "id": "n4", "label": "Decomposition", "group": "type" },
-      { "id": "n5", "label": "Displacement", "group": "type" },
-      { "id": "n6", "label": "Double Displacement", "group": "type" },
-      { "id": "n7", "label": "Redox", "group": "electron-transfer" },
-      { "id": "n8", "label": "Oxidation", "group": "electron-transfer" },
-      { "id": "n9", "label": "Reduction", "group": "electron-transfer" },
-      { "id": "n10", "label": "Corrosion", "group": "application" },
-      { "id": "n11", "label": "Rancidity", "group": "application" }
+      {
+        "id": "n1",
+        "label": "Chemical Reaction",
+        "group": "foundation"
+      },
+      {
+        "id": "n2",
+        "label": "Balanced Equation",
+        "group": "foundation"
+      },
+      {
+        "id": "n3",
+        "label": "Combination",
+        "group": "type"
+      },
+      {
+        "id": "n4",
+        "label": "Decomposition",
+        "group": "type"
+      },
+      {
+        "id": "n5",
+        "label": "Displacement",
+        "group": "type"
+      },
+      {
+        "id": "n6",
+        "label": "Double Displacement",
+        "group": "type"
+      },
+      {
+        "id": "n7",
+        "label": "Redox",
+        "group": "electron-transfer"
+      },
+      {
+        "id": "n8",
+        "label": "Oxidation",
+        "group": "electron-transfer"
+      },
+      {
+        "id": "n9",
+        "label": "Reduction",
+        "group": "electron-transfer"
+      },
+      {
+        "id": "n10",
+        "label": "Corrosion",
+        "group": "application"
+      },
+      {
+        "id": "n11",
+        "label": "Rancidity",
+        "group": "application"
+      }
     ],
     "edges": [
-      ["n1", "n2"],
-      ["n1", "n3"],
-      ["n1", "n4"],
-      ["n1", "n5"],
-      ["n1", "n6"],
-      ["n1", "n7"],
-      ["n7", "n8"],
-      ["n7", "n9"],
-      ["n8", "n10"],
-      ["n9", "n11"],
-      ["n2", "n7"]
+      [
+        "n1",
+        "n2"
+      ],
+      [
+        "n1",
+        "n3"
+      ],
+      [
+        "n1",
+        "n4"
+      ],
+      [
+        "n1",
+        "n5"
+      ],
+      [
+        "n1",
+        "n6"
+      ],
+      [
+        "n1",
+        "n7"
+      ],
+      [
+        "n7",
+        "n8"
+      ],
+      [
+        "n7",
+        "n9"
+      ],
+      [
+        "n8",
+        "n10"
+      ],
+      [
+        "n9",
+        "n11"
+      ],
+      [
+        "n2",
+        "n7"
+      ]
     ]
   },
   "flowcharts": [
