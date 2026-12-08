@@ -243,7 +243,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 
 ### 8.1 Core Platform, Curriculum & Offline Data
 - [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 52 full authored lessons, 15 syllabus maps, 2569 questions (1505 MCQs, 1064 subjective).
-- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 375/375 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 28/28 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, workflow, and docs contracts.
+- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 389/389 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 28/28 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, workflow, and docs contracts.
 - [x] `[COMPLETED]` **TypeScript Compilation**: `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) clean with 0 compilation errors across 177 source files.
 - [x] `[COMPLETED]` **Production Bundling**: `npm run build` and `npm run build:static` compile clean; initial JS is ~319 kB raw / ~97 kB gzip with lazy routes, and the knowledge hub loads only on the video lesson route.
 - [x] `[COMPLETED]` **Docker Parity & Sync Gate**: `npm run verify:sync:docker` passes on `main` @ `21fc7496f878`: image `classx-platform:verify-21fc7496f878` is healthy, `/api/health.commit` matches HEAD, and secret/tree/branch/port checks pass. The Render deploy reports the same commit.
@@ -282,7 +282,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 - [x] `[COMPLETED]` **Phase 1: Provenance & Chunk Contract**: Added `docId`, `sectionPath`, `chunkIndex`, and SHA-256 `checksum` to every chunk in `server/lib/rag.js`, surfaced in `getCitations()`, `server/lib/rag-multimodel.js`, `/api/search`, and `web/src/types.ts`.
 - [x] `[COMPLETED (text)]` **Phase 2: Multimodal Ingestion**: Authoring PDF asset manifests (`sha256`, page counts) and text extraction pipelines for source PDFs. OCR/vision out of scope. Reconciled with the §10 status table (DONE (text)) and §7f.
 - [x] `[COMPLETED]` **Phase 3: Real Embeddings**: OpenAI-compatible embeddings behind `RAG_EMBEDDING_PROVIDER` with batching, timeout, local fallback; provider/hybrid rerank behind `RAG_RERANK_PROVIDER`; `hyde_passage` wired into retrieval.
-- [ ] `[INCOMPLETE]` **Phase 4: Query Planning & Graph Traversal**: Extending `TYPE_HINTS` into structured `{ intent, chapters, needsGraph }` and multi-hop graph query decomposition.
+- [x] `[COMPLETED]` **Phase 4: Query Planning & Graph Traversal**: `analyzeQuery` now returns a structured `plan { intent, chapters, needsGraph }` (multi-hop markers or 2+ planned chapters); `expandGraphChapters()` adds capped (max 2) same-unit neighbours and `HybridIndex.search` accepts a `chapters` scope that `runAgenticRag` uses only when `needsGraph`. Tests: `tests/phase4-planner.test.js` (4 cases); commit `b4dcacd`. LLM decomposition/tool routing remains out of scope.
 - [x] `[COMPLETED]` **Phase 5: Grounding & Validation Gates**: B6 citation alignment, B3 answerability gate, B10 depth floor, and B11 post-generation claim verifier (`server/lib/grounding-verifier.js`, `tests/grounding-verifier.test.js`) DONE. Moderation stays in Phase 7 (control plane).
 - [x] `[COMPLETED]` **Phase 6: Observability & Evaluation**: B9 persona golden set (14 cases) and `/api/health.ragTelemetry` aggregates (`server/lib/rag-telemetry.js`, `tests/rag-telemetry.test.js`: latency avg/p95, candidates, top score, answer rate, claim drops, engine mix over a 200-sample window) DONE. Recall@K, external traces, A/B, and drift detection remain out of scope.
 - [ ] `[INCOMPLETE]` **Phase 7: Control Plane**: Multi-tenant/RBAC and moderation layer.
@@ -290,7 +290,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 ### 8.6 Automated Verification Suites & Operating Standards
 - [x] `[COMPLETED]` **Master Verification Suite (`tests/verification.test.mjs`)**: Automated test suite verifying skill package syntax, frontmatter, CLI execution, layout non-overlapping integrity, and checklist tags.
 - [x] `[COMPLETED]` **Skill Tool Verification (`skills/classx-knowledge-rag/scripts/verify-rag.mjs`)**: 14/14 automated tests passing.
-- [x] `[COMPLETED]` **Canonical Platform Verification Gates**: `npm test` (375/375 JS pass; 28/28 Python), `npm run typecheck` (0 errors), `node scripts/check.mjs` (0 errors; 14 supplement packs), `npm run build` (clean bundle).
+- [x] `[COMPLETED]` **Canonical Platform Verification Gates**: `npm test` (389/389 JS pass; 28/28 Python), `npm run typecheck` (0 errors), `node scripts/check.mjs` (0 errors; 14 supplement packs), `npm run build` (clean bundle).
 
 ## 9. Hard rules
 
@@ -330,9 +330,10 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 4. Gate: default env (`local`, no network) still passes all tests AND the configured provider output differs from `local`, the provider endpoint is actually called, `hyde_passage` is embedded with the query, and the provider reranker/fallback is exercised.
 
 ### Phase 4 — Query planning and graph traversal
-1. Extend `TYPE_HINTS` into an explicit planner result: `{ intent, chapters, needsGraph }`.
-2. Add one-hop graph expansion for multi-hop questions; cap expansion.
-3. Gate: new test for a multi-chapter query plus the existing unrelated-topic refusal test.
+**Status: DONE 2026-12-08.**
+1. `analyzeQuery` returns an explicit planner result `{ intent, chapters, needsGraph }` (multi-hop markers or 2+ planned chapters).
+2. `expandGraphChapters()` adds capped (max 2) one-hop same-unit neighbours; `HybridIndex.search` accepts a `chapters` scope and `runAgenticRag` uses it only when `needsGraph`.
+3. Gate: `tests/phase4-planner.test.js` covers the plan, scoped single-topic no-graph, capped/deduped expansion, and chapter-scoped retrieval; the existing unrelated-topic refusal test stays green.
 
 ### Phase 5 — Grounding and validation gates (DONE 2026-12-08)
 1. After generation, verify each citation id exists in the retrieved set; drop unsupported claims. Implemented in `server/lib/grounding-verifier.js` (`verifyGroundedLayers`), gated by `tests/grounding-verifier.test.js`.
@@ -349,7 +350,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 2. Keep `guest` behavior for the public app; authenticated users are pinned to their session id.
 3. Gate: security review + Docker parity + Render smoke (`/api/health`, one deep link, one API read).
 
-### Current phase status (2026-12-03)
+### Current phase status (2026-12-08)
 
 | Phase | Status | Next action |
 |-------|--------|-------------|
@@ -357,7 +358,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 | 1 Provenance/chunk contract | DONE | docId, sectionPath, chunkIndex, sha256 checksum on all chunks + search/citations |
 | 2 Multimodal ingestion | DONE (text) | PDF text extraction -> OKF v0.2 bundle + `source/textbooks/manifest.json`; OCR/vision still out of scope |
 | 3 Real embeddings | DONE | opt-in OpenAI-compatible provider + batching/timeout/local fallback; provider/hybrid rerank; HyDE wired |
-| 4 Query planning/graph | PARTIAL | B5 retrieval relax DONE; extend `TYPE_HINTS` into planner result + graph expansion pending |
+| 4 Query planning/graph | DONE | B5 retrieval relax + structured `plan {intent, chapters, needsGraph}` + capped one-hop graph scope (`b4dcacd`); LLM decomposition/tool routing out of scope |
 | 5 Validation gates | DONE | B6 citation alignment + B3 answerability gate + B10 depth floor + B11 claim verifier (`grounding-verifier.js`) DONE; moderation is Phase 7 |
 | 6 Observability/eval | DONE | B9 golden set + `/api/eval/persona` + `/api/health.ragTelemetry` aggregates DONE; Recall@K/traces/A-B/drift remain out of scope |
 | 7 Control plane | PENDING | only after product/security decision |
@@ -585,3 +586,4 @@ Legend: "proposed Phase 8.x" = not covered by Phase 0–7; registered here as ne
 - **B8 (2026-12-04)** — Added `source/supplements/{teacher,dsc,upsc,english}.json` (14 authored packs: teacher 3, DSC 3, UPSC 3, English 5). `scripts/sync-content.mjs` exports `buildSupplementIndex(curriculum)`, validates audience/exam/chapter/text, and writes deterministic `server/data/supplements.json`; `scripts/check.mjs` validates the same contract. `server/lib/rag.js` indexes packs as `supplement` chunks (6171 total) and `backend/rag/grader.py` maps `teacher→CBSE_SQP`, `dsc/upsc→NCERT_EXEMPLAR`, `english→NCERT_TEXTBOOK`. Tests: `tests/corpus-expansion.test.js` (4 cases) + Python B8 case. Gates: `npm test` 375/375, `npm run typecheck`, `npm run check` (4/67/2569 + 14 packs), `verification.test.mjs` 22/22, `npm run verify` green (Chrome/Edge/Firefox e2e); `npm run sync` is idempotent for `supplements.json`. Fixed a 15px mobile mock-rail overflow with `minmax(0,1fr)` + `min-width:0` in `web/src/responsive.css`. Next canonical step: §15.2 step 11 Docker parity (needs a clean tree/commit).
 - **Step 11 Docker parity + Render smoke (2026-12-04)** — Committed and pushed `21fc749` to `origin/main`; `npm run verify:sync:docker` all PASS (image healthy, commit `21fc7496f878`, v1.0.0). Render `/api/health` and `/` return 200 at commit `21fc7496f878`; `POST /api/rag/analyze` returns `graderVerdict=PASS` with 3 sources. Render indexes 4391 chunks (4377 curriculum + 14 supplements) because `server/data/okf-textbooks/` is gitignored and not redistributed; local 6171 includes the optional textbook bundle. Remaining gaps: Phase 4/5/6 partial, Cloudflare secrets/DNS, browser QA.
 - **Docs reconcile (2026-12-08)** — Reconciled `AGENTS.md` + this file with code shipped after `21fc749`: `59dd9d8` claim verifier (`server/lib/grounding-verifier.js`, `tests/grounding-verifier.test.js`) + RAG telemetry (`server/lib/rag-telemetry.js`, `tests/rag-telemetry.test.js`, `/api/health.ragTelemetry`); `c3307d4` UI/logic dedupe + a11y; `c00fc63` Docker hardening. §8.5 and §10 Phase 5 + Phase 6 marked DONE; durable capability rows live in `AGENTS.md`. Docs-only pass: gates were not re-run.
+- **Phase 4 planner + graph traversal (2026-12-08)** — `analyzeQuery` now returns `plan { intent, chapters, needsGraph }`; `MULTI_HOP_RE` (compare/contrast/difference between/relation between/link between/interplay/connection between/both) or 2+ planned chapters sets `needsGraph`. `server/lib/rag.js` adds `expandGraphChapters(subjectId, chapterIds, maxNeighbors=2)` (same-unit neighbours, deduped, capped) and `HybridIndex.search` accepts a `chapters` scope; `rag-multimodel.js` forwards it; `runAgenticRag` broadens retrieval only when `needsGraph` and expansion yields >1 chapter, otherwise keeps the single-chapter filter. Tests: `tests/phase4-planner.test.js` (4 cases). Gates: `npm test` 389/389, `npm run typecheck`, `npm run check` (4/67/2569 + 14 packs). Commit `b4dcacd` pushed to `main` and `Siri_ClassX-Platform`; Docker parity and e2e not run for this slice.
