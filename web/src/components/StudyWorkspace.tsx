@@ -220,7 +220,7 @@ export function StudyWorkspace({
         page: 1,
       },
     ];
-  }, [response?.sources, activeChapter, activeSubject]);
+  }, [response, activeChapter, activeSubject]);
 
   const resolvedLayers: Partial<LayeredAnswer> | null = useMemo(() => {
     if (response?.answerLayers) return response.answerLayers;

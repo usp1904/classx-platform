@@ -333,7 +333,7 @@ export interface TutorResponse {
   provider?: { mode: string; model: string };
   intentMode?: IntentMode;
   analysis?: QueryAnalysis;
-  graderVerdict?: 'PASS' | 'REWRITE_QUERY';
+  graderVerdict?: 'PASS' | 'REWRITE_QUERY' | 'INSUFFICIENT_EVIDENCE';
   answerLayers?: LayeredAnswer | null;
   visualAid?: Visualization | null;
   visualAidVideo?: VisualAidVideo | null;

@@ -62,7 +62,7 @@ function buildPrompt({ question, mode, context, chapter }) {
   ];
 }
 
-function fallbackAnswer({ question, mode, results, chapter }) {
+function fallbackAnswerWithUsed({ question, mode, results, chapter }) {
   const top = results[0];
   const concepts = results.filter((r) => r.type === 'concept').slice(0, 2);
   const theorem = results.find((r) => r.type === 'theorem');
@@ -71,49 +71,108 @@ function fallbackAnswer({ question, mode, results, chapter }) {
   const visual = results.find((r) => r.type === 'visual');
   const chapterName = chapter?.name || top?.chapterName || 'this topic';
   const lines = [];
+  const usedResults = [];
+  const track = (chunk) => {
+    if (chunk && !usedResults.includes(chunk)) usedResults.push(chunk);
+  };
 
   if (mode === 'socratic') {
     lines.push(`### Let us reason it out`);
     lines.push(`Before the reveal: in **${chapterName}**, what do you think is the *first* quantity or condition the question fixes? Say it in one sentence.`);
-    if (top) lines.push(`**Anchor idea:** ${top.text.split('. ').slice(0, 2).join('. ')}. [S1]`);
-    if (concepts[0]) lines.push(`**Why it matters:** ${concepts[0].text.split('. ').slice(0, 2).join('. ')}. [S1]`);
-    if (visual) lines.push(`**Sketch it:** open the chapter visual **${visual.title}** and point to the quantity your question changes.`);
+    if (top) {
+      track(top);
+      lines.push(`**Anchor idea:** ${top.text.split('. ').slice(0, 2).join('. ')}. [S1]`);
+    }
+    if (concepts[0]) {
+      track(concepts[0]);
+      lines.push(`**Why it matters:** ${concepts[0].text.split('. ').slice(0, 2).join('. ')}. [S1]`);
+    }
+    if (visual) {
+      track(visual);
+      lines.push(`**Sketch it:** open the chapter visual **${visual.title}** and point to the quantity your question changes.`);
+    }
     lines.push(`### Now test the idea`);
     lines.push(`Use the anchor above on your own question. What is fixed, what is unknown, and which result connects them?`);
     if (worked) {
+      track(worked);
       lines.push(`A nearby solved problem starts with: “${str(worked.text).slice(0, 220)}” [S2]`);
     }
     lines.push(`Reply with your next step, and I will check the reasoning rather than just the answer.`);
   } else if (mode === 'competitive') {
     lines.push(`### Fast path · ${chapterName}`);
-    if (top) lines.push(`**Core move:** ${top.text.slice(0, 260)} [S1]`);
-    if (theorem) lines.push(`**Theorem / identity:** ${theorem.title} — ${theorem.text.slice(0, 220)} [S2]`);
-    if (worked) lines.push(`**Worked pattern:** ${str(worked.text).slice(0, 320)} [S3]`);
-    if (misconceptions) lines.push(`**Trap:** ${misconceptions.text.slice(0, 220)} [S4]`);
-    if (visual) lines.push(`**Visual check:** **${visual.title}** — confirm the sign or scale before computing.`);
+    if (top) {
+      track(top);
+      lines.push(`**Core move:** ${top.text.slice(0, 260)} [S1]`);
+    }
+    if (theorem) {
+      track(theorem);
+      lines.push(`**Theorem / identity:** ${theorem.title} — ${theorem.text.slice(0, 220)} [S2]`);
+    }
+    if (worked) {
+      track(worked);
+      lines.push(`**Worked pattern:** ${str(worked.text).slice(0, 320)} [S3]`);
+    }
+    if (misconceptions) {
+      track(misconceptions);
+      lines.push(`**Trap:** ${misconceptions.text.slice(0, 220)} [S4]`);
+    }
+    if (visual) {
+      track(visual);
+      lines.push(`**Visual check:** **${visual.title}** — confirm the sign or scale before computing.`);
+    }
     lines.push(`**20-second check:** write the governing formula first, substitute the given values, then sanity-check the sign, unit, or order of magnitude.`);
     lines.push(`**Self-check:** redo the last step by a second route before locking the answer.`);
   } else if (mode === 'eli5') {
     lines.push(`### Like you are five · ${chapterName}`);
     lines.push(`Imagine this is a story about everyday things you already know.`);
-    if (top) lines.push(`**The big idea:** ${top.text.split('. ').slice(0, 3).join('. ')} [S1]`);
-    if (concepts[0]) lines.push(`**Think of it like this:** ${concepts[0].text.split('. ').slice(0, 3).join('. ')} [S2]`);
-    if (worked) lines.push(`**A tiny example:** ${str(worked.text).slice(0, 260)} [S3]`);
-    if (visual) lines.push(`**Draw it in your head:** **${visual.title}** — picture it like a picture-book page.`);
+    if (top) {
+      track(top);
+      lines.push(`**The big idea:** ${top.text.split('. ').slice(0, 3).join('. ')} [S1]`);
+    }
+    if (concepts[0]) {
+      track(concepts[0]);
+      lines.push(`**Think of it like this:** ${concepts[0].text.split('. ').slice(0, 3).join('. ')} [S2]`);
+    }
+    if (worked) {
+      track(worked);
+      lines.push(`**A tiny example:** ${str(worked.text).slice(0, 260)} [S3]`);
+    }
+    if (visual) {
+      track(visual);
+      lines.push(`**Draw it in your head:** **${visual.title}** — picture it like a picture-book page.`);
+    }
     lines.push(`So, in short: it works just like [simple thing from daily life], only with numbers or rules from school.`);
     lines.push(`**Did you get it?** Can you tell me one thing you learned, in your own words?`);
   } else {
     lines.push(`### Board-style skeleton · ${chapterName}`);
-    if (top) lines.push(`**1. Identify the concept.** ${top.text.slice(0, 300)} [S1]`);
-    if (theorem) lines.push(`**2. State the result.** **${theorem.title}** — ${theorem.text.slice(0, 300)} [S2]`);
-    if (worked) lines.push(`**3. Model the working.**\n${str(worked.text).slice(0, 700)} [S3]`);
-    if (concepts[1]) lines.push(`**4. Connect the idea.** ${concepts[1].text.slice(0, 220)} [S4]`);
-    if (misconceptions) lines.push(`**5. Avoid the trap.** ${misconceptions.text.slice(0, 220)} [S5]`);
-    if (visual) lines.push(`**6. Draw the check.** **${visual.title}** — label the axis, known values, and the quantity being asked.`);
+    if (top) {
+      track(top);
+      lines.push(`**1. Identify the concept.** ${top.text.slice(0, 300)} [S1]`);
+    }
+    if (theorem) {
+      track(theorem);
+      lines.push(`**2. State the result.** **${theorem.title}** — ${theorem.text.slice(0, 300)} [S2]`);
+    }
+    if (worked) {
+      track(worked);
+      lines.push(`**3. Model the working.**\n${str(worked.text).slice(0, 700)} [S3]`);
+    }
+    if (concepts[1]) {
+      track(concepts[1]);
+      lines.push(`**4. Connect the idea.** ${concepts[1].text.slice(0, 220)} [S4]`);
+    }
+    if (misconceptions) {
+      track(misconceptions);
+      lines.push(`**5. Avoid the trap.** ${misconceptions.text.slice(0, 220)} [S5]`);
+    }
+    if (visual) {
+      track(visual);
+      lines.push(`**6. Draw the check.** **${visual.title}** — label the axis, known values, and the quantity being asked.`);
+    }
     lines.push(`**Closing line:** use the retrieved steps as the marking-scheme skeleton — state the formula, substitute the values from the question, simplify, then finish with the correct unit.`);
   }
   lines.push(`> Curriculum-grounded orientation, not a generated solution. Add an AI provider key for a fully worked answer to your exact question.`);
-  return lines.join('\n\n');
+  return { answer: lines.join('\n\n'), usedResults };
 }
 
 export async function askTutor({ question, mode = 'socratic', subjectId, chapterId, history = [], persona }) {
@@ -123,7 +182,7 @@ export async function askTutor({ question, mode = 'socratic', subjectId, chapter
       ok: false,
       answer: 'Your question contains prohibited patterns or instructions and cannot be processed. Please ask an educational question about the Class X syllabus.',
       sources: [],
-      retrieval: { flags: sanitization.flags, blocked: true },
+      retrieval: { flags: sanitization.flags, blocked: true, usedChunkIds: [] },
       provider: { mode: 'security-guard', model: 'input-filter' },
     };
   }
@@ -147,7 +206,7 @@ export async function askTutor({ question, mode = 'socratic', subjectId, chapter
       ok: false,
       answer: 'I could not find grounded curriculum context for that question yet. Try naming the chapter, or ask about a topic in the Class X syllabus.',
       sources: [],
-      retrieval: diagnostics,
+      retrieval: { ...diagnostics, usedChunkIds: [] },
     };
   }
   const context = results
@@ -178,29 +237,37 @@ ${r.text.slice(0, 1200)}`)
       const payload = await response.json();
       const answer = payload.choices?.[0]?.message?.content?.trim();
       if (!answer) throw new Error('empty provider response');
+      const sources = getCitations(results);
+      const usedChunkIds = sources.map((s) => s.chunkId);
       return {
         ok: true,
         answer,
-        sources: getCitations(results),
-        retrieval: { ...diagnostics, provider: provider.provider, model: provider.model },
+        sources,
+        retrieval: { ...diagnostics, provider: provider.provider, model: provider.model, usedChunkIds },
         provider: { mode: provider.provider, model: provider.model },
       };
     } catch (error) {
       clearTimeout(timeout);
+      const fb = fallbackAnswerWithUsed({ question: cleanQuestion, mode: effectiveMode, results, chapter });
+      const sources = getCitations(fb.usedResults);
+      const usedChunkIds = sources.map((s) => s.chunkId);
       return {
         ok: true,
-        answer: fallbackAnswer({ question: cleanQuestion, mode: effectiveMode, results, chapter }),
-        sources: getCitations(results),
-        retrieval: { ...diagnostics, providerError: error.message },
+        answer: fb.answer,
+        sources,
+        retrieval: { ...diagnostics, providerError: error.message, usedChunkIds },
         provider: { mode: 'grounded-fallback', model: 'curriculum-ranker' },
       };
     }
   }
+  const fb = fallbackAnswerWithUsed({ question: cleanQuestion, mode: effectiveMode, results, chapter });
+  const sources = getCitations(fb.usedResults);
+  const usedChunkIds = sources.map((s) => s.chunkId);
   return {
     ok: true,
-    answer: fallbackAnswer({ question: cleanQuestion, mode: effectiveMode, results, chapter }),
-    sources: getCitations(results),
-    retrieval: diagnostics,
+    answer: fb.answer,
+    sources,
+    retrieval: { ...diagnostics, usedChunkIds },
     provider: { mode: 'grounded-fallback', model: 'curriculum-ranker' },
   };
 }

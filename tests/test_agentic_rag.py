@@ -800,6 +800,70 @@ def test_b6_pedagogical_generator_llm_path_slices_to_six_chunks(monkeypatch):
     assert [c["id"] for c in out["used_chunks"]] == [f"chunk-{i}" for i in range(6)]
 
 
+def test_b6_real_maybe_llm_synthesize_with_used_slices_to_six_chunks(monkeypatch):
+    """Verify real _maybe_llm_synthesize_with_used invokes ChatOpenAI and returns exact [:6] slice."""
+    _assert_production_backend_if_required()
+    import sys
+    import types
+    from backend.rag import synthesizer
+
+    eight_chunks = [
+        {
+            "id": f"real-llm-chunk-{i}",
+            "source_type": "NCERT_TEXTBOOK" if i % 2 == 0 else "CBSE_SQP",
+            "content": f"Chunk {i} Ohm's law relates V = IR and resistance in ohm.",
+            "score": 0.95 - i * 0.01,
+        }
+        for i in range(8)
+    ]
+    valid_layers = LayeredAnswer(
+        coreIntuition=(
+            "Think of potential difference like water pressure pushing electric current through a narrow pipe "
+            "where resistance slows down the flow predictably every time."
+        ),
+        boardAnswer=(
+            "1. **Ohm's law**: At constant temperature, **potential difference** $V$ across a metallic conductor "
+            "is directly proportional to **current** $I$ ($V = IR$) [1 Mark]. "
+            "2. **Resistance**: $R = V/I$ is measured in **ohm** (1 ohm = 1 V / 1 A), where 2 V across 2 ohm gives 1 A [1 Mark]."
+        ),
+        competitiveBridge="JEE Main: examine non-ohmic conductors, dynamic slope dV/dI, and temperature dependence of resistivity.",
+        examinersTrap="Forgetting that Ohm's law holds only when physical conditions like temperature remain constant.",
+    )
+    captured_prompts = []
+
+    class FakeStructuredLLM:
+        def invoke(self, prompt):
+            captured_prompts.append(prompt)
+            return valid_layers
+
+    class FakeChatOpenAI:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+        def with_structured_output(self, schema):
+            assert schema is LayeredAnswer
+            return FakeStructuredLLM()
+
+    fake_mod = types.ModuleType("langchain_openai")
+    fake_mod.ChatOpenAI = FakeChatOpenAI
+    monkeypatch.setitem(sys.modules, "langchain_openai", fake_mod)
+    monkeypatch.delenv("CLASSX_OFFLINE_MODE", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key-b6-real")
+
+    state = AgentState(
+        query="State Ohm's law and unit of resistance",
+        subject_id="science",
+        chapter_id="electricity",
+        grader_verdict="PASS",
+        retrieved_chunks=eight_chunks,
+    )
+    out = synthesizer.pedagogical_generator(state)
+    assert len(captured_prompts) == 1
+    assert "Chunk 5" in captured_prompts[0]
+    assert "Chunk 6" not in captured_prompts[0]
+    assert [c["id"] for c in out["used_chunks"]] == [f"real-llm-chunk-{i}" for i in range(6)]
+
+
 # ============================================================================
 # Tier 5: B3 Answerability Gate
 # ============================================================================

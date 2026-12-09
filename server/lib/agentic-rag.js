@@ -1784,13 +1784,18 @@ async function runAgenticRagCore({
 
   // Deterministic JS Agentic RAG Fallback
   const pipelineStages = [{ node: 'query_analyzer', status: 'completed', output: analysis.intent_mode }];
-  const maxScore = Math.max(...results.map((r) => Number(r.score) || 0.1), 0.1);
-  let okfChunks = results.map((r) => ({
-    ...r,
-    source_type: mapChunkToOkfSource(r),
-    content: r.text,
-    score: Math.min(1, Math.max(0.1, (Number(r.score) || 0.5) / maxScore)),
-  }));
+  const hasFiniteScore = (r) =>
+    r != null && r.score !== undefined && r.score !== null && r.score !== '' && Number.isFinite(Number(r.score));
+  const maxScore = Math.max(...results.map((r) => (hasFiniteScore(r) ? Math.max(0.1, Number(r.score)) : 0.1)), 0.1);
+  let okfChunks = results.map((r) => {
+    const rawScore = hasFiniteScore(r) ? Number(r.score) : 0.5;
+    return {
+      ...r,
+      source_type: mapChunkToOkfSource(r),
+      content: r.text,
+      score: Math.min(1, Math.max(0, rawScore / maxScore)),
+    };
+  });
 
   let gradeResult = gradeRetrieval({ intent_mode: analysis.intent_mode, chunks: okfChunks, retryCount: 0 });
   pipelineStages.push({ node: 'retrieval_grader', status: 'completed', output: gradeResult.verdict });
@@ -1803,7 +1808,8 @@ async function runAgenticRagCore({
     pipelineStages.push({ node: 'retrieval_grader', status: 'completed', output: gradeResult.verdict });
   }
 
-  const activeChunks = gradeResult.passed_chunks.length ? gradeResult.passed_chunks : okfChunks;
+  // B6 Citation Alignment: never fall back to pruned okfChunks when gradeRetrieval passes 0 chunks.
+  const activeChunks = gradeResult.passed_chunks;
   const answerability = assessAnswerability({ analysis, chunks: activeChunks });
   if (!answerability.answerable) {
     pipelineStages.push({ node: 'answerability_gate', status: 'failed', output: 'INSUFFICIENT_EVIDENCE' });

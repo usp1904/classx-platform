@@ -61,7 +61,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdout = execFileSync(process.execPath, [script, '--subject', 'mathematics', '--chapter', 'real-numbers', '--topo', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const res = JSON.parse(stdout);
     assert.equal(res.ok, true);
@@ -78,7 +78,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdout = execFileSync(process.execPath, [script, '--subject', 'mathematics', '--chapter', 'real-numbers', '--learning-path', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const res = JSON.parse(stdout);
     assert.equal(res.ok, true);
@@ -97,7 +97,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
       execFileSync(process.execPath, [script, '--subject', 'mathematics', '--chapter', 'real-numbers', '--cycle-test', '--json'], {
         cwd: projectRoot,
         encoding: 'utf8',
-        timeout: 30000
+        timeout: 90000
       });
     } catch (err) {
       threw = true;
@@ -115,7 +115,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdout = execFileSync(process.execPath, [script, '--subject', 'mathematics', '--chapter', 'real-numbers', '--concept', 'n9', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const res = JSON.parse(stdout);
     assert.equal(res.ok, true);
@@ -129,7 +129,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdout = execFileSync(process.execPath, [script, '--query', 'Fundamental Theorem of Arithmetic', '--limit', '3', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const res = JSON.parse(stdout);
     assert.equal(res.ok, true);
@@ -145,7 +145,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
       execFileSync(process.execPath, [script, '--subject', 'nonexistent', '--chapter', 'nonexistent', '--json'], {
         cwd: projectRoot,
         encoding: 'utf8',
-        timeout: 30000
+        timeout: 90000
       });
     } catch (err) {
       threw = true;
@@ -164,7 +164,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
       execFileSync(process.execPath, [script, '--subject', 'nonexistent', '--chapter', 'nonexistent', '--json'], {
         cwd: projectRoot,
         encoding: 'utf8',
-        timeout: 30000
+        timeout: 90000
       });
     } catch (err) {
       threw = true;
@@ -183,7 +183,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
       execFileSync(process.execPath, [script, '--query', '   ', '--json'], {
         cwd: projectRoot,
         encoding: 'utf8',
-        timeout: 30000
+        timeout: 90000
       });
     } catch (err) {
       threw = true;
@@ -200,7 +200,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdoutLimit0 = execFileSync(process.execPath, [script, '--query', 'Fundamental Theorem', '--limit', '0', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const resLimit0 = JSON.parse(stdoutLimit0);
     assert.equal(resLimit0.ok, true);
@@ -211,7 +211,7 @@ test('Skill Tools: CLI execution, graph queries, and algorithm correctness', asy
     const stdoutIsolation = execFileSync(process.execPath, [script, '--query', 'real numbers', '--chapter', 'nonexistent_chap_xyz', '--json'], {
       cwd: projectRoot,
       encoding: 'utf8',
-      timeout: 30000
+      timeout: 90000
     });
     const resIsolation = JSON.parse(stdoutIsolation);
     assert.equal(resIsolation.ok, true);

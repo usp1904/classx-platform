@@ -149,6 +149,33 @@ test('Tier 1: Client-Side Mock Endpoint Contract Coverage (29 endpoints)', {
     assert.ok(res.provider?.mode.includes('fallback') || res.provider?.mode === 'mock');
   });
 
+  await t.test('5b. B6 Citation Alignment (Bug 4): POST /api/tutor and /api/rag/analyze return usedChunkIds and provenance fields', async () => {
+    for (const route of ['/api/tutor', '/api/rag/analyze']) {
+      const nonEmpty = await handleMockRequest(route, {
+        method: 'POST',
+        body: JSON.stringify({ question: 'Explain Euclid division lemma', subjectId: 'mathematics', chapterId: 'real-numbers', mode: 'board' }),
+      });
+      assert.equal(nonEmpty.ok, true);
+      assert.ok(Array.isArray(nonEmpty.retrieval?.usedChunkIds), `${route} missing retrieval.usedChunkIds`);
+      const usedSet = new Set(nonEmpty.retrieval.usedChunkIds);
+      for (const s of nonEmpty.sources) {
+        assert.ok(usedSet.has(s.chunkId), `${route} source ${s.chunkId} missing from usedChunkIds`);
+        assert.ok(typeof s.docId === 'string' && s.docId.length > 0, `${route} source missing docId`);
+        assert.ok(Array.isArray(s.sectionPath) && s.sectionPath.length > 0, `${route} source missing sectionPath`);
+        assert.ok(Number.isInteger(s.chunkIndex) && s.chunkIndex >= 0, `${route} source missing chunkIndex`);
+        assert.ok(typeof s.checksum === 'string' && /^[a-f0-9]{64}$/.test(s.checksum), `${route} source missing sha256 checksum`);
+      }
+
+      const empty = await handleMockRequest(route, {
+        method: 'POST',
+        body: JSON.stringify({ question: '   ', subjectId: 'mathematics', chapterId: 'real-numbers' }),
+      });
+      assert.equal(empty.ok, true);
+      assert.deepEqual(empty.sources, []);
+      assert.deepEqual(empty.retrieval?.usedChunkIds, [], `${route} empty query must return usedChunkIds: []`);
+    }
+  });
+
   await t.test('6. POST /api/practice/start returns PracticeSession with questions and no leaked answers', async () => {
     const res = await handleMockRequest('/api/practice/start', {
       method: 'POST',

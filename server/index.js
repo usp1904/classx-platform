@@ -395,9 +395,17 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
             persona,
           })
         : null;
+      const alignedSources = fallbackOk && Array.isArray(fallback?.sources) ? fallback.sources : [];
+      const alignedUsedChunkIds = fallbackOk
+        ? (Array.isArray(fallback?.retrieval?.usedChunkIds)
+            ? fallback.retrieval.usedChunkIds
+            : alignedSources.map((s) => s.chunkId).filter(Boolean))
+        : [];
       return res.json({
         ...fallback,
         ok: fallbackOk,
+        sources: alignedSources,
+        retrieval: { ...(fallback?.retrieval || {}), usedChunkIds: alignedUsedChunkIds },
         intentMode: fallbackAnalysis.intent_mode,
         analysis: fallbackAnalysis,
         graderVerdict: fallbackOk ? 'PASS' : 'REWRITE_QUERY',

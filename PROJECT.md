@@ -74,7 +74,7 @@
       "bm25_keywords": ["string"],
       "hyde_passage": "string"
     },
-    "graderVerdict": "PASS" | "REWRITE_QUERY",
+    "graderVerdict": "PASS" | "REWRITE_QUERY" | "INSUFFICIENT_EVIDENCE",
     "answerLayers": {
       "coreIntuition": "string (everyday analogy)",
       "boardAnswer": "string (bold keywords, mark distribution [X Mark], SI units)",
