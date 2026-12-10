@@ -192,7 +192,9 @@ async function main() {
   check('runtime port contract', () => {
     const serverPort = Number((read('server/index.js').match(/process\.env\.PORT \|\| (\d+)/) || [])[1] || 0);
     const compose = read('docker-compose.yml');
-    const hostPort = Number((compose.match(/"(\d+):(\d+)"/) || [])[2] || 0);
+    // Quoted port mappings, optionally loopback-prefixed ("127.0.0.1:8787:8787").
+    const apiMapping = [...compose.matchAll(/"(?:[0-9.]+:)?(\d+):(\d+)"/g)].find((m) => Number(m[2]) === serverPort);
+    const hostPort = Number(apiMapping?.[1] || 0);
     assert(serverPort && hostPort, 'could not parse ports');
     assert(serverPort === hostPort, `server default ${serverPort} != compose ${hostPort}`);
     assert(/COOKIE_SECURE=/.test(compose), 'compose must set COOKIE_SECURE explicitly');
