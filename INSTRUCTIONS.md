@@ -298,6 +298,29 @@ Phases 0–7 are DONE (§10 table). Owner directed continued building of the rem
 - [x] `[COMPLETED]` **Ship (2026-12-09)**: full suite 441/441, typecheck 0, check ok (3079 questions), build clean; committed `63e7d15` + this docs commit, pushed `main`+mirror (0/0); `verify:sync:docker` PASS at `63e7d15`; Render MATCH at `63e7d15` (5816 chunks) and at final HEAD. Local canonical :8787 instance rebuilt at final HEAD (single container, commit==HEAD).
 - Documented future decisions (not in this pass): external connectors (LMS/S3/Drive), OCR/layout/table extraction, vector DB/object store, LLM query-planner decomposition, image/table multimodal indices, SaaS multi-tenancy/KMS, Redis-backed persistence beyond the hybrid cache — each still needs an explicit owner decision + dependency/credential scope (§10 Phase 7 pattern).
 
+## 7l. Defect log registered 2026-12-09 — basics first (owner-reported, before any later Phase 7+ work)
+
+Owner-reported defects on the live/local app. Registered before fixing (no rework, token-safe). Fix in this order, verify on canonical http://localhost:8787 + deployed Render, tick each item here in its completing commit.
+
+- [ ] `[INCOMPLETE]` **D1 — OKF Metadata / RAG Search still visible in navigation.** Owner hid them 2026-12-09 (nav entries removed from `Layout.tsx`); user still sees them. Diagnose every surface that can render these links (sidebar, quick-access bar, command palette, dashboard cards, stale service-worker cache) and remove/hide all of them. Nobody is authorised to un-hide them without explicit owner instruction recorded here.
+- [ ] `[INCOMPLETE]` **D2 — Notes tab not visible** for subjects/chapters/lessons. Chapter page must show a working Notes tab for every subject and chapter (including static-mock builds), with authored notes + mark-weighted exam Q&A.
+- [ ] `[INCOMPLETE]` **D3 — Learning Aids generate no real input.** `/api/learning-aids/:subject/:chapter` content must be real lesson-grounded material for every subject (not generic filler/fallback), verified per subject.
+- [ ] `[INCOMPLETE]` **D4 — No guidance on what to ask the tutor.** Tutor empty state must show chapter-aware starter prompts and textbook/chapter context so a student knows what to ask without guessing.
+- [ ] `[INCOMPLETE]` **D5 — Simple user guide missing.** Add plain-language in-app guidance (Dashboard) + §16 below: where each feature lives and how to get its best; written for a Class X student/parent, no jargon.
+
+## 16. Simple user guide — how to use ClassX at its best
+
+(Added with D5; keep this section as the single plain-language guide.)
+
+- **Start here:** Home → pick your subject → open a chapter.
+- **Notes tab (in every chapter):** the chapter's own notes, formula sheet, and exam answers written mark-wise (1/2/3/4/5 marks). Read this first before practice.
+- **Learn tab:** concepts in order with examples. **Examples tab:** solved NCERT-style problems step by step.
+- **Practice:** chapter MCQs with instant explanation. **Mock Tests → Full:** official 2026-27 blueprint paper (80 marks).
+- **Learning Aids:** 30 quick study views of the same chapter (summary, formulas, mistakes to avoid, questions to practise). Open it from the chapter page's Learning aids button.
+- **Tutor (Study Workspace):** ask in simple words, e.g. "Explain photosynthesis in 3 marks" or "Solve HCF of 135 and 225". Always check the chapter name shown above the box — answers come from that chapter's textbook. Use the starter prompts shown when the box is empty.
+- **Video Lessons:** press play only when you want to watch (loads on click, stays fast); skip ±10s works after starting.
+- **Progress/Library/Planner:** track completed chapters and revise saved items.
+
 ## 8. Master Deliverables Checklist (Completed vs Incomplete)
 
 To eliminate ambiguity and prevent agent rework, all deliverables are categorized and tagged with explicit `[COMPLETED]` and `[INCOMPLETE]` status markers:
