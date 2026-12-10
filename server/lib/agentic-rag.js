@@ -794,7 +794,7 @@ function dedupeChunks(chunks) {
 }
 
 const MARK_VERB_RULES = [
-  { marks: 5, re: /\b(derive|prove|construction and working|working and construction|in detail|elaborate|discuss|compare|difference between|distinguish between|critically)\b/i },
+  { marks: 5, re: /\b(derive|prove|construction and working|working and construction|in detail|elaborate|discuss|compare|differences? between|distinguish between|critically)\b/i },
   { marks: 3, re: /\b(explain|describe|why|how|justify|examine|analyse|analyze|comment on|account for|calculate|find|determine|solve|compute)\b/i },
   { marks: 1, re: /\b(define|state|name|list|write|what is|what are|give|mention|identify)\b/i },
 ];
@@ -808,10 +808,19 @@ export function parseTargetMarks(input) {
     const value = parseInt(explicit[1], 10);
     return Math.min(6, Math.max(1, Number.isFinite(value) ? value : 3));
   }
+  let verbMarks = 0;
   for (const rule of MARK_VERB_RULES) {
-    if (rule.re.test(question)) return rule.marks;
+    if (rule.re.test(question)) { verbMarks = rule.marks; break; }
   }
-  return 3;
+  // Multi-part questions ("Why...? Explain effects...?") and plural value-point
+  // asks ("conditions and byproducts", "differences", "causes and effects")
+  // are never one-markers, whatever the leading verb says.
+  const asks = question.split('?').filter((p) => p.trim().length > 3).length;
+  if (asks >= 2) return 5;
+  if (/\b(conditions|by-products?|byproducts|differences|features|causes|effects|major events|steps involved)\b/i.test(question)) {
+    return Math.max(5, verbMarks);
+  }
+  return verbMarks || 3;
 }
 
 function synthesizePedagogicalAnswerWithMeta(input) {
@@ -859,7 +868,20 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     (c) => `${c?.name || ''} ${c?.title || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''} ${c?.real_life_example || ''}`,
     termWeights,
   );
-  const matchedConcept = matchedConceptRes.item;
+  // Title match beats body overlap: a concept whose very name the question
+  // asks about (e.g. "Non-Cooperation Movement") is the right concept even
+  // when a neighbouring concept's body text overlaps more terms.
+  const expandedQueryTerms = new Set(queryTerms);
+  for (const t of queryTerms) for (const part of t.split('-')) if (part) expandedQueryTerms.add(part);
+  const titleBoosted = (lesson?.concepts || [])
+    .map((c) => {
+      const titleWords = `${c?.name || ''} ${c?.title || ''}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
+      const hits = new Set(titleWords.filter((w) => expandedQueryTerms.has(w))).size;
+      return { c, hits };
+    })
+    .filter((x) => x.hits >= 2)
+    .sort((a, b) => b.hits - a.hits)[0]?.c;
+  const matchedConcept = titleBoosted || matchedConceptRes.item;
 
   const matchedWorkedRes = pickBestByOverlap(
     lesson?.worked_examples || [],
@@ -880,20 +902,81 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   // Authored exam questions are the gold standard: when the student's requested
   // mark weight matches an authored question, its model answer wins.
   const requestedMarks = parseTargetMarks(question);
-  const markMatchedQuestions = (lesson?.exam_questions || []).filter((q) => Number(q?.marks) === requestedMarks);
+  const normalizeQuestion = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const askedNorm = normalizeQuestion(question);
+  const allExamQuestions = lesson?.exam_questions || [];
+  const markMatchedQuestions = allExamQuestions.filter((q) => Number(q?.marks) === requestedMarks);
+  const exactExam = allExamQuestions.find((q) => {
+    const candidate = normalizeQuestion(q?.question);
+    return candidate && askedNorm && (candidate === askedNorm || candidate.includes(askedNorm) || askedNorm.includes(candidate));
+  });
   const matchedExamRes = pickBestByOverlap(
     markMatchedQuestions,
     queryTerms,
     (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
     termWeights,
   );
-  const normalizeQuestion = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const askedNorm = normalizeQuestion(question);
-  const exactExam = markMatchedQuestions.find((q) => {
-    const candidate = normalizeQuestion(q?.question);
+  const anyMarksExamRes = pickBestByOverlap(
+    allExamQuestions,
+    queryTerms,
+    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
+    termWeights,
+  );
+  const contentWords = (text) => new Set(String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  const askedContentWords = contentWords(question);
+  const sharedContentWords = (candidate) => {
+    const words = contentWords(candidate);
+    for (const w of [...words]) if (w.includes('-')) words.add(w);
+    let shared = 0;
+    for (const w of words) {
+      if (askedContentWords.has(w)) shared++;
+      else if (w.split('-').filter((p) => askedContentWords.has(p)).length) shared++;
+    }
+    return shared;
+  };
+  const matchedExam = exactExam
+    || (matchedExamRes.item && matchedExamRes.score >= 2 && sharedContentWords(matchedExamRes.item.question) >= 3 ? matchedExamRes.item : null)
+    || (anyMarksExamRes.item && anyMarksExamRes.score >= 4 && sharedContentWords(anyMarksExamRes.item.question) >= 3 ? anyMarksExamRes.item : null);
+
+  // Lesson exercise/worked problems: when the question is (near-)verbatim an
+  // exercise, its own solved steps beat any summarised chunk text.
+  const exercisePool = [];
+  for (const group of Object.values(lesson?.exercises || {})) {
+    for (const p of group?.problems || []) {
+      if (p?.question && (p.solution?.length || p.final_answer)) {
+        exercisePool.push({ question: p.question, steps: p.solution || [], final: p.final_answer || p.answer || '' });
+      }
+    }
+  }
+  for (const w of lesson?.worked_examples || []) {
+    const steps = w?.board_mode || w?.solution || [];
+    if (w?.problem && steps.length) exercisePool.push({ question: w.problem, steps, final: w.final_answer || steps[steps.length - 1] || '' });
+  }
+  const matchedExerciseRes = pickBestByOverlap(
+    exercisePool,
+    queryTerms,
+    (p) => p.question,
+    termWeights,
+  );
+  const askedNumbers = [...new Set((question.match(/\d+(?:\.\d+)?/g) || []))];
+  const numbersMatch = (candidate) => askedNumbers.length > 0 && askedNumbers.every((n) => normalizeQuestion(candidate).split(' ').includes(n));
+  const exactExercise = exercisePool.find((p) => {
+    const candidate = normalizeQuestion(p.question);
     return candidate && askedNorm && (candidate === askedNorm || candidate.includes(askedNorm) || askedNorm.includes(candidate));
   });
-  const matchedExam = exactExam || (matchedExamRes.score >= 2 ? matchedExamRes.item : null);
+  const distinctiveTerms = [...queryTerms]
+    .filter((t) => t.length > 3)
+    .sort((a, b) => (termWeights.get(b) || 0) - (termWeights.get(a) || 0))
+    .slice(0, 3);
+  const hasDistinctiveTerm = (candidate) => {
+    const norm = ` ${normalizeQuestion(candidate)} `;
+    return distinctiveTerms.some((t) => norm.includes(` ${t} `) || norm.includes(t));
+  };
+  const matchedExercise = exactExercise
+    || (matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 5 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
+    || (askedNumbers.length === 0 && matchedExerciseRes.item && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
+  const strongExercise = Boolean(exactExercise)
+    || Boolean(matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2);
 
   const tbChunk = pickBestChunk(chunks, 'NCERT_TEXTBOOK', queryTerms, termWeights) || chunks[0] || null;
   const sqpChunk = pickBestChunk(chunks, 'CBSE_SQP', queryTerms, termWeights);
@@ -922,7 +1005,8 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     coreIntuition = `${coreIntuition} Never forget: ${matchedExam.memory_hook}`;
   }
 
-  const tbRaw = tbChunk?.text || tbChunk?.content || matchedConcept?.purpose || matchedConcept?.explanation || `Core NCERT principle linking ${kw1}, ${kw2}, and ${kw3}.`;
+  const tbIsFlowchart = tbChunk && (tbChunk.type === 'flowchart' || tbChunk.type === 'visual');
+  const tbRaw = (!tbIsFlowchart && (tbChunk?.text || tbChunk?.content)) || matchedConcept?.purpose || matchedConcept?.explanation || tbChunk?.text || tbChunk?.content || `Core NCERT principle linking ${kw1}, ${kw2}, and ${kw3}.`;
   const tbText = extractRelevantExcerpt(tbRaw, queryTerms, 520, termWeights) || `Core NCERT principle linking ${kw1} and ${kw2}.`;
 
   const sqpRaw = sqpChunk?.text || sqpChunk?.content || (matchedWorked?.board_mode ? [].concat(matchedWorked.board_mode).join(' ') : '') || exemplarChunk?.text || exemplarChunk?.content || `Apply ${kw1}, ${kw2}, and ${kw3} step by step as prescribed by NCERT.`;
@@ -949,30 +1033,55 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   // Build a sentence pool from the real lesson content so a 5-mark question can
   // draw five distinct, grounded steps instead of repeating three one-liners.
   const conceptPoints = Array.isArray(matchedConcept?.key_points) ? matchedConcept.key_points : [];
-  const workedSteps = Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : [];
+  const workedSteps = Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : (Array.isArray(matchedWorked?.board_mode) ? matchedWorked.board_mode : []);
   const seen = new Set();
   const stepPool = [];
+  const tagged = (texts, bonus) => texts.map((text) => ({ text, bonus }));
   const candidates = [
-    ...sentencesOf(tbText),
-    ...conceptPoints,
-    ...sentencesOf(sqpText),
-    ...sentencesOf(matchedConcept?.explanation),
-    ...(matchedConcept?.real_life_example ? [matchedConcept.real_life_example] : []),
-    ...workedSteps,
-    finalStep,
+    ...tagged(sentencesOf(tbText), 0),
+    ...tagged(conceptPoints, 3),
+    ...tagged(sentencesOf(sqpText), 0),
+    ...tagged(sentencesOf(matchedConcept?.explanation), 3),
+    ...(matchedConcept?.real_life_example ? [{ text: matchedConcept.real_life_example, bonus: 0 }] : []),
+    ...tagged(workedSteps, 1),
+    { text: finalStep, bonus: 0 },
   ];
-  for (const raw of candidates) {
+  for (const { text: raw, bonus } of candidates) {
     const clean = stripMarkTags(raw);
-    if (!clean) continue;
+    if (!clean || clean.endsWith('?')) continue;
     const dedupeKey = clean.toLowerCase().replace(/\s+/g, ' ');
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
-    stepPool.push(clean);
+    stepPool.push({ text: clean, bonus });
   }
 
   const rubricNote = personaRole === 'teacher' ? ' (Rubric: award step marks for keyword definitions and stated conditions.)' : '';
   let boardAnswer;
-  if (matchedExam && Array.isArray(matchedExam.answer_steps) && matchedExam.answer_steps.length > 0) {
+  const exerciseStepsClean = matchedExercise
+    ? (matchedExercise.steps || []).map((s) => stripMarkTags(s).replace(/^Step \d+:\s*/i, '')).filter(Boolean)
+    : [];
+  if (exerciseStepsClean.length && (strongExercise || !matchedExam)) {
+    // Verbatim lesson exercise solution (step chain), grouped into the
+    // target mark weight so every board answer carries [N Mark] tags.
+    const n = Math.min(6, Math.max(1, requestedMarks || 3));
+    const groups = Array.from({ length: Math.min(n, exerciseStepsClean.length) }, () => []);
+    exerciseStepsClean.forEach((line, i) => {
+      const g = Math.min(groups.length - 1, Math.floor((i * groups.length) / exerciseStepsClean.length));
+      groups[g].push(line);
+    });
+    const extra = Math.max(0, n - groups.length);
+    boardAnswer = groups.map((g, i) => `${i + 1}. ${g.join(' ')} [${1 + (i === groups.length - 1 ? extra : 0)} Mark].`).join('\n');
+    if (needsSi && siLine) {
+      const siCore = siLine.replace(/\s*\[\d+(?:\.\d+)?\s*Marks?\]\.?\s*$/i, '').trim();
+      if (siCore && !boardAnswer.includes(siCore.slice(0, 40))) {
+        boardAnswer = boardAnswer.replace(/(\[\d+(?:\.\d+)?\s*Marks?\]\.?)\s*$/, ` ${siCore} $1`);
+      }
+    }
+    const fin = stripMarkTags(matchedExercise.final || '');
+    if (fin && !boardAnswer.includes(fin.slice(0, 40))) boardAnswer += `\nHence, ${fin}`;
+    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && kw1) boardAnswer = `**${kw1}**: ${boardAnswer}`;
+    boardAnswer += rubricNote;
+  } else if (matchedExam && Array.isArray(matchedExam.answer_steps) && matchedExam.answer_steps.length > 0) {
     // Use the authored, mark-matched model answer verbatim (minus embedded tags,
     // which are re-applied once per step so the totals stay honest).
     boardAnswer = matchedExam.answer_steps.map((step, index) => {
@@ -981,15 +1090,34 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       return `${index + 1}. ${text} [${stepMarks} Mark].`;
     }).join('\n');
     if (!/\*\*[^*]+\*\*/.test(boardAnswer) && kw1) boardAnswer = `**${kw1}**: ${boardAnswer}`;
+    if (needsSi && siLine) {
+      const siCore = siLine.replace(/\s*\[\d+(?:\.\d+)?\s*Marks?\]\.?\s*$/i, '').trim();
+      if (siCore && !boardAnswer.includes(siCore.slice(0, 40))) {
+        boardAnswer = boardAnswer.replace(/(\[\d+(?:\.\d+)?\s*Marks?\]\.?)\s*$/, ` ${siCore} $1`);
+      }
+    }
+    const examFinal = stripMarkTags(matchedExam.final_answer || '');
+    if (examFinal && !boardAnswer.includes(examFinal.slice(0, 40))) {
+      boardAnswer += `\nHence, ${examFinal}`;
+    }
     boardAnswer += rubricNote;
   } else {
     const kwCycle = [kw1, kw2, kw3].filter(Boolean);
+    // Rank pool sentences by query-term overlap (conditions/value points the
+    // examiner pays for first), keep original order among the selected.
+    const rankedIdx = stepPool
+      .map((s, i) => ({ i, bonus: s.bonus, score: [...queryTerms].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus }))
+      .sort((a, b) => b.score - a.score || b.bonus - a.bonus || a.i - b.i)
+      .slice(0, targetMarks)
+      .map((x) => x.i)
+      .sort((a, b) => a - b);
+    const rankedPool = rankedIdx.length ? rankedIdx.map((i) => stepPool[i].text) : stepPool.map((s) => s.text);
     const boardSteps = [];
     for (let i = 0; i < targetMarks; i += 1) {
       // STEM numericals must close on the SI-unit conclusion, however few marks
       // there are, so the last step always carries the unit statement.
       const useSiConclusion = isNumericalQuestion && needsSi && siLine && i === targetMarks - 1;
-      let text = stripMarkTags(useSiConclusion ? siLine : (stepPool[i] || finalStep));
+      let text = stripMarkTags(useSiConclusion ? siLine : (rankedPool[i] || stepPool[i]?.text || finalStep));
       const kw = kwCycle[i % Math.max(1, kwCycle.length)] || kw1;
       let bolded = boldFirstOccurrence(text, [kw]).text;
       if (!/\*\*[^*]+\*\*/.test(bolded) && kw) bolded = `**${kw}**: ${bolded}`;
@@ -1007,6 +1135,10 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     const rawDetail = exemplarChunk?.text || exemplarChunk?.content || `Connects ${kw1} and ${kw2} to institutional, constitutional, and socio-economic principles.`;
     const detail = cleanSnippet(rawDetail, 240).replace(/\b(jee|neet)\b/gi, 'UPSC');
     competitiveBridge = `${label} Analytical Bridge (${intentMode}): ${detail}`;
+  } else if (subject === 'english') {
+    const rawDetail = matchedConcept?.key_points?.[0] || exemplarChunk?.text || exemplarChunk?.content || `Apply ${kw1} with correct format, sequencing and examination tone.`;
+    const detail = cleanSnippet(rawDetail, 240);
+    competitiveBridge = `Writing Skills Extension: ${detail}`;
   } else {
     const label = targetExam === 'NEET_UG' ? 'NEET UG' : 'JEE Main';
     const rawDetail = matchedWorked?.competitive_shortcut || exemplarChunk?.text || exemplarChunk?.content || `Extends ${kw1} and ${kw2} to higher-order quantitative and conceptual edge cases.`;

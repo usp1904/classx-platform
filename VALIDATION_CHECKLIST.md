@@ -20,11 +20,11 @@ This checklist validates the production readiness and structural stability of re
 |---|---|---|---|---|
 | **TypeScript Compilation** | `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) | 0 compilation errors across all SPA screens and components | Exit code 0, 0 type errors | **PASS** |
 | **Unit & Contract Tests** | `npm test` (`node --test tests/*.test.js`) | 22/22 tests passing across all test suites | Exit code 0, 22 passed, 0 failed (4211.6ms) | **PASS** |
-| **Curriculum Data Integrity** | `node scripts/check.mjs` | 4 subjects, 67 chapters, 2764 questions (1595 MCQs), 4 sources | Check ok: 4 subjects, 67 chapters, 2764 questions (1595 MCQs), 4 sources | **PASS** |
+| **Curriculum Data Integrity** | `node scripts/check.mjs` | 4 subjects, 67 chapters, 2765 questions (1595 MCQs), 4 sources | Check ok: 4 subjects, 67 chapters, 2765 questions (1595 MCQs), 4 sources | **PASS** |
 | **Curriculum Depth & Coverage** | `node scripts/coverage.mjs` | 0 depth warnings, 0 structural failures | Wrote COVERAGE.md; 0 depth warnings, 0 structural failures | **PASS** |
 | **Local Ahead/Behind Parity** | `git rev-list --left-right --count '@{upstream}...HEAD'` | `0 0` (local branch is fully synchronized with remote upstream) | Output: `0 0` on branch `main` | **PASS** |
 | **Production Bundle Build** | `npm run build` (`vite build --config web/vite.config.ts`) | Clean bundling to `server/public`, zero syntax or import errors | 1622 modules transformed, built clean (39.81s) | **PASS** |
-| **Active Runtime Health** | `GET http://127.0.0.1:8787/api/health` | HTTP 200, `ok: true`, RAG indexed, 4 subjects, 67 chapters | HTTP 200, `ok=true`, 6771 chunks (4977 curriculum + 1780 textbook + 14 supplements) | **PASS** |
+| **Active Runtime Health** | `GET http://127.0.0.1:8787/api/health` | HTTP 200, `ok: true`, RAG indexed, 4 subjects, 67 chapters | HTTP 200, `ok=true`, 6772 chunks (4978 curriculum + 1780 textbook + 14 supplements) | **PASS** |
 
 ---
 

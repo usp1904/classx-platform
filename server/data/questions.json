@@ -814,6 +814,25 @@
     "source": "Exercise 1.1 — Euclid's Division Algorithm"
   },
   {
+    "id": "mathematics:real-numbers:subjective:ex1.1-6",
+    "subjectId": "mathematics",
+    "chapterId": "real-numbers",
+    "chapterName": "Real Numbers",
+    "type": "subjective",
+    "difficulty": "medium",
+    "question": "Use Euclid’s division lemma to show that the square of any positive integer is either of the form 3m or 3m + 1 for some integer m.",
+    "steps": [
+      "Step 1: Let x be any positive integer. By Euclid's Division Lemma with divisor 3, x = 3q + r where r = 0, 1 or 2.",
+      "Step 2: Case r = 0: x = 3q, so x² = 9q² = 3(3q²). Putting m = 3q² gives x² = 3m.",
+      "Step 3: Case r = 1: x = 3q + 1, so x² = 9q² + 6q + 1 = 3(3q² + 2q) + 1 = 3m + 1, where m = 3q² + 2q.",
+      "Step 4: Case r = 2: x = 3q + 2, so x² = 9q² + 12q + 4 = 3(3q² + 4q + 1) + 1 = 3m + 1, where m = 3q² + 4q + 1.",
+      "Step 5: In every case x² is either 3m or 3m + 1 for some integer m."
+    ],
+    "answer": "The square of any positive integer is either of the form 3m or 3m + 1.",
+    "marks": 3,
+    "source": "Exercise 1.1 — Euclid's Division Algorithm"
+  },
+  {
     "id": "mathematics:real-numbers:subjective:ex1.2-1",
     "subjectId": "mathematics",
     "chapterId": "real-numbers",

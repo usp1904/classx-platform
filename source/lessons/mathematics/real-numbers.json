@@ -9,21 +9,34 @@
       "book_title": "Arihant All in One Mathematics Class X",
       "chapter": "Chapter 1: Real Numbers",
       "page_reference": "pp. 1-45",
-      "topics_covered": ["Euclid's Division Lemma", "Fundamental Theorem of Arithmetic", "Irrational Numbers", "Decimal Expansions"],
+      "topics_covered": [
+        "Euclid's Division Lemma",
+        "Fundamental Theorem of Arithmetic",
+        "Irrational Numbers",
+        "Decimal Expansions"
+      ],
       "reference_type": "textbook_reference"
     },
     "rd_sharma": {
       "book_title": "R.D. Sharma Mathematics Class X",
       "chapter": "Chapter 1: Real Numbers",
       "page_reference": "pp. 1-35",
-      "topics_covered": ["Euclid's Division Lemma", "Fundamental Theorem of Arithmetic", "Irrational Numbers"],
+      "topics_covered": [
+        "Euclid's Division Lemma",
+        "Fundamental Theorem of Arithmetic",
+        "Irrational Numbers"
+      ],
       "reference_type": "reference_book"
     },
     "rs_aggarwal": {
       "book_title": "R.S. Aggarwal Mathematics Class X",
       "chapter": "Chapter 1: Real Numbers",
       "page_reference": "pp. 1-30",
-      "topics_covered": ["Euclid's Division Lemma", "Fundamental Theorem of Arithmetic", "Decimal Expansions"],
+      "topics_covered": [
+        "Euclid's Division Lemma",
+        "Fundamental Theorem of Arithmetic",
+        "Decimal Expansions"
+      ],
       "reference_type": "reference_book"
     }
   },
@@ -370,6 +383,21 @@
           ],
           "final_answer": "Any positive integer's cube = 9m, 9m+1, or 9m+8.",
           "concept_insight": "3 was chosen as divisor because we need at least 3 cases to prove the pattern. The choice of divisor is strategic — here 3 works nicely with cubes."
+        },
+        {
+          "id": "ex1.1-6",
+          "question": "Use Euclid’s division lemma to show that the square of any positive integer is either of the form 3m or 3m + 1 for some integer m.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Step 1: Let x be any positive integer. By Euclid's Division Lemma with divisor 3, x = 3q + r where r = 0, 1 or 2.",
+            "Step 2: Case r = 0: x = 3q, so x² = 9q² = 3(3q²). Putting m = 3q² gives x² = 3m.",
+            "Step 3: Case r = 1: x = 3q + 1, so x² = 9q² + 6q + 1 = 3(3q² + 2q) + 1 = 3m + 1, where m = 3q² + 2q.",
+            "Step 4: Case r = 2: x = 3q + 2, so x² = 9q² + 12q + 4 = 3(3q² + 4q + 1) + 1 = 3m + 1, where m = 3q² + 4q + 1.",
+            "Step 5: In every case x² is either 3m or 3m + 1 for some integer m."
+          ],
+          "final_answer": "The square of any positive integer is either of the form 3m or 3m + 1.",
+          "concept_insight": "Only the remainder r decides the form; squaring preserves the 3m + 1 pattern for r = 1 and r = 2."
         }
       ]
     },
