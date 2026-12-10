@@ -288,6 +288,16 @@ Registered first so progress survives session/token limits: complete each item i
 
 Status source of truth remains this file: tick each item here in the same commit that completes it.
 
+## 7k. Post-Phase-7 build register (owner-directed 2026-12-09)
+
+Phases 0–7 are DONE (§10 table). Owner directed continued building of the remaining alignment gaps (AGENTS.md "Alignment verdict"). Registered here first (token-safe); tick each item in its completing commit. Scope rules unchanged: offline/dependency-free default, no public behaviour change without gates, account-side items (Cloudflare secrets, YouTube Studio allowlist) remain owner-blocked and are NOT claimed here.
+
+- [ ] `[INCOMPLETE]` **Recall@K + drift guard (observability)**: extend `server/lib/persona-eval.js` golden-set harness with chapter hit@1/@4 (Recall@K) per persona and drift thresholds (`ok:false` when overall pass or Recall@4 falls below recorded floors); surface in `/api/eval/persona` + `/api/health`. RED tests first.
+- [ ] `[INCOMPLETE]` **Admin trace ring buffer**: per-query trace records (hashed question, latency, candidates, top score, engine, verdicts, validation result — no raw question text) in a capped ring, exposed only via Phase-7-gated `GET /api/admin/traces`. RED tests first.
+- [ ] `[INCOMPLETE]` **Notes/formula indexing audit**: verify lesson `notes` sections + `formula_sheet` are indexed chunks; if missing, index them (context engineering) with provenance tests.
+- [ ] `[INCOMPLETE]` **Ship**: gates (full suite, typecheck, check, build), §15.5 + AGENTS updates, commit, push `main`+mirror, Docker verify, Render MATCH. Local canonical instance on :8787 rebuilt at final HEAD.
+- Documented future decisions (not in this pass): external connectors (LMS/S3/Drive), OCR/layout/table extraction, vector DB/object store, LLM query-planner decomposition, image/table multimodal indices, SaaS multi-tenancy/KMS, Redis-backed persistence beyond the hybrid cache — each still needs an explicit owner decision + dependency/credential scope (§10 Phase 7 pattern).
+
 ## 8. Master Deliverables Checklist (Completed vs Incomplete)
 
 To eliminate ambiguity and prevent agent rework, all deliverables are categorized and tagged with explicit `[COMPLETED]` and `[INCOMPLETE]` status markers:
