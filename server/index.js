@@ -24,6 +24,7 @@ import { getVideoEntry, catalogStats } from './lib/video-catalog.js';
 import { buildKnowledgeHub } from './lib/knowledge-hub.js';
 import { getPlayerConfig, searchVideos, validateVideo } from './lib/youtube.js';
 import { resolveCommit } from './lib/runtime-info.js';
+import { resolveRole, canAccess, identityKey, createQuota, moderateText, createAuditLog } from './lib/control-plane.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -187,6 +188,44 @@ function authRateLimit(req, res, next) {
 }
 
 
+// ---- Phase 7 control plane: roles, quota, moderation, audit ----
+// Single-deployment tenant model (see server/lib/control-plane.js):
+// guest < user < admin (ADMIN_USER_IDS env allowlist or stored role).
+// Quota is per identity (user id, or hashed IP for guests) over a rolling
+// window; audit keeps the newest AUDIT_LOG_MAX entries (retention cap).
+function positiveIntEnv(name, fallback) {
+  const n = Number.parseInt(process.env[name] || '', 10);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
+const tutorQuota = createQuota({ limit: positiveIntEnv('TUTOR_QUOTA_PER_DAY', 500), windowMs: 24 * 60 * 60 * 1000 });
+const auditLog = createAuditLog({ maxEntries: positiveIntEnv('AUDIT_LOG_MAX', 500) });
+
+function recordAudit(req, action, outcome) {
+  const userId = req.session?.userId || null;
+  auditLog.record({ action, identity: identityKey(req), outcome, role: resolveRole(userId) });
+}
+
+async function roleForRequest(req) {
+  const userId = req.session?.userId || null;
+  if (!userId) return 'guest';
+  let storedRole;
+  try { storedRole = (await sessionGet(`user:${userId}`))?.role; } catch { storedRole = undefined; }
+  return resolveRole(userId, process.env, storedRole);
+}
+
+function requireAdmin(action) {
+  return async (req, res, next) => {
+    const role = await roleForRequest(req);
+    req.controlRole = role;
+    if (!canAccess(role, action)) {
+      auditLog.record({ action, identity: identityKey(req), outcome: 'denied', role });
+      if (!req.session?.userId) return res.status(401).json({ ok: false, error: 'Authentication required' });
+      return res.status(403).json({ ok: false, error: 'Admin access required' });
+    }
+    return next();
+  };
+}
+
 // Cookie security is explicit: HTTPS deployments set COOKIE_SECURE=true.
 // Local Docker (http://localhost) keeps cookies working even with NODE_ENV=production.
 const COOKIE_SECURE = process.env.COOKIE_SECURE
@@ -222,13 +261,18 @@ app.post('/api/auth/register', authRateLimit, async (req, res) => {
   if (password.length < 6) return res.status(400).json({ ok: false, error: 'password must be 6+ chars' });
 
   const existing = await sessionGet(`user:${userId}`);
-  if (existing) return res.status(409).json({ ok: false, error: 'userId already exists' });
+  if (existing) {
+    recordAudit(req, 'auth:register', 'denied');
+    return res.status(409).json({ ok: false, error: 'userId already exists' });
+  }
 
   const { hashSync } = (await import('bcryptjs')).default;
   const hash = hashSync(password, 10);
-  await sessionSet(`user:${userId}`, { userId, passwordHash: hash, createdAt: Date.now() }, 0); // no TTL for user accounts
+  const role = resolveRole(userId);
+  await sessionSet(`user:${userId}`, { userId, passwordHash: hash, role: 'user', createdAt: Date.now() }, 0); // no TTL for user accounts
   req.session.userId = userId;
-  req.session.save(() => res.json({ ok: true, userId }));
+  recordAudit(req, 'auth:register', 'allowed');
+  req.session.save(() => res.json({ ok: true, userId, role }));
 });
 
 app.post('/api/auth/login', authRateLimit, async (req, res) => {
@@ -236,25 +280,35 @@ app.post('/api/auth/login', authRateLimit, async (req, res) => {
   if (!userId || !password) return res.status(400).json({ ok: false, error: 'userId and password required' });
 
   const user = await sessionGet(`user:${userId}`);
-  if (!user) return res.status(401).json({ ok: false, error: 'Invalid credentials' });
+  if (!user) {
+    recordAudit(req, 'auth:login', 'denied');
+    return res.status(401).json({ ok: false, error: 'Invalid credentials' });
+  }
 
   const { compareSync } = (await import('bcryptjs')).default;
-  if (!compareSync(password, user.passwordHash)) return res.status(401).json({ ok: false, error: 'Invalid credentials' });
+  if (!compareSync(password, user.passwordHash)) {
+    recordAudit(req, 'auth:login', 'denied');
+    return res.status(401).json({ ok: false, error: 'Invalid credentials' });
+  }
 
+  const role = resolveRole(userId, process.env, user.role);
   req.session.userId = userId;
-  req.session.save(() => res.json({ ok: true, userId }));
+  recordAudit(req, 'auth:login', 'allowed');
+  req.session.save(() => res.json({ ok: true, userId, role }));
 });
 
 app.post('/api/auth/logout', (req, res) => {
   const userId = req.session.userId;
+  recordAudit(req, 'auth:logout', userId ? 'allowed' : 'denied');
   req.session.destroy(() => {
     res.clearCookie('classx_sid');
     res.json({ ok: true, loggedOut: true, userId });
   });
 });
 
-app.get('/api/auth/me', (req, res) => {
-  res.json({ ok: true, userId: req.session.userId || null, authenticated: Boolean(req.session.userId) });
+app.get('/api/auth/me', async (req, res) => {
+  const role = await roleForRequest(req);
+  res.json({ ok: true, userId: req.session.userId || null, authenticated: Boolean(req.session.userId), role });
 });
 
 app.use('/api', (req, res, next) => {
@@ -279,6 +333,24 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.get('/api/admin/status', requireAdmin('admin:status'), (req, res) => {
+  recordAudit(req, 'admin:status', 'allowed');
+  res.json({
+    ok: true,
+    role: req.controlRole,
+    quota: tutorQuota.snapshot(),
+    audit: auditLog.snapshot(),
+    sessionStore: sessionStoreKind(),
+    uptimeSec: Math.round((Date.now() - startedAt) / 1000),
+  });
+});
+
+app.get('/api/admin/audit', requireAdmin('admin:audit'), (req, res) => {
+  recordAudit(req, 'admin:audit', 'allowed');
+  const limit = Number.parseInt(String(req.query.limit || ''), 10);
+  res.json({ ok: true, entries: auditLog.list({ limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, 100) : undefined }) });
+});
+
 app.get('/api/eval/persona', async (req, res) => {
   const metrics = await getPersonaEval({ refresh: req.query.refresh === '1' });
   res.json({ ok: metrics.ok, metrics });
@@ -300,14 +372,25 @@ app.get('/api/chapters/:subjectId/:chapterId', (req, res) => {
   if (!chapter) return res.status(404).json({ ok: false, error: 'Chapter not found' });
   const lesson = getLesson(subjectId, chapterId);
   const graph = getConceptGraph(subjectId, chapterId);
-  const related = getIndex().similar(chapterId, 4).map((r) => ({
-    subjectId: r.subjectId,
-    chapterId: r.chapterId,
-    chapterName: r.chapterName,
-    title: r.title,
-    type: r.type,
-  }));
-  res.json({ ok: true, chapter, lesson, graph, related, available: { practice: (chapter.stats?.quizzes || 0) > 0, notes: Boolean(lesson), mock: (chapter.stats?.exercises || 0) > 0 } });
+  // Related chapters from curriculum neighbours (same unit first, then
+  // nearest by chapter order). Deliberately NOT getIndex().similar(): that
+  // built the full RAG index synchronously (~20s) on a cold chapter GET.
+  const related = (() => {
+    const list = subjects.find((s) => s.id === subjectId)?.chapters || [];
+    const idx = list.findIndex((c) => c.id === chapterId);
+    if (idx < 0) return [];
+    const byDistance = (a, b) => Math.abs(a.order - list[idx].order) - Math.abs(b.order - list[idx].order) || a.order - b.order;
+    const sameUnit = list.filter((c) => c.id !== chapterId && c.unitId === chapter.unitId).sort(byDistance);
+    const others = list.filter((c) => c.id !== chapterId && c.unitId !== chapter.unitId).sort(byDistance);
+    return [...sameUnit, ...others].slice(0, 4).map((c) => ({
+      subjectId,
+      chapterId: c.id,
+      chapterName: c.name,
+      title: c.name,
+      type: 'concept',
+    }));
+  })();
+  res.json({ ok: true, chapter, lesson, graph, related, available: { practice: (chapter.stats?.quizzes || 0) > 0, notes: Boolean(lesson?.notes || lesson?.exam_questions?.length), mock: (chapter.stats?.exercises || 0) > 0 } });
 });
 
 app.get('/api/search', (req, res) => {
@@ -354,6 +437,21 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
   const { question, mode, subjectId, chapterId, history, intentMode, persona } = req.body || {};
   if (!question || typeof question !== 'string') return res.status(400).json({ ok: false, error: 'question is required' });
   if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) {
+    recordAudit(req, 'tutor:moderation', 'blocked');
+    return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  }
+  const quota = tutorQuota.consume(identityKey(req));
+  if (!quota.allowed) {
+    recordAudit(req, 'tutor:quota', 'denied');
+    res.setHeader('Retry-After', Math.ceil((quota.resetAt - Date.now()) / 1000));
+    return res.status(429).json({
+      ok: false,
+      error: 'Daily tutor quota reached. Try again later.',
+      quota: { limit: tutorQuota.snapshot().limit, remaining: 0, resetAt: new Date(quota.resetAt).toISOString() },
+    });
+  }
   const safeMode = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'socratic';
   try {
     const result = await runAgenticRag({
@@ -438,6 +536,11 @@ app.post('/api/rag/analyze', ragAnalyzeRateLimit, async (req, res) => {
   const { question, mode, subjectId, chapterId, intentMode, history, persona } = req.body || {};
   if (!question || typeof question !== 'string') return res.status(400).json({ ok: false, error: 'question is required' });
   if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) {
+    recordAudit(req, 'rag:moderation', 'blocked');
+    return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  }
   try {
     const safeMode = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'board';
     const result = await runAgenticRag({
