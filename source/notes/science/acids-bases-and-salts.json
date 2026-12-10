@@ -76,11 +76,31 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Acid + metal", "formula": "Zn + 2HCl → ZnCl2 + H2", "note": "Hydrogen gas released." },
-      { "name": "Acid + carbonate", "formula": "Na2CO3 + 2HCl → 2NaCl + H2O + CO2", "note": "Carbon dioxide released." },
-      { "name": "Neutralisation", "formula": "HCl + NaOH → NaCl + H2O", "note": "Salt + water; exothermic." },
-      { "name": "Chlor-alkali", "formula": "2NaCl + 2H2O → 2NaOH + Cl2 + H2", "note": "Electrolysis of brine." },
-      { "name": "Water of crystallisation", "formula": "CuSO4·5H2O", "note": "Blue hydrated salt; white when anhydrous." }
+      {
+        "name": "Acid + metal",
+        "formula": "Zn + 2HCl → ZnCl2 + H2",
+        "note": "Hydrogen gas released."
+      },
+      {
+        "name": "Acid + carbonate",
+        "formula": "Na2CO3 + 2HCl → 2NaCl + H2O + CO2",
+        "note": "Carbon dioxide released."
+      },
+      {
+        "name": "Neutralisation",
+        "formula": "HCl + NaOH → NaCl + H2O",
+        "note": "Salt + water; exothermic."
+      },
+      {
+        "name": "Chlor-alkali",
+        "formula": "2NaCl + 2H2O → 2NaOH + Cl2 + H2",
+        "note": "Electrolysis of brine."
+      },
+      {
+        "name": "Water of crystallisation",
+        "formula": "CuSO4·5H2O",
+        "note": "Blue hydrated salt; white when anhydrous."
+      }
     ],
     "quick_revision": [
       "Acid gives H+, base gives OH-; litmus tells which.",
@@ -98,11 +118,19 @@
       "type": "short",
       "question": "What is a neutralisation reaction?",
       "answer_steps": [
-        { "text": "A **neutralisation reaction** is the reaction between an **acid and a base** that produces **salt and water**; it is exothermic.", "marks": 1 }
+        {
+          "text": "A **neutralisation reaction** is the reaction between an **acid and a base** that produces **salt and water**; it is exothermic.",
+          "marks": 1
+        }
       ],
       "final_answer": "Acid + base → salt + water.",
       "memory_hook": "Opposites cancel to salt and water.",
-      "keywords": ["neutralisation", "acid", "base", "salt"]
+      "keywords": [
+        "neutralisation",
+        "acid",
+        "base",
+        "salt"
+      ]
     },
     {
       "id": "abs-q2",
@@ -110,11 +138,18 @@
       "type": "short",
       "question": "What does a pH of 7 indicate?",
       "answer_steps": [
-        { "text": "A pH of **7** indicates a **neutral** solution, such as pure water.", "marks": 1 }
+        {
+          "text": "A pH of **7** indicates a **neutral** solution, such as pure water.",
+          "marks": 1
+        }
       ],
       "final_answer": "The solution is neutral.",
       "memory_hook": "7 is the middle.",
-      "keywords": ["pH", "neutral", "water"]
+      "keywords": [
+        "pH",
+        "neutral",
+        "water"
+      ]
     },
     {
       "id": "abs-q3",
@@ -122,13 +157,27 @@
       "type": "long",
       "question": "Why does the reaction of zinc with dilute hydrochloric acid produce a gas, and how would you test it?",
       "answer_steps": [
-        { "text": "Zinc is more reactive than hydrogen, so it reacts with the acid: **Zn + 2HCl → ZnCl2 + H2**, releasing **hydrogen gas**. [1 Mark]", "marks": 1 },
-        { "text": "Bring a **burning splint** to the gas; hydrogen burns with a **pop** sound. [1 Mark]", "marks": 1 },
-        { "text": "The salt formed is **zinc chloride**, left in solution. [1 Mark]", "marks": 1 }
+        {
+          "text": "Zinc is more reactive than hydrogen, so it reacts with the acid: **Zn + 2HCl → ZnCl2 + H2**, releasing **hydrogen gas**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Bring a **burning splint** to the gas; hydrogen burns with a **pop** sound. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The salt formed is **zinc chloride**, left in solution. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Zinc displaces hydrogen (pop test); zinc chloride remains.",
       "memory_hook": "Metal above hydrogen in the series reacts; hydrogen pops.",
-      "keywords": ["zinc", "hydrochloric acid", "hydrogen", "pop test"]
+      "keywords": [
+        "zinc",
+        "hydrochloric acid",
+        "hydrogen",
+        "pop test"
+      ]
     },
     {
       "id": "abs-q4",
@@ -136,13 +185,26 @@
       "type": "long",
       "question": "Name one use each of bleaching powder, baking soda, and plaster of Paris.",
       "answer_steps": [
-        { "text": "**Bleaching powder (CaOCl2)**: used to **bleach cloth** and **disinfect water**. [1 Mark]", "marks": 1 },
-        { "text": "**Baking soda (NaHCO3)**: used in **baking** and as an **antacid**. [1 Mark]", "marks": 1 },
-        { "text": "**Plaster of Paris (CaSO4·½H2O)**: used for **casts and moulds**; it sets hard on adding water. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Bleaching powder (CaOCl2)**: used to **bleach cloth** and **disinfect water**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Baking soda (NaHCO3)**: used in **baking** and as an **antacid**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Plaster of Paris (CaSO4·½H2O)**: used for **casts and moulds**; it sets hard on adding water. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Bleaching powder: bleaching/disinfection; baking soda: baking/antacid; plaster of Paris: casts/moulds.",
       "memory_hook": "Bleach, bake, cast—match the name to the job.",
-      "keywords": ["bleaching powder", "baking soda", "plaster of Paris"]
+      "keywords": [
+        "bleaching powder",
+        "baking soda",
+        "plaster of Paris"
+      ]
     },
     {
       "id": "abs-q5",
@@ -150,15 +212,55 @@
       "type": "long",
       "question": "Describe the chlor-alkali process: the raw material, the products at each electrode, and one use of each product.",
       "answer_steps": [
-        { "text": "The raw material is **concentrated brine** (sodium chloride solution), which is **electrolysed**. [1 Mark]", "marks": 1 },
-        { "text": "At the **cathode**, **hydrogen gas** is released; at the **anode**, **chlorine gas** is released. [1 Mark]", "marks": 1 },
-        { "text": "**Sodium hydroxide** remains in solution; the equation is **2NaCl + 2H2O → 2NaOH + Cl2 + H2**. [1 Mark]", "marks": 1 },
-        { "text": "**Chlorine** is used to make PVC and disinfect water; **hydrogen** is used to make ammonia for fertilisers. [1 Mark]", "marks": 1 },
-        { "text": "**Sodium hydroxide** is used to make **soap and detergents** and in paper making. [1 Mark]", "marks": 1 }
+        {
+          "text": "The raw material is **concentrated brine** (sodium chloride solution), which is **electrolysed**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "At the **cathode**, **hydrogen gas** is released; at the **anode**, **chlorine gas** is released. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Sodium hydroxide** remains in solution; the equation is **2NaCl + 2H2O → 2NaOH + Cl2 + H2**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Chlorine** is used to make PVC and disinfect water; **hydrogen** is used to make ammonia for fertilisers. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Sodium hydroxide** is used to make **soap and detergents** and in paper making. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Brine electrolysis: cathode H2, anode Cl2, solution NaOH; used for fuels/ammonia, PVC/disinfection, and soap/paper.",
       "memory_hook": "Chlor-alkali = chlorine + alkali (NaOH) from brine, hydrogen as bonus.",
-      "keywords": ["chlor-alkali", "brine", "electrolysis", "sodium hydroxide", "chlorine", "hydrogen"]
+      "keywords": [
+        "chlor-alkali",
+        "brine",
+        "electrolysis",
+        "sodium hydroxide",
+        "chlorine",
+        "hydrogen"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "acids-bases-and-salts-ar-1",
+      "assertion": "Acids turn blue litmus red.",
+      "reason": "Acids donate H+ ions in aqueous solution.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "H+ is what changes the litmus indicator colour."
+    },
+    {
+      "id": "acids-bases-and-salts-ar-2",
+      "assertion": "Bases always taste bitter and feel soapy.",
+      "reason": "Bases that dissolve in water feel soapy and taste bitter.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Insoluble bases exist, so always is false; the soluble-base property itself is true."
     }
   ]
 }

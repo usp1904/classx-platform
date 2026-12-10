@@ -84,7 +84,7 @@ export default function MockTests() {
       const next = await api.generateExam({
         subjectId,
         chapterIds: selected.length ? selected : undefined,
-        counts: countPresets[mode],
+        counts: mode === 'full' ? undefined : countPresets[mode],
       });
       setPaper(next);
       setStartedAt(Date.now());
@@ -212,7 +212,9 @@ export default function MockTests() {
               <div className="mock-launch">
                 <div>
                   <strong>{chosen.length} chapter{chosen.length === 1 ? '' : 's'} in scope</strong>
-                  <small>Estimated {Math.max(30, Math.round((counts.mcq + counts.short * 3 + counts.long * 5) * 1.2))} minutes · {counts.mcq * 1 + counts.short * 3 + counts.long * 5} marks approx.</small>
+                  <small>{mode === 'full'
+                    ? 'Official CBSE 2026-27 blueprint · 80 marks · 3 hours'
+                    : <>Estimated {Math.max(30, Math.round((counts.mcq + counts.short * 3 + counts.long * 5) * 1.2))} minutes · {counts.mcq * 1 + counts.short * 3 + counts.long * 5} marks approx.</>}</small>
                 </div>
                 <Button icon={<Play size={16} />} onClick={() => void generate()} loading={loading}>Generate paper</Button>
               </div>

@@ -76,10 +76,26 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Combustion", "formula": "CH4 + 2O2 → CO2 + 2H2O", "note": "Complete combustion." },
-      { "name": "Addition (alkene)", "formula": "C2H4 + Br2 → C2H4Br2", "note": "Decolourises bromine water." },
-      { "name": "Esterification", "formula": "CH3COOH + C2H5OH → CH3COOC2H5 + H2O", "note": "Fruity ester." },
-      { "name": "Acid + carbonate", "formula": "2CH3COOH + Na2CO3 → 2CH3COONa + H2O + CO2", "note": "Carbon dioxide released." }
+      {
+        "name": "Combustion",
+        "formula": "CH4 + 2O2 → CO2 + 2H2O",
+        "note": "Complete combustion."
+      },
+      {
+        "name": "Addition (alkene)",
+        "formula": "C2H4 + Br2 → C2H4Br2",
+        "note": "Decolourises bromine water."
+      },
+      {
+        "name": "Esterification",
+        "formula": "CH3COOH + C2H5OH → CH3COOC2H5 + H2O",
+        "note": "Fruity ester."
+      },
+      {
+        "name": "Acid + carbonate",
+        "formula": "2CH3COOH + Na2CO3 → 2CH3COONa + H2O + CO2",
+        "note": "Carbon dioxide released."
+      }
     ],
     "quick_revision": [
       "Carbon is tetravalent; forms four covalent bonds by sharing.",
@@ -97,11 +113,18 @@
       "type": "short",
       "question": "Why is carbon said to be tetravalent?",
       "answer_steps": [
-        { "text": "Carbon has **four electrons in its outer shell**, so it shares four electrons to complete its octet, forming four covalent bonds; hence it is **tetravalent**.", "marks": 1 }
+        {
+          "text": "Carbon has **four electrons in its outer shell**, so it shares four electrons to complete its octet, forming four covalent bonds; hence it is **tetravalent**.",
+          "marks": 1
+        }
       ],
       "final_answer": "It needs and shares four electrons, forming four bonds.",
       "memory_hook": "Four outer electrons → four shared bonds.",
-      "keywords": ["carbon", "tetravalent", "covalent bonds"]
+      "keywords": [
+        "carbon",
+        "tetravalent",
+        "covalent bonds"
+      ]
     },
     {
       "id": "cic-q2",
@@ -109,11 +132,18 @@
       "type": "short",
       "question": "What is a homologous series?",
       "answer_steps": [
-        { "text": "A **homologous series** is a family of compounds with the **same functional group** whose successive members differ by one **CH2** unit and show similar chemical properties.", "marks": 1 }
+        {
+          "text": "A **homologous series** is a family of compounds with the **same functional group** whose successive members differ by one **CH2** unit and show similar chemical properties.",
+          "marks": 1
+        }
       ],
       "final_answer": "Same functional group; members differ by CH2.",
       "memory_hook": "Family one CH2 apart.",
-      "keywords": ["homologous series", "functional group", "CH2"]
+      "keywords": [
+        "homologous series",
+        "functional group",
+        "CH2"
+      ]
     },
     {
       "id": "cic-q3",
@@ -121,13 +151,28 @@
       "type": "long",
       "question": "How would you distinguish between a saturated and an unsaturated hydrocarbon?",
       "answer_steps": [
-        { "text": "An **unsaturated** hydrocarbon contains a **double or triple bond**, while a **saturated** one has only single bonds. [1 Mark]", "marks": 1 },
-        { "text": "Add **bromine water**: it is **decolourised** by an unsaturated hydrocarbon (addition reaction) but stays red-brown with a saturated one. [1 Mark]", "marks": 1 },
-        { "text": "Saturated compounds burn with a **clean blue flame**, while unsaturated ones burn with a **sooty flame**. [1 Mark]", "marks": 1 }
+        {
+          "text": "An **unsaturated** hydrocarbon contains a **double or triple bond**, while a **saturated** one has only single bonds. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Add **bromine water**: it is **decolourised** by an unsaturated hydrocarbon (addition reaction) but stays red-brown with a saturated one. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Saturated compounds burn with a **clean blue flame**, while unsaturated ones burn with a **sooty flame**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Unsaturated decolourises bromine water; saturated does not.",
       "memory_hook": "Bromine water: unsaturated adds and fades, saturated just sits there.",
-      "keywords": ["saturated", "unsaturated", "bromine water", "addition", "sooty flame"]
+      "keywords": [
+        "saturated",
+        "unsaturated",
+        "bromine water",
+        "addition",
+        "sooty flame"
+      ]
     },
     {
       "id": "cic-q4",
@@ -135,13 +180,27 @@
       "type": "long",
       "question": "Explain how soap removes oil using micelle formation.",
       "answer_steps": [
-        { "text": "Soap molecules have a **hydrophobic (oil-loving) tail** and a **hydrophilic (water-loving) head**. [1 Mark]", "marks": 1 },
-        { "text": "In water, tails cluster inside around the oil droplet and heads face outward toward water, forming a **micelle**. [1 Mark]", "marks": 1 },
-        { "text": "The micelle lifts the oil into the water so it can be washed away. [1 Mark]", "marks": 1 }
+        {
+          "text": "Soap molecules have a **hydrophobic (oil-loving) tail** and a **hydrophilic (water-loving) head**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "In water, tails cluster inside around the oil droplet and heads face outward toward water, forming a **micelle**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The micelle lifts the oil into the water so it can be washed away. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Tails trap oil, heads face water; the micelle carries the oil away.",
       "memory_hook": "Tail grabs oil, head grabs water—micelle washes it off.",
-      "keywords": ["soap", "micelle", "hydrophobic", "hydrophilic"]
+      "keywords": [
+        "soap",
+        "micelle",
+        "hydrophobic",
+        "hydrophilic"
+      ]
     },
     {
       "id": "cic-q5",
@@ -149,15 +208,54 @@
       "type": "long",
       "question": "Describe the chemical properties of carbon compounds under combustion, oxidation, addition, and substitution, giving one example of each.",
       "answer_steps": [
-        { "text": "**Combustion**: carbon compounds burn in oxygen to give carbon dioxide and water, releasing heat, e.g. **CH4 + 2O2 → CO2 + 2H2O**. [1 Mark]", "marks": 1 },
-        { "text": "**Oxidation**: ethanol is oxidised to ethanoic acid by an oxidising agent or air over time. [1 Mark]", "marks": 1 },
-        { "text": "**Addition**: unsaturated compounds add atoms across a double bond, e.g. **C2H4 + Br2 → C2H4Br2**, decolourising bromine water. [1 Mark]", "marks": 1 },
-        { "text": "**Substitution**: alkanes replace a hydrogen with a halogen in sunlight, e.g. **CH4 + Cl2 → CH3Cl + HCl**. [1 Mark]", "marks": 1 },
-        { "text": "The type of reaction depends on whether the compound is **saturated or unsaturated** and the reagent present. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Combustion**: carbon compounds burn in oxygen to give carbon dioxide and water, releasing heat, e.g. **CH4 + 2O2 → CO2 + 2H2O**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Oxidation**: ethanol is oxidised to ethanoic acid by an oxidising agent or air over time. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Addition**: unsaturated compounds add atoms across a double bond, e.g. **C2H4 + Br2 → C2H4Br2**, decolourising bromine water. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Substitution**: alkanes replace a hydrogen with a halogen in sunlight, e.g. **CH4 + Cl2 → CH3Cl + HCl**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The type of reaction depends on whether the compound is **saturated or unsaturated** and the reagent present. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Combustion, oxidation, addition, substitution—each shown with an example; unsaturation decides addition vs substitution.",
       "memory_hook": "Burn, oxidise, add, substitute: saturated substitutes, unsaturated adds.",
-      "keywords": ["combustion", "oxidation", "addition", "substitution", "carbon compounds"]
+      "keywords": [
+        "combustion",
+        "oxidation",
+        "addition",
+        "substitution",
+        "carbon compounds"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "carbon-and-its-compounds-ar-1",
+      "assertion": "Diamond is the hardest natural substance.",
+      "reason": "Each carbon in diamond is bonded tetrahedrally to four others in a rigid 3D network.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The rigid covalent network explains the hardness."
+    },
+    {
+      "id": "carbon-and-its-compounds-ar-2",
+      "assertion": "Ethanol is an acid because it contains —OH group.",
+      "reason": "Carboxylic acids contain the —COOH group.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "—OH alone makes an alcohol; the acid claim is wrong while the functional-group fact is right."
     }
   ]
 }

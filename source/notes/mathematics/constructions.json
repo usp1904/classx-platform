@@ -192,5 +192,23 @@
       "final_answer": "P divides AB such that AP:PB = 5:7.",
       "memory_hook": "Justification is important for board exams"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "constructions-ar-1",
+      "assertion": "Equal parts on parallel rays divide a segment in a given ratio.",
+      "reason": "Joining corresponding division points uses Basic Proportionality Theorem.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "BPT transfers the ray ratio onto the segment."
+    },
+    {
+      "id": "constructions-ar-2",
+      "assertion": "Exactly one tangent can be drawn at a point on a circle.",
+      "reason": "The tangent is perpendicular to the radius at that point.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Perpendicularity fixes a unique line."
+    }
   ]
 }

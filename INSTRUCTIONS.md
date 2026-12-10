@@ -36,8 +36,8 @@ npm run build
 npm start                      # http://localhost:8787/api/health
 ```
 
-Expected: 4 subjects, 67 chapters, 2765 questions, 14 supplement packs, full test suite green
-(432 JS + 29 Python tests as of 2026-12-09), and clean production/static builds. If `npm test` hangs: it is a synchronous
+Expected: 4 subjects, 67 chapters, 3079 questions, 14 supplement packs, full test suite green
+(437 JS + 29 Python tests as of 2026-12-09), and clean production/static builds. If `npm test` hangs: it is a synchronous
 loop, not a slow test. The last known one was `splitIntoChunks()` in `server/lib/rag.js`
 (fixed). Re-introducing a tail-overlap loop will hang the tutor tests again.
 
@@ -281,8 +281,8 @@ Verified outcomes:
 Registered first so progress survives session/token limits: complete each item in full, commit checkpoint per item, then tick here. Owner order: finish these defects before later Phase 7-adjacent work.
 
 - [x] `[COMPLETED]` **Geometry unit mislabel (2026-12-09)**: root cause was `u.name.includes('Geometry')` in `scripts/sync-content.mjs` matching "Coordinate Geometry" first; now exact `u.name === 'Geometry'` (both sites) + constructions carries unit marks/periods. Re-synced: triangles/circles/constructions = Geometry (15); weightages verify 6/20/6/15/12/10/11 = 80. Source OKF was always correct.
-- [ ] `[INCOMPLETE]` **Assertion-Reason typing**: Section A must distinguish 2 A-R items (Maths) / 4 A-R (Science) from plain MCQs. Add typed A-R items (data model + authored items for Maths/Science chapters), bank `questionType`, exam generation counts them separately.
-- [ ] `[INCOMPLETE]` **Mock blueprint 2026-27 exact**: exam generation must emit the official blueprints — Maths 38Q (A20=18MCQ+2AR, B5×2, C6×3, D4×5, E3case×4); Science 39Q (20×1=16MCQ+4AR, 6×2, 7×3, 3×5, 3case×4; Bio30/Chem25/Phy25); SST 38Q (20×1, 4×2, 5×3, 4×5, 3source×4, map2+3); English 11Q (Reading20, Writing+Grammar20, Literature40). RED test first; shortfalls documented, never silently invented.
+- [x] `[COMPLETED]` **Assertion-Reason typing (2026-12-09)**: 60 authored A-R items (2 per Maths/Science chapter) in notes packs (`assertion_reason`); sync emits them as bank entries `type:'mcq', questionType:'assertion-reason'` with standard A-R options. Notes `exam_questions` also join the bank (dedupe-upgrade: authored marks/steps win over exercise defaults), fixing 2-mark/4-mark pool gaps (Maths subjective now 1:45/2:15/3:285/4:15/5:45; SST 4-mark pool 20 via authored source-based items). Bank: 3079 questions (1655 MCQ incl. 60 A-R, 1424 subjective).
+- [x] `[COMPLETED]` **Mock blueprint 2026-27 exact (2026-12-09)**: `EXAM_BLUEPRINTS` in `server/lib/practice.js` — Maths A20(18+2AR)/B5×2/C6×3/D4×5/E3×4, Science A20(16+4AR)/B6×2/C7×3/D3×5/E3×4, SST A20/B4×2/C5×3/D4×5/E3×4/F map(2H+3G), English Reading20/Writing+Grammar20/Literature40; all total 80. `startExam` without `counts` uses the blueprint (shortfalls recorded in `blueprintShortfalls`, never invented); explicit `counts` keeps the legacy quick/standard path. MockTests `full` mode now requests the blueprint. RED→GREEN: `tests/exam-blueprint.test.js` 5/5. Documented approximations: Science subject distribution (Bio30/Chem25/Phy25) is by type counts across the subject, case/map items are bank exercises labelled by section, English reading fills from the full English MCQ pool when reading-chapter items run short (flagged in shortfalls).
 - [ ] `[INCOMPLETE]` **Docker + full local↔Git sync**: rebuild verify image at final HEAD (`verify:sync:docker` PASS), commit per item, push `main` + mirror `Siri_ClassX-Platform` (0/0), Render smoke MATCH.
 
 Status source of truth remains this file: tick each item here in the same commit that completes it.
@@ -292,8 +292,8 @@ Status source of truth remains this file: tick each item here in the same commit
 To eliminate ambiguity and prevent agent rework, all deliverables are categorized and tagged with explicit `[COMPLETED]` and `[INCOMPLETE]` status markers:
 
 ### 8.1 Core Platform, Curriculum & Offline Data
-- [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 67 full authored lessons, 0 syllabus maps, 2765 questions (1595 MCQs, 1170 subjective).
-- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 432/432 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
+- [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 67 full authored lessons, 0 syllabus maps, 3079 questions (1655 MCQs incl. 60 Assertion-Reason, 1424 subjective).
+- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 437/437 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
 - [x] `[COMPLETED]` **TypeScript Compilation**: `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) clean with 0 compilation errors across 177 source files.
 - [x] `[COMPLETED]` **Production Bundling**: `npm run build` and `npm run build:static` compile clean; initial JS is ~319 kB raw / ~97 kB gzip with lazy routes, and the knowledge hub loads only on the video lesson route, as two subject halves (`knowledge-hub-a` 478.63 kB for mathematics + social-science, `knowledge-hub-b` 302.88 kB for science + english; no chunk over the 500 kB warning line — see §7i).
 - [x] `[COMPLETED]` **Docker Parity & Sync Gate**: `npm run verify:sync:docker` passes on `main` @ `ce23fd431bcc`: image `classx-platform:verify-ce23fd431bcc` is healthy, `/api/health.commit` matches HEAD, and secret/tree/branch/port checks pass. The Render deploy reports the same commit.

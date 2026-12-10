@@ -59,9 +59,21 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Monohybrid phenotypic ratio", "formula": "3:1", "note": "Dominant : recessive in F2." },
-      { "name": "Monohybrid genotypic ratio", "formula": "1:2:1", "note": "Homozygous dominant : heterozygous : homozygous recessive." },
-      { "name": "Dihybrid ratio", "formula": "9:3:3:1", "note": "Two traits assorting independently." }
+      {
+        "name": "Monohybrid phenotypic ratio",
+        "formula": "3:1",
+        "note": "Dominant : recessive in F2."
+      },
+      {
+        "name": "Monohybrid genotypic ratio",
+        "formula": "1:2:1",
+        "note": "Homozygous dominant : heterozygous : homozygous recessive."
+      },
+      {
+        "name": "Dihybrid ratio",
+        "formula": "9:3:3:1",
+        "note": "Two traits assorting independently."
+      }
     ],
     "quick_revision": [
       "Genes occur in pairs, one from each parent.",
@@ -79,11 +91,18 @@
       "type": "short",
       "question": "What is the phenotypic ratio in the F2 generation of a monohybrid cross?",
       "answer_steps": [
-        { "text": "In a monohybrid cross, the F2 generation shows dominant and recessive traits in the ratio **3:1**.", "marks": 1 }
+        {
+          "text": "In a monohybrid cross, the F2 generation shows dominant and recessive traits in the ratio **3:1**.",
+          "marks": 1
+        }
       ],
       "final_answer": "3:1.",
       "memory_hook": "Three show the dominant trait, one shows the recessive.",
-      "keywords": ["monohybrid cross", "phenotypic ratio", "3:1"]
+      "keywords": [
+        "monohybrid cross",
+        "phenotypic ratio",
+        "3:1"
+      ]
     },
     {
       "id": "he-q2",
@@ -91,11 +110,19 @@
       "type": "short",
       "question": "Which parent determines the sex of a human child?",
       "answer_steps": [
-        { "text": "The **father** determines the sex of the child because his sperm carries either an X or a Y chromosome, while the mother's egg always carries X.", "marks": 1 }
+        {
+          "text": "The **father** determines the sex of the child because his sperm carries either an X or a Y chromosome, while the mother's egg always carries X.",
+          "marks": 1
+        }
       ],
       "final_answer": "The father.",
       "memory_hook": "Mum always gives X; dad gives X or Y — dad decides boy or girl.",
-      "keywords": ["sex determination", "father", "X chromosome", "Y chromosome"]
+      "keywords": [
+        "sex determination",
+        "father",
+        "X chromosome",
+        "Y chromosome"
+      ]
     },
     {
       "id": "he-q3",
@@ -103,11 +130,18 @@
       "type": "short",
       "question": "Define homologous organs with one example.",
       "answer_steps": [
-        { "text": "Homologous organs have the same basic structure and origin but perform different functions; example: forelimbs of humans and whales.", "marks": 1 }
+        {
+          "text": "Homologous organs have the same basic structure and origin but perform different functions; example: forelimbs of humans and whales.",
+          "marks": 1
+        }
       ],
       "final_answer": "Same structure, different function — e.g., human and whale forelimbs.",
       "memory_hook": "Homologous = same blueprint, different job.",
-      "keywords": ["homologous organs", "common ancestry", "forelimbs"]
+      "keywords": [
+        "homologous organs",
+        "common ancestry",
+        "forelimbs"
+      ]
     },
     {
       "id": "he-q4",
@@ -115,13 +149,26 @@
       "type": "short",
       "question": "Explain how Mendel's dihybrid cross led to the law of independent assortment.",
       "answer_steps": [
-        { "text": "Mendel crossed pea plants with round-yellow seeds (RRYY) and wrinkled-green seeds (rryy).", "marks": 1 },
-        { "text": "The F1 generation was all round-yellow (RrYy). Self-crossing F1 gave four phenotypes: round-yellow, round-green, wrinkled-yellow, wrinkled-green.", "marks": 1 },
-        { "text": "The F2 ratio was approximately **9:3:3:1**, showing that the gene for seed shape and the gene for seed colour assort independently.", "marks": 1 }
+        {
+          "text": "Mendel crossed pea plants with round-yellow seeds (RRYY) and wrinkled-green seeds (rryy).",
+          "marks": 1
+        },
+        {
+          "text": "The F1 generation was all round-yellow (RrYy). Self-crossing F1 gave four phenotypes: round-yellow, round-green, wrinkled-yellow, wrinkled-green.",
+          "marks": 1
+        },
+        {
+          "text": "The F2 ratio was approximately **9:3:3:1**, showing that the gene for seed shape and the gene for seed colour assort independently.",
+          "marks": 1
+        }
       ],
       "final_answer": "Round-yellow : round-green : wrinkled-yellow : wrinkled-green = 9:3:3:1; traits assort independently.",
       "memory_hook": "9:3:3:1 means each trait inherits on its own — seed shape does not drag seed colour along.",
-      "keywords": ["dihybrid cross", "9:3:3:1", "independent assortment"]
+      "keywords": [
+        "dihybrid cross",
+        "9:3:3:1",
+        "independent assortment"
+      ]
     },
     {
       "id": "he-q5",
@@ -129,13 +176,26 @@
       "type": "long",
       "question": "Distinguish between inherited traits and acquired traits with examples.",
       "answer_steps": [
-        { "text": "**Inherited traits** are passed from parents to offspring through genes; example: eye colour, height.", "marks": 1 },
-        { "text": "**Acquired traits** develop during an individual's lifetime due to environment or use and disuse; example: muscle built by exercise, a cut finger.", "marks": 1 },
-        { "text": "Only inherited traits can be passed to the next generation; acquired traits cannot alter the genes.", "marks": 1 }
+        {
+          "text": "**Inherited traits** are passed from parents to offspring through genes; example: eye colour, height.",
+          "marks": 1
+        },
+        {
+          "text": "**Acquired traits** develop during an individual's lifetime due to environment or use and disuse; example: muscle built by exercise, a cut finger.",
+          "marks": 1
+        },
+        {
+          "text": "Only inherited traits can be passed to the next generation; acquired traits cannot alter the genes.",
+          "marks": 1
+        }
       ],
       "final_answer": "Inherited: gene-based, passed on (eye colour). Acquired: lifetime, not passed on (muscle from exercise).",
       "memory_hook": "Inherited rides in the genes; acquired stays in the body and dies with it.",
-      "keywords": ["inherited traits", "acquired traits", "genes"]
+      "keywords": [
+        "inherited traits",
+        "acquired traits",
+        "genes"
+      ]
     },
     {
       "id": "he-q6",
@@ -143,15 +203,53 @@
       "type": "long",
       "question": "Describe the evidence for evolution using fossils and homologous organs, and explain why evolution is not progress.",
       "answer_steps": [
-        { "text": "Fossils are preserved remains of ancient organisms; deeper layers contain older fossils, showing that life forms changed over time.", "marks": 1 },
-        { "text": "Homologous organs, such as the forelimbs of humans, whales, and bats, share the same basic structure and origin but perform different functions, indicating common ancestry.", "marks": 1 },
-        { "text": "Analogous organs, such as wings of birds and insects, perform similar functions but have different origins, showing convergent evolution.", "marks": 1 },
-        { "text": "Evolution is change in response to environmental pressure, not improvement from lower to higher forms; no species is inherently 'better'.", "marks": 1 },
-        { "text": "Natural selection and genetic drift drive the changes that accumulate into new species over long periods.", "marks": 1 }
+        {
+          "text": "Fossils are preserved remains of ancient organisms; deeper layers contain older fossils, showing that life forms changed over time.",
+          "marks": 1
+        },
+        {
+          "text": "Homologous organs, such as the forelimbs of humans, whales, and bats, share the same basic structure and origin but perform different functions, indicating common ancestry.",
+          "marks": 1
+        },
+        {
+          "text": "Analogous organs, such as wings of birds and insects, perform similar functions but have different origins, showing convergent evolution.",
+          "marks": 1
+        },
+        {
+          "text": "Evolution is change in response to environmental pressure, not improvement from lower to higher forms; no species is inherently 'better'.",
+          "marks": 1
+        },
+        {
+          "text": "Natural selection and genetic drift drive the changes that accumulate into new species over long periods.",
+          "marks": 1
+        }
       ],
       "final_answer": "Fossils and homologous organs show common ancestry; evolution is change, not progress.",
       "memory_hook": "Fossils are the archive; homologous organs prove shared roots; evolution changes, it does not upgrade.",
-      "keywords": ["fossils", "homologous organs", "common ancestry", "evolution not progress"]
+      "keywords": [
+        "fossils",
+        "homologous organs",
+        "common ancestry",
+        "evolution not progress"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "heredity-and-evolution-ar-1",
+      "assertion": "Acquired traits like weightlifting bulge are generally not inherited.",
+      "reason": "Changes in somatic (body) cells do not alter germ-cell DNA passed to offspring.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Only germline changes transmit across generations."
+    },
+    {
+      "id": "heredity-and-evolution-ar-2",
+      "assertion": "Fossils prove evolution by natural selection directly.",
+      "reason": "Fossils show change over time; selection is inferred from variation and survival.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Fossil record shows change; the mechanism claim overstates direct proof."
     }
   ]
 }

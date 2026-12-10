@@ -76,15 +76,51 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Current", "formula": "I = Q/t", "note": "Q in coulomb, t in second, I in ampere." },
-      { "name": "Potential difference", "formula": "V = W/Q", "note": "W in joule, Q in coulomb, V in volt." },
-      { "name": "Ohm's law", "formula": "V = IR", "note": "At constant temperature; R in ohm." },
-      { "name": "Resistivity", "formula": "R = ρL/A", "note": "L in metre, A in square metre, ρ in ohm-metre." },
-      { "name": "Series", "formula": "Rₛ = R₁ + R₂ + …", "note": "Same current in each resistor." },
-      { "name": "Parallel", "formula": "1/Rₚ = 1/R₁ + 1/R₂ + …", "note": "Same voltage across each branch." },
-      { "name": "Heating effect", "formula": "H = I²Rt", "note": "Heat in joule." },
-      { "name": "Power", "formula": "P = VI = I²R = V²/R", "note": "P in watt." },
-      { "name": "Energy", "formula": "E = Pt", "note": "1 kWh = 3.6 × 10⁶ J." }
+      {
+        "name": "Current",
+        "formula": "I = Q/t",
+        "note": "Q in coulomb, t in second, I in ampere."
+      },
+      {
+        "name": "Potential difference",
+        "formula": "V = W/Q",
+        "note": "W in joule, Q in coulomb, V in volt."
+      },
+      {
+        "name": "Ohm's law",
+        "formula": "V = IR",
+        "note": "At constant temperature; R in ohm."
+      },
+      {
+        "name": "Resistivity",
+        "formula": "R = ρL/A",
+        "note": "L in metre, A in square metre, ρ in ohm-metre."
+      },
+      {
+        "name": "Series",
+        "formula": "Rₛ = R₁ + R₂ + …",
+        "note": "Same current in each resistor."
+      },
+      {
+        "name": "Parallel",
+        "formula": "1/Rₚ = 1/R₁ + 1/R₂ + …",
+        "note": "Same voltage across each branch."
+      },
+      {
+        "name": "Heating effect",
+        "formula": "H = I²Rt",
+        "note": "Heat in joule."
+      },
+      {
+        "name": "Power",
+        "formula": "P = VI = I²R = V²/R",
+        "note": "P in watt."
+      },
+      {
+        "name": "Energy",
+        "formula": "E = Pt",
+        "note": "1 kWh = 3.6 × 10⁶ J."
+      }
     ],
     "quick_revision": [
       "Current = charge per second; potential difference = work per charge.",
@@ -102,11 +138,18 @@
       "type": "short",
       "question": "Define electric current and state its SI unit.",
       "answer_steps": [
-        { "text": "**Electric current** is the rate of flow of electric charge through a conductor, I = Q/t. Its SI unit is the **ampere (A)**, where 1 A = 1 C/s.", "marks": 1 }
+        {
+          "text": "**Electric current** is the rate of flow of electric charge through a conductor, I = Q/t. Its SI unit is the **ampere (A)**, where 1 A = 1 C/s.",
+          "marks": 1
+        }
       ],
       "final_answer": "Current is charge flow per unit time; SI unit ampere.",
       "memory_hook": "Current is the flow rate of charge: coulombs per second.",
-      "keywords": ["electric current", "charge", "ampere"]
+      "keywords": [
+        "electric current",
+        "charge",
+        "ampere"
+      ]
     },
     {
       "id": "elec-q2",
@@ -114,11 +157,19 @@
       "type": "short",
       "question": "State Ohm's law.",
       "answer_steps": [
-        { "text": "**Ohm's law**: at constant temperature, the current through a metallic conductor is directly proportional to the potential difference across its ends, so **V = IR**.", "marks": 1 }
+        {
+          "text": "**Ohm's law**: at constant temperature, the current through a metallic conductor is directly proportional to the potential difference across its ends, so **V = IR**.",
+          "marks": 1
+        }
       ],
       "final_answer": "At constant temperature, V ∝ I, hence V = IR.",
       "memory_hook": "Say 'constant temperature' before 'V = IR' — that condition carries the mark.",
-      "keywords": ["Ohm's law", "potential difference", "current", "constant temperature"]
+      "keywords": [
+        "Ohm's law",
+        "potential difference",
+        "current",
+        "constant temperature"
+      ]
     },
     {
       "id": "elec-q3",
@@ -126,11 +177,18 @@
       "type": "short",
       "question": "Name the SI unit of resistance and give its symbol.",
       "answer_steps": [
-        { "text": "The SI unit of **resistance** is the **ohm**, symbol **Ω**. One ohm is the resistance when a potential difference of 1 V produces a current of 1 A.", "marks": 1 }
+        {
+          "text": "The SI unit of **resistance** is the **ohm**, symbol **Ω**. One ohm is the resistance when a potential difference of 1 V produces a current of 1 A.",
+          "marks": 1
+        }
       ],
       "final_answer": "ohm (Ω).",
       "memory_hook": "1 Ω = 1 V per 1 A.",
-      "keywords": ["resistance", "ohm", "Ω"]
+      "keywords": [
+        "resistance",
+        "ohm",
+        "Ω"
+      ]
     },
     {
       "id": "elec-q4",
@@ -138,13 +196,27 @@
       "type": "numerical",
       "question": "A charge of 60 C flows through a conductor in 1 minute. Calculate the current. If the potential difference across it is 6 V, find its resistance.",
       "answer_steps": [
-        { "text": "Convert time to seconds: t = 1 minute = 60 s. Use **I = Q/t** = 60 C / 60 s = **1 A**. [1 Mark]", "marks": 1 },
-        { "text": "Use **Ohm's law**, R = V/I = 6 V / 1 A = **6 Ω**. [1 Mark]", "marks": 1 },
-        { "text": "State units clearly: current = **1 A**, resistance = **6 Ω**. [1 Mark]", "marks": 1 }
+        {
+          "text": "Convert time to seconds: t = 1 minute = 60 s. Use **I = Q/t** = 60 C / 60 s = **1 A**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Use **Ohm's law**, R = V/I = 6 V / 1 A = **6 Ω**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "State units clearly: current = **1 A**, resistance = **6 Ω**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "I = 1 A; R = 6 Ω.",
       "memory_hook": "Convert minutes to seconds first, then I = Q/t, then R = V/I. Unit conversion is the first mark.",
-      "keywords": ["charge", "current", "resistance", "Ohm's law"]
+      "keywords": [
+        "charge",
+        "current",
+        "resistance",
+        "Ohm's law"
+      ]
     },
     {
       "id": "elec-q5",
@@ -152,13 +224,26 @@
       "type": "long",
       "question": "Distinguish between resistances connected in series and in parallel. Give one practical use of each arrangement.",
       "answer_steps": [
-        { "text": "**Series**: the same current flows through each resistor and the voltage divides; equivalent resistance **Rₛ = R₁ + R₂ + …**, which is larger than any single resistor. [1 Mark]", "marks": 1 },
-        { "text": "**Parallel**: the same voltage appears across each branch and the current divides; **1/Rₚ = 1/R₁ + 1/R₂ + …**, so the equivalent resistance is smaller than the smallest branch. [1 Mark]", "marks": 1 },
-        { "text": "Practical use: series for a string of decorative lights or a voltage divider; parallel for household appliances so each gets full supply voltage and can be switched independently. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Series**: the same current flows through each resistor and the voltage divides; equivalent resistance **Rₛ = R₁ + R₂ + …**, which is larger than any single resistor. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Parallel**: the same voltage appears across each branch and the current divides; **1/Rₚ = 1/R₁ + 1/R₂ + …**, so the equivalent resistance is smaller than the smallest branch. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Practical use: series for a string of decorative lights or a voltage divider; parallel for household appliances so each gets full supply voltage and can be switched independently. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Series: Rₛ = R₁ + R₂ + …, same current. Parallel: 1/Rₚ = Σ1/R, same voltage. Households use parallel; decorative strings often use series.",
       "memory_hook": "Series = one lane (current same, resistance adds). Parallel = many lanes (voltage same, resistance shrinks).",
-      "keywords": ["series", "parallel", "equivalent resistance"]
+      "keywords": [
+        "series",
+        "parallel",
+        "equivalent resistance"
+      ]
     },
     {
       "id": "elec-q6",
@@ -166,15 +251,37 @@
       "type": "long",
       "question": "State Ohm's law. Describe an experiment with a circuit diagram to verify it, and explain how the V–I graph is used to find resistance.",
       "answer_steps": [
-        { "text": "**Ohm's law**: at constant temperature, current through a metallic conductor is directly proportional to potential difference, **V = IR**. [1 Mark]", "marks": 1 },
-        { "text": "Circuit: connect a battery, key, rheostat, ammeter in **series** with the resistor, and a voltmeter in **parallel** across the resistor. [1 Mark]", "marks": 1 },
-        { "text": "Procedure: vary the current with the rheostat, and for each setting record the ammeter reading I and voltmeter reading V. Keep temperature constant by using a low current and switching off between readings. [1 Mark]", "marks": 1 },
-        { "text": "Observation: the ratio **V/I** stays constant for the metallic resistor, so V ∝ I. Plot V on the y-axis and I on the x-axis. [1 Mark]", "marks": 1 },
-        { "text": "Conclusion: the **V–I graph is a straight line through the origin**; its slope gives resistance **R = V/I**. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Ohm's law**: at constant temperature, current through a metallic conductor is directly proportional to potential difference, **V = IR**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Circuit: connect a battery, key, rheostat, ammeter in **series** with the resistor, and a voltmeter in **parallel** across the resistor. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Procedure: vary the current with the rheostat, and for each setting record the ammeter reading I and voltmeter reading V. Keep temperature constant by using a low current and switching off between readings. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Observation: the ratio **V/I** stays constant for the metallic resistor, so V ∝ I. Plot V on the y-axis and I on the x-axis. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Conclusion: the **V–I graph is a straight line through the origin**; its slope gives resistance **R = V/I**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "V = IR at constant temperature; ammeter in series, voltmeter in parallel; V–I is a straight line through the origin whose slope is R.",
       "memory_hook": "Ammeter goes in the path (series), voltmeter across the gap (parallel). Straight V–I line = constant R.",
-      "keywords": ["Ohm's law", "circuit diagram", "ammeter", "voltmeter", "V–I graph", "resistance"]
+      "keywords": [
+        "Ohm's law",
+        "circuit diagram",
+        "ammeter",
+        "voltmeter",
+        "V–I graph",
+        "resistance"
+      ]
     },
     {
       "id": "elec-q7",
@@ -182,15 +289,53 @@
       "type": "long",
       "question": "Derive the expression for heat produced by an electric current. Explain two useful applications and one harmful effect of the heating effect of current.",
       "answer_steps": [
-        { "text": "Work done in moving charge Q through potential difference V is W = VQ. Since Q = It, the electrical energy converted is **W = VIt**. [1 Mark]", "marks": 1 },
-        { "text": "Using **Ohm's law** V = IR, substitute: **H = I²Rt**. [1 Mark]", "marks": 1 },
-        { "text": "The heat produced is proportional to the **square of the current**, the resistance, and the time. [1 Mark]", "marks": 1 },
-        { "text": "Useful applications: electric iron, heater, toaster, and fuse, where a high-resistance element or low-melting fuse wire converts current into controlled heat. [1 Mark]", "marks": 1 },
-        { "text": "Harmful effect: in transmission wires and motor coils, I²R heating wastes energy; thick low-resistance wires and cooling reduce the loss. [1 Mark]", "marks": 1 }
+        {
+          "text": "Work done in moving charge Q through potential difference V is W = VQ. Since Q = It, the electrical energy converted is **W = VIt**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Using **Ohm's law** V = IR, substitute: **H = I²Rt**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The heat produced is proportional to the **square of the current**, the resistance, and the time. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Useful applications: electric iron, heater, toaster, and fuse, where a high-resistance element or low-melting fuse wire converts current into controlled heat. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Harmful effect: in transmission wires and motor coils, I²R heating wastes energy; thick low-resistance wires and cooling reduce the loss. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "H = I²Rt; used in heaters and fuses; wasted as heat in transmission wires.",
       "memory_hook": "Energy VIt → replace V with IR → H = I²Rt. Current squared is why overloads get hot fast.",
-      "keywords": ["heating effect", "Joule's law", "H = I²Rt", "fuse"]
+      "keywords": [
+        "heating effect",
+        "Joule's law",
+        "H = I²Rt",
+        "fuse"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "electricity-ar-1",
+      "assertion": "Resistance increases with length of conductor.",
+      "reason": "Longer path for drifting electrons means more collisions.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "R = ρl/A captures the length effect."
+    },
+    {
+      "id": "electricity-ar-2",
+      "assertion": "Ammeter is connected in parallel in a circuit.",
+      "reason": "Ammeter has very low resistance and is connected in series to reduce circuit interference.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Voltmeter goes parallel; ammeter series is the true statement."
     }
   ]
 }

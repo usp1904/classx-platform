@@ -76,10 +76,26 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Atomic radius", "formula": "Decreases across period →, increases down group ↓", "note": "More nuclear pull vs more shells." },
-      { "name": "Metallic character", "formula": "Decreases across period, increases down group", "note": "Ease of losing electrons." },
-      { "name": "Valency", "formula": "Constant down a group, rises then falls across a period", "note": "From valence electrons." },
-      { "name": "Electronegativity", "formula": "Increases across period, decreases down group", "note": "Fluorine highest." }
+      {
+        "name": "Atomic radius",
+        "formula": "Decreases across period →, increases down group ↓",
+        "note": "More nuclear pull vs more shells."
+      },
+      {
+        "name": "Metallic character",
+        "formula": "Decreases across period, increases down group",
+        "note": "Ease of losing electrons."
+      },
+      {
+        "name": "Valency",
+        "formula": "Constant down a group, rises then falls across a period",
+        "note": "From valence electrons."
+      },
+      {
+        "name": "Electronegativity",
+        "formula": "Increases across period, decreases down group",
+        "note": "Fluorine highest."
+      }
     ],
     "quick_revision": [
       "Dobereiner: triads; Newlands: octaves; both relied on atomic mass.",
@@ -97,11 +113,18 @@
       "type": "short",
       "question": "State the modern periodic law.",
       "answer_steps": [
-        { "text": "The **modern periodic law** states that the **properties of elements are a periodic function of their atomic number**.", "marks": 1 }
+        {
+          "text": "The **modern periodic law** states that the **properties of elements are a periodic function of their atomic number**.",
+          "marks": 1
+        }
       ],
       "final_answer": "Properties are a periodic function of atomic number.",
       "memory_hook": "Atomic number, not mass, is the ordering key.",
-      "keywords": ["modern periodic law", "atomic number", "periodic"]
+      "keywords": [
+        "modern periodic law",
+        "atomic number",
+        "periodic"
+      ]
     },
     {
       "id": "pce-q2",
@@ -109,11 +132,19 @@
       "type": "short",
       "question": "Why is hydrogen placed separately in the periodic table?",
       "answer_steps": [
-        { "text": "Hydrogen has **one valence electron like alkali metals** but needs **one electron like halogens**, so it shows dual behaviour and is placed separately.", "marks": 1 }
+        {
+          "text": "Hydrogen has **one valence electron like alkali metals** but needs **one electron like halogens**, so it shows dual behaviour and is placed separately.",
+          "marks": 1
+        }
       ],
       "final_answer": "Its dual behaviour fits neither the alkali metals nor the halogens.",
       "memory_hook": "Hydrogen both gives and takes one electron.",
-      "keywords": ["hydrogen", "dual behaviour", "alkali metals", "halogens"]
+      "keywords": [
+        "hydrogen",
+        "dual behaviour",
+        "alkali metals",
+        "halogens"
+      ]
     },
     {
       "id": "pce-q3",
@@ -121,13 +152,28 @@
       "type": "long",
       "question": "Explain why atomic radius decreases across a period but increases down a group.",
       "answer_steps": [
-        { "text": "Across a period, electrons are added to the **same shell** while **nuclear charge increases**, so the nucleus pulls electrons closer and the radius decreases. [1 Mark]", "marks": 1 },
-        { "text": "Down a group, **new shells are added**, so the outermost electron is farther from the nucleus and the radius increases. [1 Mark]", "marks": 1 },
-        { "text": "Thus nuclear pull dominates across a period, while added shells dominate down a group. [1 Mark]", "marks": 1 }
+        {
+          "text": "Across a period, electrons are added to the **same shell** while **nuclear charge increases**, so the nucleus pulls electrons closer and the radius decreases. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Down a group, **new shells are added**, so the outermost electron is farther from the nucleus and the radius increases. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Thus nuclear pull dominates across a period, while added shells dominate down a group. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Across: stronger nuclear pull shrinks; down: more shells enlarge.",
       "memory_hook": "Across a period the nucleus wins; down a group the shells win.",
-      "keywords": ["atomic radius", "period", "group", "nuclear charge", "shells"]
+      "keywords": [
+        "atomic radius",
+        "period",
+        "group",
+        "nuclear charge",
+        "shells"
+      ]
     },
     {
       "id": "pce-q4",
@@ -135,13 +181,27 @@
       "type": "long",
       "question": "Compare Mendeleev's periodic table with the modern periodic table.",
       "answer_steps": [
-        { "text": "**Mendeleev** arranged elements by **atomic mass** and left gaps for undiscovered elements, predicting their properties. [1 Mark]", "marks": 1 },
-        { "text": "The **modern table** arranges elements by **atomic number**, which resolved the anomalies of Mendeleev's order (such as cobalt and nickel). [1 Mark]", "marks": 1 },
-        { "text": "Both place elements with similar properties in the same group, but only the modern table is consistent with isotopes and known electronic configurations. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Mendeleev** arranged elements by **atomic mass** and left gaps for undiscovered elements, predicting their properties. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The **modern table** arranges elements by **atomic number**, which resolved the anomalies of Mendeleev's order (such as cobalt and nickel). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Both place elements with similar properties in the same group, but only the modern table is consistent with isotopes and known electronic configurations. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Mendeleev used atomic mass; modern uses atomic number; the switch resolved anomalies.",
       "memory_hook": "Mass-based gave gaps and guesses; number-based gave order and consistency.",
-      "keywords": ["Mendeleev", "modern periodic table", "atomic mass", "atomic number"]
+      "keywords": [
+        "Mendeleev",
+        "modern periodic table",
+        "atomic mass",
+        "atomic number"
+      ]
     },
     {
       "id": "pce-q5",
@@ -149,15 +209,54 @@
       "type": "long",
       "question": "Using the periodic table, explain the trends of atomic radius, metallic character, valency, and electronegativity across a period and down a group.",
       "answer_steps": [
-        { "text": "**Atomic radius**: decreases across a period (more nuclear pull, same shell) and increases down a group (more shells). [1 Mark]", "marks": 1 },
-        { "text": "**Metallic character**: decreases across a period (harder to lose electrons) and increases down a group (outer electron farther, easier to lose). [1 Mark]", "marks": 1 },
-        { "text": "**Valency**: rises from 1 to 4 then falls to 0 across a period, and stays constant down a group because valence electrons do not change. [1 Mark]", "marks": 1 },
-        { "text": "**Electronegativity**: increases across a period (stronger nuclear pull) and decreases down a group; fluorine is highest. [1 Mark]", "marks": 1 },
-        { "text": "All trends follow from **nuclear charge versus number of shells**, which is why position predicts properties. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Atomic radius**: decreases across a period (more nuclear pull, same shell) and increases down a group (more shells). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Metallic character**: decreases across a period (harder to lose electrons) and increases down a group (outer electron farther, easier to lose). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Valency**: rises from 1 to 4 then falls to 0 across a period, and stays constant down a group because valence electrons do not change. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Electronegativity**: increases across a period (stronger nuclear pull) and decreases down a group; fluorine is highest. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "All trends follow from **nuclear charge versus number of shells**, which is why position predicts properties. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Across a period: radius↓, metallic↓, electronegativity↑, valency rises then falls. Down a group: radius↑, metallic↑, electronegativity↓, valency constant.",
       "memory_hook": "Across a period the nucleus tightens everything; down a group new shells loosen everything.",
-      "keywords": ["atomic radius", "metallic character", "valency", "electronegativity", "periodic trends"]
+      "keywords": [
+        "atomic radius",
+        "metallic character",
+        "valency",
+        "electronegativity",
+        "periodic trends"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "periodic-classification-of-elements-ar-1",
+      "assertion": "Atomic size decreases across a period from left to right.",
+      "reason": "Nuclear charge increases while shells stay the same, pulling electrons closer.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Added protons with same shell count shrink the atom."
+    },
+    {
+      "id": "periodic-classification-of-elements-ar-2",
+      "assertion": "Elements in a group have identical physical properties.",
+      "reason": "Group members share valence electrons but differ in size and reactivity details.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Similarity is graded, not identical; valence similarity is the true part."
     }
   ]
 }

@@ -48,8 +48,16 @@
       }
     ],
     "formula_sheet": [
-      { "name": "5 Rs", "formula": "Refuse, Reduce, Reuse, Repurpose, Recycle", "note": "Waste and resource hierarchy." },
-      { "name": "Sustainable development", "formula": "Present needs ≠ future needs", "note": "Meet now without stealing from later." }
+      {
+        "name": "5 Rs",
+        "formula": "Refuse, Reduce, Reuse, Repurpose, Recycle",
+        "note": "Waste and resource hierarchy."
+      },
+      {
+        "name": "Sustainable development",
+        "formula": "Present needs ≠ future needs",
+        "note": "Meet now without stealing from later."
+      }
     ],
     "quick_revision": [
       "Forests are biodiversity hotspots; Chipko protected them.",
@@ -66,11 +74,19 @@
       "type": "short",
       "question": "Name two stakeholders of forests.",
       "answer_steps": [
-        { "text": "Local people who depend on forests and the forest department are two stakeholders; industrialists and nature activists are others.", "marks": 1 }
+        {
+          "text": "Local people who depend on forests and the forest department are two stakeholders; industrialists and nature activists are others.",
+          "marks": 1
+        }
       ],
       "final_answer": "Local people and the forest department (also industrialists and activists).",
       "memory_hook": "People who live there and people who guard it.",
-      "keywords": ["forests", "stakeholders", "local people", "forest department"]
+      "keywords": [
+        "forests",
+        "stakeholders",
+        "local people",
+        "forest department"
+      ]
     },
     {
       "id": "mnr-q2",
@@ -78,11 +94,18 @@
       "type": "short",
       "question": "What is sustainable development?",
       "answer_steps": [
-        { "text": "Sustainable development means meeting the needs of the present generation without compromising the ability of future generations to meet their own needs.", "marks": 1 }
+        {
+          "text": "Sustainable development means meeting the needs of the present generation without compromising the ability of future generations to meet their own needs.",
+          "marks": 1
+        }
       ],
       "final_answer": "Meeting present needs without harming future generations' needs.",
       "memory_hook": "Use today, but leave enough for tomorrow.",
-      "keywords": ["sustainable development", "present needs", "future generations"]
+      "keywords": [
+        "sustainable development",
+        "present needs",
+        "future generations"
+      ]
     },
     {
       "id": "mnr-q3",
@@ -90,11 +113,19 @@
       "type": "short",
       "question": "Name one traditional water-harvesting structure.",
       "answer_steps": [
-        { "text": "Khadins, tanks, and johads in Rajasthan, or kulhs in Himachal Pradesh, are traditional water-harvesting structures.", "marks": 1 }
+        {
+          "text": "Khadins, tanks, and johads in Rajasthan, or kulhs in Himachal Pradesh, are traditional water-harvesting structures.",
+          "marks": 1
+        }
       ],
       "final_answer": "Khadins / tanks / johads (Rajasthan) or kulhs (Himachal Pradesh).",
       "memory_hook": "Khadins and kulhs catch rain where it falls.",
-      "keywords": ["water harvesting", "khadins", "johads", "kulhs"]
+      "keywords": [
+        "water harvesting",
+        "khadins",
+        "johads",
+        "kulhs"
+      ]
     },
     {
       "id": "mnr-q4",
@@ -102,13 +133,29 @@
       "type": "short",
       "question": "List the 5 Rs and explain one with an example.",
       "answer_steps": [
-        { "text": "The 5 Rs are Refuse, Reduce, Reuse, Repurpose, and Recycle. [1 Mark]", "marks": 1 },
-        { "text": "Refuse means saying no to unnecessary items, such as a single-use plastic straw. [1 Mark]", "marks": 1 },
-        { "text": "Refusing prevents waste from being created in the first place. [1 Mark]", "marks": 1 }
+        {
+          "text": "The 5 Rs are Refuse, Reduce, Reuse, Repurpose, and Recycle. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Refuse means saying no to unnecessary items, such as a single-use plastic straw. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Refusing prevents waste from being created in the first place. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Refuse, Reduce, Reuse, Repurpose, Recycle; e.g., refuse a plastic straw.",
       "memory_hook": "Say no first — refusing beats recycling.",
-      "keywords": ["5 Rs", "Refuse", "Reduce", "Reuse", "Repurpose", "Recycle"]
+      "keywords": [
+        "5 Rs",
+        "Refuse",
+        "Reduce",
+        "Reuse",
+        "Repurpose",
+        "Recycle"
+      ]
     },
     {
       "id": "mnr-q5",
@@ -116,13 +163,28 @@
       "type": "short",
       "question": "Why should coal and petroleum be used judiciously?",
       "answer_steps": [
-        { "text": "Coal and petroleum are non-renewable fossil fuels formed over millions of years.", "marks": 1 },
-        { "text": "They are being consumed far faster than they can be replenished, so reserves will run out.", "marks": 1 },
-        { "text": "Burning them also causes air pollution, so judicious use conserves resources and reduces pollution.", "marks": 1 }
+        {
+          "text": "Coal and petroleum are non-renewable fossil fuels formed over millions of years.",
+          "marks": 1
+        },
+        {
+          "text": "They are being consumed far faster than they can be replenished, so reserves will run out.",
+          "marks": 1
+        },
+        {
+          "text": "Burning them also causes air pollution, so judicious use conserves resources and reduces pollution.",
+          "marks": 1
+        }
       ],
       "final_answer": "Non-renewable, finite, and polluting — use them sparingly.",
       "memory_hook": "Millions of years to make, seconds to burn — use less, pollute less.",
-      "keywords": ["coal", "petroleum", "non-renewable", "conserve", "pollution"]
+      "keywords": [
+        "coal",
+        "petroleum",
+        "non-renewable",
+        "conserve",
+        "pollution"
+      ]
     },
     {
       "id": "mnr-q6",
@@ -130,15 +192,53 @@
       "type": "long",
       "question": "Describe the Chipko movement and explain why local community involvement is important in conservation.",
       "answer_steps": [
-        { "text": "The Chipko movement began in the Himalayas when villagers, especially women, hugged trees to prevent contractors from felling them.", "marks": 1 },
-        { "text": "It showed that local communities, who depend directly on forests, can protect them effectively. [1 Mark]", "marks": 1 },
-        { "text": "Local involvement makes conservation lasting because people guard what sustains them. [1 Mark]", "marks": 1 },
-        { "text": "It gave forest rights importance and inspired similar movements across India. [1 Mark]", "marks": 1 },
-        { "text": "Community-led conservation balances resource use with protection better than top-down rules alone. [1 Mark]", "marks": 1 }
+        {
+          "text": "The Chipko movement began in the Himalayas when villagers, especially women, hugged trees to prevent contractors from felling them.",
+          "marks": 1
+        },
+        {
+          "text": "It showed that local communities, who depend directly on forests, can protect them effectively. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Local involvement makes conservation lasting because people guard what sustains them. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "It gave forest rights importance and inspired similar movements across India. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Community-led conservation balances resource use with protection better than top-down rules alone. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Chipko villagers hugged trees to stop felling; local involvement makes conservation effective and lasting.",
       "memory_hook": "Hug a tree, save a forest — people who live with the land protect it best.",
-      "keywords": ["Chipko movement", "local community", "conservation", "forest rights"]
+      "keywords": [
+        "Chipko movement",
+        "local community",
+        "conservation",
+        "forest rights"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "management-of-natural-resources-ar-1",
+      "assertion": "Groundwater depletion is driven by over-irrigation and urban demand.",
+      "reason": "Extraction exceeding recharge lowers the water table.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Net withdrawal above recharge is depletion by definition."
+    },
+    {
+      "id": "management-of-natural-resources-ar-2",
+      "assertion": "Recycle is preferred over Reduce to save resources.",
+      "reason": "Reduce prevents waste generation at source, avoiding consumption itself.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Priority is Reduce first; the preference claim is false while source reduction is true."
     }
   ]
 }

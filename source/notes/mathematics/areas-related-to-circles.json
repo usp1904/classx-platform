@@ -202,5 +202,23 @@
       "final_answer": "(i) Total wire = 285 mm, (ii) Each sector area = 96.25 mm².",
       "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "areas-related-to-circles-ar-1",
+      "assertion": "Area of a sector with angle θ is (θ/360°)πr².",
+      "reason": "A sector is the fraction θ/360° of the full circle.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The same fraction applies to area as to the full disc."
+    },
+    {
+      "id": "areas-related-to-circles-ar-2",
+      "assertion": "Perimeter of a semicircle is πr.",
+      "reason": "The boundary of a semicircle also includes its diameter 2r.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Curved part alone is πr; full perimeter needs the diameter."
+    }
   ]
 }

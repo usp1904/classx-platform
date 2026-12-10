@@ -197,5 +197,23 @@
       "final_answer": "0.179, 0.15, 0.157, 0.149, 0.175, 0.19",
       "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "probability-ar-1",
+      "assertion": "Probability of any event lies between 0 and 1 inclusive.",
+      "reason": "It is a ratio of favourable outcomes to total equally likely outcomes.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The ratio definition bounds it between 0 and 1."
+    },
+    {
+      "id": "probability-ar-2",
+      "assertion": "HT and TH are a single outcome when two coins are tossed.",
+      "reason": "Ordered outcomes (first coin, second coin) are distinct sample points.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Four outcomes HH, HT, TH, TT are equally likely and distinct."
+    }
   ]
 }

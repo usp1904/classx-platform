@@ -197,5 +197,23 @@
       "final_answer": "Thus, (1 + cos θ)/sin θ = sin θ/(1 - cos θ). Proved.",
       "memory_hook": "Trigonometric Identities"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "introduction-to-trigonometry-ar-1",
+      "assertion": "sin²θ + cos²θ = 1 for all θ.",
+      "reason": "In a right triangle sin²θ + cos²θ = (opposite² + adjacent²)/hypotenuse² = 1 by Pythagoras.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Pythagoras gives the identity directly."
+    },
+    {
+      "id": "introduction-to-trigonometry-ar-2",
+      "assertion": "tan 90° = 1.",
+      "reason": "cos 90° = 0, so tan 90° = sin 90°/cos 90° is undefined.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Division by zero makes tan 90° undefined; the cosine value is true."
+    }
   ]
 }

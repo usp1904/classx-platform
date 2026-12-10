@@ -76,10 +76,26 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Metal + oxygen", "formula": "2Mg + O2 → 2MgO", "note": "Basic oxide." },
-      { "name": "Metal + acid", "formula": "Zn + 2HCl → ZnCl2 + H2", "note": "Salt + hydrogen." },
-      { "name": "Displacement", "formula": "Zn + CuSO4 → ZnSO4 + Cu", "note": "More reactive metal displaces less reactive." },
-      { "name": "Iron extraction", "formula": "Fe2O3 + 3CO → 2Fe + 3CO2", "note": "Reduction with carbon monoxide." }
+      {
+        "name": "Metal + oxygen",
+        "formula": "2Mg + O2 → 2MgO",
+        "note": "Basic oxide."
+      },
+      {
+        "name": "Metal + acid",
+        "formula": "Zn + 2HCl → ZnCl2 + H2",
+        "note": "Salt + hydrogen."
+      },
+      {
+        "name": "Displacement",
+        "formula": "Zn + CuSO4 → ZnSO4 + Cu",
+        "note": "More reactive metal displaces less reactive."
+      },
+      {
+        "name": "Iron extraction",
+        "formula": "Fe2O3 + 3CO → 2Fe + 3CO2",
+        "note": "Reduction with carbon monoxide."
+      }
     ],
     "quick_revision": [
       "Metals: shiny, malleable, ductile conductors; non-metals opposite (except graphite).",
@@ -97,11 +113,18 @@
       "type": "short",
       "question": "Why is graphite a good conductor of electricity even though it is a non-metal?",
       "answer_steps": [
-        { "text": "**Graphite** has free delocalised electrons in each layer, so it conducts electricity, unlike most non-metals.", "marks": 1 }
+        {
+          "text": "**Graphite** has free delocalised electrons in each layer, so it conducts electricity, unlike most non-metals.",
+          "marks": 1
+        }
       ],
       "final_answer": "It has free delocalised electrons.",
       "memory_hook": "Graphite: carbon layers with mobile electrons.",
-      "keywords": ["graphite", "conductor", "delocalised electrons"]
+      "keywords": [
+        "graphite",
+        "conductor",
+        "delocalised electrons"
+      ]
     },
     {
       "id": "mnm-q2",
@@ -109,11 +132,18 @@
       "type": "short",
       "question": "What is an alloy?",
       "answer_steps": [
-        { "text": "An **alloy** is a mixture of a **metal with other elements** made to improve properties such as hardness or corrosion resistance, e.g. brass (copper + zinc).", "marks": 1 }
+        {
+          "text": "An **alloy** is a mixture of a **metal with other elements** made to improve properties such as hardness or corrosion resistance, e.g. brass (copper + zinc).",
+          "marks": 1
+        }
       ],
       "final_answer": "A metal mixed with other elements to improve properties.",
       "memory_hook": "Alloy = metal plus partners.",
-      "keywords": ["alloy", "brass", "properties"]
+      "keywords": [
+        "alloy",
+        "brass",
+        "properties"
+      ]
     },
     {
       "id": "mnm-q3",
@@ -121,13 +151,28 @@
       "type": "long",
       "question": "Explain why sodium is extracted by electrolysis but iron is extracted with carbon.",
       "answer_steps": [
-        { "text": "**Sodium** is very reactive, so it cannot be reduced by carbon; it is extracted by **electrolysis** of molten sodium chloride. [1 Mark]", "marks": 1 },
-        { "text": "**Iron** is moderately reactive, so its oxide can be **reduced by carbon** (carbon monoxide) in a blast furnace. [1 Mark]", "marks": 1 },
-        { "text": "The extraction method depends on the **position of the metal in the reactivity series**. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Sodium** is very reactive, so it cannot be reduced by carbon; it is extracted by **electrolysis** of molten sodium chloride. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Iron** is moderately reactive, so its oxide can be **reduced by carbon** (carbon monoxide) in a blast furnace. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The extraction method depends on the **position of the metal in the reactivity series**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Reactivity decides: very reactive → electrolysis; moderately reactive → carbon reduction.",
       "memory_hook": "Electrolysis for the very reactive; carbon for the middling metals.",
-      "keywords": ["sodium", "iron", "electrolysis", "carbon reduction", "reactivity series"]
+      "keywords": [
+        "sodium",
+        "iron",
+        "electrolysis",
+        "carbon reduction",
+        "reactivity series"
+      ]
     },
     {
       "id": "mnm-q4",
@@ -135,13 +180,27 @@
       "type": "long",
       "question": "Describe what happens when a zinc strip is placed in copper sulphate solution and write the equation.",
       "answer_steps": [
-        { "text": "Zinc is more reactive than copper, so it **displaces** copper from the solution: **Zn + CuSO4 → ZnSO4 + Cu**. [1 Mark]", "marks": 1 },
-        { "text": "The blue colour of copper sulphate **fades** and a reddish-brown deposit of **copper** forms on the zinc. [1 Mark]", "marks": 1 },
-        { "text": "This is a **displacement and redox** reaction: zinc is oxidised, copper is reduced. [1 Mark]", "marks": 1 }
+        {
+          "text": "Zinc is more reactive than copper, so it **displaces** copper from the solution: **Zn + CuSO4 → ZnSO4 + Cu**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The blue colour of copper sulphate **fades** and a reddish-brown deposit of **copper** forms on the zinc. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "This is a **displacement and redox** reaction: zinc is oxidised, copper is reduced. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Zinc displaces copper; blue fades, copper deposits; Zn + CuSO4 → ZnSO4 + Cu.",
       "memory_hook": "More reactive zinc kicks copper out and takes its place.",
-      "keywords": ["displacement", "zinc", "copper sulphate", "redox"]
+      "keywords": [
+        "displacement",
+        "zinc",
+        "copper sulphate",
+        "redox"
+      ]
     },
     {
       "id": "mnm-q5",
@@ -149,15 +208,55 @@
       "type": "long",
       "question": "Explain how corrosion damages metals and describe three methods to prevent rusting.",
       "answer_steps": [
-        { "text": "**Corrosion** is the slow wearing away of a metal by moisture, air, and acids. [1 Mark]", "marks": 1 },
-        { "text": "**Rusting** of iron forms hydrated iron oxide when both **oxygen and water** are present, and it flakes off to expose more iron. [1 Mark]", "marks": 1 },
-        { "text": "**Painting or oiling** creates a barrier that keeps out air and water. [1 Mark]", "marks": 1 },
-        { "text": "**Galvanising** with zinc coats the iron; zinc corrodes first and protects the iron beneath. [1 Mark]", "marks": 1 },
-        { "text": "**Alloying**, as in chromium in stainless steel, makes the metal more corrosion-resistant. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Corrosion** is the slow wearing away of a metal by moisture, air, and acids. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Rusting** of iron forms hydrated iron oxide when both **oxygen and water** are present, and it flakes off to expose more iron. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Painting or oiling** creates a barrier that keeps out air and water. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Galvanising** with zinc coats the iron; zinc corrodes first and protects the iron beneath. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Alloying**, as in chromium in stainless steel, makes the metal more corrosion-resistant. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Corrosion wears metals; prevent rust by painting/oiling, galvanising, and alloying.",
       "memory_hook": "Rust needs oxygen and water; block them, sacrifice zinc, or alloy with chromium.",
-      "keywords": ["corrosion", "rusting", "galvanising", "alloy", "oxygen", "water"]
+      "keywords": [
+        "corrosion",
+        "rusting",
+        "galvanising",
+        "alloy",
+        "oxygen",
+        "water"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "metals-and-non-metals-ar-1",
+      "assertion": "Metals react with dilute acids to release hydrogen gas.",
+      "reason": "Metals above hydrogen in the reactivity series displace it from acids.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Displacement explains the gas evolution."
+    },
+    {
+      "id": "metals-and-non-metals-ar-2",
+      "assertion": "Non-metals are good conductors of electricity.",
+      "reason": "Non-metals hold their electrons in covalent sharing.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Covalent holding explains poor conduction; the conduction claim is false."
     }
   ]
 }

@@ -202,5 +202,23 @@
       "final_answer": "To Find: Mean = ₹145.20 (both methods match)",
       "memory_hook": "Mean of Grouped Data — Direct & Step-Deviation"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "statistics-ar-1",
+      "assertion": "Mode of grouped data uses the modal class (highest frequency).",
+      "reason": "The mode formula interpolates inside the modal class using neighbour frequencies.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "l, f1, f0, f2 in the formula all come from the modal class."
+    },
+    {
+      "id": "statistics-ar-2",
+      "assertion": "Median class is where cumulative frequency first crosses N.",
+      "reason": "Median corresponds to N/2 in cumulative frequency.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Crossing N is the last class; median uses N/2."
+    }
   ]
 }

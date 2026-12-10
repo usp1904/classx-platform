@@ -197,5 +197,23 @@
       "final_answer": "3 seconds",
       "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "applications-of-trigonometry-ar-1",
+      "assertion": "Height can be found from angle of elevation using tan θ = height/distance.",
+      "reason": "Elevation angle at the observer forms a right triangle with the object.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Opposite/adjacent in that triangle is exactly height/distance."
+    },
+    {
+      "id": "applications-of-trigonometry-ar-2",
+      "assertion": "Angle of depression from a tower top equals the elevation angle from the foot of the object.",
+      "reason": "The horizontal at the top and at the foot are parallel, cut by the line of sight.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Alternate interior angles are equal."
+    }
   ]
 }

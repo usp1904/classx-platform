@@ -202,5 +202,23 @@
       "final_answer": "QED",
       "memory_hook": "Irrational Number Proof"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "real-numbers-ar-1",
+      "assertion": "√2 is an irrational number.",
+      "reason": "Assuming √2 = a/b in lowest terms forces 2 to divide both a and b, contradicting coprimality.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The contradiction proof is exactly the standard irrationality argument."
+    },
+    {
+      "id": "real-numbers-ar-2",
+      "assertion": "HCF × LCM = product of the numbers holds for any three numbers.",
+      "reason": "The Fundamental Theorem of Arithmetic gives a unique prime factorisation for every composite number.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "The identity is valid only for two numbers; unique factorisation is true but does not rescue the claim."
+    }
   ]
 }

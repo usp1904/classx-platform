@@ -207,5 +207,23 @@
       "final_answer": "Verification: (x² + 2x + 1)(3x - 5) + (9x + 10) = 3x³ + x² + 2x + 5 ✓",
       "memory_hook": "Long Division of Polynomials"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "polynomials-ar-1",
+      "assertion": "If p(a) = 0 then (x − a) is a factor of p(x).",
+      "reason": "Division gives p(x) = (x − a)q(x) + p(a).",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Remainder Theorem directly yields the factorisation."
+    },
+    {
+      "id": "polynomials-ar-2",
+      "assertion": "x + 1/x is a polynomial of degree 1.",
+      "reason": "A polynomial can contain only whole-number powers of x.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Negative exponent disqualifies it; the exponent rule itself is true."
+    }
   ]
 }

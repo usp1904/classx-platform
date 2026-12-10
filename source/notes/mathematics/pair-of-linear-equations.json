@@ -197,5 +197,23 @@
       "final_answer": "Verification: 2 + 3 = 5 ✓, 2(2) - 3 = 4 - 3 = 1 ✓",
       "memory_hook": "Graphical Method — Finding Intersection"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "pair-of-linear-equations-ar-1",
+      "assertion": "Parallel lines (a1/a2 = b1/b2 ≠ c1/c2) have no solution.",
+      "reason": "Parallel lines never meet, so no common (x, y) exists.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "No intersection is exactly the graphical meaning of no solution."
+    },
+    {
+      "id": "pair-of-linear-equations-ar-2",
+      "assertion": "A pair of linear equations always has a unique solution.",
+      "reason": "Coincident lines satisfy a1/a2 = b1/b2 = c1/c2.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Coincident pairs have infinite solutions, so uniqueness always is false."
+    }
   ]
 }

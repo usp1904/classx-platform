@@ -197,5 +197,23 @@
       "final_answer": "To Find: Length of tangent = 24 cm",
       "memory_hook": "Tangent Length Calculation"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "circles-ar-1",
+      "assertion": "The tangent at any point of a circle is perpendicular to the radius through that point.",
+      "reason": "The radius to the point of contact is the shortest distance from centre to line.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Perpendicularity is the tangent–radius theorem itself."
+    },
+    {
+      "id": "circles-ar-2",
+      "assertion": "Tangents drawn from an external point to a circle are equal in length.",
+      "reason": "The two right triangles (centre, external point, contact points) are congruent by RHS.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "RHS congruence is the proof of equal tangent lengths."
+    }
   ]
 }

@@ -197,5 +197,23 @@
       "final_answer": "The given values lead to x = -1 (invalid). Verify textbook values.",
       "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "triangles-ar-1",
+      "assertion": "If DE ∥ BC then AD/DB = AE/EC.",
+      "reason": "Thales theorem: a line parallel to one side cuts the other two proportionally.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "BPT states exactly this ratio equality."
+    },
+    {
+      "id": "triangles-ar-2",
+      "assertion": "Areas of similar triangles are in the ratio of corresponding sides.",
+      "reason": "Areas scale as the square of the side ratio.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Area ratio is squared; the claim without squaring is false."
+    }
   ]
 }

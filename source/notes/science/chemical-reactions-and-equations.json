@@ -76,11 +76,31 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Combination", "formula": "CaO + H2O → Ca(OH)2", "note": "Two reactants, one product; exothermic." },
-      { "name": "Thermal decomposition", "formula": "CaCO3 → CaO + CO2", "note": "One reactant, two products; needs heat." },
-      { "name": "Displacement", "formula": "Fe + CuSO4 → FeSO4 + Cu", "note": "More reactive metal displaces less reactive." },
-      { "name": "Double displacement", "formula": "Na2SO4 + BaCl2 → BaSO4↓ + 2NaCl", "note": "Ions exchange; precipitate forms." },
-      { "name": "Redox", "formula": "ZnO + C → Zn + CO", "note": "ZnO reduced, C oxidised." }
+      {
+        "name": "Combination",
+        "formula": "CaO + H2O → Ca(OH)2",
+        "note": "Two reactants, one product; exothermic."
+      },
+      {
+        "name": "Thermal decomposition",
+        "formula": "CaCO3 → CaO + CO2",
+        "note": "One reactant, two products; needs heat."
+      },
+      {
+        "name": "Displacement",
+        "formula": "Fe + CuSO4 → FeSO4 + Cu",
+        "note": "More reactive metal displaces less reactive."
+      },
+      {
+        "name": "Double displacement",
+        "formula": "Na2SO4 + BaCl2 → BaSO4↓ + 2NaCl",
+        "note": "Ions exchange; precipitate forms."
+      },
+      {
+        "name": "Redox",
+        "formula": "ZnO + C → Zn + CO",
+        "note": "ZnO reduced, C oxidised."
+      }
     ],
     "quick_revision": [
       "Evidence: colour, precipitate, gas, temperature change.",
@@ -98,11 +118,19 @@
       "type": "short",
       "question": "What is a chemical reaction? Give two observations that indicate one has occurred.",
       "answer_steps": [
-        { "text": "A **chemical reaction** is a change in which reactants are converted into new products with different properties. Evidence includes a **colour change**, **precipitate formation**, **gas evolution**, or **temperature change**.", "marks": 1 }
+        {
+          "text": "A **chemical reaction** is a change in which reactants are converted into new products with different properties. Evidence includes a **colour change**, **precipitate formation**, **gas evolution**, or **temperature change**.",
+          "marks": 1
+        }
       ],
       "final_answer": "Reactants become new products; evidence includes colour, precipitate, gas, or temperature change.",
       "memory_hook": "C-P-G-T: Colour, Precipitate, Gas, Temperature.",
-      "keywords": ["chemical reaction", "precipitate", "gas", "colour change"]
+      "keywords": [
+        "chemical reaction",
+        "precipitate",
+        "gas",
+        "colour change"
+      ]
     },
     {
       "id": "chem-q2",
@@ -110,11 +138,18 @@
       "type": "short",
       "question": "Why must a chemical equation be balanced?",
       "answer_steps": [
-        { "text": "A chemical equation must be balanced to obey the **law of conservation of mass**: atoms are neither created nor destroyed, so the number of each kind of atom must be equal on both sides.", "marks": 1 }
+        {
+          "text": "A chemical equation must be balanced to obey the **law of conservation of mass**: atoms are neither created nor destroyed, so the number of each kind of atom must be equal on both sides.",
+          "marks": 1
+        }
       ],
       "final_answer": "To conserve mass; atoms must balance on both sides.",
       "memory_hook": "Atoms cannot appear or vanish; balance the ledger.",
-      "keywords": ["balanced equation", "conservation of mass", "atoms"]
+      "keywords": [
+        "balanced equation",
+        "conservation of mass",
+        "atoms"
+      ]
     },
     {
       "id": "chem-q3",
@@ -122,13 +157,26 @@
       "type": "numerical",
       "question": "Balance the equation Fe + H2O → Fe3O4 + H2 and state the coefficients.",
       "answer_steps": [
-        { "text": "Balance iron: there are 3 Fe atoms in Fe3O4, so write **3Fe** on the left. [1 Mark]", "marks": 1 },
-        { "text": "Balance oxygen: there are 4 O atoms in Fe3O4, so write **4H2O** on the left. [1 Mark]", "marks": 1 },
-        { "text": "Balance hydrogen: 4H2O gives 8 H atoms, so write **4H2** on the right. Final: **3Fe + 4H2O → Fe3O4 + 4H2**. [1 Mark]", "marks": 1 }
+        {
+          "text": "Balance iron: there are 3 Fe atoms in Fe3O4, so write **3Fe** on the left. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Balance oxygen: there are 4 O atoms in Fe3O4, so write **4H2O** on the left. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Balance hydrogen: 4H2O gives 8 H atoms, so write **4H2** on the right. Final: **3Fe + 4H2O → Fe3O4 + 4H2**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "3Fe + 4H2O → Fe3O4 + 4H2",
       "memory_hook": "Balance the metal first, then oxygen, then hydrogen.",
-      "keywords": ["balance", "coefficients", "Fe3O4"]
+      "keywords": [
+        "balance",
+        "coefficients",
+        "Fe3O4"
+      ]
     },
     {
       "id": "chem-q4",
@@ -136,13 +184,27 @@
       "type": "long",
       "question": "Distinguish between combination and decomposition reactions with one example of each.",
       "answer_steps": [
-        { "text": "**Combination reaction**: two or more reactants combine to form a single product, e.g. **CaO + H2O → Ca(OH)2**. [1 Mark]", "marks": 1 },
-        { "text": "**Decomposition reaction**: a single compound breaks into two or more simpler substances, e.g. **CaCO3 → CaO + CO2** on heating. [1 Mark]", "marks": 1 },
-        { "text": "Combination often releases heat (exothermic), while decomposition usually needs energy (endothermic). [1 Mark]", "marks": 1 }
+        {
+          "text": "**Combination reaction**: two or more reactants combine to form a single product, e.g. **CaO + H2O → Ca(OH)2**. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Decomposition reaction**: a single compound breaks into two or more simpler substances, e.g. **CaCO3 → CaO + CO2** on heating. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Combination often releases heat (exothermic), while decomposition usually needs energy (endothermic). [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Combination: many reactants → one product. Decomposition: one reactant → many products.",
       "memory_hook": "Combination builds; decomposition breaks.",
-      "keywords": ["combination", "decomposition", "CaCO3", "exothermic"]
+      "keywords": [
+        "combination",
+        "decomposition",
+        "CaCO3",
+        "exothermic"
+      ]
     },
     {
       "id": "chem-q5",
@@ -150,15 +212,54 @@
       "type": "long",
       "question": "Explain oxidation and reduction using ZnO + C → Zn + CO. Identify the oxidising and reducing agents and explain why it is a redox reaction.",
       "answer_steps": [
-        { "text": "**Oxidation** is the gain of oxygen or loss of electrons; **reduction** is the loss of oxygen or gain of electrons. [1 Mark]", "marks": 1 },
-        { "text": "In **ZnO + C → Zn + CO**, zinc oxide loses oxygen and is reduced to zinc. [1 Mark]", "marks": 1 },
-        { "text": "Carbon gains oxygen and is oxidised to carbon monoxide. [1 Mark]", "marks": 1 },
-        { "text": "**ZnO is the oxidising agent** because it causes carbon to oxidise, and **carbon is the reducing agent** because it causes ZnO to reduce. [1 Mark]", "marks": 1 },
-        { "text": "Oxidation and reduction occur together, so the reaction is a **redox reaction**. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Oxidation** is the gain of oxygen or loss of electrons; **reduction** is the loss of oxygen or gain of electrons. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "In **ZnO + C → Zn + CO**, zinc oxide loses oxygen and is reduced to zinc. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Carbon gains oxygen and is oxidised to carbon monoxide. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**ZnO is the oxidising agent** because it causes carbon to oxidise, and **carbon is the reducing agent** because it causes ZnO to reduce. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Oxidation and reduction occur together, so the reaction is a **redox reaction**. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "ZnO is reduced (oxidising agent); C is oxidised (reducing agent); together they form a redox reaction.",
       "memory_hook": "The agent does the opposite to itself: the oxidising agent gets reduced, the reducing agent gets oxidised.",
-      "keywords": ["oxidation", "reduction", "redox", "oxidising agent", "reducing agent"]
+      "keywords": [
+        "oxidation",
+        "reduction",
+        "redox",
+        "oxidising agent",
+        "reducing agent"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "chemical-reactions-and-equations-ar-1",
+      "assertion": "A balanced equation follows conservation of mass.",
+      "reason": "Atoms are neither created nor destroyed in a chemical reaction.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Equal atoms both sides is mass conservation in symbols."
+    },
+    {
+      "id": "chemical-reactions-and-equations-ar-2",
+      "assertion": "Rusting of iron is a physical change.",
+      "reason": "Rusting forms hydrated iron oxide, a new substance.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "New substance formation makes it chemical; the observation is true."
     }
   ]
 }

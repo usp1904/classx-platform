@@ -76,8 +76,16 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Reflex arc", "formula": "Receptor → sensory neuron → spinal cord → motor neuron → effector", "note": "Brain is informed after the response." },
-      { "name": "Negative feedback", "formula": "Rise in signal → response → fall in signal → reduced secretion", "note": "Keeps internal conditions stable." }
+      {
+        "name": "Reflex arc",
+        "formula": "Receptor → sensory neuron → spinal cord → motor neuron → effector",
+        "note": "Brain is informed after the response."
+      },
+      {
+        "name": "Negative feedback",
+        "formula": "Rise in signal → response → fall in signal → reduced secretion",
+        "note": "Keeps internal conditions stable."
+      }
     ],
     "quick_revision": [
       "Neuron: dendrites receive, axon transmits, synapse uses neurotransmitters.",
@@ -95,11 +103,18 @@
       "type": "short",
       "question": "Define reflex action.",
       "answer_steps": [
-        { "text": "A **reflex action** is a rapid, automatic, involuntary response to a stimulus, coordinated by the spinal cord without waiting for conscious thought.", "marks": 1 }
+        {
+          "text": "A **reflex action** is a rapid, automatic, involuntary response to a stimulus, coordinated by the spinal cord without waiting for conscious thought.",
+          "marks": 1
+        }
       ],
       "final_answer": "A fast, automatic, involuntary response coordinated by the spinal cord.",
       "memory_hook": "Reflex = reaction before thinking.",
-      "keywords": ["reflex action", "involuntary", "spinal cord"]
+      "keywords": [
+        "reflex action",
+        "involuntary",
+        "spinal cord"
+      ]
     },
     {
       "id": "cc-q2",
@@ -107,11 +122,18 @@
       "type": "short",
       "question": "State the function of the cerebellum.",
       "answer_steps": [
-        { "text": "The **cerebellum** maintains **balance, posture, and coordination** of voluntary movements.", "marks": 1 }
+        {
+          "text": "The **cerebellum** maintains **balance, posture, and coordination** of voluntary movements.",
+          "marks": 1
+        }
       ],
       "final_answer": "Balance, posture, and coordination of movement.",
       "memory_hook": "Cerebellum = balancing act.",
-      "keywords": ["cerebellum", "balance", "coordination"]
+      "keywords": [
+        "cerebellum",
+        "balance",
+        "coordination"
+      ]
     },
     {
       "id": "cc-q3",
@@ -119,13 +141,27 @@
       "type": "long",
       "question": "Trace the pathway of a reflex arc when a hand touches a hot object.",
       "answer_steps": [
-        { "text": "The **receptor** in the skin detects heat and generates an impulse. [1 Mark]", "marks": 1 },
-        { "text": "The impulse travels along the **sensory neuron** to the **spinal cord**, which acts as the coordinating centre. [1 Mark]", "marks": 1 },
-        { "text": "The **motor neuron** carries the response to the **effector muscle**, which contracts and pulls the hand away; the brain registers the pain afterwards. [1 Mark]", "marks": 1 }
+        {
+          "text": "The **receptor** in the skin detects heat and generates an impulse. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The impulse travels along the **sensory neuron** to the **spinal cord**, which acts as the coordinating centre. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The **motor neuron** carries the response to the **effector muscle**, which contracts and pulls the hand away; the brain registers the pain afterwards. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Receptor → sensory neuron → spinal cord → motor neuron → effector muscle.",
       "memory_hook": "R-S-S-M-E; the spinal cord is the shortcut, the brain is the report.",
-      "keywords": ["reflex arc", "sensory neuron", "motor neuron", "spinal cord"]
+      "keywords": [
+        "reflex arc",
+        "sensory neuron",
+        "motor neuron",
+        "spinal cord"
+      ]
     },
     {
       "id": "cc-q4",
@@ -133,13 +169,26 @@
       "type": "long",
       "question": "Explain phototropism and geotropism with the role of auxin.",
       "answer_steps": [
-        { "text": "**Phototropism** is growth toward light: **auxin** collects on the shaded side, elongates those cells more, and the shoot bends toward the light. [1 Mark]", "marks": 1 },
-        { "text": "**Geotropism** is growth in response to gravity: roots grow downward (positive) and shoots grow upward (negative). [1 Mark]", "marks": 1 },
-        { "text": "Both are growth-mediated tropisms controlled by auxin distribution, not by a nervous system. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Phototropism** is growth toward light: **auxin** collects on the shaded side, elongates those cells more, and the shoot bends toward the light. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Geotropism** is growth in response to gravity: roots grow downward (positive) and shoots grow upward (negative). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Both are growth-mediated tropisms controlled by auxin distribution, not by a nervous system. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Auxin on the shaded side bends the shoot toward light; gravity directs roots down and shoots up.",
       "memory_hook": "Auxin runs away from light, so the shaded side grows longer and the shoot turns toward the light.",
-      "keywords": ["phototropism", "geotropism", "auxin"]
+      "keywords": [
+        "phototropism",
+        "geotropism",
+        "auxin"
+      ]
     },
     {
       "id": "cc-q5",
@@ -147,15 +196,54 @@
       "type": "long",
       "question": "Describe the human nervous system and state one function each of the cerebrum, cerebellum, medulla, and spinal cord.",
       "answer_steps": [
-        { "text": "The **nervous system** has the **central nervous system** (brain and spinal cord) and the **peripheral nervous system** (nerves). [1 Mark]", "marks": 1 },
-        { "text": "**Cerebrum** (forebrain): thinking, memory, and voluntary movement. [1 Mark]", "marks": 1 },
-        { "text": "**Cerebellum** (hindbrain): balance, posture, and coordination. [1 Mark]", "marks": 1 },
-        { "text": "**Medulla** (hindbrain): controls involuntary actions such as breathing, heartbeat, and blood pressure. [1 Mark]", "marks": 1 },
-        { "text": "**Spinal cord**: relays impulses between brain and body and coordinates reflex actions. [1 Mark]", "marks": 1 }
+        {
+          "text": "The **nervous system** has the **central nervous system** (brain and spinal cord) and the **peripheral nervous system** (nerves). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Cerebrum** (forebrain): thinking, memory, and voluntary movement. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Cerebellum** (hindbrain): balance, posture, and coordination. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Medulla** (hindbrain): controls involuntary actions such as breathing, heartbeat, and blood pressure. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Spinal cord**: relays impulses between brain and body and coordinates reflex actions. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "CNS + PNS; cerebrum thinks, cerebellum balances, medulla runs involuntary life processes, spinal cord relays and reflexes.",
       "memory_hook": "Cerebrum thinks, cerebellum balances, medulla breathes, spinal cord relays.",
-      "keywords": ["nervous system", "cerebrum", "cerebellum", "medulla", "spinal cord"]
+      "keywords": [
+        "nervous system",
+        "cerebrum",
+        "cerebellum",
+        "medulla",
+        "spinal cord"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "control-and-coordination-ar-1",
+      "assertion": "Reflex arc bypasses the brain for speed.",
+      "reason": "Signal goes receptor → spinal cord → effector without brain processing.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The three-neuron shortcut is the reflex pathway."
+    },
+    {
+      "id": "control-and-coordination-ar-2",
+      "assertion": "Adrenaline is secreted by the pancreas.",
+      "reason": "Insulin controls blood sugar from pancreatic beta cells.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Adrenaline comes from adrenal glands; insulin fact is true but unrelated."
     }
   ]
 }

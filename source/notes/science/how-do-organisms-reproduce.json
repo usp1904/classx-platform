@@ -76,8 +76,16 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Fertilisation", "formula": "Sperm + egg → zygote", "note": "Usually in the fallopian tube; implants in the uterus." },
-      { "name": "Pollination vs fertilisation", "formula": "Pollen → stigma (pollination); sperm + egg → zygote (fertilisation)", "note": "Pollination is transfer; fertilisation is fusion." }
+      {
+        "name": "Fertilisation",
+        "formula": "Sperm + egg → zygote",
+        "note": "Usually in the fallopian tube; implants in the uterus."
+      },
+      {
+        "name": "Pollination vs fertilisation",
+        "formula": "Pollen → stigma (pollination); sperm + egg → zygote (fertilisation)",
+        "note": "Pollination is transfer; fertilisation is fusion."
+      }
     ],
     "quick_revision": [
       "Reproduction ensures species continuity, not individual survival.",
@@ -95,11 +103,18 @@
       "type": "short",
       "question": "Why is reproduction essential for a species?",
       "answer_steps": [
-        { "text": "Reproduction produces new individuals and ensures **continuity of the species**; without it, the species would die out when existing individuals die.", "marks": 1 }
+        {
+          "text": "Reproduction produces new individuals and ensures **continuity of the species**; without it, the species would die out when existing individuals die.",
+          "marks": 1
+        }
       ],
       "final_answer": "It continues the species across generations.",
       "memory_hook": "Individuals die; the species survives only if it reproduces.",
-      "keywords": ["reproduction", "species", "continuity"]
+      "keywords": [
+        "reproduction",
+        "species",
+        "continuity"
+      ]
     },
     {
       "id": "rep-q2",
@@ -107,11 +122,19 @@
       "type": "short",
       "question": "Name the mode of asexual reproduction in (i) Hydra and (ii) Spirogyra.",
       "answer_steps": [
-        { "text": "**Hydra** reproduces by **budding**, and **Spirogyra** reproduces by **fragmentation**.", "marks": 1 }
+        {
+          "text": "**Hydra** reproduces by **budding**, and **Spirogyra** reproduces by **fragmentation**.",
+          "marks": 1
+        }
       ],
       "final_answer": "Hydra: budding; Spirogyra: fragmentation.",
       "memory_hook": "Hydra buds, Spirogyra fragments.",
-      "keywords": ["budding", "fragmentation", "Hydra", "Spirogyra"]
+      "keywords": [
+        "budding",
+        "fragmentation",
+        "Hydra",
+        "Spirogyra"
+      ]
     },
     {
       "id": "rep-q3",
@@ -119,13 +142,27 @@
       "type": "long",
       "question": "Differentiate between asexual and sexual reproduction.",
       "answer_steps": [
-        { "text": "**Asexual reproduction** involves **one parent**, no gamete fusion, and produces genetically similar offspring, e.g. budding in Hydra. [1 Mark]", "marks": 1 },
-        { "text": "**Sexual reproduction** involves **two parents**, gamete fusion, and produces offspring with **variation**, e.g. seed formation in a flowering plant. [1 Mark]", "marks": 1 },
-        { "text": "Asexual reproduction is faster and needs less energy, while sexual reproduction creates variation that helps the species adapt. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Asexual reproduction** involves **one parent**, no gamete fusion, and produces genetically similar offspring, e.g. budding in Hydra. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Sexual reproduction** involves **two parents**, gamete fusion, and produces offspring with **variation**, e.g. seed formation in a flowering plant. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Asexual reproduction is faster and needs less energy, while sexual reproduction creates variation that helps the species adapt. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Asexual: one parent, similar offspring, fast. Sexual: two parents, variation, slower.",
       "memory_hook": "Asexual = clone; sexual = mix.",
-      "keywords": ["asexual reproduction", "sexual reproduction", "variation", "gametes"]
+      "keywords": [
+        "asexual reproduction",
+        "sexual reproduction",
+        "variation",
+        "gametes"
+      ]
     },
     {
       "id": "rep-q4",
@@ -133,13 +170,27 @@
       "type": "long",
       "question": "What is vegetative propagation? Give two examples and one advantage and one disadvantage.",
       "answer_steps": [
-        { "text": "**Vegetative propagation** is asexual reproduction in plants using vegetative parts such as roots, stems, leaves, or buds. [1 Mark]", "marks": 1 },
-        { "text": "Examples: **potato tubers** with eyes and **Bryophyllum leaves** with plantlets. [1 Mark]", "marks": 1 },
-        { "text": "Advantage: desirable plants multiply quickly without seeds. Disadvantage: offspring are genetically similar, so a disease can destroy the whole crop. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Vegetative propagation** is asexual reproduction in plants using vegetative parts such as roots, stems, leaves, or buds. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Examples: **potato tubers** with eyes and **Bryophyllum leaves** with plantlets. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Advantage: desirable plants multiply quickly without seeds. Disadvantage: offspring are genetically similar, so a disease can destroy the whole crop. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Asexual plant reproduction from vegetative parts (potato tuber, Bryophyllum leaf); fast multiplication but no variation.",
       "memory_hook": "A body part becomes a new plant—fast, but no genetic variety.",
-      "keywords": ["vegetative propagation", "potato", "Bryophyllum", "variation"]
+      "keywords": [
+        "vegetative propagation",
+        "potato",
+        "Bryophyllum",
+        "variation"
+      ]
     },
     {
       "id": "rep-q5",
@@ -147,15 +198,54 @@
       "type": "long",
       "question": "Describe fertilisation and development in humans, from sperm and egg to implantation and placenta.",
       "answer_steps": [
-        { "text": "**Fertilisation** is the fusion of a sperm and an egg to form a **zygote**, usually in the fallopian tube. [1 Mark]", "marks": 1 },
-        { "text": "The zygote divides repeatedly and travels to the **uterus**, where it implants in the lining. [1 Mark]", "marks": 1 },
-        { "text": "The embryo develops and is protected by the **placenta**, which exchanges gases, nutrients, and wastes with the mother. [1 Mark]", "marks": 1 },
-        { "text": "Gestation in humans lasts about **nine months**, during which the embryo grows into a foetus. [1 Mark]", "marks": 1 },
-        { "text": "Reproductive health, including hygiene and antenatal care, protects both mother and child during this period. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Fertilisation** is the fusion of a sperm and an egg to form a **zygote**, usually in the fallopian tube. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The zygote divides repeatedly and travels to the **uterus**, where it implants in the lining. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The embryo develops and is protected by the **placenta**, which exchanges gases, nutrients, and wastes with the mother. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Gestation in humans lasts about **nine months**, during which the embryo grows into a foetus. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Reproductive health, including hygiene and antenatal care, protects both mother and child during this period. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Fertilisation in the fallopian tube → zygote → implantation in uterus → placenta exchange → about nine months of gestation.",
       "memory_hook": "Tube → uterus → placenta → nine months.",
-      "keywords": ["fertilisation", "zygote", "implantation", "placenta", "gestation"]
+      "keywords": [
+        "fertilisation",
+        "zygote",
+        "implantation",
+        "placenta",
+        "gestation"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "how-do-organisms-reproduce-ar-1",
+      "assertion": "Pollination must precede fertilisation in flowering plants.",
+      "reason": "Pollen reaches the stigma before the male gamete can fuse with the egg.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Delivery precedes fusion by definition of the sequence."
+    },
+    {
+      "id": "how-do-organisms-reproduce-ar-2",
+      "assertion": "Vegetative propagation produces genetically identical plants.",
+      "reason": "New plants grow from somatic cells with the parent's genes.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Clonal copying is why traits match exactly."
     }
   ]
 }

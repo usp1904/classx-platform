@@ -76,10 +76,26 @@
       }
     ],
     "formula_sheet": [
-      { "name": "Photosynthesis", "formula": "6CO2 + 6H2O → C6H12O6 + 6O2", "note": "Chlorophyll and sunlight; occurs in chloroplasts." },
-      { "name": "Aerobic respiration", "formula": "C6H12O6 + 6O2 → 6CO2 + 6H2O + energy", "note": "Main site: mitochondria." },
-      { "name": "Anaerobic respiration (muscle)", "formula": "C6H12O6 → lactic acid + energy", "note": "Less energy; causes fatigue." },
-      { "name": "Anaerobic respiration (yeast)", "formula": "C6H12O6 → ethanol + CO2 + energy", "note": "Used in fermentation." }
+      {
+        "name": "Photosynthesis",
+        "formula": "6CO2 + 6H2O → C6H12O6 + 6O2",
+        "note": "Chlorophyll and sunlight; occurs in chloroplasts."
+      },
+      {
+        "name": "Aerobic respiration",
+        "formula": "C6H12O6 + 6O2 → 6CO2 + 6H2O + energy",
+        "note": "Main site: mitochondria."
+      },
+      {
+        "name": "Anaerobic respiration (muscle)",
+        "formula": "C6H12O6 → lactic acid + energy",
+        "note": "Less energy; causes fatigue."
+      },
+      {
+        "name": "Anaerobic respiration (yeast)",
+        "formula": "C6H12O6 → ethanol + CO2 + energy",
+        "note": "Used in fermentation."
+      }
     ],
     "quick_revision": [
       "Autotrophs photosynthesise; heterotrophs depend on them.",
@@ -97,11 +113,19 @@
       "type": "short",
       "question": "Define photosynthesis and write its balanced equation.",
       "answer_steps": [
-        { "text": "**Photosynthesis** is the process by which green plants use sunlight, chlorophyll, carbon dioxide, and water to make glucose and oxygen: **6CO2 + 6H2O → C6H12O6 + 6O2**.", "marks": 1 }
+        {
+          "text": "**Photosynthesis** is the process by which green plants use sunlight, chlorophyll, carbon dioxide, and water to make glucose and oxygen: **6CO2 + 6H2O → C6H12O6 + 6O2**.",
+          "marks": 1
+        }
       ],
       "final_answer": "Green plants make glucose and oxygen from CO2 and water using chlorophyll and sunlight.",
       "memory_hook": "Sunlight + chlorophyll + CO2 + water → glucose + oxygen.",
-      "keywords": ["photosynthesis", "chlorophyll", "glucose", "oxygen"]
+      "keywords": [
+        "photosynthesis",
+        "chlorophyll",
+        "glucose",
+        "oxygen"
+      ]
     },
     {
       "id": "life-q2",
@@ -109,11 +133,18 @@
       "type": "short",
       "question": "Why is ATP called the energy currency of the cell?",
       "answer_steps": [
-        { "text": "**ATP** releases energy immediately when its phosphate bond is broken, and that energy is used for muscle contraction, transport, and synthesis; therefore it acts as the cell’s spendable **energy currency**.", "marks": 1 }
+        {
+          "text": "**ATP** releases energy immediately when its phosphate bond is broken, and that energy is used for muscle contraction, transport, and synthesis; therefore it acts as the cell’s spendable **energy currency**.",
+          "marks": 1
+        }
       ],
       "final_answer": "ATP releases usable energy instantly for cellular work.",
       "memory_hook": "ATP is cash in hand; glucose is the bank balance.",
-      "keywords": ["ATP", "energy currency", "respiration"]
+      "keywords": [
+        "ATP",
+        "energy currency",
+        "respiration"
+      ]
     },
     {
       "id": "life-q3",
@@ -121,13 +152,27 @@
       "type": "long",
       "question": "Differentiate between aerobic and anaerobic respiration.",
       "answer_steps": [
-        { "text": "**Aerobic respiration** uses oxygen and breaks glucose completely into carbon dioxide and water; it occurs mainly in **mitochondria** and releases a large amount of energy. [1 Mark]", "marks": 1 },
-        { "text": "**Anaerobic respiration** occurs without oxygen and breaks glucose only partly, producing **lactic acid** in muscles or **ethanol and carbon dioxide** in yeast; it releases much less energy. [1 Mark]", "marks": 1 },
-        { "text": "Conclusion: aerobic respiration gives more energy per glucose molecule and is the normal path, while anaerobic respiration is a short-term emergency path during vigorous exercise. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Aerobic respiration** uses oxygen and breaks glucose completely into carbon dioxide and water; it occurs mainly in **mitochondria** and releases a large amount of energy. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Anaerobic respiration** occurs without oxygen and breaks glucose only partly, producing **lactic acid** in muscles or **ethanol and carbon dioxide** in yeast; it releases much less energy. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Conclusion: aerobic respiration gives more energy per glucose molecule and is the normal path, while anaerobic respiration is a short-term emergency path during vigorous exercise. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Aerobic: oxygen, complete breakdown, mitochondria, more energy. Anaerobic: no oxygen, partial breakdown, less energy.",
       "memory_hook": "Aerobic has air; anaerobic has no air and less energy.",
-      "keywords": ["aerobic respiration", "anaerobic respiration", "lactic acid", "mitochondria"]
+      "keywords": [
+        "aerobic respiration",
+        "anaerobic respiration",
+        "lactic acid",
+        "mitochondria"
+      ]
     },
     {
       "id": "life-q4",
@@ -135,13 +180,26 @@
       "type": "long",
       "question": "Why is double circulation necessary in humans? Explain briefly.",
       "answer_steps": [
-        { "text": "In **double circulation**, blood passes through the heart twice: the right side pumps deoxygenated blood to the lungs and the left side pumps oxygenated blood to the body. [1 Mark]", "marks": 1 },
-        { "text": "This separation keeps **oxygenated and deoxygenated blood** from mixing, so tissues receive blood rich in oxygen. [1 Mark]", "marks": 1 },
-        { "text": "It also maintains **high pressure** for efficient delivery to the body, which is necessary because humans are warm-blooded and need a fast, reliable oxygen supply. [1 Mark]", "marks": 1 }
+        {
+          "text": "In **double circulation**, blood passes through the heart twice: the right side pumps deoxygenated blood to the lungs and the left side pumps oxygenated blood to the body. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "This separation keeps **oxygenated and deoxygenated blood** from mixing, so tissues receive blood rich in oxygen. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "It also maintains **high pressure** for efficient delivery to the body, which is necessary because humans are warm-blooded and need a fast, reliable oxygen supply. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Double circulation separates oxygenated and deoxygenated blood and keeps pressure high for efficient oxygen delivery.",
       "memory_hook": "Right → lungs, left → body; two loops keep pure and impure blood apart.",
-      "keywords": ["double circulation", "heart", "oxygenated blood"]
+      "keywords": [
+        "double circulation",
+        "heart",
+        "oxygenated blood"
+      ]
     },
     {
       "id": "life-q5",
@@ -149,15 +207,54 @@
       "type": "long",
       "question": "Describe the journey of a chapati through the human digestive system, naming the enzymes and one function at each stage.",
       "answer_steps": [
-        { "text": "**Mouth**: teeth grind the chapati and **salivary amylase** digests starch into maltose; the bolus is swallowed. [1 Mark]", "marks": 1 },
-        { "text": "**Oesophagus**: peristalsis pushes the bolus to the stomach. [1 Mark]", "marks": 1 },
-        { "text": "**Stomach**: hydrochloric acid provides an acidic medium and **pepsin** digests proteins; churning forms chyme. [1 Mark]", "marks": 1 },
-        { "text": "**Small intestine**: bile from the liver emulsifies fats, and pancreatic and intestinal enzymes digest carbohydrates, proteins, and fats; **villi** absorb glucose and amino acids. [1 Mark]", "marks": 1 },
-        { "text": "**Large intestine and rectum**: water and salts are absorbed and undigested waste is stored and expelled. [1 Mark]", "marks": 1 }
+        {
+          "text": "**Mouth**: teeth grind the chapati and **salivary amylase** digests starch into maltose; the bolus is swallowed. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Oesophagus**: peristalsis pushes the bolus to the stomach. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Stomach**: hydrochloric acid provides an acidic medium and **pepsin** digests proteins; churning forms chyme. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Small intestine**: bile from the liver emulsifies fats, and pancreatic and intestinal enzymes digest carbohydrates, proteins, and fats; **villi** absorb glucose and amino acids. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "**Large intestine and rectum**: water and salts are absorbed and undigested waste is stored and expelled. [1 Mark]",
+          "marks": 1
+        }
       ],
       "final_answer": "Mouth → oesophagus → stomach → small intestine → large intestine/rectum, with amylase, pepsin, bile, and intestinal enzymes acting in sequence.",
       "memory_hook": "Mouth starch, stomach protein, small intestine everything, large intestine water.",
-      "keywords": ["digestion", "amylase", "pepsin", "bile", "villi"]
+      "keywords": [
+        "digestion",
+        "amylase",
+        "pepsin",
+        "bile",
+        "villi"
+      ]
+    }
+  ],
+  "assertion_reason": [
+    {
+      "id": "life-processes-ar-1",
+      "assertion": "Photosynthesis releases oxygen from water, not from CO2.",
+      "reason": "Water is split during the light reactions, releasing O2.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Isotope evidence shows O2 comes from split water."
+    },
+    {
+      "id": "life-processes-ar-2",
+      "assertion": "Xylem transports food to leaves.",
+      "reason": "Phloem translocates manufactured food.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Food transport is phloem's job; xylem carries water upward."
     }
   ]
 }

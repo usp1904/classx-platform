@@ -197,5 +197,23 @@
       "final_answer": "12 terms",
       "memory_hook": "When the sum is given and we need to find n, substitute in the formula to get a quadratic in n"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "arithmetic-progressions-ar-1",
+      "assertion": "The nth term of an AP is a + (n − 1)d.",
+      "reason": "Each term after the first adds one common difference d.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Counting steps from the first term gives (n − 1) additions."
+    },
+    {
+      "id": "arithmetic-progressions-ar-2",
+      "assertion": "The 10th term of an AP is a + 10d.",
+      "reason": "Moving from the 1st term to the nth term takes (n − 1) steps of size d.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "10th term needs 9 steps, not 10."
+    }
   ]
 }

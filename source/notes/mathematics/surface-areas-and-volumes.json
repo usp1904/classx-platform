@@ -202,5 +202,23 @@
       "final_answer": "Verification: 58212 × 3 × 7 / (4 × 22 × 9.261) = 1222452 / 814.97 ≈ 1500 ✓",
       "memory_hook": "Conversion of Solids (Melting and Recasting)"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "surface-areas-and-volumes-ar-1",
+      "assertion": "Volume is conserved when a solid is melted and recast into another shape.",
+      "reason": "Melting changes shape, not the amount of material.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "Equal volumes on both sides is the conversion principle."
+    },
+    {
+      "id": "surface-areas-and-volumes-ar-2",
+      "assertion": "Slant height of a cone equals its vertical height.",
+      "reason": "Slant height satisfies l = √(r² + h²).",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Slant is hypotenuse of radius-height triangle, longer than h unless r = 0."
+    }
   ]
 }

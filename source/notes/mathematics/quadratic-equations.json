@@ -197,5 +197,23 @@
       "final_answer": "6 km/h",
       "memory_hook": "Boat-stream problems: time = distance/speed"
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "quadratic-equations-ar-1",
+      "assertion": "If D > 0 the quadratic has two distinct real roots.",
+      "reason": "√D is real and non-zero, giving two different values from the formula.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "The quadratic formula produces the two values directly."
+    },
+    {
+      "id": "quadratic-equations-ar-2",
+      "assertion": "Every quadratic equation has two real roots.",
+      "reason": "The discriminant D = b² − 4ac can be negative.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Negative D means no real roots, so the universal claim fails."
+    }
   ]
 }

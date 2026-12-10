@@ -315,6 +315,68 @@ function buildQuestions(subjectId, chapter, lesson) {
     }
   }
 
+  // Authored notes exam questions join the bank (dedupe by normalized text
+  // against exercise-derived entries, e.g. English lessons built from them).
+  const byNorm = new Map(bank.map((q) => [String(q.question || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), q]));
+  for (const q of lesson.exam_questions || []) {
+    if (!q?.question) continue;
+    const norm = String(q.question).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const existing = byNorm.get(norm);
+    if (existing) {
+      // Same problem as an exercise entry: the authored exam question owns
+      // the mark weight and steps, so upgrade the bank entry in place.
+      existing.marks = Number(q.marks) || existing.marks;
+      const steps = (q.answer_steps || []).map((s) => (typeof s === 'string' ? s : s.text || '')).filter(Boolean);
+      if (steps.length) existing.steps = steps;
+      if (q.final_answer) existing.answer = q.final_answer;
+      existing.source = 'Authored exam questions';
+      continue;
+    }
+    byNorm.set(norm, null);
+    bank.push({
+      id: `${subjectId}:${chapter.id}:examq:${q.id || bank.length}`,
+      subjectId,
+      chapterId: chapter.id,
+      chapterName: chapter.name,
+      type: 'subjective',
+      difficulty: Number(q.marks) >= 5 ? 'complex' : Number(q.marks) >= 3 ? 'medium' : 'simple',
+      question: q.question,
+      steps: (q.answer_steps || []).map((s) => (typeof s === 'string' ? s : s.text || '')).filter(Boolean),
+      answer: q.final_answer || '',
+      hints: q.memory_hook ? [q.memory_hook] : [],
+      marks: Number(q.marks) || 3,
+      source: 'Authored exam questions',
+    });
+  }
+
+  // Assertion-Reason items (Section A sub-type): standard four options,
+  // correct index authored per item in the source lesson.
+  const AR_OPTIONS = [
+    'Both A and R are true and R is the correct explanation of A',
+    'Both A and R are true but R is not the correct explanation of A',
+    'A is true but R is false',
+    'A is false but R is true',
+  ];
+  for (const item of lesson.assertion_reason || []) {
+    if (!item?.assertion || !item?.reason || !AR_OPTIONS[item.correct]) continue;
+    bank.push({
+      id: `${subjectId}:${chapter.id}:ar:${item.id || bank.length}`,
+      subjectId,
+      chapterId: chapter.id,
+      chapterName: chapter.name,
+      type: 'mcq',
+      questionType: 'assertion-reason',
+      difficulty: normalizeDifficulty(item.difficulty || 'medium'),
+      question: `Assertion (A): ${item.assertion} Reason (R): ${item.reason}`,
+      options: AR_OPTIONS,
+      correct: item.correct,
+      explanation: item.explanation || '',
+      wrongExplanations: {},
+      marks: 1,
+      source: 'Assertion-Reason bank',
+    });
+  }
+
   return bank;
 }
 
@@ -469,7 +531,11 @@ function buildCurriculum() {
         stats: chapter.stats,
       };
       fs.writeFileSync(path.join(lessonDirOut, `${chapter.id}.json`), JSON.stringify(payload, null, 2));
-      if (lesson) allQuestions.push(...buildQuestions(spec.id, chapter, lesson.data));
+      if (lesson) allQuestions.push(...buildQuestions(spec.id, chapter, {
+        ...lesson.data,
+        exam_questions: notePack?.exam_questions || lesson.data.exam_questions,
+        assertion_reason: notePack?.assertion_reason || lesson.data.assertion_reason,
+      }));
     }
 
     curriculum.subjects.push({

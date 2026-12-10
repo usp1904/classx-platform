@@ -197,5 +197,23 @@
       "final_answer": "Area of mid-point triangle = 1 sq unit. Ratio of areas = 1:4.",
       "memory_hook": "Distance squares the gaps, section weights the opposite ends, area shoelaces the three points."
     }
+  ],
+  "assertion_reason": [
+    {
+      "id": "coordinate-geometry-ar-1",
+      "assertion": "Distance between two points follows from Pythagoras theorem.",
+      "reason": "Coordinate differences are the legs of a right triangle with the segment as hypotenuse.",
+      "correct": 0,
+      "difficulty": "medium",
+      "explanation": "That is precisely how the distance formula is derived."
+    },
+    {
+      "id": "coordinate-geometry-ar-2",
+      "assertion": "If the area by coordinates is zero the points are parallel.",
+      "reason": "Zero determinant area means the three points lie on one straight line.",
+      "correct": 3,
+      "difficulty": "medium",
+      "explanation": "Zero area means collinear, not parallel."
+    }
   ]
 }
