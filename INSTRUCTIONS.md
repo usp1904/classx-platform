@@ -276,6 +276,17 @@ Verified outcomes:
    - **Global access (who serves what)**: the app is already reachable worldwide without Cloudflare — Render serves API+SPA over HTTPS (`classx-platform.onrender.com`, deep links 200 via Express SPA fallback) and GitHub Pages serves the static SPA (deep links boot via `404.html` fallback; the 404 status is GitHub's, the app resolves the route client-side). **Nginx serves only the local Docker stack and the optional VPS template** (reverse proxy + TLS termination with certbot on a VPS the owner provisions); it provides no global reach by itself. **Cloudflare is optional hardening/hosting**, chosen by the owner: Pages for static hosting/CDN (repo wired in `deploy.yml`, skips without secrets), proxied DNS/WAF in front of a Render/VPS origin (needs own domain on Cloudflare nameservers), or a Tunnel exposing a local/VPS origin without open ports (needs tunnel token). None is required for current global access; all need account credentials only the owner can create (GitHub repo secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`; `gh` CLI is not installed locally, so add them in the GitHub UI). Local Docker verify note: `docker run -d` intermittently hangs at container start on this host; `scripts/sync-verify.mjs` now uses create+start, which passes (see §15.5).
 6. ~~**Phase 7 control plane**~~ — DONE 2026-12-09 (see completed list and §10). Remaining persistence-grade work: Redis/edge-backed quota, rate limits and audit (§7a) if the deployment ever goes multi-instance; SaaS multi-tenancy/KMS remain out of scope for the single-tenant deployment unless the owner decides otherwise.
 
+## 7j. Fix pass registered 2026-12-09 — unattended defects before any later Phase 7+ work
+
+Registered first so progress survives session/token limits: complete each item in full, commit checkpoint per item, then tick here. Owner order: finish these defects before later Phase 7-adjacent work.
+
+- [ ] `[INCOMPLETE]` **Geometry unit mislabel**: triangles/circles/constructions carry `unitName: Coordinate Geometry` in generated curriculum; official 2026-27 Maths unit is **Geometry (15 marks)**. Fix at source (syllabus/unit mapping), re-sync, verify unit weightages sum: Number Systems 6, Algebra 20, Coordinate Geometry 6, Geometry 15, Trigonometry 12, Mensuration 10, Statistics & Probability 11.
+- [ ] `[INCOMPLETE]` **Assertion-Reason typing**: Section A must distinguish 2 A-R items (Maths) / 4 A-R (Science) from plain MCQs. Add typed A-R items (data model + authored items for Maths/Science chapters), bank `questionType`, exam generation counts them separately.
+- [ ] `[INCOMPLETE]` **Mock blueprint 2026-27 exact**: exam generation must emit the official blueprints — Maths 38Q (A20=18MCQ+2AR, B5×2, C6×3, D4×5, E3case×4); Science 39Q (20×1=16MCQ+4AR, 6×2, 7×3, 3×5, 3case×4; Bio30/Chem25/Phy25); SST 38Q (20×1, 4×2, 5×3, 4×5, 3source×4, map2+3); English 11Q (Reading20, Writing+Grammar20, Literature40). RED test first; shortfalls documented, never silently invented.
+- [ ] `[INCOMPLETE]` **Docker + full local↔Git sync**: rebuild verify image at final HEAD (`verify:sync:docker` PASS), commit per item, push `main` + mirror `Siri_ClassX-Platform` (0/0), Render smoke MATCH.
+
+Status source of truth remains this file: tick each item here in the same commit that completes it.
+
 ## 8. Master Deliverables Checklist (Completed vs Incomplete)
 
 To eliminate ambiguity and prevent agent rework, all deliverables are categorized and tagged with explicit `[COMPLETED]` and `[INCOMPLETE]` status markers:
