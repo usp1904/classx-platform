@@ -34,6 +34,7 @@ services:
       - NODE_ENV=production
       - PORT=8787
       - HOST=0.0.0.0
+      - REDIS_URL=redis://redis:6379
       - COOKIE_SECURE=${COOKIE_SECURE:-false}
       - SESSION_SECRET=${SESSION_SECRET:-classx-dev-secret-change-me}
       - OPENAI_BASE_URL=${OPENAI_BASE_URL:-}
@@ -46,6 +47,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
       - classx-net
     deploy:
@@ -80,6 +84,37 @@ services:
         limits:
           memory: 128M
 
+  redis:
+    # L2 tutor cache + session-store backend. Internal network only:
+    # never publish a host port for Redis.
+    image: redis:7-alpine
+    container_name: classx-redis
+    restart: always
+    command: ["redis-server", "--appendonly", "yes"]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - classx-net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
 networks:
   classx-net:
     driver: bridge
+
+volumes:
+  redis-data:

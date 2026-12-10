@@ -5,6 +5,7 @@ import {
   applyValidationGate,
   createTutorCache,
   tutorCacheKey,
+  createHybridTutorCache,
 } from '../server/lib/response-guard.js';
 
 const grounded = {
@@ -77,6 +78,49 @@ test('tutor cache: hit within TTL, miss after expiry, clone isolation, cap evict
   cache.set('k4', { ok: true }, t0 + 2002);
   assert.equal(cache.get('k2', t0 + 2003), null, 'oldest evicted beyond cap');
   assert.ok(cache.get('k4', t0 + 2003));
+});
+
+function fakeRedis() {
+  return {
+    store: new Map(),
+    calls: { get: 0, setEx: 0 },
+    fail: false,
+    async get(k) { this.calls.get++; if (this.fail) throw new Error('redis down'); return this.store.get(k) ?? null; },
+    async setEx(k, ttl, v) { this.calls.setEx++; if (this.fail) throw new Error('redis down'); this.store.set(k, v); this.lastTtl = ttl; return 'OK'; },
+  };
+}
+
+test('hybrid cache: writes memory + redis with TTL, reads L1 first', async () => {
+  const fake = fakeRedis();
+  const hybrid = createHybridTutorCache({ memory: createTutorCache({ ttlMs: 60000, maxEntries: 10 }), getClient: () => fake, isReady: () => true, ttlMs: 60000 });
+  await hybrid.set('k1', { ok: true, v: 1 });
+  assert.equal(fake.lastTtl, 60);
+  assert.ok(fake.store.has('classx:tutorcache:k1'));
+  assert.deepEqual(await hybrid.get('k1'), { ok: true, v: 1 });
+});
+
+test('hybrid cache: redis-only entry (other instance) is found and promoted to memory', async () => {
+  const fake = fakeRedis();
+  fake.store.set('classx:tutorcache:k9', JSON.stringify({ ok: true, v: 9 }));
+  const hybrid = createHybridTutorCache({ memory: createTutorCache({ ttlMs: 60000, maxEntries: 10 }), getClient: () => fake, isReady: () => true, ttlMs: 60000 });
+  assert.deepEqual(await hybrid.get('k9'), { ok: true, v: 9 });
+  fake.fail = true;
+  assert.deepEqual(await hybrid.get('k9'), { ok: true, v: 9 }, 'promoted L1 entry survives redis outage');
+});
+
+test('hybrid cache: redis errors never throw; memory-only mode when redis not ready', async () => {
+  const fake = fakeRedis();
+  fake.fail = true;
+  const hybrid = createHybridTutorCache({ memory: createTutorCache({ ttlMs: 60000, maxEntries: 10 }), getClient: () => fake, isReady: () => true, ttlMs: 60000 });
+  await hybrid.set('k2', { ok: true, v: 2 });
+  assert.deepEqual(await hybrid.get('k2'), { ok: true, v: 2 });
+
+  const fake2 = fakeRedis();
+  const memOnly = createHybridTutorCache({ memory: createTutorCache({ ttlMs: 60000, maxEntries: 10 }), getClient: () => fake2, isReady: () => false, ttlMs: 60000 });
+  await memOnly.set('k3', { ok: true, v: 3 });
+  assert.deepEqual(await memOnly.get('k3'), { ok: true, v: 3 });
+  assert.equal(fake2.calls.get + fake2.calls.setEx, 0, 'redis untouched when not ready');
+  assert.match(memOnly.snapshot().backend, /memory/);
 });
 
 test('tutor cache key: normalized question + mode/subject/chapter/persona, history excluded by caller', () => {

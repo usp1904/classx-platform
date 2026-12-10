@@ -19,13 +19,13 @@ import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
 import { ragMetricsSnapshot } from './lib/rag-telemetry.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
 import { getProgressAsync as getProgress, updateProgressAsync as updateProgress, awardXpAsync as awardXp, getBadges, getLeaderboard, getParentView, linkParent } from './lib/progress.js';
-import { sessionSet, sessionGet, sessionStoreKind } from './lib/session-store.js';
+import { sessionSet, sessionGet, sessionStoreKind, initRedis, getRedis, isRedisReady } from './lib/session-store.js';
 import { getVideoEntry, catalogStats } from './lib/video-catalog.js';
 import { buildKnowledgeHub } from './lib/knowledge-hub.js';
 import { getPlayerConfig, searchVideos, validateVideo } from './lib/youtube.js';
 import { resolveCommit } from './lib/runtime-info.js';
 import { resolveRole, canAccess, identityKey, createQuota, moderateText, createAuditLog } from './lib/control-plane.js';
-import { applyValidationGate, createTutorCache, tutorCacheKey } from './lib/response-guard.js';
+import { applyValidationGate, createTutorCache, createHybridTutorCache, tutorCacheKey } from './lib/response-guard.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -201,7 +201,12 @@ function positiveIntEnv(name, fallback) {
 const tutorQuota = createQuota({ limit: positiveIntEnv('TUTOR_QUOTA_PER_DAY', 500), windowMs: 24 * 60 * 60 * 1000 });
 // Repeat-question cache (60s TTL, history-free requests only): repeat hits
 // skip retrieval/synthesis entirely; only validated ok responses are stored.
-const tutorCache = createTutorCache({ ttlMs: 60 * 1000, maxEntries: 200 });
+const tutorCache = createHybridTutorCache({
+  memory: createTutorCache({ ttlMs: 5 * 60 * 1000, maxEntries: 200 }),
+  getClient: () => getRedis(),
+  isReady: () => isRedisReady(),
+  ttlMs: 5 * 60 * 1000,
+});
 const auditLog = createAuditLog({ maxEntries: positiveIntEnv('AUDIT_LOG_MAX', 500) });
 
 function recordAudit(req, action, outcome) {
@@ -451,7 +456,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
   const cacheable = !Array.isArray(history) || history.length === 0;
   const cacheKey = tutorCacheKey({ question, mode: safeModeEarly, subjectId, chapterId, persona });
   if (cacheable) {
-    const hit = tutorCache.get(cacheKey);
+    const hit = await tutorCache.get(cacheKey);
     if (hit) return res.json(hit);
   }
   const quota = tutorQuota.consume(identityKey(req));
@@ -477,7 +482,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
     });
     const gated = applyValidationGate(result);
     if (!gated.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
-    else if (cacheable && gated.ok) tutorCache.set(cacheKey, gated);
+    else if (cacheable && gated.ok) await tutorCache.set(cacheKey, gated);
     res.json(gated);
   } catch (error) {
     const fallbackAnalysis = analyzeQuery({
@@ -531,7 +536,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         ],
       });
       if (!gatedFallback.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
-      else if (cacheable && gatedFallback.ok) tutorCache.set(cacheKey, gatedFallback);
+      else if (cacheable && gatedFallback.ok) await tutorCache.set(cacheKey, gatedFallback);
       return res.json(gatedFallback);
     } catch {
       const payload = {
@@ -883,6 +888,16 @@ app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   res.status(err.status || 500).json({ ok: false, error: err.message || 'Internal server error' });
 });
+
+// Redis is opt-in via REDIS_URL (local Docker stack / paid Render KV):
+// fire-and-forget so the lazy redis import (~seconds on Windows) never
+// blocks boot; the hybrid cache falls back to memory until connected.
+// Render free tier has no Redis service — unset REDIS_URL keeps memory.
+if (process.env.REDIS_URL) {
+  void initRedis({ url: process.env.REDIS_URL })
+    .then(() => console.log('[redis] connected for session store + tutor cache (L2)'))
+    .catch((err) => console.warn('[redis] unavailable, memory fallback:', err.message));
+}
 
 app.listen(PORT, () => {
   console.log(`ClassX Platform API on http://0.0.0.0:${PORT}`);

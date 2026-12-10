@@ -82,6 +82,48 @@ export function createTutorCache({ ttlMs = 60000, maxEntries = 200 } = {}) {
   };
 }
 
+/**
+ * Two-level tutor cache: L1 in-process memory (fastest, always written),
+ * L2 Redis when a client is configured and ready (shared across instances
+ * and restarts). Redis errors degrade silently to L1 and are counted;
+ * with no Redis configured behaviour is exactly the memory cache.
+ * get/set are async — an in-memory-only cache still works via await.
+ */
+export function createHybridTutorCache({ memory, getClient, isReady, ttlMs = 60000, prefix = 'classx:tutorcache:' }) {
+  const ttlSeconds = Math.max(1, Math.ceil(ttlMs / 1000));
+  let redisErrors = 0;
+  const readyClient = () => {
+    try {
+      if (!isReady?.()) return null;
+      return getClient?.() || null;
+    } catch { return null; }
+  };
+  return {
+    async get(key, now = Date.now()) {
+      const hit = memory.get(key, now);
+      if (hit !== null) return hit;
+      const client = readyClient();
+      if (!client) return null;
+      try {
+        const raw = await client.get(prefix + key);
+        if (!raw) return null;
+        const value = JSON.parse(raw);
+        memory.set(key, value, now);
+        return clone(value);
+      } catch { redisErrors++; return null; }
+    },
+    async set(key, value, now = Date.now()) {
+      memory.set(key, value, now);
+      const client = readyClient();
+      if (!client) return;
+      try { await client.setEx(prefix + key, ttlSeconds, JSON.stringify(value)); } catch { redisErrors++; }
+    },
+    snapshot() {
+      return { ...memory.snapshot(), backend: readyClient() ? 'redis+memory' : 'memory', redisErrors };
+    },
+  };
+}
+
 export function tutorCacheKey({ question, mode, subjectId, chapterId, persona }) {
   const normalized = String(question || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const payload = JSON.stringify([normalized, mode || '', subjectId || '', chapterId || '', persona ? JSON.stringify(persona) : '']);
