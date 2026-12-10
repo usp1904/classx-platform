@@ -1,0 +1,142 @@
+{
+  "notes": {
+    "overview": "Tenses place every verb on a time line and a completeness scale: present, past and future, each in simple, continuous, perfect and perfect-continuous forms. Class X grammar tests choice and transformation — read the time signal, pick the form, and keep auxiliary and main verb in agreement. One mark per correct form; the signal word in the sentence almost always announces the answer.",
+    "sections": [
+      {
+        "id": "signals",
+        "title": "Time signals: reading the tense the sentence demands",
+        "body": "Everyday, usually, always and every morning signal simple present for habits and truths. Right now, at present and look! signal present continuous for actions happening as we speak. Since 2019 and for five years signal perfect or perfect-continuous, with since taking a point of time and for a period. Yesterday, last week and ago signal simple past. By 2030 and next year signal future forms. The examination method is mechanical: underline the signal first, choose the tense family it names, then build the verb from that family's pattern. Sentences with two clauses need the signal checked in each clause separately, because one sentence can carry a past main verb and a present subordinate state.",
+        "key_points": [
+          "Underline the time signal before choosing",
+          "Since = point, for = period (perfect tenses)",
+          "Check each clause separately in two-clause sentences"
+        ],
+        "memory_hook": "Signal first, family second, verb form third."
+      },
+      {
+        "id": "forms",
+        "title": "Form patterns: auxiliaries that build each tense",
+        "body": "Simple forms use the base verb (present) or its past form (past): writes, wrote. Continuous forms add be + verb-ing with be matched to the subject: is writing, was writing, will be writing. Perfect forms add have/had/will have + past participle: has written, had written. Perfect-continuous adds have/had + been + verb-ing: has been writing since morning. Future uses will/shall + base verb, or going to for planned near future. The commonest formation errors are missing auxiliaries (she writing), double past markings (did went), and using the simple past participle where the perfect needs the third form (has went). Write the full auxiliary chain before the main verb every time.",
+        "key_points": [
+          "Continuous = be + -ing, be agrees with subject",
+          "Perfect = have/had + third form",
+          "Never write \"did went\" or bare \"she writing\""
+        ],
+        "memory_hook": "Auxiliary chain first, main verb last."
+      },
+      {
+        "id": "choice",
+        "title": "Choice traps: habits, states and two-clause sequences",
+        "body": "Stative verbs (know, believe, own, like, contain) resist continuous forms: \"I am knowing\" is always wrong, however the signal reads. Universal truths stay simple present even inside past reporting in school grammar. Two-clause sequences follow patterns: when + past with past for interrupted actions (was reading when she called), past perfect for the earlier of two past events (had left before we arrived), and present forms after when/until/if for future meaning (when I reach, not when I will reach). Habitual past uses used to + base verb. Duration questions cross-check since/for with the perfect-continuous; a since-signal with a simple form is the planted error to spot and correct.",
+        "key_points": [
+          "Statives never take continuous forms",
+          "Earlier of two past events → past perfect",
+          "When/if/until + future meaning takes present form"
+        ],
+        "memory_hook": "States stay simple; earlier past wears had."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the tense checklist",
+        "body": "Recurring losses: answering the signal in one clause and forgetting the other, since/for swapped, perfect forms built with the second verb form instead of the third, and continuous forms forced onto stative verbs. Checklist per item: signal underlined, tense family named, auxiliary chain written, third form verified for participles, subject agreement on be/have checked, and the finished sentence read aloud once for sequence sense. In transformation items (change the tense), change only the verb phrase and keep time words consistent with the new tense — a rewritten sentence that still says \"yesterday\" in present tense contradicts itself and scores zero.",
+        "key_points": [
+          "Both clauses checked, every item",
+          "Third form verified aloud before writing",
+          "Time words must match the new tense"
+        ],
+        "memory_hook": "Signal, chain, third form, read-back: four ticks."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "ten-eq1",
+      "question": "Choose the correct form: \"She ___ (write) letters every Sunday.\"",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Signal \"every Sunday\" = habit → simple present.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "writes",
+      "memory_hook": "Habit signals take simple present."
+    },
+    {
+      "id": "ten-eq2",
+      "question": "Rewrite using perfect continuous: \"He plays cricket since 2020.\"",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Since + point → perfect continuous family.",
+          "marks": 1
+        },
+        {
+          "text": "has been playing since 2020.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "He has been playing cricket since 2020.",
+      "memory_hook": "Since plus duration calls been + -ing."
+    },
+    {
+      "id": "ten-eq3",
+      "question": "Correct the error: \"I am knowing the answer.\"",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "know is stative; continuous forms are blocked.",
+          "marks": 1
+        },
+        {
+          "text": "Use simple present: I know.",
+          "marks": 1
+        },
+        {
+          "text": "State the reason: stative verbs stay simple.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "I know the answer. (Know is stative and does not take continuous forms.)",
+      "memory_hook": "Stative verbs refuse -ing forms."
+    },
+    {
+      "id": "ten-eq4",
+      "question": "Combine correctly: \"The train left. We reached the station.\" (Use past perfect for the earlier event.)",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Earlier event first: train had left.",
+          "marks": 2
+        },
+        {
+          "text": "Later event in simple past with time link.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "When we reached the station, the train had already left.",
+      "memory_hook": "Earlier past action wears had + participle."
+    },
+    {
+      "id": "ten-eq5",
+      "question": "Change the tense: \"She is reading a novel.\" (to simple past, keeping meaning of a completed read yesterday — add the time word.)",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Present continuous → simple past family.",
+          "marks": 2
+        },
+        {
+          "text": "Copy base meaning: read (past of read).",
+          "marks": 2
+        },
+        {
+          "text": "Add matching time word: yesterday evening.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "She read a novel yesterday evening.",
+      "memory_hook": "Tense change moves the verb and the time word together."
+    }
+  ]
+}

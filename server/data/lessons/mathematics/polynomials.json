@@ -1517,6 +1517,215 @@
     "If (x - a) is a factor, then p(a) = 0 is true, but the converse is also the same statement — CORRECT: Factor Theorem says both directions."
   ],
   "chapterNumber": 2,
+  "notes": {
+    "overview": "Polynomials classifies expressions by degree, finds zeroes from graphs and factorisation, and links zeroes to coefficients. The Remainder Theorem evaluates p(a) without division, the Factor Theorem turns p(a) = 0 into a factor (x − a), and Vieta relations for quadratics and cubics convert coefficient information into sums and products of zeroes. Long answers combine division with the relation p(x) = g(x)q(x) + r(x), so the chapter rewards orderly substitution and careful sign handling more than algebraic speed.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: degree, zeroes and direct substitution",
+        "body": "One-mark questions ask for a degree, a zero read from a graph (the x-value where the curve cuts the axis), or p(a) by direct substitution under the Remainder Theorem. For degree, first check the expression is really a polynomial: any negative, fractional or variable-in-denominator power disqualifies it. For a graph zero, count intersections with the x-axis and read coordinates, remembering the number of zeroes depends on degree. For p(a), substitute carefully and compute in two passes, powers first then signs, because a single sign slip turns a factor test into its opposite. These questions carry no method marks, so spend the saved time double-checking substitution arithmetic.",
+        "key_points": [
+          "Verify whole-number powers before naming the degree",
+          "Zeroes = x-intercepts of the graph",
+          "Compute p(a) in two passes: powers, then signs"
+        ],
+        "memory_hook": "Graph zero is an x-intercept; p(a) is pure substitution."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: remainder, factor and Vieta relations",
+        "body": "Two-mark answers apply one theorem cleanly: find a remainder by substituting the divisor root, or verify a factor by showing p(a) = 0. Three-mark answers chain two ideas: split a cubic using one known factor (Factor Theorem), then solve the remaining quadratic; or use α + β = −b/a and αβ = c/a to find a missing coefficient. Always rewrite the polynomial in standard ax² + bx + c form before Vieta relations, since the relations assume descending powers. When a divisor is (2x − 1) rather than (x − a), the test value is x = 1/2 from setting the divisor to zero. The exercise map is: Exercise 2.1 — Polynomial Basics and Zeroes (5 problems): Identify polynomials, their degrees, and find zeroes graphically Exercise 2.2 — Remainder Theorem and Factor Theorem (5 problems): Apply the Remainder Theorem and Factor Theorem to find remainders and factors Exercise 2.3 — Relationship Between Zeroes and Coefficients (5 problems): Explore and apply relationships between zeroes and coefficients of polynomials Exercise 2.4 — Polynomial Long Division (2 problems): Divide polynomials using the long division method",
+        "key_points": [
+          "Divisor (ax + b): test value from ax + b = 0",
+          "Standard form before Vieta relations",
+          "Split cubics: known factor first, quadratic second"
+        ],
+        "memory_hook": "Set the divisor to zero, that x cracks the polynomial."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: division and finding unknown coefficients",
+        "body": "Long questions combine division with relationships. A five-mark division answer opens by stating p(x) = g(x)q(x) + r(x), performs long division stage by stage, and ends by verifying degree of remainder below degree of divisor. \"Find k\" questions use the reverse direction: a given factor forces p(a) = 0, a given remainder forces p(a) = remainder, or given zeroes force a coefficient through Vieta relations, and the unknown is isolated in one short equation. Cubic questions with three named zeroes usually ask for one coefficient sum, so write all Vieta relations first and pick the one matching the ask instead of solving for every zero. Present the verification line; examiners award it distinctly in long division answers.",
+        "key_points": [
+          "State the division identity before dividing",
+          "Given factor → p(a) = 0; given remainder → p(a) = remainder",
+          "Write all Vieta relations, then pick the matching one"
+        ],
+        "memory_hook": "Identity first, division second, verification last."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Match the signal to the theorem: \"remainder\" signals substitution p(a); \"factor\" or \"is (x − a) a factor\" signals the p(a) = 0 test; \"sum/product of zeroes\" signals Vieta after standard form; \"divide\" signals long division with the identity stated. The commonest traps: using a as the divisor constant instead of its root when the divisor is (ax + b); sign errors in −b/a; and applying quadratic Vieta relations to a cubic. Two further traps recorded for this chapter: Any expression with x is a polynomial — FALSE: x + 1/x has x⁻¹ (negative exponent), √x has x^(1/2) (fractional exponent). Only whole number exponents allowed. The degree of a polynomial is the number of terms — FALSE: Degree is the highest exponent, not the count of terms. x² + 1 has degree 2 but only 2 terms. If p(a) = 0, then (x + a) is a factor — FALSE: If p(a) = 0, then (x - a) is a factor. So p(5)=0 means (x-5) is a factor, not (x+5). In cubic Vieta relations the signs alternate from negative to positive to negative, and writing them in that order prevents the standard c/a sign slip.",
+        "key_points": [
+          "Remainder → substitute; factor → test zero; zeroes → Vieta",
+          "−b/a sign is the classic one-mark trap",
+          "Cubic signs alternate: −, +, −"
+        ],
+        "memory_hook": "Words decide: remainder substitutes, factor tests zero, zeroes use Vieta."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Degree",
+        "formula": "Highest power of x with non-zero coefficient",
+        "note": "Negative or fractional powers disqualify an expression."
+      },
+      {
+        "name": "Remainder Theorem",
+        "formula": "Remainder on dividing p(x) by (x − a) is p(a)",
+        "note": "Substitute x = a; watch signs for (ax + b) divisors."
+      },
+      {
+        "name": "Factor Theorem",
+        "formula": "p(a) = 0 ⇔ (x − a) is a factor of p(x)",
+        "note": "Use it to split a cubic after one known zero."
+      },
+      {
+        "name": "Quadratic zeroes",
+        "formula": "α + β = −b/a, αβ = c/a for ax² + bx + c",
+        "note": "Write the polynomial in standard form first."
+      },
+      {
+        "name": "Cubic zeroes",
+        "formula": "α+β+γ = −b/a, αβ+βγ+γα = c/a, αβγ = −d/a",
+        "note": "Signs alternate: −, +, − for degrees 3, 2, 1, 0."
+      },
+      {
+        "name": "Division algorithm",
+        "formula": "p(x) = g(x)q(x) + r(x), deg r < deg g",
+        "note": "State it before dividing long-form questions."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "polynomials-eq1",
+      "question": "State the theorem: Remainder Theorem. Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let p(x) be any polynomial of degree ≥ 1, and let a be any real number. If p(x) is divided by (x - a), the remainder is p(a).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Let p(x) be any polynomial of degree ≥ 1, and let a be any real number. If p(x) is divided by (x - a), the remainder is p(a).",
+      "memory_hook": "Plug x = a into these polynomials: remainder zero means (x − a) is a factor"
+    },
+    {
+      "id": "polynomials-eq2",
+      "question": "Verify that 2 and -3 are zeroes of p(x) = x² + x - 6.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: p(2) = 2² + 2 - 6 = 4 + 2 - 6 = 0. Since p(2) = 0, x = 2 is a zero. p(-3) = (-3)² + (-3) - 6 = 9 - 3 - 6 = 0. Since p(-3) = 0, x = -3 is a zero.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Both values satisfy p(x) = 0, so both are zeroes of the polynomial.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Both 2 and -3 are zeroes of p(x) = x² + x - 6.",
+      "memory_hook": "To verify a zero, simply substitute the value into the polynomial"
+    },
+    {
+      "id": "polynomials-eq3",
+      "question": "Which of the following are polynomials? (i) x² + 3x + 2 (ii) x + 1/x (iii) √x + 2 (iv) 3x³ - 2x² + 5",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: (i) x² + 3x + 2: All exponents are whole numbers → POLYNOMIAL. (ii) x + 1/x: Contains x^(-1) → NOT a polynomial.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: (iii) √x + 2: Contains x^(1/2) → NOT a polynomial.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: (iv) 3x³ - 2x² + 5: All exponents are whole numbers → POLYNOMIAL.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) and (iv) are polynomials.",
+      "memory_hook": "For an expression to be a polynomial, every exponent of the variable must be a whole number (0, 1, 2, 3"
+    },
+    {
+      "id": "polynomials-eq4",
+      "question": "Factorize 2x³ - 3x² - 3x + 2 using the Factor Theorem.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: p(x) = 2x³ - 3x² - 3x + 2 Constant term = 2. Possible factors of 2: ±1, ±2. Try p(1) = 2 - 3 - 3 + 2 = -2 ≠ 0. So (x - 1) is NOT a factor. Try p(-1) = -2 - 3 + 3 + 2 = 0. So (x + 1) IS a factor.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Divide: (2x³ - 3x² - 3x + 2) ÷ (x + 1) Long division: 2x² - 5x + 2 Check: (x + 1)(2x² - 5x + 2) = 2x³ - 5x² + 2x + 2x² - 5x + 2 = 2x³ - 3x² - 3x + 2 ✓ Factorize 2x² - 5x + 2: find factors of 2×2=4 that sum to -5 → -4 and -1.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: 2x² - 5x + 2 = 2x² - 4x - x + 2 = 2x(x - 2) - 1(x - 2) = (x - 2)(2x - 1) Complete factorization: 2x³ - 3x² - 3x + 2 = (x + 1)(x - 2)(2x - 1) Zeroes: x = -1, x = 2, x = 1/2",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Zeroes: x = -1, x = 2, x = 1/2",
+      "memory_hook": "Factorizing a Cubic Polynomial"
+    },
+    {
+      "id": "polynomials-eq5",
+      "question": "Divide 3x² - x³ - 3x + 5 by x - 1 - x².",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: First arrange in standard form (descending powers). Dividend: -x³ + 3x² - 3x + 5 (rearranged). Divisor: -x² + x - 1 (rearranged).",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Divide leading terms: -x³ ÷ (-x²) = x. x(-x² + x - 1) = -x³ + x² - x.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Subtract: (-x³ + 3x² - 3x + 5) - (-x³ + x² - x) = 2x² - 2x + 5. 2x² ÷ (-x²) = -2. -2(-x² + x - 1) = 2x² - 2x + 2.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Subtract: (2x² - 2x + 5) - (2x² - 2x + 2) = 3. Quotient = x - 2, Remainder = 3.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Quotient = x - 2, Remainder = 3",
+      "memory_hook": "Always write polynomials in descending powers before dividing"
+    },
+    {
+      "id": "polynomials-eq6",
+      "question": "Divide 3x³ + x² + 2x + 5 by x² + 2x + 1.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Dividend = 3x³ + x² + 2x + 5, Divisor = x² + 2x + 1 Divide leading terms: 3x³ ÷ x² = 3x. First term of quotient = 3x.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Multiply: 3x(x² + 2x + 1) = 3x³ + 6x² + 3x Subtract from dividend: (3x³ + x² + 2x + 5) - (3x³ + 6x² + 3x) = -5x² - x + 5",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Divide new leading term: -5x² ÷ x² = -5. Next term = -5. Multiply: -5(x² + 2x + 1) = -5x² - 10x - 5",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Subtract: (-5x² - x + 5) - (-5x² - 10x - 5) = 9x + 10 Degree of remainder (1) < degree of divisor (2). Stop.",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Quotient = 3x - 5, Remainder = 9x + 10 Verification: (x² + 2x + 1)(3x - 5) + (9x + 10) = 3x³ + x² + 2x + 5 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Verification: (x² + 2x + 1)(3x - 5) + (9x + 10) = 3x³ + x² + 2x + 5 ✓",
+      "memory_hook": "Long Division of Polynomials"
+    }
+  ],
   "chapterId": "polynomials",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

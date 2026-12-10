@@ -1292,6 +1292,245 @@
       "CBSE Class X Science syllabus 2026-27, Effects of Current"
     ]
   },
+  "notes": {
+    "overview": "Magnetic Effects of Electric Current explains how an electric current produces magnetism and how magnetism can produce current. The chapter builds from Oersted's experiment, magnetic field due to a current-carrying conductor, force on a conductor in a magnetic field, electromagnetic induction, the electric motor, the electric generator, and domestic electric circuits. Key rules are the right-hand thumb rule and Fleming's left-hand and right-hand rules; learn which hand and which finger represent motion, field, and current.",
+    "sections": [
+      {
+        "id": "oersted-magnetic-field",
+        "title": "Oersted's experiment and magnetic field",
+        "body": "Hans Christian Oersted discovered that a current-carrying wire deflects a nearby magnetic needle, proving that electricity produces magnetism. A current-carrying straight conductor produces concentric circular magnetic field lines around it; the direction is given by the right-hand thumb rule — point the thumb in the current direction and the curled fingers show the field direction. The field strength decreases with distance from the wire, so the circles are closer near the wire and farther apart away from it. Reversing the current reverses the field direction. This discovery linked electricity and magnetism into the single science of electromagnetism.",
+        "key_points": [
+          "Oersted showed current produces magnetism (needle deflection).",
+          "Field lines around a straight wire are concentric circles.",
+          "Right-hand thumb rule gives field direction; reversing current reverses field."
+        ],
+        "memory_hook": "Thumb = current, curled fingers = field circles — flip the current, flip the field."
+      },
+      {
+        "id": "field-coil-solenoid",
+        "title": "Magnetic field due to a circular loop and solenoid",
+        "body": "A current-carrying circular loop produces magnetic field lines that are circular near the wire and straight through the centre of the loop. A solenoid is a long coil of insulated copper wire; inside a current-carrying solenoid the field is uniform and strong, like a bar magnet with one end behaving as north and the other as south. Placing a soft iron core inside turns it into an electromagnet, whose strength can be increased by more current, more turns, or a soft iron core. Electromagnets are used in cranes, electric bells, and relays.",
+        "key_points": [
+          "Circular loop: field straight and strong at the centre.",
+          "Solenoid: uniform field inside, behaves like a bar magnet.",
+          "Soft iron core makes an electromagnet; strength rises with current, turns, and core."
+        ],
+        "memory_hook": "Loop concentrates field at centre; solenoid is a coil-magnet; soft iron makes it an electromagnet."
+      },
+      {
+        "id": "force-fleming-left-hand",
+        "title": "Force on a current-carrying conductor",
+        "body": "A current-carrying conductor placed in a magnetic field experiences a force. The direction of this force is given by Fleming's left-hand rule: stretch the thumb, forefinger, and middle finger of the left hand mutually perpendicular; forefinger = magnetic field, middle finger = current, thumb = motion (force). The force magnitude depends on current, field strength, conductor length, and the angle between current and field. This principle powers the electric motor, where a coil in a magnetic field rotates continuously because a commutator reverses the current every half-turn. The motor uses this force to turn electrical energy into continuous rotation.",
+        "key_points": [
+          "Fleming's left-hand rule: forefinger = field, middle = current, thumb = motion.",
+          "Force depends on current, field, length, and angle.",
+          "Commutator reverses current every half-turn to keep the motor rotating."
+        ],
+        "memory_hook": "Left hand for motor: field, current, motion — thumb moves the coil."
+      },
+      {
+        "id": "electromagnetic-induction",
+        "title": "Electromagnetic induction and generator",
+        "body": "Electromagnetic induction is the production of an induced current in a coil due to a changing magnetic field through it, discovered by Faraday. The induced current is greatest when the coil moves perpendicular to the field; its direction is given by Fleming's right-hand rule: forefinger = field, middle finger = induced current, thumb = motion. An electric generator converts mechanical energy into electrical energy using this principle; an AC generator produces alternating current, while a DC generator uses a commutator to produce direct current. Generators therefore turn mechanical rotation into electricity, powering most of the world's supply.",
+        "key_points": [
+          "Electromagnetic induction: changing magnetic field induces current.",
+          "Fleming's right-hand rule: forefinger = field, thumb = motion, middle = induced current.",
+          "Generator converts mechanical energy to electrical energy; AC vs DC differ by commutator."
+        ],
+        "memory_hook": "Right hand for generator: field, motion, induced current — motion makes the current."
+      },
+      {
+        "id": "domestic-circuits",
+        "title": "Domestic electric circuits",
+        "body": "A domestic circuit receives live, neutral, and earth wires. The live wire is at high potential, the neutral completes the circuit at low potential, and the earth wire provides a low-resistance path to ground for leaking current, protecting users from shock. Appliances are connected in parallel so each receives the full 220 V and can be switched independently. A fuse, connected in series with the live wire, melts and breaks the circuit when current exceeds a safe rating; MCBs serve the same role and can be reset. Short circuit (live touching neutral) and overloading (too many appliances) cause excessive current and are fire hazards.",
+        "key_points": [
+          "Live, neutral, earth wires; earth is a safety path to ground.",
+          "Appliances in parallel: each gets 220 V and independent switching.",
+          "Fuse/MCB in series with live wire melts or trips on overcurrent."
+        ],
+        "memory_hook": "Live brings power, neutral returns it, earth carries faults away — parallel keeps every appliance independent."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Right-hand thumb rule",
+        "formula": "thumb = current, curled fingers = field",
+        "note": "For straight current-carrying conductor."
+      },
+      {
+        "name": "Fleming's left-hand rule",
+        "formula": "fore=field, mid=current, thumb=motion",
+        "note": "Left hand — motor rule."
+      },
+      {
+        "name": "Fleming's right-hand rule",
+        "formula": "fore=field, thumb=motion, mid=induced current",
+        "note": "Right hand — generator rule."
+      },
+      {
+        "name": "Domestic supply",
+        "formula": "220 V, 50 Hz",
+        "note": "India standard."
+      }
+    ],
+    "quick_revision": [
+      "Current creates magnetism (Oersted).",
+      "Right-hand thumb rule gives field around a wire.",
+      "Fleming's left hand = motor (motion); right hand = generator (induced current).",
+      "Electromagnet = solenoid + soft iron core.",
+      "Fuse in series with live wire; appliances in parallel at 220 V."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "mec-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "State the right-hand thumb rule.",
+      "answer_steps": [
+        {
+          "text": "Point the thumb of the right hand in the direction of the current; the curled fingers give the direction of the magnetic field lines around the conductor.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Thumb = current; curled fingers = magnetic field direction.",
+      "memory_hook": "Thumb shows current flow; curled fingers circle the field.",
+      "keywords": [
+        "right-hand thumb rule",
+        "current",
+        "magnetic field direction"
+      ]
+    },
+    {
+      "id": "mec-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Which rule gives the direction of force on a current-carrying conductor?",
+      "answer_steps": [
+        {
+          "text": "Fleming's left-hand rule gives the direction of force (motion): forefinger = magnetic field, middle finger = current, thumb = motion/force.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Fleming's left-hand rule.",
+      "memory_hook": "Left hand moves the motor: field, current, then motion.",
+      "keywords": [
+        "Fleming's left-hand rule",
+        "force",
+        "motion"
+      ]
+    },
+    {
+      "id": "mec-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "What is an electromagnet?",
+      "answer_steps": [
+        {
+          "text": "An electromagnet is a temporary magnet made by winding an insulated copper wire around a soft iron core and passing current through it; its magnetism exists only while current flows.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "A solenoid with a soft iron core that is magnetic only while current flows.",
+      "memory_hook": "Coil plus soft iron plus current equals a switchable magnet.",
+      "keywords": [
+        "electromagnet",
+        "soft iron core",
+        "temporary magnet"
+      ]
+    },
+    {
+      "id": "mec-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "State Fleming's right-hand rule and its use.",
+      "answer_steps": [
+        {
+          "text": "Stretch the thumb, forefinger, and middle finger of the right hand mutually perpendicular: forefinger = magnetic field, thumb = motion of conductor, middle finger = induced current.",
+          "marks": 1
+        },
+        {
+          "text": "It is used to find the direction of induced current in electromagnetic induction, as in an electric generator. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "A generator converts mechanical energy into electrical energy using this principle. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Right hand: field (fore), motion (thumb), induced current (middle); used in generators.",
+      "memory_hook": "Right hand generates: move the wire, cut the field, read the induced current.",
+      "keywords": [
+        "Fleming's right-hand rule",
+        "electromagnetic induction",
+        "generator"
+      ]
+    },
+    {
+      "id": "mec-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Why are appliances connected in parallel in domestic circuits?",
+      "answer_steps": [
+        {
+          "text": "In parallel, each appliance receives the full supply voltage (220 V) and operates independently.",
+          "marks": 1
+        },
+        {
+          "text": "If one appliance is switched off or fails, the others keep working because each has its own path to the supply.",
+          "marks": 1
+        },
+        {
+          "text": "Different appliances draw different currents; parallel connection lets each draw what it needs without affecting others.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Parallel gives full 220 V to each and independent operation; one failure does not stop the rest.",
+      "memory_hook": "Parallel = separate lanes: every appliance gets full voltage and its own switch.",
+      "keywords": [
+        "parallel",
+        "domestic circuit",
+        "220 V",
+        "independent"
+      ]
+    },
+    {
+      "id": "mec-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe an electric motor and explain the role of the commutator.",
+      "answer_steps": [
+        {
+          "text": "An electric motor converts electrical energy into mechanical energy; a coil placed in a magnetic field rotates when current passes through it because forces act on its arms.",
+          "marks": 1
+        },
+        {
+          "text": "Fleming's left-hand rule gives the direction of force on each arm, producing a continuous turning effect. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "After half a rotation, the current in the coil must reverse to keep the torque in the same direction; this is done by a split-ring commutator. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The commutator reverses the current every half-turn, so the coil keeps rotating in one direction. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "An axle attached to the coil delivers the mechanical output. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Motor converts electrical to mechanical energy; commutator reverses current every half-turn to keep rotation going.",
+      "memory_hook": "Commutator is the flip switch that keeps the coil spinning the same way.",
+      "keywords": [
+        "electric motor",
+        "commutator",
+        "split ring",
+        "mechanical energy"
+      ]
+    }
+  ],
   "chapterId": "magnetic-effects-of-electric-current",
   "subjectId": "science",
   "subjectName": "Science",

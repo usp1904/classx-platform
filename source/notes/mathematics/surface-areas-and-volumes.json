@@ -1,0 +1,206 @@
+{
+  "notes": {
+    "overview": "Surface Areas and Volumes tabulates CSA, TSA and volume for cubes, cuboids, cylinders, cones, spheres and hemispheres, then combines solids (joining faces vanish from surface area), converts solids by melting and recasting (volume conserved, shapes change), and handles the frustum of a cone. The chapter is a formula-table chapter: most errors come from using TSA where CSA is asked, including a hidden base, or carrying the wrong radius between the two solids in a conversion.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: direct TSA, CSA and volume recall",
+        "body": "One-mark questions name the solid and the quantity, and the marks go to picking the right row of the formula table. Read CSA versus TSA literally: painting a closed container is TSA, wrapping only the side is CSA, and an open-top container drops one base from TSA. For a cone, compute slant height l = √(r² + h²) before any CSA/TSA use; for a hemisphere, decide solid versus hollow before choosing 3πr² or 2πr² for total area. Ratio questions (volumes of two spheres) cancel π and reduce to cubes of radii immediately. State the formula in symbols even for one mark in long-paper variants; symbol lines earn method credit.",
+        "key_points": [
+          "CSA vs TSA read literally; open tops drop a base",
+          "Cone: slant l before surface formulas",
+          "Solid hemisphere TSA = 3πr²"
+        ],
+        "memory_hook": "Name the quantity, pick the row, then substitute."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: single solids and joined solids",
+        "body": "Two-mark answers evaluate one formula with units, usually a cylinder or cone volume. Three-mark answers join two solids: surface area adds both TSAs and subtracts twice the common face, while volume simply adds. Draw the join and cross out the hidden face on the diagram before writing the expression; the subtraction term is the mark-bearing step. A hemisphere on a cylinder adds full cylinder TSA minus top circle plus hemisphere TSA. Exercise map: Exercise — Surface Area of Combined Solids (NCERT Ex 13.1 / Ex 12.1 in new edition) (5 problems): Calculate the surface area of solids formed by combining two or more basic solids Exercise — Volume of Combined Solids (NCERT Ex 13.2 / Ex 12.2 in new edition) (5 problems): Calculate the volume of solids formed by combining two or more basic solids Exercise — Conversion of Solids (NCERT Ex 13.3 / Ex 12.3 in new edition) (5 problems): Solve problems based on volume conservation when solids are melted and recast Exercise — Frustum of a Cone (NCERT Ex 13.4 / Ex 12.4 in new edition) (4 problems): Calculate surface area and volume of frustum of a cone",
+        "key_points": [
+          "Joined face subtracted twice for surface area",
+          "Volumes always add in combinations",
+          "Cross out hidden faces on the diagram"
+        ],
+        "memory_hook": "Surfaces subtract the join twice; volumes just add."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: recasting, frustums and case sets",
+        "body": "Five-mark questions melt and recast or cut a frustum. Recasting equates volumes: one sphere into many small spheres is a radius-cube equation solved for the new radius, with the count n retained symbolically until the end. Frustum questions derive l from (R − r) and h via Pythagoras on the slant difference, then apply CSA π(R + r)l, TSA with both end circles, or volume (πh/3)(R² + Rr + r²) as asked. Case-based sets (tents, containers, toys combining cone on cylinder) reuse one set of radii; tabulate r, h, l per component first. Always convert cm to m (or keep one unit system) at the first line, because mixed units silently scale volumes by thousands.",
+        "key_points": [
+          "Recasting: equate volumes, keep n symbolic",
+          "Frustum slant from (R−r) and h by Pythagoras",
+          "One unit system from the first line"
+        ],
+        "memory_hook": "Melted volume is conserved; frustum slant hides in R minus r."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Quantity decides the row: \"paint\" closed surfaces is TSA, \"wrap the side\" is CSA, \"capacity\" is volume. Recorded traps: The TSA of a solid hemisphere is 2πr² — FALSE: TSA of solid hemisphere = CSA (2πr²) + base (πr²) = 3πr². 2πr² is only the curved surface area. When a cone is placed on a hemisphere of same radius, the total height is the sum of the cone height and the hemisphere diameter — FALSE: The height of a hemisphere equals its radius, not diameter. Total height = cone height + radius of hemisphere. When a solid is melted and recast, both volume and surface area are conserved — FALSE: Only volume is conserved. The surface area changes when the shape changes. Answers also fail by using diameter as radius, forgetting the cone slant conversion, and including a base that the solid does not have (open container, hemisphere dome). In conversion problems the count of new solids multiplies the new volume; dropping n or placing it on the wrong side is the classic last-line error. A units check (square units for area, cubic for volume) catches most final-line slips.",
+        "key_points": [
+          "Paint closed = TSA; wrap side = CSA; capacity = V",
+          "Diameter halved; bases only where solid has them",
+          "Conversion count n multiplies the new volume"
+        ],
+        "memory_hook": "Quantity picks the row; join hides a face; melt conserves volume."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Cylinder",
+        "formula": "CSA 2πrh; TSA 2πr(h+r); V πr²h",
+        "note": "TSA adds both circular ends."
+      },
+      {
+        "name": "Cone (slant l)",
+        "formula": "CSA πrl; TSA πr(l+r); V (1/3)πr²h",
+        "note": "l = √(r² + h²) when slant not given."
+      },
+      {
+        "name": "Sphere / hemisphere",
+        "formula": "Sphere TSA 4πr², V (4/3)πr³; hemisphere TSA 3πr²",
+        "note": "Solid hemisphere adds the flat base πr²."
+      },
+      {
+        "name": "Frustum",
+        "formula": "CSA π(R+r)l; V (πh/3)(R² + Rr + r²)",
+        "note": "TSA adds both end circles πR² + πr²."
+      },
+      {
+        "name": "Conversion",
+        "formula": "V(old solid) = n × V(new solid)",
+        "note": "Equate volumes, then solve for the new dimension."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "surface-areas-and-volumes-eq1",
+      "question": "A solid is in the shape of a cone standing on a hemisphere with both their radii equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: r = 1 cm. Height of cone = r = 1 cm. Volume of hemisphere = (2/3)πr³ = (2/3)π(1)³ = 2π/3 Volume of cone = (1/3)πr²h = (1/3)π(1)²(1) = π/3 Total volume = 2π/3 + π/3 = π cm³",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Volume = π cm³.",
+      "memory_hook": "Combined solids hide the joined face; melted solids conserve volume exactly."
+    },
+    {
+      "id": "surface-areas-and-volumes-eq2",
+      "question": "The slant height of a frustum of a cone is 4 cm and the perimeters (circumference) of its circular ends are 18 cm and 6 cm. Find the curved surface area of the frustum.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Slant height l = 4 cm. Perimeter₁ = 18 cm → 2πR = 18 → R = 18/(2π) = 9/π",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Perimeter₂ = 6 cm → 2πr = 6 → r = 3/π CSA = π(R + r)l = π(9/π + 3/π) × 4 = π(12/π) × 4 = 12 × 4 = 48 cm²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "CSA = 48 cm².",
+      "memory_hook": "Combined solids hide the joined face; melted solids conserve volume exactly."
+    },
+    {
+      "id": "surface-areas-and-volumes-eq3",
+      "question": "A wooden article was made by scooping out a hemisphere from each end of a solid cylinder, as shown in the figure. If the height of the cylinder is 10 cm and its base radius is 3.5 cm, find the total surface area of the article.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Cylinder: r = 3.5 cm, h = 10 cm. Two hemispheres scooped out from ends (same radius as cylinder). Curved surface area of cylinder = 2πrh = 2 × (22/7) × 3.5 × 10 = 2 × 22 × 0.5 × 10 = 220 cm²",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: The two hemispheres form one sphere. Surface area of sphere = 4πr² = 4 × (22/7) × (3.5)² = 4 × (22/7) × 12.25 = 4 × 22 × 1.75 = 154 cm² The flat circular ends of the cylinder are removed (scooped out).",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: But the hemispheres now form the ends. TSA = CSA of cylinder + SA of sphere = 220 + 154 = 374 cm² Note: The two circular faces of the cylinder are replaced by the hemispheres.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "TSA = 374 cm².",
+      "memory_hook": "Combined solids hide the joined face; melted solids conserve volume exactly."
+    },
+    {
+      "id": "surface-areas-and-volumes-eq4",
+      "question": "A solid is in the shape of a cone mounted on a hemisphere. The radius of both is 3.5 cm, and the total height of the solid is 9.5 cm. Find the volume of the solid.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Radius r = 3.5 cm. Total height = 9.5 cm. The solid has a hemisphere at the bottom and a cone on top. Height of hemisphere = r = 3.5 cm. Height of cone = Total height - r = 9.5 - 3.5 = 6.0 cm. Volume of hemisphere = (2/3)πr³ = (2/3) × (22/7) × (3.5)³",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = (2/3) × (22/7) × 42.875 = (2/3) × 22 × 6.125 = (2/3) × 134.75 = 89.83 cm³ Volume of cone = (1/3)πr²h = (1/3) × (22/7) × (3.5)² × 6",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = (1/3) × (22/7) × 12.25 × 6 = (1/3) × 22 × 1.75 × 6 = (1/3) × 231 = 77 cm³ Total volume = 89.83 + 77 = 166.83 cm³",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Step 4: Total volume = 89.83 + 77 = 166.83 cm³",
+      "memory_hook": "Volume of a Combination of Solids"
+    },
+    {
+      "id": "surface-areas-and-volumes-eq5",
+      "question": "A bucket is in the form of a frustum of a cone with top radius 14 cm, bottom radius 7 cm, and height 30 cm. Find the volume of water the bucket can hold. Also find the cost of painting its curved surface at ₹2 per cm².",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: R = 14 cm (top), r = 7 cm (bottom), h = 30 cm. Part (i): Volume V = (πh/3)(R² + Rr + r²) = (22/7 × 30/3)(14² + 14×7 + 7²)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = (22/7 × 10)(196 + 98 + 49) = (220/7)(343) = 220 × 49",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = 10780 cm³ Capacity in litres = 10780/1000 = 10.78 L Part (ii): Curved Surface Area l = √(h² + (R-r)²) = √(30² + 7²) = √(900 + 49) = √949 ≈ 30.81 cm",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: CSA = π(R+r)l = (22/7)(14+7)(30.81) = (22/7)(21)(30.81) = 22 × 3 × 30.81 = 66 × 30.81 = 2033.46 cm² Cost of painting = 2033.46 × 2 = ₹4066.92",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Cost of painting = 2033.46 × 2 = ₹4066.92",
+      "memory_hook": "Frustum of a Cone"
+    },
+    {
+      "id": "surface-areas-and-volumes-eq6",
+      "question": "How many spherical lead shots each of diameter 4.2 cm can be obtained from a solid rectangular lead piece of dimensions 66 cm × 42 cm × 21 cm?",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Rectangular piece: 66 cm × 42 cm × 21 cm. Diameter of each spherical shot = 4.2 cm, so radius r = 2.1 cm. Volume of rectangular piece = l × b × h = 66 × 42 × 21",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = 66 × 882 = 58212 cm³ Volume of one spherical shot = (4/3)πr³ = (4/3) × (22/7) × (2.1)³ = (4/3) × (22/7) × 9.261",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = (4/3) × 22 × 1.323 = (4/3) × 29.106",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: = 38.808 cm³ Number of shots = Volume of rectangular piece / Volume of one shot = 58212 / 38.808",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: = 1500 Verification: 58212 × 3 × 7 / (4 × 22 × 9.261) = 1222452 / 814.97 ≈ 1500 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Verification: 58212 × 3 × 7 / (4 × 22 × 9.261) = 1222452 / 814.97 ≈ 1500 ✓",
+      "memory_hook": "Conversion of Solids (Melting and Recasting)"
+    }
+  ]
+}

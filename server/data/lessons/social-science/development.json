@@ -1270,6 +1270,236 @@
     "Public facilities benefit only the poor - FALSE: immunisation, sanitation, and education create society-wide benefits.",
     "Per capita income shows how income is distributed - FALSE: it is an average and says nothing about distribution."
   ],
+  "notes": {
+    "overview": "Development explains what development means for different people, how it is measured, and how countries compare. It covers income and other goals, national development, public facilities, sustainability, and the Human Development Index. Development goals differ across social groups, and comparing countries requires average income plus health and education indicators. Sustainability means development should not damage the environment or resources for future generations.",
+    "sections": [
+      {
+        "id": "development-goals",
+        "title": "What development means and different goals",
+        "body": "Development means different things to different people. A landless rural labourer may want more work days and wages; a prosperous farmer may want better crop prices and irrigation; an industrialist may want better transport and electricity. Besides income, people seek equal treatment, freedom, security, and respect. What is development for one may be destruction for another — for example, a dam gives electricity and irrigation but may displace villagers. So development goals are mixed and often conflicting. Because the same project affects groups differently, development must be judged by who gains, who loses, and whether the poorest and weakest sections also move ahead in income, security, and dignity.",
+        "key_points": [
+          "Development goals differ across people and social groups — income, work, prices, irrigation, transport.",
+          "People also want equal treatment, freedom, security, and respect, not just income.",
+          "Development for one may harm another — a dam displaces villagers even as it gives power."
+        ],
+        "memory_hook": "A labourer wants wages, a farmer wants prices, an industrialist wants power — development means different things."
+      },
+      {
+        "id": "national-development-income",
+        "title": "National development and income comparison",
+        "body": "National development means improving the well-being of all people in the country, not just the rich. To compare countries, we use average income (per capita income), but averages hide inequalities — two countries can have the same average income while one has rich and poor and the other has everyone moderately well-off. The World Bank classifies countries as rich or poor using per capita income, with a threshold that changes over time. India is classified as a low-middle-income country. Such comparison also helps identify backward states and regions where public investment in schools, health, and infrastructure must be increased first if national development is to become truly inclusive and balanced.",
+        "key_points": [
+          "National development improves well-being of all, not just the rich.",
+          "Per capita income is average income per person and is used to compare countries.",
+          "Averages hide inequality; the World Bank classifies countries by per capita income."
+        ],
+        "memory_hook": "Per capita income compares countries, but averages hide rich-poor gaps; India is low-middle-income."
+      },
+      {
+        "id": "public-facilities-sustainability",
+        "title": "Public facilities and sustainability",
+        "body": "Public facilities such as schools, hospitals, electricity, public transport, and safe drinking water are essential for development and are provided collectively because individuals cannot afford them alone. The public distribution system (PDS) supplies food grains at subsidised rates. Sustainability means development must not damage the environment or exhaust resources such as groundwater, so that future generations can meet their needs. Overuse of groundwater and pollution threaten sustainable development. Public facilities reduce dependence on private charity or costly services, give the poor equal access to basic needs, and create the shared foundation on which individual effort and enterprise can build.",
+        "key_points": [
+          "Public facilities — schools, hospitals, electricity, transport, water — are provided collectively.",
+          "The PDS supplies subsidised food grains to the poor.",
+          "Sustainability protects the environment and resources like groundwater for future generations."
+        ],
+        "memory_hook": "Schools, hospitals, water, and power are shared public goods; groundwater and nature must last for the future."
+      },
+      {
+        "id": "hdi-sustainability",
+        "title": "Human Development Index and sustainable development",
+        "body": "The Human Development Index (HDI) compares countries using three indicators: per capita income, educational levels (literacy and gross enrolment), and health status (life expectancy at birth). Countries with higher HDI ranks have better health and education along with income. Kerala has a high HDI despite lower per capita income because of high literacy and health. Sustainable development meets present needs without compromising future generations' ability to meet theirs, requiring careful use of natural resources. Thus a country may rank high in income yet low in human development, or, like Kerala, achieve strong health and education outcomes with modest income, showing that people-centred indicators matter deeply.",
+        "key_points": [
+          "HDI uses per capita income, education (literacy, enrolment), and health (life expectancy).",
+          "Kerala ranks high on HDI due to literacy and health despite lower income.",
+          "Sustainable development meets present needs without harming future generations."
+        ],
+        "memory_hook": "HDI = income + education + health; Kerala shows literacy and health matter as much as money."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Per capita income",
+        "formula": "National income / Population",
+        "note": "Used to compare countries' development."
+      },
+      {
+        "name": "Human Development Index",
+        "formula": "Income + Education + Health",
+        "note": "UNDP composite indicator."
+      }
+    ],
+    "quick_revision": [
+      "Development means different things to different people; income plus freedom, security, respect.",
+      "Per capita income compares countries but averages hide inequality.",
+      "Public facilities — schools, hospitals, water, power — are collective essentials.",
+      "HDI = per capita income + education + health; Kerala ranks high on health and literacy.",
+      "Sustainable development meets present needs without harming future generations."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "dev-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is per capita income?",
+      "answer_steps": [
+        {
+          "text": "Per capita income is the average income of a country's people, calculated as national income divided by population.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "National income divided by population; average income per person.",
+      "memory_hook": "Per capita income = national income ÷ population.",
+      "keywords": [
+        "per capita income",
+        "national income",
+        "population",
+        "average"
+      ]
+    },
+    {
+      "id": "dev-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Name one public facility.",
+      "answer_steps": [
+        {
+          "text": "Public facilities include schools, hospitals, electricity, public transport, and safe drinking water — provided collectively because individuals cannot afford them alone.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "A public facility such as a school, hospital, or electricity supply.",
+      "memory_hook": "Schools, hospitals, electricity, transport, and water are public facilities.",
+      "keywords": [
+        "public facilities",
+        "schools",
+        "hospitals",
+        "electricity",
+        "water"
+      ]
+    },
+    {
+      "id": "dev-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "What does the Human Development Index measure?",
+      "answer_steps": [
+        {
+          "text": "HDI compares countries using per capita income, educational levels (literacy and gross enrolment), and health status (life expectancy at birth).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Per capita income, education, and health (life expectancy).",
+      "memory_hook": "HDI = income plus education plus health.",
+      "keywords": [
+        "HDI",
+        "per capita income",
+        "education",
+        "health",
+        "life expectancy"
+      ]
+    },
+    {
+      "id": "dev-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Why do development goals differ among people?",
+      "answer_steps": [
+        {
+          "Text": "People have different life situations — a labourer, a farmer, and an industrialist want different things. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Besides income, people want equal treatment, freedom, security, and respect. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "What is development for one group may harm another, such as a dam displacing villagers. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Life situations differ; people want income plus freedom, security, and respect; one group's gain may harm another.",
+      "memory_hook": "Labourer, farmer, industrialist want different things; a dam helps some and harms others.",
+      "keywords": [
+        "development goals",
+        "life situations",
+        "income",
+        "freedom",
+        "security",
+        "respect"
+      ]
+    },
+    {
+      "id": "dev-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "How does the World Bank classify countries?",
+      "answer_steps": [
+        {
+          "text": "The World Bank classifies countries as rich or poor based on per capita income. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Countries above a certain income threshold are rich; those below are poor or low-middle-income. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "India is classified as a low-middle-income country. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "By per capita income; rich countries are above a threshold, India is low-middle-income.",
+      "memory_hook": "World Bank uses per capita income; India is a low-middle-income country.",
+      "keywords": [
+        "World Bank",
+        "per capita income",
+        "rich",
+        "poor",
+        "low-middle-income",
+        "India"
+      ]
+    },
+    {
+      "id": "dev-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Explain the Human Development Index and why sustainability is essential for development.",
+      "answer_steps": [
+        {
+          "text": "HDI compares countries using per capita income, educational levels (literacy and gross enrolment ratio), and health status (life expectancy at birth). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Countries with higher HDI ranks combine higher income with better education and health; Kerala ranks high despite lower per capita income. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Sustainability means development must not damage the environment or exhaust resources such as groundwater. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Overuse of resources today leaves less for future generations, so development must meet present needs without harming the future. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Sustainable development balances economic growth, social well-being, and environmental protection. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "HDI = income + education + health; sustainability protects resources and the environment for future generations.",
+      "memory_hook": "HDI measures income, schooling, and long life; sustainable growth keeps nature and groundwater for tomorrow.",
+      "keywords": [
+        "HDI",
+        "sustainability",
+        "groundwater",
+        "environment",
+        "future generations",
+        "Kerala"
+      ]
+    }
+  ],
   "chapterId": "development",
   "subjectId": "social-science",
   "subjectName": "Social Science",

@@ -1276,6 +1276,216 @@
     "Diluting industrial effluent makes it safe - FALSE: dilution does not remove pollutants; treatment is required.",
     "NTPC only builds thermal plants and ignores the environment - FALSE: NTPC follows ISO 14001, reuses water, utilises fly ash, develops green belts, and expands renewables."
   ],
+  "notes": {
+    "overview": "Manufacturing Industries explains the importance of manufacturing in the Indian economy, the location factors of industries, types of industries, major industrial regions, and the environmental impact of industrialisation. It covers agro-based and mineral-based industries, public and private sector industries, industrial pollution, and measures to control environmental degradation. Manufacturing adds value to raw materials and is the backbone of economic development.",
+    "sections": [
+      {
+        "id": "importance-location",
+        "title": "Importance and location of industries",
+        "body": "Manufacturing industries add value to raw materials by transforming them into finished goods of higher value, and they form the backbone of economic development. Agriculture and industry are not mutually exclusive; they complement each other, as agro-industries boost farm productivity. Industries are located where factors such as availability of raw materials, labour, capital, power, market, and transport are favourable. Government policy and specialised centres also influence location. Urban centres often grow around industrial clusters  Industrial clusters also generate jobs, raise per capita income, and draw supporting services such as banking and transport.",
+        "key_points": [
+          "Manufacturing adds value to raw materials and drives economic development.",
+          "Agriculture and industry complement each other.",
+          "Location depends on raw materials, labour, capital, power, market, and transport."
+        ],
+        "memory_hook": "Manufacturing turns cheap raw material into costly finished goods — value added is wealth created."
+      },
+      {
+        "id": "agro-mineral-industries",
+        "title": "Agro-based and mineral-based industries",
+        "body": "Agro-based industries use agricultural raw materials; examples are cotton, jute, silk, woollen textiles, sugar, and edible oil. These industries are located near the source of raw materials because they are bulky and perishable. Mineral-based industries use minerals as raw materials; examples are iron and steel, cement, aluminium, machine tools, and petrochemicals. The iron and steel industry is basic because it provides machinery for all other industries. The cotton textile industry is the largest organised modern industry in India  Together they link the farm and the mine to the market, forming two pillars of Indian industrialisation.",
+        "key_points": [
+          "Agro-based industries: cotton, jute, silk, sugar, edible oil; located near raw material sources.",
+          "Mineral-based industries: iron and steel, cement, aluminium, machine tools.",
+          "Iron and steel is a basic industry; cotton textiles is the largest organised modern industry."
+        ],
+        "memory_hook": "Agro uses farm goods near farms; mineral uses mines; iron and steel is basic, cotton is king."
+      },
+      {
+        "id": "public-private-joint",
+        "title": "Public, private, joint, and cooperative sectors",
+        "body": "Industries are classified by ownership. Public sector industries are owned and run by the government, such as SAIL and BHEL. Private sector industries are owned by individuals or firms, such as Tata Iron and Steel Company (TISCO) and Reliance. Joint sector industries are run jointly by the government and private firms. Cooperative sector industries are owned and run by the producers or workers themselves, such as sugar mills in Maharashtra and coir industries in Kerala. Each sector plays a distinct role in industrial development  A mixed ownership pattern lets the state lead in strategic areas while private enterprise drives scale and efficiency.",
+        "key_points": [
+          "Public sector: government-owned, e.g., SAIL, BHEL.",
+          "Private sector: individually owned, e.g., TISCO, Reliance.",
+          "Joint sector: government plus private; cooperative sector: owned by producers/workers."
+        ],
+        "memory_hook": "Public = government (SAIL), private = owners (Tata), joint = shared, cooperative = workers own it."
+      },
+      {
+        "id": "pollution-control",
+        "title": "Industrial pollution and environmental degradation",
+        "body": "Industries cause four types of pollution: air, water, land, and noise. Air pollution comes from smoke containing carbon monoxide, sulphur dioxide, and particulate matter. Water pollution occurs when industrial effluents containing chemicals and dyes are discharged into rivers without treatment. Land pollution results from dumping solid waste, and noise pollution arises from machinery and generators. To control pollution, industries must treat effluents before discharge, use electrostatic precipitators and scrubbers, switch to cleaner fuels, and minimise noise. The National Clean Air Programme and the Water (Prevention and Control of Pollution) Act guide pollution control.",
+        "key_points": [
+          "Industries cause air, water, land, and noise pollution.",
+          "Effluents with chemicals and dyes pollute rivers if untreated.",
+          "Control measures: treat effluents, use scrubbers, cleaner fuels, minimise noise."
+        ],
+        "memory_hook": "Smoke poisons air, chemicals poison water, waste poisons land, noise poisons ears — treat before release."
+      }
+    ],
+    "formula_sheet": [],
+    "quick_revision": [
+      "Manufacturing adds value to raw materials and drives development.",
+      "Agro-based uses farm raw materials; mineral-based uses minerals.",
+      "Public sector owned by government; private by individuals; cooperative by workers.",
+      "Iron and steel is basic; cotton textiles is the largest organised industry.",
+      "Industries pollute air, water, land, and noise; treat effluents and use cleaner fuels."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "mi-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is manufacturing?",
+      "answer_steps": [
+        {
+          "text": "Manufacturing is the production of goods in large quantities after processing raw materials into more valuable finished products.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Processing raw materials into more valuable finished goods.",
+      "memory_hook": "Manufacturing adds value to raw material.",
+      "keywords": [
+        "manufacturing",
+        "raw materials",
+        "finished goods"
+      ]
+    },
+    {
+      "id": "mi-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Name a basic industry.",
+      "answer_steps": [
+        {
+          "text": "The iron and steel industry is a basic industry because it provides machinery for all other industries.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Iron and steel industry.",
+      "memory_hook": "Iron and steel gives tools to every other industry.",
+      "keywords": [
+        "iron and steel",
+        "basic industry"
+      ]
+    },
+    {
+      "id": "mi-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Give one example of a public sector industry.",
+      "answer_steps": [
+        {
+          "text": "Steel Authority of India Limited (SAIL) and Bharat Heavy Electricals Limited (BHEL) are public sector industries owned by the government.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "SAIL or BHEL (public sector).",
+      "memory_hook": "SAIL and BHEL are government-owned public sector industries.",
+      "keywords": [
+        "SAIL",
+        "BHEL",
+        "public sector"
+      ]
+    },
+    {
+      "id": "mi-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between agro-based and mineral-based industries.",
+      "answer_steps": [
+        {
+          "text": "Agro-based industries use agricultural raw materials such as cotton, jute, sugar, and edible oil; examples: cotton textile, sugar industry. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Mineral-based industries use mineral ores as raw materials such as iron ore, bauxite, limestone; examples: iron and steel, cement, aluminium. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Agro industries are often located near farms; mineral industries are often located near mines or ports. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Agro-based uses farm products (cotton, sugar); mineral-based uses ores (iron, bauxite, limestone).",
+      "memory_hook": "Agro eats farm output; mineral eats mine output.",
+      "keywords": [
+        "agro-based",
+        "mineral-based",
+        "cotton textile",
+        "iron and steel"
+      ]
+    },
+    {
+      "id": "mi-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Mention three measures to control industrial pollution.",
+      "answer_steps": [
+        {
+          "text": "Treat industrial effluents before discharging them into rivers and water bodies. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Use electrostatic precipitators and scrubbers to reduce smoke and particulate matter from chimneys. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Switch to cleaner fuels such as oil or gas instead of coal, and use silencers to reduce noise pollution. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Treat effluents, use scrubbers and precipitators, and switch to cleaner fuels.",
+      "memory_hook": "Clean the smoke, clean the water, burn cleaner fuel — cut factory pollution.",
+      "keywords": [
+        "industrial pollution",
+        "effluents",
+        "scrubbers",
+        "cleaner fuels",
+        "noise"
+      ]
+    },
+    {
+      "id": "mi-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Explain how industries are classified on the basis of source of raw material, ownership, and role.",
+      "answer_steps": [
+        {
+          "text": "On source of raw material: agro-based (farm products) and mineral-based (ores and minerals). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "On ownership: public sector (government), private sector (individuals/firms), joint sector (government + private), cooperative sector (producers/workers). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "On role: basic industries (iron and steel supply machines to others) and consumer industries (sugar, paper, electronics for direct use). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "On capital investment: small-scale and large-scale industries. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Each classification helps the government frame policies for balanced industrial growth. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Industries are classified by raw material (agro/mineral), ownership (public/private/joint/cooperative), role (basic/consumer), and capital (small/large scale).",
+      "memory_hook": "Classify by what it feeds on, who owns it, what role it plays, and how much capital it needs.",
+      "keywords": [
+        "classification of industries",
+        "agro-based",
+        "mineral-based",
+        "public sector",
+        "private sector",
+        "basic industry"
+      ]
+    }
+  ],
   "chapterId": "manufacturing-industries",
   "subjectId": "social-science",
   "subjectName": "Social Science",

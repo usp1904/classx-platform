@@ -449,14 +449,14 @@ function buildCurriculum() {
     ensure(lessonDirOut);
     const notesByChapter = readNotes(spec.lessonDir);
     for (const chapter of chapters) {
-      if (!chapter.lessonId) continue;
-      const lesson = spec.id === 'mathematics'
-        ? lessons.find((l) => l.slug === chapter.lessonId)
-        : lessons.find((l) => matchLesson([l], chapter.name));
-      if (!lesson) continue;
       const notePack = notesByChapter.get(chapter.id) || null;
+      const lesson = !chapter.lessonId ? null : (spec.id === 'mathematics'
+        ? lessons.find((l) => l.slug === chapter.lessonId)
+        : lessons.find((l) => matchLesson([l], chapter.name)));
+      if (!lesson && !notePack) continue;
       const payload = {
-        ...lesson.data,
+        ...(lesson?.data || {}),
+        ...(!lesson ? { title: chapter.name, chapter: chapter.name } : {}),
         ...(notePack?.notes ? { notes: notePack.notes } : {}),
         ...(Array.isArray(notePack?.exam_questions) ? { exam_questions: notePack.exam_questions } : {}),
         id: chapter.id,
@@ -469,7 +469,7 @@ function buildCurriculum() {
         stats: chapter.stats,
       };
       fs.writeFileSync(path.join(lessonDirOut, `${chapter.id}.json`), JSON.stringify(payload, null, 2));
-      allQuestions.push(...buildQuestions(spec.id, chapter, lesson.data));
+      if (lesson) allQuestions.push(...buildQuestions(spec.id, chapter, lesson.data));
     }
 
     curriculum.subjects.push({

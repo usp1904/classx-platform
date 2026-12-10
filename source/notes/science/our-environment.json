@@ -1,0 +1,142 @@
+{
+  "notes": {
+    "overview": "Our Environment explains how ecosystems function, how energy flows through them, and how human waste affects the environment. The chapter builds from food chains and food webs, trophic levels and the 10 per cent law, ozone layer depletion, and waste management. Learn the difference between biodegradable and non-biodegradable waste, because this distinction underlies the waste-disposal questions in the exam.",
+    "sections": [
+      {
+        "id": "ecosystem-components",
+        "title": "Ecosystem and its components",
+        "body": "An ecosystem consists of biotic (living) and abiotic (non-living) components that interact. Biotic components are producers (green plants), consumers (herbivores, carnivores, omnivores), and decomposers (bacteria and fungi). Abiotic components include temperature, light, water, soil, and air. Producers make food by photosynthesis; consumers eat producers or other consumers; decomposers break down dead organisms and return nutrients to the soil. A food chain shows the transfer of energy from producers to top consumers, while a food web is a network of interconnected food chains. A stable ecosystem recycles nutrients and keeps populations balanced, so disturbing one part can ripple through the whole web.",
+        "key_points": [
+          "Ecosystem = biotic (living) + abiotic (non-living) components interacting.",
+          "Producers make food; consumers eat; decomposers recycle nutrients.",
+          "Food chain = energy transfer; food web = interconnected food chains."
+        ],
+        "memory_hook": "Plants cook (producers), animals eat (consumers), bugs recycle (decomposers)."
+      },
+      {
+        "id": "trophic-levels-energy",
+        "title": "Trophic levels and the 10 per cent law",
+        "body": "Each step in a food chain is a trophic level. Producers form the first trophic level, herbivores the second, carnivores the third, and top carnivores the fourth. According to the 10 per cent law, only about 10 per cent of the energy at one trophic level is transferred to the next; the rest is lost as heat, used in life processes, or left unconsumed. Because so little energy passes up, food chains rarely have more than three or four trophic levels, and harmful substances concentrate more at higher levels (biomagnification).",
+        "key_points": [
+          "Producers = first trophic level; top carnivore = last.",
+          "10 per cent law: only ~10% energy transfers to the next level.",
+          "Fewer than four trophic levels; biomagnification at higher levels."
+        ],
+        "memory_hook": "Ten per cent climbs the ladder; the rest is heat and waste. Poison piles up at the top."
+      },
+      {
+        "id": "ozone-depletion",
+        "title": "Ozone layer and its depletion",
+        "body": "The ozone layer in the stratosphere absorbs harmful ultraviolet (UV) radiation from the Sun, protecting living organisms. Ozone (O₃) is formed when UV acts on oxygen molecules. Chlorofluorocarbons (CFCs), used in refrigerators and aerosol sprays, release chlorine in the stratosphere that breaks down ozone, thinning the layer — the 'ozone hole'. More UV reaching Earth causes skin cancer, cataracts, and crop damage. The Montreal Protocol aims to phase out CFCs and ozone-depleting substances. Protecting the ozone layer means using CFC-free refrigerators and aerosols, so fewer UV rays reach people, crops, and marine life.",
+        "key_points": [
+          "Ozone layer absorbs harmful UV radiation.",
+          "CFCs release chlorine that destroys ozone (ozone hole).",
+          "Montreal Protocol phases out CFCs."
+        ],
+        "memory_hook": "Ozone is Earth's sunscreen; CFCs punch holes; Montreal Protocol patches them."
+      },
+      {
+        "id": "waste-management",
+        "title": "Waste management",
+        "body": "Waste is classified as biodegradable (broken down by microbes — food waste, paper, cotton) and non-biodegradable (not broken down — plastics, metals, glass). Biodegradable waste can be composted; non-biodegradable waste should be recycled or disposed of safely to avoid soil and water pollution. The 5 Rs — Refuse, Reduce, Reuse, Repurpose, Recycle — guide sustainable waste handling. Poor waste management chokes drains, harms animals, and breeds disease. Segregating waste at home into wet and dry bins makes composting and recycling easier and keeps cities cleaner, healthier, and free of blocked drains.",
+        "key_points": [
+          "Biodegradable waste decays (food, paper); non-biodegradable does not (plastic, metal).",
+          "Compost biodegradable waste; recycle non-biodegradable waste.",
+          "5 Rs: Refuse, Reduce, Reuse, Repurpose, Recycle."
+        ],
+        "memory_hook": "Rot it (bio), recycle it (plastic), or refuse it — the 5 Rs keep the planet clean."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "10 per cent law", "formula": "~10% energy transfer", "note": "Between successive trophic levels." },
+      { "name": "Ozone", "formula": "O₃", "note": "Absorbs UV radiation." },
+      { "name": "5 Rs", "formula": "Refuse, Reduce, Reuse, Repurpose, Recycle", "note": "Waste hierarchy." }
+    ],
+    "quick_revision": [
+      "Producers make food; consumers eat; decomposers recycle.",
+      "10 per cent law limits food chains to 3–4 levels.",
+      "Ozone absorbs UV; CFCs deplete it.",
+      "Biodegradable decays; non-biodegradable does not.",
+      "5 Rs: Refuse, Reduce, Reuse, Repurpose, Recycle."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "oe-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What are decomposers and what is their role?",
+      "answer_steps": [
+        { "text": "Decomposers are organisms such as bacteria and fungi that break down dead plants and animals into simpler substances and return nutrients to the soil.", "marks": 1 }
+      ],
+      "final_answer": "Bacteria and fungi that recycle nutrients into the soil.",
+      "memory_hook": "Decomposers are nature's recyclers — dead becomes soil food.",
+      "keywords": ["decomposers", "bacteria", "fungi", "nutrients"]
+    },
+    {
+      "id": "oe-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "State the 10 per cent law of energy transfer.",
+      "answer_steps": [
+        { "text": "Only about **10 per cent** of the energy at one trophic level is transferred to the next higher trophic level; the rest is lost as heat or used in life processes.", "marks": 1 }
+      ],
+      "final_answer": "About 10% of energy passes to the next trophic level.",
+      "memory_hook": "Ten per cent moves up; ninety per cent is lost as heat.",
+      "keywords": ["10 per cent law", "trophic level", "energy transfer"]
+    },
+    {
+      "id": "oe-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Name two substances that deplete the ozone layer.",
+      "answer_steps": [
+        { "text": "Chlorofluorocarbons (CFCs) used in refrigerators and aerosol sprays release chlorine that destroys ozone.", "marks": 1 }
+      ],
+      "final_answer": "CFCs (chlorofluorocarbons).",
+      "memory_hook": "CFCs = chlorine from frids and sprays eats ozone.",
+      "keywords": ["ozone layer", "CFCs", "chlorine"]
+    },
+    {
+      "id": "oe-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between biodegradable and non-biodegradable waste with examples.",
+      "answer_steps": [
+        { "text": "**Biodegradable waste** is broken down by microbes; examples: food peels, paper, cotton.", "marks": 1 },
+        { "text": "**Non-biodegradable waste** is not broken down by microbes; examples: plastics, metals, glass.", "marks": 1 },
+        { "text": "Biodegradable waste can be composted; non-biodegradable waste should be recycled to prevent pollution.", "marks": 1 }
+      ],
+      "final_answer": "Biodegradable decays (food, paper); non-biodegradable does not (plastic, metal, glass).",
+      "memory_hook": "Microbes eat biodegradable; they spit out non-biodegradable.",
+      "keywords": ["biodegradable", "non-biodegradable", "plastic", "compost"]
+    },
+    {
+      "id": "oe-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "List the 5 Rs of waste management.",
+      "answer_steps": [
+        { "text": "Refuse, Reduce, Reuse, Repurpose, Recycle — these are the five principles for managing waste sustainably.", "marks": 1 },
+        { "text": "Refuse means saying no to unnecessary items (e.g., single-use plastic); Reduce means using less; Reuse means using items again; Repurpose means using items for a new purpose; Recycle means converting waste into new materials. [2 Marks]", "marks": 2 }
+      ],
+      "final_answer": "Refuse, Reduce, Reuse, Repurpose, Recycle.",
+      "memory_hook": "Say no, use less, use again, use differently, remake — five Rs cut waste.",
+      "keywords": ["5 Rs", "Refuse", "Reduce", "Reuse", "Repurpose", "Recycle"]
+    },
+    {
+      "id": "oe-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Explain how ozone depletion occurs and state its effects. Suggest two ways to protect the ozone layer.",
+      "answer_steps": [
+        { "text": "Ozone (O₃) in the stratosphere absorbs harmful UV radiation. CFCs released from refrigerators and aerosol sprays rise to the stratosphere and release chlorine, which breaks ozone molecules apart, thinning the layer (ozone hole). [2 Marks]", "marks": 2 },
+        { "text": "Effects: more UV reaches Earth, causing skin cancer, cataracts, immune suppression, and reduced crop yield. [1 Mark]", "marks": 1 },
+        { "text": "Protection: phase out CFCs under the Montreal Protocol and use ozone-friendly refrigerants and aerosols. [2 Marks]", "marks": 2 }
+      ],
+      "final_answer": "CFCs release chlorine that destroys ozone; effects include skin cancer and crop damage; protect via Montreal Protocol and ozone-friendly alternatives.",
+      "memory_hook": "CFCs break ozone (Earth's sunscreen); more UV harms skin and crops; Montreal Protocol bans CFCs.",
+      "keywords": ["ozone depletion", "CFCs", "UV radiation", "Montreal Protocol", "skin cancer"]
+    }
+  ]
+}

@@ -1477,6 +1477,205 @@
     "The sum of n terms of an AP is always n times the middle term — TRUE (for odd n): The middle term equals the average of first and last terms."
   ],
   "chapterNumber": 5,
+  "notes": {
+    "overview": "An arithmetic progression grows by a fixed common difference d. Two formulas run the chapter: the nth term an = a + (n − 1)d and the sum Sn = n/2[2a + (n − 1)d]. Most board questions give two of a, d, n, an, Sn and ask for a third, so the skill is collecting the givens, naming the target, and substituting without mixing term-position with term-value. Long answers solve simultaneous pairs for a and d, or translate loan, savings and seating stories into AP language.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: common difference and direct terms",
+        "body": "One-mark questions ask for d from two consecutive terms, a named term such as a10 by one substitution, or whether a list is an AP at all, including decreasing and constant lists where d is negative or zero. Write a and d explicitly before substituting: a is the first term and d is (second − first). The classic trap is an = a + nd, which overshoots by one step; the (n − 1) multiplier is the whole formula. For \"is 150 a term\" questions, set an = 150, solve for n, and accept only a positive whole-number n. MCQ options often include the (n − 1) slip as a distractor, so compute independently before looking at options.",
+        "key_points": [
+          "an uses (n − 1)d, never nd",
+          "d may be negative or zero; still an AP",
+          "Target-value questions: solve n, demand whole positive"
+        ],
+        "memory_hook": "Step count is n − 1: first term needs zero steps."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: nth term and sum with given pairs",
+        "body": "Two-mark answers substitute a, d, n into an or Sn and simplify in order. Three-mark answers begin one step earlier: extract a and d from two given terms (subtracting the term equations to eliminate a), then substitute. For sums, decide between Sn = n/2[2a + (n − 1)d] when an is unknown and Sn = n/2(a + l) when the last term is given. Keep a \"given / find\" line at the top; most three-mark losses are variable mix-ups, not arithmetic. When n itself is unknown in a sum, the equation is quadratic in n and only the positive root survives. Exercise map: Exercise 5.1 — Identifying APs and Common Difference (5 problems): Identify arithmetic progressions and find the common difference Exercise 5.2 — nth Term of an AP (5 problems): Find the nth term and solve related problems using the formula aₙ = a + (n-1)d Exercise 5.3 — Sum of n Terms of an AP (5 problems): Find the sum of n terms using Sₙ = n/2[2a + (n-1)d] Exercise 5.4 — AP Word Problems and Applications (5 problems): Solve real-life problems using AP concepts",
+        "key_points": [
+          "Start with a given/find line",
+          "Subtract term equations to isolate d",
+          "Sum formula choice follows whether l is known"
+        ],
+        "memory_hook": "List givens, name the target, then substitute."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: solving for a and d, and story APs",
+        "body": "Long answers set up two equations in a and d: one from a term (for example a7 = 22) and one from a sum or a second term, then solve simultaneously. Savings, instalment, salary-hike and stadium-row stories become APs once the first term and difference are named in words. Case-based sets ask term, sum and a reverse question (which term exceeds a value) from one story, so build one table of a, d and position first. Reverse questions solve an ≥ target as an inequality in n and adjust to the first whole n. State the final answer with its unit or row number; an AP answer without position or unit reads incomplete to the examiner.",
+        "key_points": [
+          "Two givens → two equations in a and d",
+          "Name a and d in words for story problems",
+          "Reverse questions: inequality in n, then round up"
+        ],
+        "memory_hook": "Two conditions, two equations: a and d fall out together."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Pick by the unknown: an unknown term calls an = a + (n − 1)d; an unknown sum calls Sn, choosing the [2a + (n − 1)d] form or the (a + l) form by whether the last term is known; an unknown position calls solving the term formula for n. Traps: using nd instead of (n − 1)d, treating a decreasing list as \"not an AP\", and accepting a fractional n for a term position. Recorded misconceptions here: The common difference can only be positive — FALSE: d can be negative (decreasing AP) or zero (constant AP). The nth term formula is aₙ = a + nd — FALSE: It is aₙ = a + (n-1)d. The first term has n=1, so no d is added. An AP must always increase or decrease — FALSE: A constant sequence (d=0) like 5,5,5,5,... is also an AP. When inserting m arithmetic means between a and b, the new difference is (b − a)/(m + 1); the +1 in the denominator is the mark-bearing detail examiners test directly.",
+        "key_points": [
+          "Term unknown → an; sum unknown → Sn; position unknown → solve for n",
+          "Inserting means: d = (b − a)/(m + 1)",
+          "Decreasing and constant lists are still APs"
+        ],
+        "memory_hook": "Unknown picks the formula: term, sum, or position."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Nth term",
+        "formula": "an = a + (n − 1)d",
+        "note": "n is the position; multiply d by (n − 1), not n."
+      },
+      {
+        "name": "Sum of n terms",
+        "formula": "Sn = n/2 [2a + (n − 1)d]",
+        "note": "Use when a, d, n known and an unknown."
+      },
+      {
+        "name": "Sum via last term",
+        "formula": "Sn = n/2 (a + l)",
+        "note": "l is the last term; ideal when both ends known."
+      },
+      {
+        "name": "Term from the end",
+        "formula": "an−k+1 = a + (n − k)d = l − (k − 1)d",
+        "note": "Count from the end with its own index."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "arithmetic-progressions-eq1",
+      "question": "Find the 10th term of the AP: 10, 7, 4, ...",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: a = 10, d = 7 - 10 = -3, n = 10. a₁₀ = a + (n-1)d = 10 + 9(-3) = 10 - 27 = -17. Verification: a₉ = 10+8(-3) = 10-24=-14, a₁₀ = -14-3 = -17 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "-17",
+      "memory_hook": "When d is negative, the terms decrease"
+    },
+    {
+      "id": "arithmetic-progressions-eq2",
+      "question": "Find the sum of the AP: 2, 7, 12, ..., to 10 terms.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: a = 2, d = 5, n = 10. S₁₀ = 10/2 [2(2) + 9(5)] = 5[4 + 45] = 5×49 = 245.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Verification: a₁₀ = 2+9×5=47. S₁₀ = 5(2+47) = 5×49=245 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "245",
+      "memory_hook": "When n is small, check by actually adding the terms: 2+7+12+17+22+27+32+37+42+47 = (2+47)×5 = 49×5 = 245"
+    },
+    {
+      "id": "arithmetic-progressions-eq3",
+      "question": "Which of the following are APs? If they form an AP, find the common difference d and write the next three terms. (i) 2, 4, 8, 16, ... (ii) 2, 5/2, 3, 7/2, ... (iii) -1.2, -3.2, -5.2, -7.2, ... (iv) 3, 3 + √2, 3 + 2√2, 3 + 3√2, ...",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: (i) 2, 4, 8, 16, ... Differences: 4-2=2, 8-4=4, 16-8=8. Differences are NOT constant → NOT an AP. (ii) 2, 2.5, 3, 3.5, ... Differences: 2.5-2=0.5, 3-2.5=0.5, 3.5-3=0.5. Constant difference d=0.5 → IS an AP. Next three: 4, 4.5, 5.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: (iii) -1.2, -3.2, -5.2, -7.2, ... Differences: -3.2-(-1.2)=-2, -5.2-(-3.2)=-2, -7.2-(-5.2)=-2. Constant d=-2 → IS an AP. Next three: -9.2, -11.2, -13.2.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: (iv) 3, 3+√2, 3+2√2, 3+3√2, ... Differences: √2, √2, √2. Constant d=√2 → IS an AP. Next three: 3+4√2, 3+5√2, 3+6√2.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) Not AP; (ii) AP, d=0.5, next: 4, 4.5, 5; (iii) AP, d=-2, next: -9.2, -11.2, -13.2; (iv) AP, d=√2, next: 3+4√2, 3+5√2, 3+6√2",
+      "memory_hook": "For an AP, the difference between consecutive terms must be constant"
+    },
+    {
+      "id": "arithmetic-progressions-eq4",
+      "question": "Ravi's monthly savings follow an AP. He saves ₹800 in the first month, ₹950 in the second month, and ₹1100 in the third month. (a) How much will he save in the 12th month? (b) What will be his total savings after 2 years?",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: a = 800, d = 950 - 800 = 150. Part (a): Savings in 12th month = 12th term. a₁₂ = a + (12-1)d = 800 + 11×150 = 800 + 1650 = ₹2,450. Part (b): Total savings after 2 years = 24 months = S₂₄.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: S₂₄ = 24/2 [2(800) + (24-1)150] = 12 [1600 + 23×150] = 12 [1600 + 3450] = 12 × 5050 = ₹60,600.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Alternative using last term: a₂₄ = 800 + 23×150 = 800 + 3450 = ₹4,250. S₂₄ = 24/2 (800 + 4250) = 12 × 5050 = ₹60,600. Ravi saves ₹2,450 in the 12th month and ₹60,600 in total over 2 years.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Ravi saves ₹2,450 in the 12th month and ₹60,600 in total over 2 years.",
+      "memory_hook": "Word Problem — Real Life AP"
+    },
+    {
+      "id": "arithmetic-progressions-eq5",
+      "question": "Insert 3 arithmetic means between 2 and 14.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: First term a = 2, Last term = 14. Total terms = 5 (2 numbers + 3 inserts). Let the AP be: 2, a₂, a₃, a₄, 14. Here n = 5, a = 2, a₅ = 14.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: a₅ = a + 4d = 2 + 4d = 14 → 4d = 12 → d = 3. Required means:",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: a₂ = a + d = 2 + 3 = 5 a₃ = a + 2d = 2 + 6 = 8 a₄ = a + 3d = 2 + 9 = 11",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: The AP is: 2, 5, 8, 11, 14. Verification: Differences: 5-2=3, 8-5=3, 11-8=3, 14-11=3 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Verification: Differences: 5-2=3, 8-5=3, 11-8=3, 14-11=3 ✓",
+      "memory_hook": "Arithmetic Means Insertion"
+    },
+    {
+      "id": "arithmetic-progressions-eq6",
+      "question": "How many terms of the AP 9, 17, 25, ... must be taken to give a sum of 636?",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: a = 9, d = 8, Sₙ = 636. Sₙ = n/2[2(9) + (n-1)8] = 636.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: n/2[18 + 8n - 8] = 636 → n/2[10 + 8n] = 636. n(10 + 8n) = 1272 → 8n² + 10n - 1272 = 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Divide by 2: 4n² + 5n - 636 = 0. D = 25 + 10176 = 10201 = 101².",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: n = [-5 ± 101]/8 = 96/8 = 12 or -106/8 = -13.25 (reject). Therefore, 12 terms give a sum of 636.",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Verification: S₁₂ = 6[18+11×8] = 6[18+88] = 6×106 = 636 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "12 terms",
+      "memory_hook": "When the sum is given and we need to find n, substitute in the formula to get a quadratic in n"
+    }
+  ],
   "chapterId": "arithmetic-progressions",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

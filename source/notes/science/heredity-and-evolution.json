@@ -1,0 +1,157 @@
+{
+  "notes": {
+    "overview": "Heredity and Evolution explains how traits pass from parents to offspring and how species change over generations. The chapter builds from Mendel's experiments with pea plants through dominant and recessive traits, sex determination in humans, the evidence for evolution, speciation, and human evolution. Learn the gene ratios (3:1 and 9:3:3:1) first, then connect each idea to evidence you can name: fossils, homologous organs, and inherited versus acquired traits.",
+    "sections": [
+      {
+        "id": "mendels-experiments",
+        "title": "Mendel's experiments and laws of inheritance",
+        "body": "Gregor Mendel crossed pea plants with contrasting traits such as tall and dwarf stems, and round and wrinkled seeds. He found that the first generation (F1) showed only one trait, while the second generation (F2) showed both traits in a ratio of approximately 3:1. From this he proposed that factors (now called genes) occur in pairs, with one factor inherited from each parent. A dominant factor expresses itself even when paired with a different factor, while a recessive factor expresses only when paired with an identical recessive factor. Mendel's law of segregation states that the two factors separate during gamete formation so each gamete carries only one factor. His dihybrid cross of round-yellow and wrinkled-green seeds gave an F2 ratio of 9:3:3:1, leading to the law of independent assortment: factors for different traits assort independently.",
+        "key_points": [
+          "F1 shows only one trait; F2 shows both in about 3:1 ratio.",
+          "Genes occur in pairs, one inherited from each parent.",
+          "Dihybrid cross gives 9:3:3:1; factors assort independently."
+        ],
+        "memory_hook": "Think of genes as paired instruction slips: one from mum, one from dad; the louder instruction wins."
+      },
+      {
+        "id": "dominant-recessive-traits",
+        "title": "How traits are expressed",
+        "body": "A trait that expresses itself in the F1 generation and in heterozygotes is dominant; a trait that appears only in the homozygous recessive condition is recessive. In a monohybrid cross TT x tt, all F1 are Tt (tall), and self-crossing Tt x Tt gives TT, Tt, Tt, tt — three tall and one dwarf. The genotypic ratio is 1:2:1 and the phenotypic ratio is 3:1. An individual with two identical factors (TT or tt) is homozygous; one with different factors (Tt) is heterozygous. Dominant traits are represented by capital letters and recessive by small letters. These rules let you predict the outcome of any cross using a Punnett square.",
+        "key_points": [
+          "Dominant expresses in heterozygotes; recessive only in homozygotes.",
+          "Monohybrid cross Tt x Tt gives genotypic ratio 1:2:1 and phenotypic 3:1.",
+          "Homozygous = identical factors; heterozygous = different factors."
+        ],
+        "memory_hook": "Capital letter is the boss (dominant); small letter speaks only when paired with another small letter (recessive)."
+      },
+      {
+        "id": "sex-determination",
+        "title": "Sex determination in humans",
+        "body": "Human beings have 23 pairs of chromosomes: 22 pairs of autosomes and one pair of sex chromosomes. Females have two X chromosomes (XX), while males have one X and one Y chromosome (XY). A mother always contributes an X chromosome to the child; the father contributes either an X or a Y. If the sperm carries X, the child is XX (female); if it carries Y, the child is XY (male). Thus the sex of the child is determined by the father's sperm, not by the mother. The probability of a boy or a girl is 50:50 for each pregnancy. This is why the statement that the mother decides the sex of the child is scientifically incorrect.",
+        "key_points": [
+          "Females are XX; males are XY.",
+          "Mother always gives X; father gives X or Y.",
+          "Father's sperm determines the child's sex."
+        ],
+        "memory_hook": "Mother brings X every time; father brings X (girl) or Y (boy) — so dad decides."
+      },
+      {
+        "id": "evidence-evolution",
+        "title": "Evidence for evolution",
+        "body": "Evolution is supported by several kinds of evidence. Fossils are the preserved remains or impressions of ancient organisms; deeper fossils are generally older, showing that life forms changed over time. Homologous organs have the same basic structure and origin but perform different functions — for example, the forelimbs of whales, bats, and humans — indicating common ancestry. Analogous organs perform similar functions but have different origins and structures — for example, the wings of birds and insects — indicating convergent evolution, not common ancestry. Embryological similarities and DNA comparisons also support evolution. Evolution does not mean progress from lower to higher forms; it means change in response to environmental pressures.",
+        "key_points": [
+          "Fossils in deeper layers are older; they show change over time.",
+          "Homologous organs: same origin, different function (common ancestry).",
+          "Analogous organs: different origin, similar function (convergent evolution)."
+        ],
+        "memory_hook": "Homologous = same blueprint, different job; analogous = same job, different blueprint."
+      },
+      {
+        "id": "speciation-human-evolution",
+        "title": "Speciation and human evolution",
+        "body": "Speciation is the formation of new species from an existing one. It happens when variation accumulates and natural selection, genetic drift, and geographical isolation prevent interbreeding between groups, eventually making them reproductively isolated. Natural selection favours individuals with useful variations; genetic drift causes random changes in small populations. Human evolution is traced through fossils such as Australopithecus, Homo habilis, Homo erectus, and Homo sapiens, showing changes in brain size, upright posture, and tool use. Humans did not evolve from chimpanzees; both share a common ancestor and evolved along separate branches.",
+        "key_points": [
+          "Speciation = new species formed from an existing one.",
+          "Natural selection, genetic drift, and isolation drive speciation.",
+          "Humans and chimpanzees share a common ancestor; humans did not evolve from chimpanzees."
+        ],
+        "memory_hook": "Speciation is a family splitting into two that can no longer mix; humans and chimps are cousins, not parent-child."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "Monohybrid phenotypic ratio", "formula": "3:1", "note": "Dominant : recessive in F2." },
+      { "name": "Monohybrid genotypic ratio", "formula": "1:2:1", "note": "Homozygous dominant : heterozygous : homozygous recessive." },
+      { "name": "Dihybrid ratio", "formula": "9:3:3:1", "note": "Two traits assorting independently." }
+    ],
+    "quick_revision": [
+      "Genes occur in pairs, one from each parent.",
+      "Dominant expresses in heterozygotes; recessive needs homozygosity.",
+      "Monohybrid F2: 3:1 phenotype, 1:2:1 genotype.",
+      "Dihybrid F2: 9:3:3:1; independent assortment.",
+      "Father's sperm determines child's sex (X or Y).",
+      "Homologous = common ancestry; analogous = convergent evolution."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "he-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is the phenotypic ratio in the F2 generation of a monohybrid cross?",
+      "answer_steps": [
+        { "text": "In a monohybrid cross, the F2 generation shows dominant and recessive traits in the ratio **3:1**.", "marks": 1 }
+      ],
+      "final_answer": "3:1.",
+      "memory_hook": "Three show the dominant trait, one shows the recessive.",
+      "keywords": ["monohybrid cross", "phenotypic ratio", "3:1"]
+    },
+    {
+      "id": "he-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Which parent determines the sex of a human child?",
+      "answer_steps": [
+        { "text": "The **father** determines the sex of the child because his sperm carries either an X or a Y chromosome, while the mother's egg always carries X.", "marks": 1 }
+      ],
+      "final_answer": "The father.",
+      "memory_hook": "Mum always gives X; dad gives X or Y — dad decides boy or girl.",
+      "keywords": ["sex determination", "father", "X chromosome", "Y chromosome"]
+    },
+    {
+      "id": "he-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Define homologous organs with one example.",
+      "answer_steps": [
+        { "text": "Homologous organs have the same basic structure and origin but perform different functions; example: forelimbs of humans and whales.", "marks": 1 }
+      ],
+      "final_answer": "Same structure, different function — e.g., human and whale forelimbs.",
+      "memory_hook": "Homologous = same blueprint, different job.",
+      "keywords": ["homologous organs", "common ancestry", "forelimbs"]
+    },
+    {
+      "id": "he-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Explain how Mendel's dihybrid cross led to the law of independent assortment.",
+      "answer_steps": [
+        { "text": "Mendel crossed pea plants with round-yellow seeds (RRYY) and wrinkled-green seeds (rryy).", "marks": 1 },
+        { "text": "The F1 generation was all round-yellow (RrYy). Self-crossing F1 gave four phenotypes: round-yellow, round-green, wrinkled-yellow, wrinkled-green.", "marks": 1 },
+        { "text": "The F2 ratio was approximately **9:3:3:1**, showing that the gene for seed shape and the gene for seed colour assort independently.", "marks": 1 }
+      ],
+      "final_answer": "Round-yellow : round-green : wrinkled-yellow : wrinkled-green = 9:3:3:1; traits assort independently.",
+      "memory_hook": "9:3:3:1 means each trait inherits on its own — seed shape does not drag seed colour along.",
+      "keywords": ["dihybrid cross", "9:3:3:1", "independent assortment"]
+    },
+    {
+      "id": "he-q5",
+      "marks": 3,
+      "type": "long",
+      "question": "Distinguish between inherited traits and acquired traits with examples.",
+      "answer_steps": [
+        { "text": "**Inherited traits** are passed from parents to offspring through genes; example: eye colour, height.", "marks": 1 },
+        { "text": "**Acquired traits** develop during an individual's lifetime due to environment or use and disuse; example: muscle built by exercise, a cut finger.", "marks": 1 },
+        { "text": "Only inherited traits can be passed to the next generation; acquired traits cannot alter the genes.", "marks": 1 }
+      ],
+      "final_answer": "Inherited: gene-based, passed on (eye colour). Acquired: lifetime, not passed on (muscle from exercise).",
+      "memory_hook": "Inherited rides in the genes; acquired stays in the body and dies with it.",
+      "keywords": ["inherited traits", "acquired traits", "genes"]
+    },
+    {
+      "id": "he-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the evidence for evolution using fossils and homologous organs, and explain why evolution is not progress.",
+      "answer_steps": [
+        { "text": "Fossils are preserved remains of ancient organisms; deeper layers contain older fossils, showing that life forms changed over time.", "marks": 1 },
+        { "text": "Homologous organs, such as the forelimbs of humans, whales, and bats, share the same basic structure and origin but perform different functions, indicating common ancestry.", "marks": 1 },
+        { "text": "Analogous organs, such as wings of birds and insects, perform similar functions but have different origins, showing convergent evolution.", "marks": 1 },
+        { "text": "Evolution is change in response to environmental pressure, not improvement from lower to higher forms; no species is inherently 'better'.", "marks": 1 },
+        { "text": "Natural selection and genetic drift drive the changes that accumulate into new species over long periods.", "marks": 1 }
+      ],
+      "final_answer": "Fossils and homologous organs show common ancestry; evolution is change, not progress.",
+      "memory_hook": "Fossils are the archive; homologous organs prove shared roots; evolution changes, it does not upgrade.",
+      "keywords": ["fossils", "homologous organs", "common ancestry", "evolution not progress"]
+    }
+  ]
+}

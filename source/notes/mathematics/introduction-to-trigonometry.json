@@ -1,0 +1,201 @@
+{
+  "notes": {
+    "overview": "Introduction to Trigonometry defines sin, cos and tan as ratios in a right triangle, tabulates them at 0°, 30°, 45°, 60° and 90°, converts complementary angles (sin(90° − θ) = cos θ and partners), and proves identities from the master relation sin²θ + cos²θ = 1. One-mark questions are table values and ratio recall; long answers prove identities by simplifying one side to the other or evaluating mixed-angle expressions with the table.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: table values and ratio identification",
+        "body": "One-mark questions are table lookups and ratio readings: sin 60°, cos 45°, tan θ from a labelled triangle, or the value of an expression at a standard angle. Build the triangle carefully with the angle named in the question, since swapping opposite and adjacent halves tan into its reciprocal cot. Undefined values need recognition, not calculation: tan 90° and sec 90° do not exist, while sin 90° = 1 and cos 90° = 0. For mixed expressions, substitute the whole table row for one angle at a time and simplify fractions of radicals calmly; √2 and √3 terms are never added to rational terms. MCQ options frequently contain the complementary-angle value, so confirm which angle the question actually names.",
+        "key_points": [
+          "Label the named angle before reading ratios",
+          "tan 90° undefined; sin 90° = 1, cos 90° = 0",
+          "Substitute one standard angle at a time"
+        ],
+        "memory_hook": "Named angle first, table second, arithmetic last."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: complementary angles and evaluations",
+        "body": "Two-mark answers convert with complementary relations: rewrite angles above 45° as 90° minus their complement, swap sin with cos (and tan with cot), then use table values. Three-mark answers evaluate a mixed expression or begin an identity proof from sin²θ + cos²θ = 1. In evaluations, rationalising denominators is part of the expected simplification, so carry √2 and √3 factors explicitly. In early identity steps, convert everything to sin and cos, because tan and cot hide the master identity. Exercise map: Exercise 8.1 — Trigonometric Ratios (11 problems): Find trigonometric ratios in right triangles Exercise 8.2 — Trigonometric Ratios of Standard Angles (4 problems): Apply standard angle values to evaluate expressions Exercise 8.3 — Trigonometric Ratios of Complementary Angles (5 problems): Apply complementary angle relationships Exercise 8.4 — Trigonometric Identities (5 problems): Prove and apply trigonometric identities",
+        "key_points": [
+          "Angles > 45°: rewrite as 90° − θ first",
+          "Identities start in sin and cos only",
+          "Rationalise denominators as a marked step"
+        ],
+        "memory_hook": "Complement swaps partners; sin-cos reveals identity."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: proving identities",
+        "body": "Long answers prove identities, usually in the form LHS = RHS with a fixed starting side. Work one side only, converting tan = sin/cos, replacing sin²θ by 1 − cos²θ (or cos²θ by 1 − sin²θ) when the target demands it, and combining fractions over a common denominator. Dividing the master identity by cos²θ produces 1 + tan²θ = sec²θ; dividing by sin²θ produces cot²θ + 1 = cosec²θ; quoting the needed form directly is allowed where the proof expects it. Never alter both sides toward each other in one step; examiners pay for a single-direction chain. Case-based sets evaluate the identity at a standard angle after proving it, so keep the proved form visible for reuse.",
+        "key_points": [
+          "One side only, single-direction chain",
+          "Choose 1 − sin² or 1 − cos² by target",
+          "Divide master identity for tan/sec and cot/cosec forms"
+        ],
+        "memory_hook": "One side transforms, never both: LHS walks to RHS."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Signal reading: a standard angle named → table; an angle pair summing to 90° → complementary swap; an identity to prove → master identity in the form the target needs; a triangle ratio → opposite/hypotenuse naming first. Recorded traps: sin²θ means (sin θ)², NOT sin(θ²) — sin²30° = (1/2)² = 1/4, NOT sin 900°. sin(A+B) = sin A + sin B — FALSE: sin(A+B) = sin A cos B + cos A sin B. Example: sin 90° = 1, but sin 30° + sin 60° ≈ 0.5 + 0.866 = 1.366 ≠ 1. sin θ is always less than 1 — FALSE: sin θ can equal 1 (at 90°) and is even > 1 for imaginary angles. Writing sin²θ as sin(θ²), mixing degrees with the radian-style bare angle, and evaluating tan 90° numerically are the recurring one-mark losses. In identity proofs, introducing sec² and cosec² before deriving them from the master identity forfeits the opening mark; derive, then use.",
+        "key_points": [
+          "sin²θ means (sinθ)²",
+          "Derive sec/cosec identities before using them",
+          "Pairs summing to 90° swap sin↔cos"
+        ],
+        "memory_hook": "Table for values, complements for pairs, master for proofs."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Master identity",
+        "formula": "sin²θ + cos²θ = 1",
+        "note": "Divide by cos²θ for 1 + tan²θ = sec²θ; by sin²θ for cot²θ + 1 = cosec²θ."
+      },
+      {
+        "name": "Complementary pairs",
+        "formula": "sin(90°−θ) = cosθ, cos(90°−θ) = sinθ, tan(90°−θ) = cotθ",
+        "note": "sin↔cos and tan↔cot swap under complement."
+      },
+      {
+        "name": "Reciprocals",
+        "formula": "cosecθ = 1/sinθ, secθ = 1/cosθ, cotθ = 1/tanθ",
+        "note": "Only sin 90° and undefined extremes need care."
+      },
+      {
+        "name": "Standard values",
+        "formula": "sin30°=½, sin45°=1/√2, sin60°=√3/2",
+        "note": "Cosine values mirror sine values in reverse order."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "introduction-to-trigonometry-eq1",
+      "question": "State the theorem: The Pythagorean Trigonometric Identity (sin²θ + cos²θ = 1). Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: For any angle θ, sin²θ + cos²θ = 1.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "For any angle θ, sin²θ + cos²θ = 1.",
+      "memory_hook": "sin²θ + cos²θ = 1 is the master key; every other identity is this one rearranged"
+    },
+    {
+      "id": "introduction-to-trigonometry-eq2",
+      "question": "State whether the following are true or false. Justify. (i) sin A = cos A for all values of A. (ii) sec A = 12/5 for some angle A.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): sin A = cos A only when A = 45° (where sin 45° = cos 45° = 1/√2). For all other values of A, sin A ≠ cos A. FALSE. Part (ii): sec A = 12/5 means hypotenuse/adjacent = 12/5 = 2.4. sec A ≥ 1 for all real angles where defined (since adjacent ≤ hypotenuse). 12/5 = 2.4 > 1, so yes, there exists an angle A such that sec A = 12/5. TRUE.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Check: cos A = 5/12 ≈ 0.4167, which is valid for an acute angle.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) False (ii) True",
+      "memory_hook": "sin²θ + cos²θ = 1 is the master key; every other identity is this one rearranged."
+    },
+    {
+      "id": "introduction-to-trigonometry-eq3",
+      "question": "If tan A = cot B, prove that A + B = 90°.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: tan A = cot B tan A = tan(90°-B) since cot B = tan(90°-B)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Therefore A = 90° - B (since A and B are acute)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: A + B = 90°. Proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "A + B = 90°. Proved.",
+      "memory_hook": "sin²θ + cos²θ = 1 is the master key; every other identity is this one rearranged."
+    },
+    {
+      "id": "introduction-to-trigonometry-eq4",
+      "question": "Prove the following identities: (i) (cosec θ - cot θ)² = (1 - cos θ)/(1 + cos θ) (ii) cos A/(1 + sin A) + (1 + sin A)/cos A = 2 sec A (iii) (tan θ/(1 - cot θ)) + (cot θ/(1 - tan θ)) = 1 + sec θ cosec θ (iv) (1 + sec A)/sec A = sin²A/(1 - cos A) (v) (cos A - sin A + 1)/(cos A + sin A - 1) = cosec A + cot A",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): (cosec θ - cot θ)² = (1/sin θ - cos θ/sin θ)² = ((1-cos θ)/sin θ)² = (1-cos θ)²/sin²θ = (1-cos θ)²/(1-cos²θ) = (1-cos θ)²/((1-cos θ)(1+cos θ)) = (1-cos θ)/(1+cos θ). Proved. Part (ii): cos A/(1+sin A) + (1+sin A)/cos A = (cos²A + (1+sin A)²)/(cos A(1+sin A)) = (cos²A + 1 + 2sin A + sin²A)/(cos A(1+sin A)) = ((cos²A+sin²A) + 1 + 2sin A)/(cos A(1+sin A)) = (1 + 1 + 2sin A)/(cos A(1+sin A)) = 2(1+sin A)/(cos A(1+sin A)) = 2/cos A = 2 sec A. Proved. Part (iii): (tan θ/(1-cot θ)) + (cot θ/(1-tan θ)) Let x = tan θ. Then cot θ = 1/x.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = x/(1-1/x) + (1/x)/(1-x) = x/((x-1)/x) + (1/x)(1/(1-x)) = x²/(x-1) + 1/(x(1-x)) = x²/(x-1) - 1/(x(x-1)) = (x³ - 1)/(x(x-1)) = ((x-1)(x²+x+1))/(x(x-1)) = (x²+x+1)/x = x + 1 + 1/x = tan θ + 1 + cot θ = sin θ/cos θ + 1 + cos θ/sin θ = (sin²θ + cos²θ + sin θ cos θ)/(sin θ cos θ) = (1 + sin θ cos θ)/(sin θ cos θ) = 1/(sin θ cos θ) + 1 = sec θ cosec θ + 1 = 1 + sec θ cosec θ. Proved. Part (iv): LHS = (1 + sec A)/sec A = 1/sec A + 1 = cos A + 1",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: RHS = sin²A/(1 - cos A) = (1 - cos²A)/(1 - cos A) = (1-cos A)(1+cos A)/(1-cos A) = 1 + cos A LHS = RHS. Proved. Part (v): (cos A - sin A + 1)/(cos A + sin A - 1) Divide numerator and denominator by sin A: = (cot A - 1 + cosec A)/(cot A + 1 - cosec A) = (cosec A + cot A - 1)/(1 + cot A - cosec A) = (cosec A + cot A - 1)/(1 - (cosec A - cot A)) Let p = cosec A + cot A. Then 1/p = cosec A - cot A. = (p-1)/(1-1/p) = (p-1)/((p-1)/p) = p = cosec A + cot A. Proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "All identities proved.",
+      "memory_hook": "sin²θ + cos²θ = 1 is the master key; every other identity is this one rearranged."
+    },
+    {
+      "id": "introduction-to-trigonometry-eq5",
+      "question": "Evaluate: (i) sin 60° cos 30° + sin 30° cos 60° (ii) 2 tan² 45° + cos² 30° - sin² 60° (iii) cos 45°/(sec 30° + cosec 30°) (iv) (sin 30° + tan 45° - cosec 60°)/(sec 30° + cos 60° + cot 45°) (v) (5 cos² 60° + 4 sec² 30° - tan² 45°)/(sin² 30° + cos² 30°)",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): sin 60° cos 30° + sin 30° cos 60° = (√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1 Part (ii): 2 tan² 45° + cos² 30° - sin² 60° = 2(1)² + (√3/2)² - (√3/2)² = 2 + 3/4 - 3/4 = 2 Part (iii): cos 45°/(sec 30° + cosec 30°)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = (1/√2)/(2/√3 + 2) = (1/√2)/((2+2√3)/√3) = (1/√2) × (√3/(2(1+√3))) = √3/(2√2(1+√3)) = √3(√3-1)/(2√2(3-1)) = √3(√3-1)/(4√2) = (3-√3)/(4√2) = (3√2 - √6)/8 Part (iv): (sin 30° + tan 45° - cosec 60°)/(sec 30° + cos 60° + cot 45°) = (1/2 + 1 - 2/√3)/(2/√3 + 1/2 + 1)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = ((3/2) - 2/√3)/((2/√3) + 3/2) = Numerator = 3/2 - 2/√3 = (3√3 - 4)/(2√3) Denominator = 2/√3 + 3/2 = (4+3√3)/(2√3) Ratio = (3√3 - 4)/(4 + 3√3) = ((3√3-4)(4-3√3))/(16-27)... Actually = (3√3-4)/(3√3+4) = ((3√3-4)(3√3-4))/(27-16) = (27+16-24√3)/(11) = (43-24√3)/11 ≈ (43-41.57)/11 ≈ 1.43/11 ≈ 0.13 Hmm, let me simplify differently: (3√3-4)/(3√3+4). Multiply num and den by (3√3-4): = (27+16-24√3)/(27-16) = (43-24√3)/11.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Part (v): (5 cos² 60° + 4 sec² 30° - tan² 45°)/(sin² 30° + cos² 30°) Numerator = 5(1/2)² + 4(2/√3)² - 1² = 5/4 + 4(4/3) - 1 = 5/4 + 16/3 - 1 = (15+64-12)/12 = 67/12 Denominator = (1/2)² + (√3/2)² = 1/4 + 3/4 = 1 Ratio = 67/12 ≈ 5.583",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) 1 (ii) 2 (iii) (3√2 - √6)/8 (iv) (43-24√3)/11 (v) 67/12",
+      "memory_hook": "sin²θ + cos²θ = 1 is the master key; every other identity is this one rearranged."
+    },
+    {
+      "id": "introduction-to-trigonometry-eq6",
+      "question": "Prove that: (1 + cos θ)/sin θ = sin θ/(1 - cos θ).",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: LHS = (1 + cos θ)/sin θ Method 1: Cross-multiply (1 + cos θ)(1 - cos θ) = sin θ × sin θ",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: LHS × sin θ = 1 - cos²θ But 1 - cos²θ = sin²θ So LHS × sin θ = sin²θ",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Therefore LHS = sin²θ/sin θ = sin θ = RHS/(1-cosθ) ? Let me be more direct: Method 2: Multiply numerator and denominator by (1 - cos θ)",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: LHS = (1 + cos θ)/sin θ × (1 - cos θ)/(1 - cos θ) = (1 - cos²θ)/(sin θ(1 - cos θ)) = sin²θ/(sin θ(1 - cos θ))",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: = sin θ/(1 - cos θ) = RHS Thus, (1 + cos θ)/sin θ = sin θ/(1 - cos θ). Proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Thus, (1 + cos θ)/sin θ = sin θ/(1 - cos θ). Proved.",
+      "memory_hook": "Trigonometric Identities"
+    }
+  ]
+}

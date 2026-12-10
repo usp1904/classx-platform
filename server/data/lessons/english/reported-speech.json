@@ -1,0 +1,157 @@
+{
+  "title": "Reported Speech",
+  "chapter": "Reported Speech",
+  "notes": {
+    "overview": "Reported speech retells spoken words indirectly: reporting verb, pronoun shifts, tense backshift, and time/place word changes, all without quotation marks. Class X tests statements, yes/no and wh-questions, imperatives and exclamations. The reporting verb chooses the pattern — say/tell for statements, ask for questions, order/request for imperatives — and every part must shift together.",
+    "sections": [
+      {
+        "id": "statements",
+        "title": "Statements: backshift and pronoun/word shifts",
+        "body": "With a past reporting verb (said, told), the reported tense steps back one: present simple becomes past simple, present continuous becomes past continuous, present perfect becomes past perfect; past simple and past continuous usually stay or step to past perfect forms. Universal truths and still-true facts may resist backshift in careful modern usage, but school examinations expect consistent backshift. Tell requires an object (told me that...); say does not (said that...). Pronouns shift with the speaker change, and time/place words move: now→then, today→that day, yesterday→the day before, here→there, this→that, ago→before. Unless anything is still true, shift everything in the sentence, not only the verb.",
+        "key_points": [
+          "Tell takes an object; say does not",
+          "Backshift tense, pronouns, time and place together",
+          "Now→then, today→that day, this→that"
+        ],
+        "memory_hook": "One step back for tense, words and pronouns together."
+      },
+      {
+        "id": "questions",
+        "title": "Questions: whether/if and wh- patterns",
+        "body": "Yes/no questions become \"asked if/whether\" plus a statement-order clause: no question inversion, no question mark retained inside. Wh- questions keep the wh-word as the connector and use statement order: \"asked where she lived\", never \"asked where did she live\". Question words themselves (who/what/why) become the subject when they already are the subject, which is the one case needing no extra connector. Polite request questions (\"Could you...?\") report as requests with to-infinitive or asked... to. Reporting tag questions dissolve into the statement they tag. The tense backshift applies inside indirect questions exactly as in statements.",
+        "key_points": [
+          "Yes/no → asked if/whether + statement order",
+          "Wh-word = connector; no inversion retained",
+          "Subject wh-words need no extra word"
+        ],
+        "memory_hook": "If for yes/no, wh-word for wh, word order goes flat."
+      },
+      {
+        "id": "imperatives",
+        "title": "Imperatives and exclamations",
+        "body": "Commands and requests report with ordered/requested/advised/told + object + to-infinitive: \"ordered him to sit down\". Negative imperatives use not to: \"asked her not to open the door\". The reporting verb strength follows the original force: ordered for commands, requested for polite asks, advised for suggestions. Exclamations report with exclaimed (with joy/sorrow/regret) + that-clause, converting What a...! structures into statements with great/such: \"What a lovely day!\" becomes \"exclaimed with joy that it was a very lovely day\". Suggestions with let us report as proposed/suggested that they... + verb. Offer and promise verbs (promised to, offered to) complete the imperative family.",
+        "key_points": [
+          "Command → ordered + object + to-infinitive",
+          "Negative → not to",
+          "Exclamations → exclaimed + that-clause"
+        ],
+        "memory_hook": "Commands take to-infinitives; cries take that-clauses."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the conversion checklist",
+        "body": "Recurring losses: question inversion surviving inside indirect questions, tell without its object, partial backshift (verb shifted, time words left), and pronouns still pointing at the original speaker. Checklist per item: reporting verb chosen by sentence type, tense stepped back, pronouns re-pointed, time/place words shifted, word order flattened for questions, to-infinitive for imperatives, and no quotation marks or internal question marks. Read the converted sentence once asking \"who says what to whom now?\" — any pronoun or tense that still belongs to the original speaker fails that test and must shift.",
+        "key_points": [
+          "Sentence type chooses reporting verb first",
+          "Flatten question word order completely",
+          "Who-says-what read-back catches pronoun slips"
+        ],
+        "memory_hook": "Type, backshift, re-point, flatten, read back."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "rs-eq1",
+      "question": "Report: He said, \"I am busy today.\"",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Backshift am→was; today→that day; I→he.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "He said that he was busy that day.",
+      "memory_hook": "Statements shift tense, pronouns and time words together."
+    },
+    {
+      "id": "rs-eq2",
+      "question": "Report: She said to me, \"Where do you live?\"",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Wh-question: asked + where + statement order.",
+          "marks": 1
+        },
+        {
+          "text": "Backshift do live→lived, you→I (reporter).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "She asked me where I lived.",
+      "memory_hook": "Wh-words connect; word order goes flat."
+    },
+    {
+      "id": "rs-eq3",
+      "question": "Report: The teacher said, \"Open your books.\"",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Imperative → ordered + object + to-infinitive.",
+          "marks": 2
+        },
+        {
+          "text": "Your→their (class), books retained.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "The teacher ordered the class to open their books.",
+      "memory_hook": "Commands become ordered plus to-infinitive."
+    },
+    {
+      "id": "rs-eq4",
+      "question": "Report: He said, \"Are you ready?\"",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Yes/no question → asked if/whether.",
+          "marks": 2
+        },
+        {
+          "text": "Statement order, backshift are→was, you→I'm partner context: asked if I was ready (when reporter is listener).",
+          "marks": 2
+        }
+      ],
+      "final_answer": "He asked if I was ready.",
+      "memory_hook": "Yes/no questions take if and flat word order."
+    },
+    {
+      "id": "rs-eq5",
+      "question": "Report exclamation: She cried, \"What a beautiful garden!\"",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Exclamation → exclaimed with joy + that-clause.",
+          "marks": 2
+        },
+        {
+          "text": "Convert What a... to statement with very.",
+          "marks": 2
+        },
+        {
+          "text": "Past reporting verb keeps clause in past form was.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "She exclaimed with joy that it was a very beautiful garden.",
+      "memory_hook": "Exclamations become that-clauses with feeling named."
+    }
+  ],
+  "id": "reported-speech",
+  "chapterId": "reported-speech",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-writing-skills-with-grammar",
+  "unitName": "Writing Skills with Grammar",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}

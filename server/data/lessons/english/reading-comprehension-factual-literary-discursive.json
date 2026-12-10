@@ -1,0 +1,161 @@
+{
+  "title": "Reading Comprehension (Factual, Literary, Discursive)",
+  "chapter": "Reading Comprehension (Factual, Literary, Discursive)",
+  "notes": {
+    "overview": "Reading comprehension carries the largest single block in Class X English: unseen factual, literary and discursive passages tested for literal detail, inference, vocabulary in context, and awareness of the writer's purpose. No background knowledge is needed or rewarded; every answer lives in the passage. The skill is locating evidence fast, paraphrasing it in your own words, and writing complete sentences instead of copying fragments.",
+    "sections": [
+      {
+        "id": "types",
+        "title": "The three passage types and what each demands",
+        "body": "Factual passages (reports, surveys, descriptions of processes) test sequence, data and main-versus-detail discrimination; answers stay close to the text and preserve figures exactly. Literary passages (narratives, extracts of stories or poems) test mood, character inference and figurative language, so answers name the feeling or trait and quote the line that proves it. Discursive passages (opinions and arguments) test the writer's stand, reasons and tone, and the best answers separate the claim from its supporting reasons. In all three, \"according to the passage\" is the silent instruction: outside opinions, however sensible, score zero.",
+        "key_points": [
+          "Factual: preserve data and sequence exactly",
+          "Literary: name trait/mood, then quote proof",
+          "Discursive: claim first, reasons second"
+        ],
+        "memory_hook": "Passage is the only textbook: evidence first, opinion never."
+      },
+      {
+        "id": "onemark",
+        "title": "1 and 2-mark questions: retrieval and vocabulary",
+        "body": "One-mark questions ask for a detail, a synonym or antonym in context, or the meaning of a word as used in the passage — never its dictionary meaning. Locate the word, read the full sentence around it, and choose the meaning that fits that sentence. Two-mark questions ask \"why\" or \"how\", and the answer needs the reason plus its evidence in one or two complete sentences. Copying a whole line verbatim wastes time and can hide the point; lift the key phrase and rebuild it as your own sentence. Underline names, dates and figures while first reading so retrieval questions become searches, not re-reads.",
+        "key_points": [
+          "Vocabulary = meaning in that sentence, not dictionary",
+          "Why/how answers: reason + evidence, one sentence each",
+          "Underline names, dates, figures on first read"
+        ],
+        "memory_hook": "Word meaning lives in its sentence, not the dictionary."
+      },
+      {
+        "id": "longanswers",
+        "title": "3 to 5-mark strands: inference, title and summary",
+        "body": "Longer reading questions ask for inference (what the passage implies but does not state), the writer's purpose or tone, a suitable title, or short-note help. Inference answers follow the pattern observation plus evidence plus conclusion, in that order, so the examiner can tick each element. Title questions reward the central idea, not a striking detail: run the who, what and where test over the whole passage. Tone questions (critical, hopeful, humorous) need one quoted word as proof. Summary writing compresses by deleting examples first, merging related sentences, and keeping only claims the passage itself makes, in third person and past tense where the passage is past.",
+        "key_points": [
+          "Inference = observation + evidence + conclusion",
+          "Title test: who/what/where over whole passage",
+          "Summary deletes examples before details"
+        ],
+        "memory_hook": "Claim, quote, conclude: inference in three beats."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the reading checklist",
+        "body": "The recurring losses are copying without answering, using dictionary meanings for contextual vocabulary, answering from general knowledge against the passage, and writing fragments instead of sentences. Grammar penalty is minimal in reading answers, but incomplete answers lose regardless of correctness elsewhere. Final checklist before moving on: every question answered, each answer a complete sentence, every factual figure copied exactly, vocabulary answers tested against their sentence, and no answer contradicting the passage. Budget reading time by questions, not by passage length: one slow passage must never starve the writing section, which carries firm format marks.",
+        "key_points": [
+          "Complete sentences, never copied fragments alone",
+          "Figures copied exactly as printed",
+          "Time-box passages; protect writing-section marks"
+        ],
+        "memory_hook": "Sentence, evidence, exact figures: the reading checklist."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "rc-eq1",
+      "question": "In a passage on urban trees, \"canopy\" most nearly means (a) the selling price (b) the leafy top layer (c) the root system (d) the trunk width. Choose the meaning as used in the passage.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Locate \"canopy\" and read its sentence: it shades streets and shelters birds.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(b) the leafy top layer",
+      "memory_hook": "Context sentence decides vocabulary, not the dictionary."
+    },
+    {
+      "id": "rc-eq2",
+      "question": "Why do cities plant avenue trees, according to the passage?",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Reason: avenues shade roads and cool surrounding streets.",
+          "marks": 1
+        },
+        {
+          "text": "Evidence: passage states temperatures under canopies run several degrees lower.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Avenue trees shade roads and measurably cool the surrounding streets.",
+      "memory_hook": "Why-answers pair a reason with its evidence."
+    },
+    {
+      "id": "rc-eq3",
+      "question": "What does the writer imply about neglected street trees?",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Observation: neglected trees get little water and pruning.",
+          "marks": 1
+        },
+        {
+          "text": "Evidence: passage notes stunted canopies and broken pavements.",
+          "marks": 1
+        },
+        {
+          "text": "Conclusion: neglect reduces canopy benefits and raises maintenance costs.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Neglect shrinks canopies and raises costs, implying planned care is essential.",
+      "memory_hook": "Inference walks observation, evidence, conclusion."
+    },
+    {
+      "id": "rc-eq4",
+      "question": "Give a suitable title for a passage on tree-lined streets and justify it in two lines.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Title capturing whole passage: \"The Streets Our Trees Shade\".",
+          "marks": 2
+        },
+        {
+          "text": "Justification: passage covers planting, care and benefits, all under that idea.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "\"The Streets Our Trees Shade\" — it covers planting, care and benefits together.",
+      "memory_hook": "Titles name the whole passage, never one detail."
+    },
+    {
+      "id": "rc-eq5",
+      "question": "Summarise in about 40 words how cities benefit from avenue trees, in your own words.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Delete examples; keep claims: shade, cooling, air quality, habitat.",
+          "marks": 2
+        },
+        {
+          "text": "Merge related points into two sentences in own words.",
+          "marks": 2
+        },
+        {
+          "text": "Name one condition: benefits need regular water and pruning.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Planned avenue trees shade and cool streets, filter air and shelter birds; these gains depend on steady watering and pruning.",
+      "memory_hook": "Summary keeps claims, drops examples, adds conditions."
+    }
+  ],
+  "id": "reading-comprehension-factual-literary-discursive",
+  "chapterId": "reading-comprehension-factual-literary-discursive",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-reading-skills",
+  "unitName": "Reading Skills",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}

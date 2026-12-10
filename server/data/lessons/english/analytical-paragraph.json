@@ -1,0 +1,157 @@
+{
+  "title": "Analytical Paragraph",
+  "chapter": "Analytical Paragraph",
+  "notes": {
+    "overview": "The analytical paragraph (about 100–120 words in the current pattern) interprets a chart, graph, table or process and turns data into meaning. Marks reward accurate data reading first and interpretation second: identify the trend, cite the highest and lowest values with figures, compare categories, and conclude with what the data implies. A paragraph, not a list: the chart description must read as connected prose.",
+    "sections": [
+      {
+        "id": "reading",
+        "title": "Reading the chart before writing a word",
+        "body": "Spend the first minute on the visual alone: title, axis labels, units, time period and value range. Note the maximum and minimum with their categories and dates, the overall direction (rising, falling, fluctuating), and any two categories the question will likely compare. Figures misread at this stage cannot be recovered later, so copy extremes and units onto rough paper. If the visual is a table, convert two or three key percentages or totals into words (largest share, lowest figure) before drafting. Process diagrams are read in arrow order instead: stages, inputs at each stage, and the final output.",
+        "key_points": [
+          "Title, units, period noted before drafting",
+          "Maximum and minimum with categories copied",
+          "Processes read in arrow order"
+        ],
+        "memory_hook": "Chart values copied first; prose follows data."
+      },
+      {
+        "id": "structure",
+        "title": "Paragraph structure: overview, details, conclusion",
+        "body": "Sentence one is the overview: what the chart shows plus the main trend in one line. The middle sentences carry the details in a deliberate order — highest and lowest values first, then comparisons, then changes over time — each figure attached to its category and unit. Connectives do the analytical work: whereas, in contrast, similarly, consequently, steadily, sharply. The final sentence concludes what the pattern implies (growth, preference shifts, policy need) without inventing causes the chart does not show. One paragraph only: breaking into lists or sub-headings forfeits the paragraph-writing marks even when the data is right.",
+        "key_points": [
+          "Sentence 1: overview plus main trend",
+          "Middle: extremes, comparisons, changes",
+          "Final: implication, no invented causes"
+        ],
+        "memory_hook": "Overview, evidence in order, implication: one paragraph."
+      },
+      {
+        "id": "language",
+        "title": "Data language: trends, comparisons and quantities",
+        "body": "Trend vocabulary must match the slope: rose, increased and climbed for rises; fell, declined and dropped for falls; remained stable for flat lines; fluctuated for up-down movement. Quantify every claim: \"sales rose\" earns little, \"sales rose from 40 to 65 units between 2022 and 2024\" earns fully. Comparisons use while, whereas and compared to; approximations use nearly, approximately and just over when the chart is inexact. Percentages and proportions take \"of the total\" phrasing to stay unambiguous. Avoid repeating the chart title word for word and avoid narrating every single bar; select the values that carry the trend.",
+        "key_points": [
+          "Verb must match slope direction",
+          "Every claim carries its figure",
+          "Select trend-bearing values, not every bar"
+        ],
+        "memory_hook": "Right verb, right figure, right unit, every claim."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the data checklist",
+        "body": "The standard losses: misreading units or the time axis, narrating all bars without analysis, inventing causes, writing lists instead of a paragraph, and exceeding the word limit until accuracy collapses. Before finishing, check: overview present, extremes cited with units, one explicit comparison, trend verbs matching slopes, conclusion inside the data, and total length near the limit. If the visual is a process, check instead that stages appear in arrow order with inputs named. That checklist takes thirty seconds and protects the data-accuracy component, which is the largest single mark block in this task.",
+        "key_points": [
+          "Units and axis checked before finishing",
+          "One explicit comparison minimum",
+          "Word limit protected; accuracy over volume"
+        ],
+        "memory_hook": "Overview, extremes, comparison, conclusion: tick all four."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "ap-eq1",
+      "question": "A bar chart shows library membership rising from 300 in 2022 to 520 in 2024. State the overall trend in one sentence.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Direction plus period plus endpoints.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Library membership rose steadily from 300 in 2022 to 520 in 2024.",
+      "memory_hook": "Trend sentences carry direction, period, endpoints."
+    },
+    {
+      "id": "ap-eq2",
+      "question": "Rewrite with data: \"Book sales increased.\" (Chart: 40 units in 2022, 65 in 2024.)",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Add both figures with the unit.",
+          "marks": 1
+        },
+        {
+          "text": "Add the period between them.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Book sales increased from 40 units in 2022 to 65 units in 2024.",
+      "memory_hook": "Claims without figures earn half at best."
+    },
+    {
+      "id": "ap-eq3",
+      "question": "Using the chart (Online 65%, Bookshops 20%, Libraries 15% of readers), write one comparison sentence.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Name the larger category with its figure.",
+          "marks": 1
+        },
+        {
+          "text": "Contrast with the smaller using whereas.",
+          "marks": 1
+        },
+        {
+          "text": "Give the smaller figure and its category.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Online sales dominate at 65% of readers, whereas bookshops account for only 20%.",
+      "memory_hook": "Comparisons join two figures with whereas."
+    },
+    {
+      "id": "ap-eq4",
+      "question": "Write the overview sentence for a pie chart on students' travel modes (Bus 45%, Cycle 30%, Walk 25%).",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Subject of the chart: students' travel modes.",
+          "marks": 2
+        },
+        {
+          "text": "Main pattern: bus is the leading mode, walking the least.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "The chart shows how students travel to school, with the bus as the leading mode and walking the least common.",
+      "memory_hook": "Overview names the chart and its main pattern."
+    },
+    {
+      "id": "ap-eq5",
+      "question": "Write the concluding sentence interpreting a chart where plastic waste rises while recycling falls over five years.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Restate both trends with implication wording.",
+          "marks": 3
+        },
+        {
+          "text": "Draw the supported conclusion (gap widening) without inventing a cause.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "Plastic waste rose steadily as recycling declined over five years, so the untreated share of waste steadily widened.",
+      "memory_hook": "Conclusions interpret trends; they never invent causes."
+    }
+  ],
+  "id": "analytical-paragraph",
+  "chapterId": "analytical-paragraph",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-writing-skills-with-grammar",
+  "unitName": "Writing Skills with Grammar",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}

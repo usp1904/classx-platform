@@ -1,0 +1,206 @@
+{
+  "notes": {
+    "overview": "Real Numbers builds numbers from counting to proving. Euclid's Division Lemma (a = bq + r, 0 ≤ r < b) powers the HCF algorithm, the Fundamental Theorem of Arithmetic turns every composite number into primes for HCF and LCM, proof by contradiction certifies irrationality, and decimal expansions separate terminating from recurring decimals. Board marks reward the same chain every time: write the lemma form, show each division step, and state the conclusion in one line.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: direct HCF, LCM and decimal recall",
+        "body": "One-mark questions in this chapter are finished in one line: an HCF by a single Euclid division when one number divides the other, an HCF or LCM from ready prime factorisations, the denominator test for a terminating decimal, or the exact statement of Euclid's Lemma. Read what is asked before touching numbers: \"terminating\" means first reduce the fraction and then check whether the denominator has prime factors other than 2 and 5. For HCF and LCM from factorisations, HCF takes the smallest power of each common prime and LCM takes the largest power of every prime present. MCQ traps swap HCF and LCM, so decide which is wanted from the wording, not from the size of the options. No working is needed, but the final answer must be boxed or option-marked cleanly.",
+        "key_points": [
+          "Reduce the fraction before the terminating-decimal test",
+          "HCF = minimum powers, LCM = maximum powers",
+          "State Euclid's Lemma exactly: a = bq + r, 0 ≤ r < b"
+        ],
+        "memory_hook": "Min powers for HCF, max powers for LCM; reduce first, then judge the decimal."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: Euclid steps and prime factorisation",
+        "body": "Two-mark answers are the Euclid division steps written vertically: larger = divisor × quotient + remainder, repeated until the remainder is zero, with the last divisor named as HCF in its own sentence. Three-mark answers add one more demand: either a prime factorisation laid out as a product of prime powers (from which HCF and LCM are read off with reasons), or the opening of a contradiction proof for irrationality (\"assume √p is rational, equal to a/b in lowest terms\"). Write every division as an equation, never as a bare remainder, because the marking scheme pays for the equation chain. In factorisation answers, show the repeated division by primes instead of jumping to the product. The exercise map for this chapter is: Exercise 1.1 — Euclid's Division Algorithm (5 problems): Apply Euclid's Division Algorithm to find HCF of given numbers Exercise 1.2 — Fundamental Theorem of Arithmetic (7 problems): Use prime factorization to find LCM, HCF, and solve related problems Exercise 1.3 — Irrational Numbers (3 problems): Prove numbers are irrational using the contradiction method Exercise 1.4 — Decimal Expansions (3 problems): Determine decimal expansion type without actual division",
+        "key_points": [
+          "Every Euclid step as a full equation, never a bare remainder",
+          "Show prime division steps before writing the product",
+          "Name the HCF in a separate concluding sentence"
+        ],
+        "memory_hook": "Vertical divisions, zero remainder, last divisor wins."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: irrationality proofs and decimal expansions",
+        "body": "Long answers here are proofs, and proofs are marked in fixed order. For irrationality of √2, √3 or 5√2: assume the opposite, write it as a/b in lowest terms with a and b coprime, square both sides, and force a prime to divide both a and b, contradicting coprimality; the final line must overturn the assumption. For decimal expansions: long-divide once to expose the pattern, or argue from the denominator after reduction, then classify as terminating or non-terminating recurring with the remainder cycle named. Case-based sets hide the same steps inside a story, so translate the story into a, b and q, r first. Never skip the contradiction sentence; it carries the last mark even when every earlier step is correct.",
+        "key_points": [
+          "Proof order: assume, square, force a common factor, contradict",
+          "Lowest terms (coprime a, b) must be stated before squaring",
+          "Name the remainder cycle for recurring decimals"
+        ],
+        "memory_hook": "Assume it is rational, squeeze a common factor out, contradiction ends it."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Choose the tool by the question signal, not by habit. \"Find HCF\" with large numbers signals Euclid's algorithm; \"express as product of primes\" or HCF/LCM for three numbers signals factorisation; \"prove irrational\" signals contradiction using a prime divisor; \"will the decimal terminate\" signals reducing the fraction and inspecting the denominator. HCF × LCM = a × b is a two-number shortcut only and examiners plant three-number versions to trap it. Two classic traps from this chapter's misconceptions: Every number with a decimal point is rational — FALSE: π = 3.1415... is irrational because it's non-terminating non-recurring. √4 is irrational — FALSE: √4 = 2, which is rational. Only square roots of non-perfect squares are irrational. HCF is always smaller than LCM — FALSE: For equal numbers, HCF = LCM (e.g., HCF(5,5) = LCM(5,5) = 5). Keep remainders smaller than the divisor at every step; a remainder larger than the divisor means the quotient was too small and the step earns nothing.",
+        "key_points": [
+          "Large-number HCF → Euclid; three numbers → factorisation",
+          "HCF × LCM = ab only for two numbers",
+          "Remainder must be smaller than the divisor, every step"
+        ],
+        "memory_hook": "Signal picks the tool: HCF-large means Euclid, prove-irrationals means contradiction."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Euclid's Division Lemma",
+        "formula": "a = bq + r, 0 ≤ r < b",
+        "note": "Always apply with the larger number as a; stop when r = 0."
+      },
+      {
+        "name": "HCF by Euclid",
+        "formula": "Repeat division until remainder 0; last divisor is HCF",
+        "note": "Use for two numbers; order the pair larger first."
+      },
+      {
+        "name": "Prime factorisation",
+        "formula": "n = p1^a1 × p2^a2 × …",
+        "note": "HCF takes minimum powers, LCM takes maximum powers."
+      },
+      {
+        "name": "HCF × LCM (two numbers)",
+        "formula": "HCF(a,b) × LCM(a,b) = a × b",
+        "note": "Valid only for two numbers, never for three."
+      },
+      {
+        "name": "Terminating decimal test",
+        "formula": "Denominator in lowest terms must be 2^m × 5^n",
+        "note": "Cancel common factors first, then check the denominator."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "real-numbers-eq1",
+      "question": "State the theorem: Euclid's Division Lemma. Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given two positive integers a and b, there exist unique integers q and r such that a = bq + r, where 0 ≤ r < b.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Given two positive integers a and b, there exist unique integers q and r such that a = bq + r, where 0 ≤ r < b.",
+      "memory_hook": "Euclid divides, the remainder decides: stop at zero, the last divisor is the HCF"
+    },
+    {
+      "id": "real-numbers-eq2",
+      "question": "Use Euclid's division algorithm to find the HCF of 196 and 38220.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: 38220 = 196 × 195 + 0 (since 196 × 195 = 38220 exactly)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: HCF = 196",
+          "marks": 1
+        }
+      ],
+      "final_answer": "HCF(196, 38220) = 196",
+      "memory_hook": "When one number divides the other exactly, the smaller number is the HCF"
+    },
+    {
+      "id": "real-numbers-eq3",
+      "question": "Prove that √5 is irrational.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Assume √5 is rational. Then √5 = p/q where p, q are coprime integers, q ≠ 0. Squaring: 5 = p²/q² → p² = 5q² So 5 divides p². Since 5 is prime, 5 divides p. Let p = 5k.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Substitute: (5k)² = 5q² → 25k² = 5q² → 5k² = q² So 5 divides q², hence 5 divides q.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: But we said p and q are coprime — they can't both be divisible by 5! Contradiction. Therefore, √5 is irrational.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "√5 is irrational.",
+      "memory_hook": "The key property: if a prime p divides a², then p divides a"
+    },
+    {
+      "id": "real-numbers-eq4",
+      "question": "The following real numbers have decimal expansions as given below. In each case, decide whether they are rational or not. If rational, state the prime factors of q. (i) 43.123456789 (ii) 0.120120012000120000... (iii) 43.123456789 (bar over 123456789)",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): 43.123456789 This is a terminating decimal (finite digits). It is RATIONAL. 43.123456789 = 43123456789/1000000000 q = 1000000000 = 10⁹ = 2⁹ × 5⁹",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Prime factors of q: 2 and 5 only. Part (ii): 0.120120012000120000... Pattern: digits increase in groups (1 zero, 2 zeros, 3 zeros, ...). This is NON-TERMINATING and NON-RECURRING (no repeating block). Therefore, it is IRRATIONAL.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Part (iii): 43.​123456789 (with bar over 123456789) The bar indicates 123456789 repeats infinitely. This is a non-terminating recurring decimal, hence RATIONAL. To find q: For a recurring decimal, q has prime factors other than 2 and 5.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) Rational, q = 2⁹ × 5⁹; (ii) Irrational; (iii) Rational, q has factors other than 2 and 5.",
+      "memory_hook": "Euclid divides, the remainder decides: stop at zero, the last divisor is the HCF."
+    },
+    {
+      "id": "real-numbers-eq5",
+      "question": "Prove that the following are irrationals: (i) 1/√2 (ii) 7√5 (iii) 6 + √2",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): 1/√2 Assume 1/√2 is rational. Then 1/√2 = p/q → √2 = q/p So √2 would be rational (ratio of two integers). But we know √2 is irrational (proved earlier). Contradiction.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Therefore, 1/√2 is irrational. Part (ii): 7√5 Assume 7√5 is rational. Let 7√5 = p/q → √5 = p/(7q) So √5 would be rational (ratio of two integers).",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: But √5 is irrational. Contradiction. Therefore, 7√5 is irrational. Part (iii): 6 + √2 Assume 6 + √2 is rational. Let 6 + √2 = p/q",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Then √2 = p/q - 6 = (p - 6q)/q, which is rational. But √2 is irrational. Contradiction. Therefore, 6 + √2 is irrational.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "All three (1/√2, 7√5, 6+√2) are irrational.",
+      "memory_hook": "The general pattern: if we can rearrange the expression to isolate a known irrational (like √2, √3, √5), we get a contradiction because that would make the know"
+    },
+    {
+      "id": "real-numbers-eq6",
+      "question": "Prove that √2 is irrational.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: We need to show √2 cannot be written as p/q where p, q are integers with no common factors. Assume the opposite — that √2 is rational. Then √2 = p/q where p, q are coprime integers (no common factor), q ≠ 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Square both sides: 2 = p²/q² → p² = 2q² This means p² is even (multiple of 2). If p² is even, then p must be even (odd² = odd).",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: So p = 2k for some integer k. Substitute: (2k)² = 2q² → 4k² = 2q² → 2k² = q²",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: This means q² is even, so q must be even. But we assumed p and q are coprime — they can't both be even! This is a CONTRADICTION.",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Therefore, our assumption is false. √2 is irrational. QED",
+          "marks": 1
+        }
+      ],
+      "final_answer": "QED",
+      "memory_hook": "Irrational Number Proof"
+    }
+  ]
+}

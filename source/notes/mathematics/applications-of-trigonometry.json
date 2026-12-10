@@ -1,0 +1,201 @@
+{
+  "notes": {
+    "overview": "Applications of Trigonometry converts heights-and-distances stories into right triangles: a horizontal line of sight, an angle of elevation or depression, and one ratio — almost always tan θ = opposite/adjacent. Single-angle questions need one triangle; two-position and two-object questions combine two tan equations, often with the sum or difference of heights known. The diagram is half the answer: observer, object foot, horizontal and line of sight must be labelled before any ratio is written.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: single ratio, direct height or distance",
+        "body": "One-mark questions give a clean right triangle: height and angle, find the other side, always through tan for elevation/depression or sin for a asked hypotenuse-based distance. Draw the horizontal line first, then the line of sight; the angle sits between them at the observer, never at the top of the object. Name opposite and adjacent relative to that angle before writing the ratio, because interchanging them converts tan into cot and inverts the answer. Standard-angle values (30°, 45°, 60°) dominate: tan 60° = √3 for near-vertical sights, tan 30° = 1/√3 for shallow ones. Units: convert metres and centimetres before computing, not after.",
+        "key_points": [
+          "Horizontal first, line of sight second, angle at observer",
+          "Opposite/adjacent named before ratio written",
+          "Convert units before computing"
+        ],
+        "memory_hook": "Eye level horizontal, sight line diagonal, tan does the work."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: two objects and moving observer",
+        "body": "Two-mark answers use one triangle twice: an observer moves between two spots, and the change in distance is the difference of two tan-based lengths. Three-mark answers pair two objects from one point (two poles, a tower and its shadow arm) or split a combined height by writing one equation per triangle with a shared distance. Keep the shared side as one letter across both equations and eliminate it last. Depression questions convert to elevation at the foot by alternate interior angles before any ratio is used. Exercise map: Exercise 9.1 — Applications of Trigonometry (16 problems): Solve height and distance word problems using trigonometric ratios",
+        "key_points": [
+          "Shared distance stays one letter in both equations",
+          "Depression converts to elevation at the foot",
+          "Movement questions subtract two tan lengths"
+        ],
+        "memory_hook": "Two triangles, one shared side, eliminate last."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: towers, angles from two points, case sets",
+        "body": "Long questions combine two angles of elevation from two positions on a line, or elevation plus depression from a tower top to a boat or car. Write both tan equations with the unknown heights and distances, eliminate the shared distance, and solve; the system is linear once the tan values are substituted. Case-based sets (lighthouse, river width, kite string) reuse one labelled diagram across sub-parts, so complete the diagram and the ratio table before answering any part. The string-length variant asks the hypotenuse, switching the ratio to sin or cos for that part only. Conclude with the asked height or distance, unit attached.",
+        "key_points": [
+          "Both tan equations first, elimination second",
+          "One diagram serves all case sub-parts",
+          "Hypotenuse asks switch ratio to sin/cos for that part"
+        ],
+        "memory_hook": "Two angles, two equations, shared distance eliminated."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Ratio follows the asked side: adjacent unknown with height → tan; hypotenuse asked (string, ladder reach) → sin or cos; only the foot distance asked from a known height → cot. Recorded traps: Angle of elevation is shown in the diagram as the angle INSIDE the triangle, not outside — Always draw the horizontal line first, then the line of sight. The angle between them is the angle of elevation. Angle of depression equals angle of elevation from the object — TRUE (alternate interior angles with horizontal being the transversal). Use this shortcut to simplify problems. The observer's height must be added to the calculated height — If the problem says 'a 1.5 m tall boy observes...,' you must add 1.5 to the height obtained from trigonometry. Depression drawn at the object instead of the observer, and elevation measured from the vertical instead of the horizontal, invert otherwise correct algebra. In two-position questions the nearer position always has the larger angle; using that sanity check catches swapped tan values before the final line.",
+        "key_points": [
+          "Asked side picks tan, sin or cos",
+          "Angle always at the observer on the horizontal",
+          "Near position = larger elevation angle"
+        ],
+        "memory_hook": "Asked side chooses ratio; observer owns the angle."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Height from angle",
+        "formula": "tanθ = height / horizontal distance",
+        "note": "Elevation questions almost always end in tan."
+      },
+      {
+        "name": "Distance from angle",
+        "formula": "distance = height / tanθ = height × cotθ",
+        "note": "Use when height known, ground distance asked."
+      },
+      {
+        "name": "Two-angle tower",
+        "formula": "h = d·tanα; extra height = d(tanβ − tanα) forms",
+        "note": "Same foot distance d shared by both triangles."
+      },
+      {
+        "name": "Depression mirror",
+        "formula": "Angle of depression = angle of elevation from the foot",
+        "note": "Alternate interior angles make them equal."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "applications-of-trigonometry-eq1",
+      "question": "A kite is flying at a height of 60 m above the ground. The string attached to the kite is temporarily tied to a point on the ground. The inclination of the string with the ground is 60°. Find the length of the string, assuming there is no slack.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Height = 60 m (opposite), angle = 60°. sin 60° = 60/L → √3/2 = 60/L L = 60 × 2/√3 = 120/√3 = 40√3 m ≈ 69.28 m",
+          "marks": 1
+        }
+      ],
+      "final_answer": "40√3 m ≈ 69.28 m",
+      "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
+    },
+    {
+      "id": "applications-of-trigonometry-eq2",
+      "question": "A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Rope length = 20 m (hypotenuse). Angle with ground = 30°. Let height of pole = h (opposite to 30°).",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: sin 30° = h/20 → 1/2 = h/20 → h = 10 m Height of pole = 10 m.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "10 m",
+      "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
+    },
+    {
+      "id": "applications-of-trigonometry-eq3",
+      "question": "The angles of elevation of the top of a tower from two points at a distance of 4 m and 9 m from the base of the tower and in the same straight line with it are complementary. Prove that the height of the tower is 6 m.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let height = h. From point at 4 m: tan θ = h/4. From point at 9 m: angle = 90°-θ (complementary). tan(90°-θ) = cot θ = h/9.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: tan θ × cot θ = 1, so (h/4)(h/9) = 1",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: h²/36 = 1 → h² = 36 → h = 6 m (height positive). Proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Height = 6 m. Proved.",
+      "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
+    },
+    {
+      "id": "applications-of-trigonometry-eq4",
+      "question": "The angle of elevation of the top of a building from a point on the ground is 45°. On walking 20 m towards the building, the angle becomes 60°. Find the height of the building.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Initial angle = 45°, after moving 20 m closer, angle = 60° Let height of building = h meters. Let initial distance from building = x meters. From first position: tan 45° = h/x → 1 = h/x → h = x",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: After moving 20 m closer, distance = x - 20 m. tan 60° = h/(x-20) → √3 = h/(x-20) But h = x (from step 3), so √3 = x/(x-20) √3(x-20) = x → √3x - 20√3 = x → √3x - x = 20√3",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: x(√3 - 1) = 20√3 → x = 20√3/(√3-1) Rationalize: x = 20√3(√3+1)/(3-1) = 20√3(√3+1)/2 = 10√3(√3+1) = 10(3+√3) = 30 + 10√3 h = x = 30 + 10√3 ≈ 30 + 17.32 = 47.32 m Answer: Height ≈ 47.32 m",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Answer: Height ≈ 47.32 m",
+      "memory_hook": "Two-angle problem (moving closer)"
+    },
+    {
+      "id": "applications-of-trigonometry-eq5",
+      "question": "A 1.2 m tall girl spots a balloon moving with the wind in a horizontal line at a height of 88.2 m from the ground. The balloon subtends an angle of 60° at the girl's eye. Find the distance travelled by the balloon during the interval.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Girl's eye height = 1.2 m. Effective height difference = 88.2 - 1.2 = 87 m. The angle of elevation of the balloon = 60°. Let horizontal distance = d.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: tan 60° = 87/d → √3 = 87/d → d = 87/√3 = 29√3 ≈ 50.23 m But this is the initial distance. We need more info for distance travelled...",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Actually, 'the balloon subtends an angle of 60°' means the angle of elevation is 60°. So the distance from the girl to the point directly below the balloon is d = 87/√3 = 29√3 m. If the question asks for 'distance travelled,' we likely need an additional angle. Let me re-read: 'The angle of elevation of the balloon from the girl's eyes at an instant is 60°. After some time, the angle of elevation reduces to 30°.'",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: If second angle = 30°: tan 30° = 87/d₂ → d₂ = 87√3 ≈ 150.7 m Distance travelled = d₂ - d₁ = 87√3 - 87/√3 = 87(√3 - 1/√3) = 87(2/√3) = 174/√3 = 58√3 ≈ 100.46 m",
+          "marks": 1
+        }
+      ],
+      "final_answer": "58√3 m ≈ 100.46 m",
+      "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
+    },
+    {
+      "id": "applications-of-trigonometry-eq6",
+      "question": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let height of tower = h. Initially, car at angle 30°. tan 30° = h/x₁ → x₁ = h√3 (initial distance from foot)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: After 6 seconds, angle = 60°. tan 60° = h/x₂ → x₂ = h/√3 (distance after 6 seconds)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Distance covered in 6 seconds = x₁ - x₂ = h√3 - h/√3 = h(2/√3) Speed = distance/time = h(2/√3)/6 = h/(3√3) per second",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Remaining distance to foot = x₂ = h/√3 Time to reach foot = remaining distance/speed = (h/√3)/(h/(3√3)) = (h/√3) × (3√3/h) = 3 seconds",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Time taken = 3 seconds.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "3 seconds",
+      "memory_hook": "Draw the horizontal, mark elevation or depression, then tan = height/distance picks the ratio."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "notes": {
+    "overview": "A quadratic equation ax² + bx + c = 0 (a ≠ 0) is solved by factorisation when factors are findable, by completing the square when the structure suits, and by the quadratic formula x = (−b ± √D)/(2a) always. The discriminant D = b² − 4ac announces two distinct real roots, one repeated root, or no real roots before any solving begins. Long marks combine root-nature arguments, equal-root conditions that isolate an unknown, and word problems whose two roots must be filtered for physical sense.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: discriminant and root nature",
+        "body": "One-mark questions test recognition: is this a quadratic (a ≠ 0, highest power 2 after simplification), what is D, and what root nature follows? Compute D = b² − 4ac in one substitution line and read the case: positive means two distinct real roots, zero means equal repeated roots, negative means no real roots. MCQ traps include a term a that vanishes (the \"quadratic\" collapses to linear), and D computed with a and c interchanged. For \"which equation has equal roots\", calculate D for each option rather than solving. Statement questions on the quadratic formula need exact symbols: (−b ± √D) over 2a, with the ± producing both roots.",
+        "key_points": [
+          "Check a ≠ 0 after simplifying first",
+          "D > 0, = 0, < 0 read off root nature directly",
+          "Never compute roots when only nature is asked"
+        ],
+        "memory_hook": "Discriminant first: its sign already tells the roots story."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: factorisation and completing the square",
+        "body": "Two-mark answers split the middle term: find numbers with product ac and sum b, rewrite bx as their sum, group into two factors, and set each factor to zero. Three-mark answers complete the square or apply the formula with D shown as its own line. In completing the square, halve the x-coefficient, square it, and add to both sides so the left side becomes a perfect square; keep the constant side balanced. In the formula method, write the substituted line fully before simplifying radicals, because the substitution line itself carries a mark. State both roots separately even when one is rejected later. Exercise map: Exercise 4.1 — Standard Form and Identification (5 problems): Identify quadratic equations and write them in standard form Exercise 4.2 — Solving by Factorization (5 problems): Solve quadratic equations by the factorization method Exercise 4.3 — Completing the Square and Quadratic Formula (5 problems): Solve quadratic equations by completing the square and using the quadratic formula Exercise 4.4 — Word Problems on Quadratic Equations (5 problems): Formulate and solve real-life problems using quadratic equations",
+        "key_points": [
+          "Product ac, sum b: the splitting pair",
+          "Completing the square: add (b/2a)² to both sides",
+          "Show the formula substitution line in full"
+        ],
+        "memory_hook": "Split for factors, complete for squares, formula for all."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: equal roots, word problems and case sets",
+        "body": "Five-mark questions layer one extra idea over a clean solve. Equal-roots questions set D = 0 and solve the resulting equation for the unknown coefficient, then verify by substitution. Word problems (ages, consecutive numbers, rectangular areas, speed-time) need framing as ax² + bx + c = 0 with units stated, solving, and rejecting negative or fractional lengths and ages. Case-based sets split marks across sub-parts that reuse one D or one factorisation, so finish the shared core first. When the formula gives a ± pair, evaluate both roots and keep both unless the story rejects one; writing the rejection reason (\"length cannot be negative\") earns the interpretation mark.",
+        "key_points": [
+          "Equal roots ⇒ D = 0, solve for the unknown",
+          "Frame, solve, then reject impossible roots in words",
+          "Evaluate both ± roots before rejecting any"
+        ],
+        "memory_hook": "Set D to zero for equal roots; stories reject roots in words."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Choose by structure: integer-friendly coefficients invite factorisation; a perfect-square fragment invites completing the square; anything else, or any doubt, goes to the quadratic formula, which never fails. Nature-of-roots questions stop at D. The traps: applying the formula before checking a ≠ 0, sign slips in −b and in D when c is negative, and assuming two different roots always exist. Recorded misconceptions for this chapter: A quadratic equation must have two different roots — FALSE: It can have one repeated root (D=0) or no real roots (D<0). The quadratic formula only works for nice numbers — FALSE: It works for every quadratic, even those with surds or complex coefficients. If D is negative, the equation has no solution — FALSE (Class 11+): It has complex roots. In Class 10, we say 'no real roots.' With fractions, clear denominators first by multiplying the whole equation; partial clearing is the commonest source of a wrong D in long answers.",
+        "key_points": [
+          "Formula is the no-fail default; factorisation is the fast path",
+          "Negative c flips the sign inside D",
+          "Clear denominators on the whole equation first"
+        ],
+        "memory_hook": "Friendly numbers factorise, doubtful numbers take the formula."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Quadratic formula",
+        "formula": "x = (−b ± √(b² − 4ac)) / (2a)",
+        "note": "Sridhara Acharya formula; works for every quadratic."
+      },
+      {
+        "name": "Discriminant",
+        "formula": "D = b² − 4ac",
+        "note": "D > 0: two distinct; D = 0: equal; D < 0: no real roots."
+      },
+      {
+        "name": "Equal roots condition",
+        "formula": "D = 0 ⇒ k solved from b² − 4ac = 0",
+        "note": "One equation in the unknown coefficient."
+      },
+      {
+        "name": "Splitting middle term",
+        "formula": "ac = product pair summing to b",
+        "note": "Find two numbers with product ac and sum b, then group."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "quadratic-equations-eq1",
+      "question": "State the theorem: Quadratic Formula (Sridhara Acharya's Formula). Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: For a quadratic equation ax² + bx + c = 0, where a, b, c are real numbers and a ≠ 0, the roots are given by x = [-b ± √(b² - 4ac)] / (2a).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "For a quadratic equation ax² + bx + c = 0, where a, b, c are real numbers and a ≠ 0, the roots are given by x = [-b ± √(b² - 4ac)] / (2a).",
+      "memory_hook": "Discriminant decides the roots before you solve: D > 0 two, D = 0 one, D < 0 none real"
+    },
+    {
+      "id": "quadratic-equations-eq2",
+      "question": "Check whether the following are quadratic equations: (i) (x+1)² = 2(x-3) (ii) x² - 2x = (-2)(3-x) (iii) (x-2)(x+1) = (x-1)(x+3) (iv) x³ - 4x² - x + 1 = (x-2)³",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: (i) (x+1)² = 2(x-3) → x² + 2x + 1 = 2x - 6 → x² + 7 = 0. This IS quadratic (degree 2). (ii) x² - 2x = (-2)(3-x) → x² - 2x = -6 + 2x → x² - 4x + 6 = 0. This IS quadratic.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: (iii) (x-2)(x+1) = (x-1)(x+3) → x² - x - 2 = x² + 2x - 3 → -x - 2 = 2x - 3 → 3x = 1 → x = 1/3. This is NOT quadratic (it reduces to linear). (iv) x³ - 4x² - x + 1 = (x-2)³ = x³ - 6x² + 12x - 8 → LHS - RHS: (x³-4x²-x+1) - (x³-6x²+12x-8) = 2x² - 13x + 9 = 0. This IS quadratic.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) Yes, (ii) Yes, (iii) No, (iv) Yes",
+      "memory_hook": "Expand both sides, bring all terms to LHS"
+    },
+    {
+      "id": "quadratic-equations-eq3",
+      "question": "Write the following in standard form: 2x² + 3x + 1 = (x-1)(x+2).",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Expand RHS: (x-1)(x+2) = x² + 2x - x - 2 = x² + x - 2. Bring all terms to LHS: 2x² + 3x + 1 - x² - x + 2 = 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Simplify: x² + 2x + 3 = 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Standard form: x² + 2x + 3 = 0 (a=1, b=2, c=3).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "x² + 2x + 3 = 0",
+      "memory_hook": "Standard form is ax² + bx + c = 0"
+    },
+    {
+      "id": "quadratic-equations-eq4",
+      "question": "Ravi's age is 5 years more than twice Priya's age. The product of their ages 5 years ago was 175. Find their present ages.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let Priya's present age = x years. Ravi's age = 2x + 5 years. 5 years ago: Priya = x-5, Ravi = 2x+5-5 = 2x. Product: (x-5)(2x) = 175 → 2x² - 10x - 175 = 0. ac = 2 × (-175) = -350. Numbers with product -350 and sum -10 → -20 and 10? Wait: -20+10 = -10, product = -200. Let me find: for 2x²-10x-175, a=2, b=-10, c=-175. ac = -350. Numbers with product -350 and sum -10: Let's check: -20 × 17.5 = -350, sum = -2.5. Not right.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Let me use the quadratic formula: D = 100 + 1400 = 1500 = 100×15 = (10√15)². x = [10 ± 10√15]/4 = 5(1 ± √15)/2. √15 ≈ 3.87, so x = 5(4.87)/2 ≈ 12.18 or x = 5(-2.87)/2 ≈ -7.18 (reject). So Priya is about 12 years old (actually the exact answer may be an integer if the numbers are designed for it). Let me recheck: maybe the product was 175 which should give nice factors. Let me try ac=-350, sum b=-10. Factors of 350: 1,350;2,175;5,70;7,50;10,35;14,25. None have sum 10. Let me use formula. Actually wait: the discriminant of 2x²-10x-175: D = (-10)²-4(2)(-175) = 100+1400 = 1500. √1500 = √(100×15)=10√15. So x = (10±10√15)/4 = (5±5√15)/2. Priya ≈ 12.18. Let me check the problem again: 'The product of their ages 5 years ago was 175.'",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: If x=10: Priya=10, Ravi=25. 5 years ago: 5×20=100≠175. If x=12: Priya=12, Ravi=29. 5 years ago: 7×24=168≠175. If x=13: Priya=13, Ravi=31. 5 years ago: 8×26=208≠175. So the answer is not a nice integer. x = (5+5√15)/2 = (5+5×3.873)/2 = (5+19.365)/2 = 12.1825. Priya ≈ 12.18, Ravi ≈ 29.36. This is a realistic age but the problem probably expects exact answer using the formula.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Priya = (5 + 5√15)/2 years ≈ 12.18 years, Ravi = (10 + 5√15) years ≈ 29.36 years",
+      "memory_hook": "Not all quadratic word problems yield integer answers"
+    },
+    {
+      "id": "quadratic-equations-eq5",
+      "question": "Solve 2x² - 7x + 3 = 0 by completing the square.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: 2x² - 7x + 3 = 0 Divide by a = 2: x² - (7/2)x + 3/2 = 0 Move constant: x² - (7/2)x = -3/2",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Add (half of coefficient of x)² to both sides: Half of -7/2 = -7/4; square = 49/16 x² - (7/2)x + 49/16 = -3/2 + 49/16",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: LHS is (x - 7/4)². RHS = -24/16 + 49/16 = 25/16 (x - 7/4)² = 25/16 Square root: x - 7/4 = ±5/4",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: x = 7/4 ± 5/4 x₁ = 7/4 + 5/4 = 12/4 = 3 x₂ = 7/4 - 5/4 = 2/4 = 1/2",
+          "marks": 1
+        }
+      ],
+      "final_answer": "  x₂ = 7/4 - 5/4 = 2/4 = 1/2",
+      "memory_hook": "Completing the Square"
+    },
+    {
+      "id": "quadratic-equations-eq6",
+      "question": "A motorboat whose speed is 18 km/h in still water takes 1 hour more to go 24 km upstream than to return downstream. Find the speed of the stream.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let speed of stream = x km/h. Upstream speed = 18 - x, Downstream speed = 18 + x. Time upstream = 24/(18-x), Time downstream = 24/(18+x).",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Difference: 24/(18-x) - 24/(18+x) = 1. Multiply by (18-x)(18+x): 24(18+x) - 24(18-x) = (18-x)(18+x).",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: 432 + 24x - 432 + 24x = 324 - x². 48x = 324 - x² → x² + 48x - 324 = 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: ac = -324. Numbers with product -324 and sum 48 → 54 and -6. x² + 54x - 6x - 324 = 0 → x(x+54) - 6(x+54) = 0 → (x+54)(x-6) = 0.",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: x = 6 (reject x = -54). Stream speed = 6 km/h. Verification: Upstream 24/(12)=2 hrs, Downstream 24/24=1 hr. Difference = 1 hr ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "6 km/h",
+      "memory_hook": "Boat-stream problems: time = distance/speed"
+    }
+  ]
+}

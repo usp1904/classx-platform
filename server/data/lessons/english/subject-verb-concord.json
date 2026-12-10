@@ -1,0 +1,157 @@
+{
+  "title": "Subject-Verb Concord",
+  "chapter": "Subject-Verb Concord",
+  "notes": {
+    "overview": "Subject–verb concord means the verb agrees with its subject in number and person. Class X tests the traps: intervening phrases, indefinite pronouns, collective nouns, either/neither pairs, titles, fractions and there-sentences. The method never changes — find the true subject, ignore everything between it and the verb, then choose singular or plural.",
+    "sections": [
+      {
+        "id": "core",
+        "title": "The core rule and intervening phrases",
+        "body": "The verb agrees with the grammatical subject, not with the nearest noun. In \"The quality of the mangoes is good\", the subject is quality (singular), and the plural phrase \"of the mangoes\" between subject and verb changes nothing. Prepositional phrases, relative clauses and parenthetical additions introduced by with, along with, together with and as well as never change the subject's number. Underline the subject first, cross out everything between it and the verb, then decide. Titles of works and quoted names take singular verbs (\"Gitanjali is...\"), as do sums of money and measures treated as single units (\"Ten kilometres is a long walk\").",
+        "key_points": [
+          "True subject underlined; intervening phrases ignored",
+          "With/along with phrases never pluralise",
+          "Titles and unit sums take singular verbs"
+        ],
+        "memory_hook": "Ignore the middle; agree with the head noun."
+      },
+      {
+        "id": "pronouns",
+        "title": "Indefinite pronouns and either/neither pairs",
+        "body": "Everyone, somebody, anybody, nobody, each, every, either, neither, one and much take singular verbs even when their sense feels plural: \"Everyone has submitted\", \"Each of the boys was present\". Either...or and neither...nor agree with the nearer subject: \"Neither the teacher nor the students were present\" because students is nearer. When one subject is singular and the other plural, proximity decides; when both share number, the verb follows that number. None can take singular or plural by sense in modern usage, but school items generally treat none + uncountable content as singular and a countable remainder contextually; the safer examination choice follows the noun after of. A pair joined by and normally takes plural (\"Ram and Shyam are\"), except for single-unit pairs (bread and butter is...).",
+        "key_points": [
+          "Everyone/each/either/neither: singular",
+          "Or/nor pairs agree with the nearer subject",
+          "And-pairs plural except single-unit pairs"
+        ],
+        "memory_hook": "Indefinites are singular; nor follows its neighbour."
+      },
+      {
+        "id": "collectives",
+        "title": "Collectives, fractions and there-sentences",
+        "body": "Collective nouns (team, committee, jury, government) take singular verbs when the group acts as one unit, the normal school-grammar expectation in Indian examinations, and plural only when members act separately — choose singular unless the sentence stresses separate actions. Fractions and percentages agree with the noun after of: \"half of the cake is...\" versus \"half of the mangoes are...\". There-sentences invert the order: the verb agrees with the subject after there (\"There are five reasons\", \"There is a reason\"), which is why delayed subjects are a favourite trap. Subjects joined by as well as, besides and in addition to stay singular with their first subject.",
+        "key_points": [
+          "Collectives singular as one unit (school norm)",
+          "Fractions agree with the noun after of",
+          "There agrees with what follows it"
+        ],
+        "memory_hook": "Group as unit, fraction by its noun, there looks ahead."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the concord checklist",
+        "body": "Recurring losses: agreeing with the nearest noun instead of the subject, plural verbs after everyone/each, proximity ignored in or/nor pairs, and there-sentences answered from the word there itself. Checklist per item: true subject underlined, intervening phrase crossed out, pronoun class checked (indefinite?), or/nor proximity applied, there inverted mentally, collective sense decided as unit or members, and the verb's -s ending matched to singular subjects in present tense. Reading the sentence once with the chosen verb aloud catches most remaining slips, because concord errors sound wrong even when they look plausible on paper.",
+        "key_points": [
+          "Underline subject, cross out the middle",
+          "Proximity rule for or/nor written explicitly",
+          "Read aloud with chosen verb once"
+        ],
+        "memory_hook": "Subject, ignore middle, proximity, read aloud."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "svc-eq1",
+      "question": "Choose the verb: \"Everyone ___ submitted the form.\" (has / have)",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Everyone is an indefinite singular pronoun.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "has",
+      "memory_hook": "Everyone and each always take singular verbs."
+    },
+    {
+      "id": "svc-eq2",
+      "question": "Choose the verb: \"The quality of the apples ___ good.\" (is / are)",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "True subject = quality (singular); ignore \"of the apples\".",
+          "marks": 1
+        },
+        {
+          "text": "Singular verb: is.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "is",
+      "memory_hook": "Agree with the head noun, not the nearest one."
+    },
+    {
+      "id": "svc-eq3",
+      "question": "Choose the verb: \"Neither the captain nor the players ___ in the hall.\" (was / were)",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Or/nor pair: verb follows nearer subject \"players\" (plural).",
+          "marks": 2
+        },
+        {
+          "text": "Plural verb: were.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "were",
+      "memory_hook": "Nor agrees with whichever subject stands nearer."
+    },
+    {
+      "id": "svc-eq4",
+      "question": "Choose the verb: \"There ___ five reasons for the delay.\" (is / are)",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "There-sentence: verb agrees with the following subject.",
+          "marks": 2
+        },
+        {
+          "text": "Subject \"five reasons\" is plural → are.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "are",
+      "memory_hook": "There agrees with what follows it."
+    },
+    {
+      "id": "svc-eq5",
+      "question": "Correct the concord: \"Bread and butter are served hot.\" (Treat as one dish.)",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "And-pair naming one dish acts as a single unit.",
+          "marks": 2
+        },
+        {
+          "text": "Single-unit pairs take singular verbs.",
+          "marks": 2
+        },
+        {
+          "text": "Corrected: Bread and butter is served hot.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Bread and butter is served hot.",
+      "memory_hook": "One dish, one subject, singular verb."
+    }
+  ],
+  "id": "subject-verb-concord",
+  "chapterId": "subject-verb-concord",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-writing-skills-with-grammar",
+  "unitName": "Writing Skills with Grammar",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}

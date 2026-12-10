@@ -1211,6 +1211,239 @@
       }
     ]
   },
+  "notes": {
+    "overview": "The Human Eye and the Colourful World explains how the eye forms images and why everyday phenomena such as the blue sky and the reddish sun appear coloured. The chapter builds from the structure and accommodation of the eye, through defects of vision and their correction, refraction through a prism, dispersion of white light, atmospheric refraction, and scattering of light. Learn the near point (25 cm) and far point (infinity) of a normal eye, because these values carry marks in numerical and short-answer questions.",
+    "sections": [
+      {
+        "id": "structure-accommodation",
+        "title": "Structure of the eye and power of accommodation",
+        "body": "The human eye works like a camera. Light enters through the cornea, passes through the pupil controlled by the iris, and is focused by the eye lens onto the retina, where rods and cones convert it into signals sent to the brain through the optic nerve. The ciliary muscles change the thickness of the eye lens; this ability to adjust focal length is called the power of accommodation. For a normal eye, the near point is 25 cm (the closest point of clear vision) and the far point is infinity. When viewing nearby objects, the ciliary muscles contract, the lens thickens, and its focal length decreases; for distant objects, the muscles relax and the lens becomes thinner.",
+        "key_points": [
+          "Cornea, pupil, iris, eye lens, retina, and optic nerve are the main parts.",
+          "Near point of a normal eye is 25 cm; far point is infinity.",
+          "Ciliary muscles adjust lens thickness — this is power of accommodation."
+        ],
+        "memory_hook": "Eye = camera; lens changes shape via ciliary muscles; near point is 25 cm, far point is forever."
+      },
+      {
+        "id": "defects-vision",
+        "title": "Defects of vision and their correction",
+        "body": "Myopia (short-sightedness) means a person can see nearby objects clearly but not distant ones; the image forms in front of the retina, and it is corrected using a concave lens. Hypermetropia (long-sightedness) means a person can see distant objects clearly but not nearby ones; the image forms behind the retina, and it is corrected using a convex lens. Presbyopia is the gradual loss of accommodation with age and is corrected using reading glasses (convex lenses). Astigmatism arises from an uneven cornea and is corrected using cylindrical lenses. Early correction with the right lens prevents eye strain, headaches, and worsening eyesight, which matters greatly for students who read and write for long hours every day.",
+        "key_points": [
+          "Myopia: image in front of retina; corrected with concave lens.",
+          "Hypermetropia: image behind retina; corrected with convex lens.",
+          "Presbyopia: loss of accommodation with age; corrected with convex reading glasses."
+        ],
+        "memory_hook": "Myope cannot see far (concave lens pulls image back); hypermetrope cannot see near (convex lens pushes image forward)."
+      },
+      {
+        "id": "prism-dispersion",
+        "title": "Refraction through a prism and dispersion",
+        "body": "When white light passes through a glass prism, it splits into seven colours — violet, indigo, blue, green, yellow, orange, red (VIBGYOR). This splitting is called dispersion. It happens because different colours bend by different amounts; violet bends the most and red the least. The emergent ray bends towards the base of the prism, and the angle between the incident and emergent ray is the angle of deviation. Recombining the seven colours with a second identical prism placed upside down reproduces white light, showing that white light is made of colours.",
+        "key_points": [
+          "White light splits into VIBGYOR in a prism; this is dispersion.",
+          "Violet bends most; red bends least.",
+          "A second inverted prism recombines the colours into white light."
+        ],
+        "memory_hook": "VIBGYOR: violet leads the bend, red trails it; flip the prism and white returns."
+      },
+      {
+        "id": "atmospheric-refraction",
+        "title": "Atmospheric refraction and scattering",
+        "body": "The atmosphere contains layers of air with different densities, so light bends slightly as it passes through — this is atmospheric refraction. It makes stars appear to twinkle and lets us see the Sun about two minutes before actual sunrise and after sunset. Scattering of light by tiny particles explains colours in the sky: very fine particles scatter blue light more than red, so the sky appears blue. At sunrise and sunset, light travels a longer path through the atmosphere, most blue is scattered away, and the Sun looks red. The Tyndall effect is the scattering of light by colloidal particles, making a beam of light visible in a dusty room.",
+        "key_points": [
+          "Atmospheric refraction twinkles stars and advances sunrise/delayed sunset by about two minutes.",
+          "Fine particles scatter blue more; the sky looks blue.",
+          "At sunrise/sunset, long path scatters blue away, so the Sun looks red."
+        ],
+        "memory_hook": "Blue scatters easy (blue sky); at sunset only red survives the long trip (red Sun)."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Near point (normal eye)",
+        "formula": "25 cm",
+        "note": "Least distance of distinct vision."
+      },
+      {
+        "name": "Far point (normal eye)",
+        "formula": "infinity",
+        "note": "Farthest point of clear vision."
+      },
+      {
+        "name": "Lens power",
+        "formula": "P = 1/f (m)",
+        "note": "Unit: dioptre (D)."
+      },
+      {
+        "name": "Refractive index",
+        "formula": "n = sin i / sin r",
+        "note": "Snell's law."
+      }
+    ],
+    "quick_revision": [
+      "Eye lens focuses on retina; ciliary muscles adjust it (accommodation).",
+      "Near point 25 cm; far point infinity.",
+      "Myopia = concave lens; hypermetropia = convex lens.",
+      "Prism disperses white light into VIBGYOR; violet bends most.",
+      "Blue scatters most — sky is blue; sunset is red."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "heye-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is the near point of a normal human eye?",
+      "answer_steps": [
+        {
+          "text": "The near point of a normal human eye is **25 cm** — the closest distance at which the eye can see an object clearly without strain.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "25 cm.",
+      "memory_hook": "Hold a book at 25 cm — that is the nearest comfortable reading distance.",
+      "keywords": [
+        "near point",
+        "25 cm",
+        "least distance of distinct vision"
+      ]
+    },
+    {
+      "id": "heye-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Which lens corrects myopia?",
+      "answer_steps": [
+        {
+          "text": "Myopia (short-sightedness) is corrected using a **concave lens**, which diverges incoming light so the image forms on the retina instead of in front of it.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Concave lens.",
+      "memory_hook": "Myope sees near, not far — concave lens spreads light back onto the retina.",
+      "keywords": [
+        "myopia",
+        "concave lens",
+        "short-sightedness"
+      ]
+    },
+    {
+      "id": "heye-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Why does the sky appear blue?",
+      "answer_steps": [
+        {
+          "text": "Very fine particles in the atmosphere scatter shorter (blue) wavelengths of sunlight more strongly than longer (red) wavelengths, so blue light reaches our eyes from all directions.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Fine particles scatter blue light more; the sky looks blue.",
+      "memory_hook": "Blue is scattered the most, so the sky wears blue.",
+      "keywords": [
+        "sky",
+        "blue",
+        "scattering",
+        "fine particles"
+      ]
+    },
+    {
+      "id": "heye-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Explain dispersion of white light by a glass prism with a diagram.",
+      "answer_steps": [
+        {
+          "text": "White light entering a prism splits into seven colours (VIBGYOR) because each colour bends by a different amount; this is dispersion.",
+          "marks": 1
+        },
+        {
+          "text": "Violet bends the most and red bends the least, so the colours spread out into a band called the spectrum.",
+          "marks": 1
+        },
+        {
+          "text": "The emergent ray bends towards the base of the prism, and recombining the colours with an inverted prism gives back white light.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "White light splits into VIBGYOR in a prism; violet bends most, red least; spectrum forms.",
+      "memory_hook": "Violet takes the sharpest turn, red the gentlest — the prism fans them into VIBGYOR.",
+      "keywords": [
+        "dispersion",
+        "prism",
+        "VIBGYOR",
+        "spectrum"
+      ]
+    },
+    {
+      "id": "heye-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Why do stars twinkle but planets do not?",
+      "answer_steps": [
+        {
+          "text": "Stars are very distant and act like point sources; atmospheric refraction bends their light unevenly as air density changes, making the apparent position and brightness flicker — this is twinkling.",
+          "marks": 1
+        },
+        {
+          "text": "Planets are much closer and appear as extended sources (a collection of many point sources); the twinkling from different parts averages out, so planets shine steadily.",
+          "marks": 1
+        },
+        {
+          "text": "This difference is due to atmospheric refraction acting on point versus extended sources.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Stars are point sources whose light is unevenly refracted (twinkle); planets are extended sources where twinkling averages out (steady).",
+      "memory_hook": "Stars are pinpoints that dance; planets are discs that hold steady.",
+      "keywords": [
+        "stars",
+        "twinkle",
+        "planets",
+        "atmospheric refraction",
+        "point source"
+      ]
+    },
+    {
+      "id": "heye-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the structure of the human eye and explain the power of accommodation. Name the defects of vision and the lenses used to correct them.",
+      "answer_steps": [
+        {
+          "text": "Light enters through the cornea, passes the pupil (controlled by the iris), is focused by the eye lens onto the retina, and signals travel to the brain via the optic nerve.",
+          "marks": 1
+        },
+        {
+          "text": "The ciliary muscles change the thickness of the eye lens to focus near or distant objects; this ability is the power of accommodation.",
+          "marks": 1
+        },
+        {
+          "text": "Near point is 25 cm and far point is infinity for a normal eye. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Myopia is corrected with a concave lens; hypermetropia with a convex lens; presbyopia with convex reading glasses. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Astigmatism is corrected with cylindrical lenses. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Eye focuses via lens on retina; ciliary muscles enable accommodation (near point 25 cm, far point infinity); myopia–concave, hypermetropia–convex, presbyopia–convex, astigmatism–cylindrical.",
+      "memory_hook": "Cornea door, pupil gate, lens focuser, retina screen, optic nerve cable — muscles tweak the lens for near or far.",
+      "keywords": [
+        "human eye",
+        "accommodation",
+        "myopia",
+        "hypermetropia",
+        "presbyopia",
+        "astigmatism"
+      ]
+    }
+  ],
   "chapterId": "human-eye-and-colourful-world",
   "subjectId": "science",
   "subjectName": "Science",

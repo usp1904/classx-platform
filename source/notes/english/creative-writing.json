@@ -1,0 +1,142 @@
+{
+  "notes": {
+    "overview": "Creative writing in Class X English covers story completion from a hint or title, diary entries, and short imaginative pieces judged on plot, coherence and expression. There is no format to memorise; instead, a clear beginning that hooks, a middle that complicates, and an ending that resolves earns the content marks, while paragraphing and tense consistency protect the accuracy marks.",
+    "sections": [
+      {
+        "id": "story",
+        "title": "Story structure: hook, complication, resolution",
+        "body": "Open inside the action or with the character's want, not with scene-setting for its own sake: the first two lines should raise the question the reader keeps turning pages to answer. The middle complicates: each paragraph adds one obstacle, decision or discovery, and cause-and-effect links (\"because\", \"without realising\", \"meanwhile\") carry the plot forward. The resolution must answer the opening question and ideally echo its image or phrase, which examiners read as coherence. Endings that arrive by coincidence (a stranger conveniently solves everything) lose coherence marks; endings earned by the character's earlier choice gain them. Name the moral only if the story truly grows it; a pasted-on moral reads as decoration, not meaning.",
+        "key_points": [
+          "Open with want or action, not scenery",
+          "Each paragraph adds one complication",
+          "Resolution answers the opening question"
+        ],
+        "memory_hook": "Hook, complicate, resolve: the opening question must be answered."
+      },
+      {
+        "id": "diary",
+        "title": "Diary entries: date, address and voice",
+        "body": "A diary entry carries its date and day at the top (and a place, if the prompt sets one), then writes in first person, past tense for reported events and present tense for feelings. It is a conversation with yourself: selective detail, honest reaction, and one forward-looking line at the close. Diary marks reward voice consistency more than event coverage, so react to the day's key moment in two or three sentences rather than narrating every hour. Do not address the reader, explain the format, or summarise unlike a report. If the prompt supplies a date and day, copy them exactly; invented dates against the prompt lose the format point.",
+        "key_points": [
+          "Date/day copied exactly from prompt",
+          "First person; events past, feelings present",
+          "React to the key moment, then look forward"
+        ],
+        "memory_hook": "Diary talks to itself: react, do not report."
+      },
+      {
+        "id": "language",
+        "title": "Language tools: dialogue, description and connectives",
+        "body": "Dialogue carries character and tension faster than narration: short exchanges with said/asked tags, one beat of action per exchange. Description earns marks when it selects only story-relevant detail (the storm that delays, the locked door that matters), not inventories of weather and furniture. Connectives are the grammar of plot: firstly for order, however for reversal, consequently for result, finally for resolution. Tense slips are the main accuracy leak in stories, so anchor the narration in past tense and let dialogue run present. Sensory verbs and precise nouns (slammed, crept, flickered) outperform sequences of adjectives; one strong verb per sentence is enough.",
+        "key_points": [
+          "Dialogue: short exchanges, action beats",
+          "Describe only plot-relevant detail",
+          "Past narration, present dialogue: never drift"
+        ],
+        "memory_hook": "One strong verb beats three adjectives."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the story checklist",
+        "body": "The recurring losses: openings that spend three lines on scenery, middles that list events without complication, endings by coincidence, tense drift between past and present, and morals pasted on after an unrelated plot. Checklist before finishing: opening question planted, every paragraph complicates or resolves, character choice causes the ending, dialogue tagged, narration past tense throughout, title (where asked) echoes the theme, and length near the limit without padding. Stories that run far over the limit trade accuracy for volume and reliably score lower than tight, complete stories of the asked length.",
+        "key_points": [
+          "Every paragraph complicates or resolves",
+          "Ending caused by character choice",
+          "Length discipline: complete beats long"
+        ],
+        "memory_hook": "Check the chain: question, complication, earned ending."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "cw-eq1",
+      "question": "A story hint begins: Ravi found a wallet in the library. Give a one-line opening hook.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Open with the find and a question it raises.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Ravi found a wallet wedged between the atlases — and it was still warm.",
+      "memory_hook": "Hooks plant a question, not a setting."
+    },
+    {
+      "id": "cw-eq2",
+      "question": "Write the diary-entry heading for a prompt dated Monday, 14 April, at home.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Day and date exactly as prompted.",
+          "marks": 1
+        },
+        {
+          "text": "Place line if set by the prompt.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Monday, 14 April\nHome",
+      "memory_hook": "Diary headings copy the prompt exactly."
+    },
+    {
+      "id": "cw-eq3",
+      "question": "Write a two-line dialogue beat where a shopkeeper refuses a torn note.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "First exchange with said tag.",
+          "marks": 1
+        },
+        {
+          "text": "Refusal with a reason.",
+          "marks": 1
+        },
+        {
+          "text": "One action beat (examines the note under light).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "\"This note is torn,\" said the shopkeeper, holding it to the light. \"I can't accept it.\"",
+      "memory_hook": "Dialogue needs tags, reasons and one action beat."
+    },
+    {
+      "id": "cw-eq4",
+      "question": "Give a resolution sentence that answers the opening hook about the warm wallet.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Echo the wallet image from the opening.",
+          "marks": 2
+        },
+        {
+          "text": "Resolve through Ravi's choice to hand it in, not coincidence.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "Ravi handed the warm wallet to the librarian at once — and watched its surprised owner fold her hands in thanks.",
+      "memory_hook": "Endings echo openings and are earned by choices."
+    },
+    {
+      "id": "cw-eq5",
+      "question": "Draft the closing diary lines reacting to winning a closely fought match, looking forward.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Reaction in first person, past event.",
+          "marks": 2
+        },
+        {
+          "text": "One specific moment recalled.",
+          "marks": 2
+        },
+        {
+          "text": "Forward-looking closing line.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "My hands still shake when I think of the last over. Tomorrow we train earlier — and defend the cup properly.",
+      "memory_hook": "Diaries react to a moment, then face tomorrow."
+    }
+  ]
+}

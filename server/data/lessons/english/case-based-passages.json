@@ -1,0 +1,161 @@
+{
+  "title": "Case-based Passages",
+  "chapter": "Case-based Passages",
+  "notes": {
+    "overview": "Case-based passages present a situation — a chart, a survey summary, a short report or a dialogue-based case — followed by linked questions. Data must be read from the visual first, then each question answered from that case alone. The format rewards precise extraction from tables and graphs and punishes importing assumptions from other chapters or general knowledge.",
+    "sections": [
+      {
+        "id": "readcase",
+        "title": "Reading the case: visual first, text second",
+        "body": "Begin with the visual (table, bar graph, pie chart or timetable): read its title, units and axes before the prose, because half the linked questions usually refer to the visual. Note totals and extremes — maximum, minimum, given percentages — while reading the text once. Then read the case text for the narrative facts the visual does not carry. Linked questions depend on shared context, so write down the key figures once and reuse them; re-reading the case for every sub-question is the main time leak in this format. If a figure is given as a percentage, convert it to actual numbers only when a question asks for counts.",
+        "key_points": [
+          "Visual title, units, axes before prose",
+          "Note totals, extremes, percentages on first pass",
+          "Reuse copied figures across linked parts"
+        ],
+        "memory_hook": "Chart first, story second, figures copied once."
+      },
+      {
+        "id": "linked",
+        "title": "Linked questions: data extraction by mark band",
+        "body": "One-mark parts ask for a single value read from the visual or a definition used in the case. Two-mark parts compare two values or compute a simple difference or percentage. Three-mark parts combine the visual with a line of the case text, for example explaining a trend the chart shows. Four and five-mark sets ask for conclusions, recommendations or a short paragraph based only on case evidence. Each part is independent for marking even when it depends on the same case, so answer every part separately and never leave a later part blank because an earlier one was hard; partial credit follows the written figure or reason.",
+        "key_points": [
+          "1-mark: single value; 2-mark: compare or compute",
+          "3-mark: visual plus case line combined",
+          "Every part marked independently: never leave blank"
+        ],
+        "memory_hook": "Each part pays separately; write the figure you have."
+      },
+      {
+        "id": "trend",
+        "title": "Trends, conclusions and recommendations",
+        "body": "Trend questions ask what is increasing, decreasing or stable, and the answer names the direction, the period, and the numbers at both ends. Conclusion questions must stay inside the case: \"the data shows\" is the safe frame, and any claim beyond the figures (causes the case never mentions) is penalised. Recommendation questions earn marks for suggestions tied to the problem shown — if the case is about library usage falling, recommend timing, stock or publicity changes, each tied to a figure. Round computed percentages sensibly and show the working fraction so a small arithmetic slip still earns method credit.",
+        "key_points": [
+          "Trend answer: direction + period + end values",
+          "Conclusions stay inside case evidence",
+          "Show working fraction for method credit"
+        ],
+        "memory_hook": "Direction, period, numbers: trends in three parts."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the case checklist",
+        "body": "The standard losses: reading the visual without its units, using last chapter's facts instead of the case, computing percentages with the wrong base, and giving opinions where the case demands data. Grammar and spelling carry little weight here; completeness and accuracy carry everything. Checklist: units noted, extremes noted, every part attempted, percentages computed on the stated total, conclusions framed with \"the data shows\", and final answers carrying the unit the question asked for (lakhs, percent, hours). Where a question asks \"how many more\", subtract in the order the wording gives and present the difference positively with its label.",
+        "key_points": [
+          "Units before numbers, always",
+          "Percentage base = stated total of the case",
+          "Difference answers keep their label and sign order"
+        ],
+        "memory_hook": "Units, base, labels: cases punish assumptions."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "cb-eq1",
+      "question": "A case table shows library visits: Mon 120, Tue 150, Wed 90. What was the highest day and its visits?",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Scan the visual column for the maximum value.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Tuesday, 150 visits.",
+      "memory_hook": "Extremes are read first in every case visual."
+    },
+    {
+      "id": "cb-eq2",
+      "question": "How many more visits did Tuesday record than Wednesday?",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Values: Tuesday 150, Wednesday 90.",
+          "marks": 1
+        },
+        {
+          "text": "Difference: 150 − 90 = 60 visits.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "60 more visits on Tuesday.",
+      "memory_hook": "Difference questions subtract in wording order."
+    },
+    {
+      "id": "cb-eq3",
+      "question": "Describe the trend in library visits from Monday to Wednesday using the case data.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Direction: rose then fell.",
+          "marks": 1
+        },
+        {
+          "text": "Period and values: 120 (Mon) → 150 (Tue) → 90 (Wed).",
+          "marks": 1
+        },
+        {
+          "text": "Net change: Wednesday ended 30 below Monday.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Visits rose from 120 on Monday to 150 on Tuesday, then fell to 90 on Wednesday.",
+      "memory_hook": "Trend = direction + period + end values."
+    },
+    {
+      "id": "cb-eq4",
+      "question": "The case shows Wednesday footfall fell after a timetable change. Give two conclusions the data supports.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Conclusion 1: Wednesday dropped 40% from Tuesday (150 → 90).",
+          "marks": 2
+        },
+        {
+          "text": "Conclusion 2: The fall aligns with the timetable-change day named in the case.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "Wednesday fell 40% from Tuesday, coinciding with the timetable change stated in the case.",
+      "memory_hook": "Conclusions quote the case numbers that support them."
+    },
+    {
+      "id": "cb-eq5",
+      "question": "Recommend two measures to raise Wednesday library visits, tying each to a case figure.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Measure 1 tied to the clash: shift activities away from the changed period.",
+          "marks": 2
+        },
+        {
+          "text": "Measure 2 tied to the 90-visit low: publicity for Wednesday slots like Tuesday's peak.",
+          "marks": 2
+        },
+        {
+          "text": "State expected check: compare next Wednesday against the 90 baseline.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Avoid the clashed period and publicise Wednesday slots as on Tuesday; judge success against the 90-visit baseline.",
+      "memory_hook": "Recommendations tie each measure to a case figure."
+    }
+  ],
+  "id": "case-based-passages",
+  "chapterId": "case-based-passages",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-reading-skills",
+  "unitName": "Reading Skills",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}

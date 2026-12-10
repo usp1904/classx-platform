@@ -1,0 +1,196 @@
+{
+  "notes": {
+    "overview": "Constructions converts ratio and tangency into ruler-and-compass procedures: dividing a line segment internally in a given ratio by drawing equidistant parallel rays and joining proportionally, building a similar triangle with a changed scale factor, and drawing tangents from an external point using the midpoint of the centre-to-point segment. Marks follow the written step sequence and the justification, so the notes below treat each construction as a numbered procedure with its reason attached.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: step order and justification recall",
+        "body": "One-mark questions test the procedure as knowledge: the first step of each construction, why parallels are drawn in segment division, or why the auxiliary circle uses the midpoint of OP. Segment division works because equally spaced points on parallel rays cut any transversal proportionally (BPT), and the join of corresponding division points transfers that ratio onto AB. Tangent construction works because the angle in a semicircle is a right angle: with M, the midpoint of OP, as centre, each contact point T on the auxiliary circle subtends diameter OP, so angle OTP is a right angle, producing OT perpendicular to PT. Order questions punish reversed steps, so memorise each sequence as a numbered chant and reproduce it without gaps.",
+        "key_points": [
+          "Parallels + BPT justify segment division",
+          "Midpoint of OP centres the auxiliary circle",
+          "Semicircle angle is a right angle: OT ⊥ PT"
+        ],
+        "memory_hook": "Parallels divide, midpoint circles, right angle justifies."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: writing construction steps",
+        "body": "Two-mark answers list the opening steps of a named construction (draw the segment, mark equal arcs on a ray, join and extend). Three-mark answers complete a procedure plus its justification line: for a 3:2 division, seven equal parts are cut on the ray so the 3rd and 5th joins land correctly; for tangents, both contact points from the auxiliary circle are named. Write steps as numbered imperatives (\"Draw\", \"Mark\", \"Join\") in the exact order performed, and never merge two compass operations into one sentence. The exercise map is: Exercise — Division of a Line Segment and Similar Triangles (7 problems): Practice constructing line divisions and similar triangles with given scale factors Exercise — Construction of Tangents to a Circle (5 problems): Construct tangents from external points and justify constructions",
+        "key_points": [
+          "Numbered imperative steps, one operation each",
+          "Count parts as m + n for ratio m:n",
+          "Name both tangent contact points"
+        ],
+        "memory_hook": "Steps in order, reasons attached, nothing merged."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: full constructions with justification",
+        "body": "Long answers perform the complete construction in words and close with justification. A similar-triangle construction at a new scale first rebuilds the original triangle, cuts one side in the scale ratio by the division method, then draws the parallel through the division point to copy the remaining sides. Tangent constructions from an external point finish by proving the drawn lines are tangents: radius to contact point perpendicular to the line, via the semicircle right angle. In examinations assessed by steps, each correct compass action and each justification clause carries marks independently, so completeness beats neatness. State the given data (segment length, ratio, scale factor) as the opening line of the answer.",
+        "key_points": [
+          "Open with given data as a labelled line",
+          "Parallel through division point copies the figure",
+          "Close with the perpendicularity justification"
+        ],
+        "memory_hook": "Data, steps, parallel, proof: four parts, five marks."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Procedure selection guide and examiner traps",
+        "body": "Choose by the ask: \"divide in ratio m:n\" → equal parts on a ray plus BPT joins; \"scale factor\" → division of one side then a parallel; \"tangents from P\" → midpoint auxiliary circle. Recorded traps: Any point on a circle can have multiple tangents — FALSE: Exactly ONE tangent exists at a given point on a circle, and it is perpendicular to the radius at that point. A tangent touches the circle at exactly one point and can cross the circle elsewhere — FALSE: A tangent touches at exactly one point and does NOT intersect the circle anywhere else. While constructing a similar triangle with scale factor m/n, we should mark n arcs on the ray only when m < n — FALSE: We ALWAYS mark n arcs (the denominator), regardless of whether m < n or m > n. When m > n, we extend the ray further. Counting m parts instead of m + n on the ray is the standard division error, and omitting the justification sentence in tangent constructions forfeits the closing mark even with a perfect figure. Where the syllabus examines constructions through steps rather than the drawn figure, the written sequence is the answer; keep it complete.",
+        "key_points": [
+          "Ray needs m + n equal parts",
+          "Justification sentence closes every construction",
+          "Tangents: midpoint first, contacts second"
+        ],
+        "memory_hook": "Ratio counts m+n, scale wants a parallel, tangents want midpoint."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Segment division",
+        "formula": "BPT on parallel rays: AP/PB = m/n on the rays",
+        "note": "Join ends correspondingly to cut AB in ratio m:n."
+      },
+      {
+        "name": "Scale change",
+        "formula": "Corresponding sides scale by the given factor",
+        "note": "Draw the altered side, then parallels to copy angles."
+      },
+      {
+        "name": "Tangent construction",
+        "formula": "Midpoint of OP is centre of the auxiliary circle",
+        "note": "Where it cuts the given circle are contact points."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "constructions-eq1",
+      "question": "State the theorem: Basic Proportionality Theorem (Thales Theorem) — Applied in Constructions. Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: If a line is drawn parallel to one side of a triangle intersecting the other two sides, it divides those sides in the same ratio.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "If a line is drawn parallel to one side of a triangle intersecting the other two sides, it divides those sides in the same ratio.",
+      "memory_hook": "Divide by parallel lines, copy through the centre: steps first, justification sentence last"
+    },
+    {
+      "id": "constructions-eq2",
+      "question": "Draw a line segment AB of length 8 cm. Divide it internally in the ratio 3:4. Write the steps of construction.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Draw a ray AX making an acute angle with AB. On AX, mark 7 (3+4) equal arcs: A₁, A₂, A₃, A₄, A₅, A₆, A₇ such that AA₁ = A₁A₂ = A₂A₃ = A₃A₄ = A₄A₅ = A₅A₆ = A₆A₇. Join A₇ to B.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Draw a line through A₃ parallel to A₇B (by constructing ∠AA₃P = ∠AA₇B) meeting AB at P. P divides AB in the ratio 3:4, i.e., AP:PB = 3:4. Measure AP = 24/7 ≈ 3.43 cm, PB = 32/7 ≈ 4.57 cm. Check: 3:4 = 3.43:4.57 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Step 6: Measure AP = 24/7 ≈ 3.43 cm, PB = 32/7 ≈ 4.57 cm. Check: 3:4 = 3.43:4.57 ✓",
+      "memory_hook": "Division of a Line Segment"
+    },
+    {
+      "id": "constructions-eq3",
+      "question": "Draw a line segment of length 7.6 cm and divide it in the ratio 5:8. Measure the two parts.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Draw AB = 7.6 cm. Draw ray AX making an acute angle with AB. Mark 13 equal arcs (5+8) on AX: A₁, A₂, ..., A₁₃.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Join A₁₃ to B. Through A₅, draw a line parallel to A₁₃B meeting AB at P.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: AP:PB = 5:8. Measure: AP = (5/13) × 7.6 = 2.92 cm, PB = (8/13) × 7.6 = 4.68 cm.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "AP = 2.92 cm, PB = 4.68 cm.",
+      "memory_hook": "The number of arcs must equal the sum of the ratio terms (5+8=13)"
+    },
+    {
+      "id": "constructions-eq4",
+      "question": "Draw a circle of radius 3 cm. Take two points P and Q on one of its extended diameters on opposite sides of the circle, each at a distance of 7 cm from the center. Draw tangents to the circle from these two points P and Q.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Draw circle with center O, radius 3 cm. Draw a diameter AB. Extend it on both sides. Mark P on the left extension and Q on the right extension such that OP = OQ = 7 cm. Tangents from P:",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Find midpoint M₁ of OP. Draw circle with center M₁, radius M₁O, intersecting original circle at T₁ and T₂. Join PT₁ and PT₂. These are tangents from P. Tangents from Q:",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Find midpoint M₂ of OQ. Draw circle with center M₂, radius M₂O, intersecting original circle at T₃ and T₄. Join QT₃ and QT₄. These are tangents from Q. Length of each tangent = √(49 - 9) = √40 = 2√10 ≈ 6.32 cm.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Two tangents from P and two tangents from Q constructed. Each tangent length ≈ 6.32 cm.",
+      "memory_hook": "Points P and Q are symmetric about O"
+    },
+    {
+      "id": "constructions-eq5",
+      "question": "Draw a line segment AB of length 8 cm. Taking A as center, draw a circle of radius 4 cm and taking B as center, draw another circle of radius 3 cm. Construct tangents to each circle from the center of the other circle.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Draw AB = 8 cm. Draw circle with center A, radius 4 cm. Draw circle with center B, radius 3 cm. Tangents from B to circle centered at A:",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Find midpoint M₁ of AB. Draw circle with center M₁, radius M₁A = M₁B, intersecting circle A at T₁ and T₂. Join BT₁ and BT₂. These are tangents from B to circle A.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Tangents from A to circle centered at B: Find midpoint M₂ of AB (same as M₁). The same circle with center M₁ intersects circle B at T₃ and T₄.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Join AT₃ and AT₄. These are tangents from A to circle B. Verification: AT₁ = radius of circle A = 4 cm, but BT₁ = √(8² - 4²) = √48 ≈ 6.93 cm. Similarly, BT₃ = radius of circle B = 3 cm, AT₃ = √(8² - 3²) = √55 ≈ 7.42 cm.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Tangents constructed from each center to the other circle.",
+      "memory_hook": "The same semicircle construction works because OP becomes the diameter of the new circle, ensuring right angle at the point of tangency"
+    },
+    {
+      "id": "constructions-eq6",
+      "question": "Draw a line segment of length 7.6 cm and divide it internally in the ratio 5:7. Also give the justification of the construction.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Construction: Draw AB = 7.6 cm. Draw ray AX making acute angle with AB.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: On AX, mark 12 equal arcs: A₁, A₂, ..., A₁₂. Join A₁₂B.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Through A₅, draw A₅P ∥ A₁₂B (by making ∠AA₅P = ∠AA₁₂B) meeting AB at P. P divides AB in ratio 5:7, i.e., AP:PB = 5:7. Justification:",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: In ΔAA₁₂B, we have drawn A₅P ∥ A₁₂B. By BPT (Thales Theorem): AA₅/A₅A₁₂ = AP/PB.",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Since AA₅ = 5 equal arcs and A₅A₁₂ = 7 equal arcs: AA₅/A₅A₁₂ = 5/7. Therefore, AP/PB = 5/7. Hence, AP:PB = 5:7.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "P divides AB such that AP:PB = 5:7.",
+      "memory_hook": "Justification is important for board exams"
+    }
+  ]
+}

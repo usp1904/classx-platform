@@ -1,0 +1,160 @@
+{
+  "notes": {
+    "overview": "Light – Reflection and Refraction explains how light behaves when it strikes a surface and when it passes from one transparent medium to another. The chapter builds from reflection in plane mirrors through spherical mirrors, refraction, spherical lenses, and the power of a lens. Key formulas include the mirror formula 1/v + 1/u = 1/f, magnification m = –v/u, Snell's law, the lens formula 1/v – 1/u = 1/f, and power P = 1/f. Sign conventions carry marks, so learn them before applying any formula.",
+    "sections": [
+      {
+        "id": "reflection-plane-mirror",
+        "title": "Reflection of light and plane mirrors",
+        "body": "Reflection is the bouncing back of light into the same medium after striking a surface. The laws of reflection state that the angle of incidence equals the angle of reflection, and that the incident ray, reflected ray, and normal at the point of incidence all lie in the same plane. A plane mirror forms a virtual, erect image that is the same size as the object and as far behind the mirror as the object is in front. Lateral inversion makes the left side of the object appear on the right side of the image. These properties explain why ambulances write 'AMBULANCE' backwards on the front so drivers read it correctly in a rear-view mirror.",
+        "key_points": [
+          "Angle of incidence equals angle of reflection.",
+          "Plane mirror image is virtual, erect, same size, and laterally inverted.",
+          "Image distance behind mirror equals object distance in front."
+        ],
+        "memory_hook": "Angle in equals angle out; the mirror flips left-right but not up-down."
+      },
+      {
+        "id": "spherical-mirrors",
+        "title": "Spherical mirrors",
+        "body": "A spherical mirror is a curved mirror whose reflecting surface forms part of a sphere. A concave mirror converges light and can form real or virtual images depending on object position; a convex mirror diverges light and always forms a virtual, erect, diminished image. The pole P is the centre of the mirror surface, the centre of curvature C is the centre of the sphere, and the focus F lies midway between P and C. The focal length f = R/2 where R is the radius of curvature. Concave mirrors are used in torches and shaving mirrors; convex mirrors are used as rear-view mirrors in vehicles.",
+        "key_points": [
+          "Concave mirror converges; convex mirror diverges.",
+          "Focal length f = R/2; focus is midway between pole and centre of curvature.",
+          "Convex mirrors give a wide field of view, ideal for vehicle rear-view mirrors."
+        ],
+        "memory_hook": "Concave caves in and collects light; convex bulges out and spreads it — wide view for cars."
+      },
+      {
+        "id": "mirror-formula-magnification",
+        "title": "Mirror formula and magnification",
+        "body": "Using the Cartesian sign convention, distances measured in the direction of incident light are positive and those opposite are negative. The mirror formula is **1/v + 1/u = 1/f**, where u is object distance, v is image distance, and f is focal length. Magnification m = –v/u = h_image/h_object; a negative m means the image is inverted, and |m| > 1 means enlarged. For a concave mirror, f is negative; for a convex mirror, f is positive. Always substitute values with correct signs, because a sign error flips the whole answer.",
+        "key_points": [
+          "Mirror formula: 1/v + 1/u = 1/f (Cartesian sign convention).",
+          "Magnification m = –v/u; negative means inverted.",
+          "Concave f is negative; convex f is positive."
+        ],
+        "memory_hook": "Signs decide the answer: incident-light direction is positive, everything counted back from the mirror is negative."
+      },
+      {
+        "id": "refraction-lenses",
+        "title": "Refraction and spherical lenses",
+        "body": "Refraction is the bending of light as it passes from one transparent medium to another because its speed changes. Snell's law states that the ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of colours. A convex lens converges light and can form real or virtual images; a concave lens diverges light and always forms a virtual, erect, diminished image. The lens formula is **1/v – 1/u = 1/f**. Power of a lens P = 1/f where f is in metres; P is measured in dioptres (D), and P is positive for convex lenses and negative for concave lenses.",
+        "key_points": [
+          "Refraction bends light because speed changes between media.",
+          "Lens formula: 1/v – 1/u = 1/f.",
+          "Power P = 1/f in metres; convex is positive, concave is negative."
+        ],
+        "memory_hook": "Convex lens brings rays together (like a magnifying glass); concave spreads them apart."
+      },
+      {
+        "id": "applications",
+        "title": "Applications of mirrors and lenses",
+        "body": "Concave mirrors are used in torch reflectors and shaving mirrors because they converge light and give an enlarged erect image when the object is close. Convex mirrors are preferred as rear-view mirrors in vehicles because they always form an erect, diminished image and provide a wider field of view. Convex lenses are used in magnifying glasses, cameras, and to correct hypermetropia (long-sightedness); concave lenses correct myopia (short-sightedness). Refraction through a rectangular glass slab produces lateral displacement but the emergent ray remains parallel to the incident ray. Choosing the right mirror or lens for each job matters in everyday devices and in board-exam ray-diagram questions.",
+        "key_points": [
+          "Concave mirror: torch, shaving mirror (enlarged erect image when close).",
+          "Convex mirror: vehicle rear-view (wide field, erect, diminished).",
+          "Convex lens corrects long-sightedness; concave lens corrects short-sightedness."
+        ],
+        "memory_hook": "Shave with concave (big face), drive with convex (wide road), read with convex (big print)."
+      }
+    ],
+    "formula_sheet": [
+      { "name": "Mirror formula", "formula": "1/v + 1/u = 1/f", "note": "Cartesian sign convention." },
+      { "name": "Magnification", "formula": "m = –v/u = h_i/h_o", "note": "Negative m = inverted image." },
+      { "name": "Focal length", "formula": "f = R/2", "note": "R = radius of curvature." },
+      { "name": "Lens formula", "formula": "1/v – 1/u = 1/f", "note": "Convex f positive, concave f negative." },
+      { "name": "Power of lens", "formula": "P = 1/f (f in m)", "note": "Unit: dioptre (D)." },
+      { "name": "Refractive index", "formula": "n = c/v = sin i / sin r", "note": "Snell's law." }
+    ],
+    "quick_revision": [
+      "Angle of incidence = angle of reflection.",
+      "Mirror formula: 1/v + 1/u = 1/f.",
+      "Lens formula: 1/v – 1/u = 1/f.",
+      "Power P = 1/f (metres); convex +, concave –.",
+      "Convex mirror: wide field, erect, diminished (rear-view).",
+      "Concave lens corrects myopia; convex lens corrects hypermetropia."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "lr-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "State the mirror formula with sign convention.",
+      "answer_steps": [
+        { "text": "The mirror formula is **1/v + 1/u = 1/f**, using the Cartesian sign convention where distances in the direction of incident light are positive.", "marks": 1 }
+      ],
+      "final_answer": "1/v + 1/u = 1/f.",
+      "memory_hook": "One over v plus one over u equals one over f — mind the signs.",
+      "keywords": ["mirror formula", "1/v + 1/u = 1/f", "sign convention"]
+    },
+    {
+      "id": "lr-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "What is the power of a lens and its SI unit?",
+      "answer_steps": [
+        { "text": "The power of a lens is the reciprocal of its focal length in metres, **P = 1/f**, and its SI unit is the **dioptre (D)**.", "marks": 1 }
+      ],
+      "final_answer": "P = 1/f; unit dioptre (D).",
+      "memory_hook": "Power flips focal length; shorter focus means stronger lens.",
+      "keywords": ["power of lens", "dioptre", "P = 1/f"]
+    },
+    {
+      "id": "lr-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Which mirror is used as a rear-view mirror in vehicles and why?",
+      "answer_steps": [
+        { "text": "A **convex mirror** is used because it always forms an erect, virtual, diminished image and provides a wider field of view.", "marks": 1 }
+      ],
+      "final_answer": "Convex mirror — erect, diminished, wide field of view.",
+      "memory_hook": "Convex spreads light to show more road behind.",
+      "keywords": ["convex mirror", "rear-view", "wide field of view"]
+    },
+    {
+      "id": "lr-q4",
+      "marks": 3,
+      "type": "numerical",
+      "question": "An object is placed 30 cm in front of a concave mirror of focal length 15 cm. Find the image distance and nature of the image.",
+      "answer_steps": [
+        { "text": "Given u = –30 cm, f = –15 cm. Using **1/v + 1/u = 1/f**: 1/v = 1/f – 1/u = –1/15 + 1/30 = –1/30, so v = –30 cm. [1 Mark]", "marks": 1 },
+        { "text": "Negative v means the image is formed in front of the mirror, so it is real. Magnification m = –v/u = –(–30)/(–30) = –1, so the image is inverted and same size. [1 Mark]", "marks": 1 },
+        { "text": "The image is **real, inverted, and same size as the object**, formed at 30 cm in front of the mirror. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "v = –30 cm; real, inverted, same size.",
+      "memory_hook": "Object at 2F (30 cm = 2×15) forms image at 2F, same size, inverted.",
+      "keywords": ["concave mirror", "image distance", "real inverted", "magnification"]
+    },
+    {
+      "id": "lr-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between convex and concave lenses.",
+      "answer_steps": [
+        { "text": "A convex lens is thicker at the centre and converges light; a concave lens is thinner at the centre and diverges light.", "marks": 1 },
+        { "text": "A convex lens can form real or virtual images; a concave lens always forms a virtual, erect, diminished image.", "marks": 1 },
+        { "text": "Convex lens has positive power; concave lens has negative power.", "marks": 1 }
+      ],
+      "final_answer": "Convex converges (thicker centre, positive power); concave diverges (thinner centre, negative power).",
+      "memory_hook": "Convex = fat middle brings rays together; concave = thin middle pushes them apart.",
+      "keywords": ["convex lens", "concave lens", "converges", "diverges"]
+    },
+    {
+      "id": "lr-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Draw a ray diagram for an object placed beyond 2F of a concave mirror and describe the image formed. State two uses of a concave mirror.",
+      "answer_steps": [
+        { "text": "Draw the concave mirror, mark P, F, and 2F, and place the object beyond 2F on the principal axis.", "marks": 1 },
+        { "text": "Draw one ray parallel to the axis reflecting through F, and another ray through C reflecting back along the same path; they meet between F and 2F.", "marks": 1 },
+        { "text": "The image formed is **real, inverted, and diminished**, located between F and 2F. [1 Mark]", "marks": 1 },
+        { "text": "Use 1: concave mirrors are used in torch reflectors to produce a strong parallel beam of light. [1 Mark]", "marks": 1 },
+        { "text": "Use 2: concave mirrors are used as shaving mirrors because they give an enlarged, erect image when the face is close to the mirror. [1 Mark]", "marks": 1 }
+      ],
+      "final_answer": "Image between F and 2F: real, inverted, diminished; uses — torch reflector, shaving mirror.",
+      "memory_hook": "Beyond 2F shrinks the image between F and 2F; concave gathers light for torches and faces.",
+      "keywords": ["concave mirror", "ray diagram", "real inverted diminished", "torch", "shaving mirror"]
+    }
+  ]
+}

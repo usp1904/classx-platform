@@ -1,0 +1,216 @@
+{
+  "notes": {
+    "overview": "Money and Credit explains how money evolved, how banks work, what credit is, and how formal and informal credit shape people's lives. It covers money as a medium of exchange, bank deposits and loans, credit terms, formal sector credit (banks and cooperatives), informal sector credit (moneylenders, traders, employers), self-help groups, and why cheap and fair credit is essential for development.",
+    "sections": [
+      {
+        "id": "money-as-medium",
+        "title": "Money as a medium of exchange",
+        "body": "Money is anything that is commonly accepted as a medium of exchange. Before money, people used the barter system, which required a double coincidence of wants — both people had to want exactly what the other offered. Money solves this problem by acting as a common measure of value and a store of value. Modern money includes currency (notes and coins) and demand deposits in banks. Currency is authorised by the government, and in India the Reserve Bank of India issues currency notes on behalf of the Central Government. Unlike barter goods, money does not perish quickly, can be stored safely in banks, and bridges distance because a seller in one town readily accepts payment that can be spent anywhere else in the economy.",
+        "key_points": [
+          "Money is a commonly accepted medium of exchange.",
+          "Barter needed double coincidence of wants; money removes that need.",
+          "Modern money includes currency and bank demand deposits; RBI issues notes in India."
+        ],
+        "memory_hook": "Money = common medium; barter needed both to want the same thing; RBI prints India's notes."
+      },
+      {
+        "id": "bank-deposits-loans",
+        "title": "Bank deposits and loans",
+        "body": "People deposit extra money in banks because it is safe and earns interest. Banks keep only a small proportion of deposits as cash and use the rest to give loans. Borrowers pay interest on loans, and banks charge a higher interest rate on loans than they pay on deposits; this difference is a major source of bank income. Banks also provide demand deposits, which can be withdrawn on demand through cheques, and these function as money in the modern economy. Banks use the margin between lending and deposit rates to meet expenses and earn profit, while supervisory rules of the Reserve Bank ensure that deposits remain safe and lending remains regulated and transparent.",
+        "key_points": [
+          "Bank deposits are safe and earn interest.",
+          "Banks keep a small cash reserve and lend the rest at interest.",
+          "Demand deposits can be withdrawn on demand via cheques and act as money."
+        ],
+        "memory_hook": "Deposits are safe and earn interest; banks lend most of it out at a higher rate to make money."
+      },
+      {
+        "id": "credit-terms",
+        "title": "Credit and its terms",
+        "body": "Credit is an agreement in which a lender supplies money, goods, or services now in return for a promise to pay later. Credit can help people earn more — for example, a farmer buying seeds on credit and repaying after harvest — but it can also trap people in debt if the venture fails. The terms of credit include the interest rate, collateral (an asset pledged as guarantee), documentation, and the mode of repayment. Collateral examples are land, buildings, livestock, and bank deposits. Well-designed credit terms protect both sides: the lender gets assurance through collateral and documentation, while the borrower knows the total cost, repayment dates, and consequences of default before accepting the loan.",
+        "key_points": [
+          "Credit is buy now, pay later, based on a promise.",
+          "Credit can boost earnings or trap borrowers in debt.",
+          "Terms of credit: interest rate, collateral, documentation, repayment mode."
+        ],
+        "memory_hook": "Credit = borrow now, repay later; terms include interest, collateral, papers, and payback."
+      },
+      {
+        "id": "formal-informal-credit",
+        "title": "Formal and informal sector credit",
+        "body": "Formal sector credit comes from banks and cooperatives, regulated by the RBI, with fair interest rates and clear terms. Informal sector credit comes from moneylenders, traders, employers, relatives, and friends, often at very high interest rates and with unfair methods to recover money. Poor households depend more on informal credit because formal loans need collateral and paperwork, which they lack. Self-help groups (SHGs) help poor women save regularly and access small collateral-free loans. When informal lenders charge very high interest or seize assets, households fall into debt traps. Expanding formal banking, cooperative credit, and self-help groups therefore brings cheaper, safer, and fairer credit within everyone’s reach.",
+        "key_points": [
+          "Formal credit: banks and cooperatives, RBI-regulated, fair rates.",
+          "Informal credit: moneylenders, traders, employers, high rates, unfair recovery.",
+          "SHGs help poor women save and take collateral-free small loans."
+        ],
+        "memory_hook": "Formal = banks and rules; informal = moneylenders and high rates; SHGs help poor women borrow."
+      }
+    ],
+    "formula_sheet": [],
+    "quick_revision": [
+      "Money solves barter's double coincidence of wants; RBI issues currency in India.",
+      "Bank deposits are safe, earn interest, and fund loans; demand deposits act as money.",
+      "Credit = buy now, pay later; terms are interest, collateral, papers, repayment.",
+      "Formal credit = banks/cooperatives regulated by RBI; informal = moneylenders at high rates.",
+      "SHGs let poor women save and borrow without collateral."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "mc-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is money?",
+      "answer_steps": [
+        {
+          "text": "Money is anything that is commonly accepted as a medium of exchange, such as currency notes, coins, and bank deposits.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "A commonly accepted medium of exchange.",
+      "memory_hook": "Money is what everyone accepts in exchange for goods.",
+      "keywords": [
+        "money",
+        "medium of exchange",
+        "currency"
+      ]
+    },
+    {
+      "id": "mc-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Which institution issues currency notes in India?",
+      "answer_steps": [
+        {
+          "text": "The Reserve Bank of India (RBI) issues currency notes on behalf of the Central Government.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Reserve Bank of India (RBI).",
+      "memory_hook": "RBI prints India's currency notes.",
+      "keywords": [
+        "RBI",
+        "currency notes",
+        "Central Government"
+      ]
+    },
+    {
+      "id": "mc-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "What is collateral?",
+      "answer_steps": [
+        {
+          "text": "Collateral is an asset that a borrower owns and pledges as a guarantee to the lender until the loan is repaid; examples are land, buildings, and livestock.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "An asset pledged as guarantee for a loan.",
+      "memory_hook": "Collateral = property promised to the lender until the loan is repaid.",
+      "keywords": [
+        "collateral",
+        "asset",
+        "guarantee",
+        "land",
+        "livestock"
+      ]
+    },
+    {
+      "id": "mc-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between formal and informal sector credit.",
+      "answer_steps": [
+        {
+          "text": "Formal sector credit comes from banks and cooperatives regulated by the RBI, with fair interest rates and clear terms. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Informal sector credit comes from moneylenders, traders, employers, relatives, or friends, often at very high interest rates. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Poor households depend more on informal credit because formal loans need collateral and documentation. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Formal credit = RBI-regulated banks/cooperatives; informal credit = moneylenders at high rates.",
+      "memory_hook": "Formal = banks with rules; informal = moneylenders with high rates.",
+      "keywords": [
+        "formal credit",
+        "informal credit",
+        "RBI",
+        "moneylenders",
+        "collateral"
+      ]
+    },
+    {
+      "id": "mc-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "How do self-help groups help the poor?",
+      "answer_steps": [
+        {
+          "text": "SHGs are small groups of poor people, usually women, who save regularly and pool their savings. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Members can take small loans from the group at low interest for urgent needs. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Regular savings and timely repayment help SHGs get bank loans without collateral. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "SHGs help the poor save, borrow small amounts at low interest, and access collateral-free bank loans.",
+      "memory_hook": "Women save together, lend to each other, and then borrow from banks without collateral.",
+      "keywords": [
+        "self-help groups",
+        "SHGs",
+        "poor women",
+        "savings",
+        "collateral-free loans"
+      ]
+    },
+    {
+      "id": "mc-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Explain how credit can help or harm a borrower, and why formal credit is preferable.",
+      "answer_steps": [
+        {
+          "text": "Credit helps when a borrower uses it for productive purposes, such as a farmer buying seeds and repaying after a good harvest, earning more income. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Credit harms when the venture fails and the borrower cannot repay, falling into a debt trap with mounting interest. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Formal credit is preferable because the RBI regulates banks and cooperatives, keeping interest rates fair and terms clear. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Informal credit from moneylenders often carries very high rates and harsh recovery, worsening the borrower's position. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Expanding formal credit to the poor reduces dependence on moneylenders and supports development. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Credit helps productive borrowers but traps failed ones in debt; formal credit is safer because RBI regulates rates and terms.",
+      "memory_hook": "Credit helps if you earn more, hurts if you fail; formal banks are regulated and fairer than moneylenders.",
+      "keywords": [
+        "credit",
+        "debt trap",
+        "formal credit",
+        "RBI",
+        "moneylenders",
+        "development"
+      ]
+    }
+  ]
+}

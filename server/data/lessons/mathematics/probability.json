@@ -913,6 +913,205 @@
     }
   ],
   "chapterNumber": 14,
+  "notes": {
+    "overview": "Probability at Class X counts equally likely outcomes: P(E) = favourable outcomes / total outcomes, bounded between 0 and 1, with complementary events linked by P(E) + P(not E) = 1. Coins, dice, cards and coloured balls supply the sample spaces; long questions list outcomes systematically (tables for two dice) or switch to the complement when the direct list is long. Every answer is a fraction between 0 and 1, usually left unsimplified only until the final reduction.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: single draw, coin and die recall",
+        "body": "One-mark questions are one fraction: a ball drawn from a bag, a head on one coin, a number on one die, or a named card rank/suit. Count the total outcomes in the denominator first (balls in the bag, 6 faces, 52 cards, 2 coin sides), then the favourable subset. \"Not\" wording flips to the complement instantly: count what is excluded and subtract from the total. Probabilities are fractions between 0 and 1 inclusive; any option outside that range, or a percentage without conversion when the question expects a fraction, is eliminated on sight. Impossible and certain events (P = 0, P = 1) are direct recall traps.",
+        "key_points": [
+          "Denominator = total equally likely outcomes",
+          "\"Not\" → count exclusion, use complement",
+          "Answer must lie between 0 and 1"
+        ],
+        "memory_hook": "Total first, favourable second, complement for \"not\"."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: cards, balls and two coins",
+        "body": "Two-mark answers add one counting decision: cards need suit/rank subsets of 52 (face cards 12, aces 4, red cards 26), ball bags need colour counts, two coins need the four ordered outcomes HH, HT, TH, TT with HT and TH kept distinct. Three-mark answers combine events or use the complement for \"at least one\" style asks at this level. Write the sample-space list or the subset count as a line before the fraction; markers pay for the count, not only the quotient. Exercise map: Exercise 15.1 — Basic Probability (5 problems): Calculate probability of simple events Exercise 15.2 — Complementary Events (2 problems): Solve problems using complementary events",
+        "key_points": [
+          "HT and TH are distinct coin outcomes",
+          "Cards: 52 total, 26 red, 12 face, 4 aces",
+          "Show the count line before the fraction"
+        ],
+        "memory_hook": "List outcomes in order; distinct orders count distinct."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: dice tables and complementary events",
+        "body": "Long questions use two dice (36 ordered pairs in a grid), two draws described in the lesson exercises, or a complement shortcut after direct counting of a large subset. Build the 6 × 6 table, mark the favourable cells, and count; sums run 2 to 12 with 7 the most frequent. Multi-part questions reuse the same table for different sums, so complete the grid once. Bag questions restate favourable/total per part with changed totals after removal where the lesson specifies. Conclude each part as a reduced fraction; a probability left as 18/36 without reduction loses the final simplification mark in several marking schemes.",
+        "key_points": [
+          "36-cell grid for two dice, marked once",
+          "Reuse one table across sub-parts",
+          "Reduce the final fraction"
+        ],
+        "memory_hook": "Grid the 36, mark the cells, count, reduce."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Equally-likely check first: if outcomes are not equally likely, the favourable/total formula does not apply (Class X questions stay in the equally-likely world). Recorded traps: Students think probability can be greater than 1 or negative. Probability is always between 0 and 1 inclusive. Students think experimental probability is 'wrong' if it differs from theoretical. Experimental approaches theoretical as trials increase (Law of Large Numbers) but is not 'wrong'. Students list only 3 outcomes for 2 coins (HH, HT, TT) instead of 4 (HH, HT, TH, TT). The two coins are distinct — HT and TH are different outcomes. Merging HT and TH, counting dice sums without order (21 pairs instead of 36), and giving P > 1 from adding counts without dividing are the standard losses. For \"at least one head in two tosses\" style completions within this chapter's scope, the complement (no heads = TT only) is shorter and safer than enumerating three favourable outcomes.",
+        "key_points": [
+          "Equally likely is the entry condition",
+          "Two dice: 36 ordered pairs, not 21",
+          "Complement beats long direct lists"
+        ],
+        "memory_hook": "Equal likelihood in, fraction out, complement for long lists."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Basic probability",
+        "formula": "P(E) = favourable / total",
+        "note": "Only for equally likely outcomes."
+      },
+      {
+        "name": "Complement",
+        "formula": "P(not E) = 1 − P(E)",
+        "note": "Use when direct counting is long."
+      },
+      {
+        "name": "Two coins",
+        "formula": "HH, HT, TH, HEads tails order matters: 4 outcomes",
+        "note": "HT and TH are distinct outcomes."
+      },
+      {
+        "name": "Dice sum tables",
+        "formula": "List 36 ordered pairs in a grid",
+        "note": "Count cells with the asked sum."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "probability-eq1",
+      "question": "Three coins are tossed simultaneously. Find the probability of getting: (i) exactly 2 heads, (ii) at least 2 heads, (iii) at most 2 tails.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Sample space for 3 coins: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}, n(S) = 8. Step 2 (i): Exactly 2 heads: {HHT, HTH, THH}, n = 3. P = 3/8 Step 3 (ii): At least 2 heads: {HHH, HHT, HTH, THH}, n = 4. P = 4/8 = 1/2 Step 4 (iii): At most 2 tails: complement of 3 tails (TTT). P = 1 - 1/8 = 7/8",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) 3/8 (ii) 1/2 (iii) 7/8",
+      "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
+    },
+    {
+      "id": "probability-eq2",
+      "question": "Two dice are rolled. Find the probability that the sum is (i) 5, (ii) 13, (iii) less than 13.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: n(S) = 36. Step 2 (i): Sum = 5: {(1,4), (2,3), (3,2), (4,1)}, n = 4. P = 4/36 = 1/9",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Step 3 (ii): Maximum sum = 12. Sum = 13 is impossible. P = 0 Step 4 (iii): All sums are less than 13 (max 12). P = 1 (certain event)",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) 1/9 (ii) 0 (iii) 1",
+      "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
+    },
+    {
+      "id": "probability-eq3",
+      "question": "A box contains 90 good pens and 10 defective pens. One pen is selected at random. Find the probability that it is (i) good (ii) defective.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Total pens = 100. Step 2 (i): P(good) = 90/100 = 9/10 = 0.9",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Step 3 (ii): P(defective) = 10/100 = 1/10 = 0.1",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Check: P(good) + P(defective) = 0.9 + 0.1 = 1 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) 9/10 (ii) 1/10",
+      "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
+    },
+    {
+      "id": "probability-eq4",
+      "question": "Two unbiased coins are tossed simultaneously. Find the probability of getting: (i) at least one head, (ii) exactly one tail, (iii) at most one head.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Two coins tossed. Sample space S = {HH, HT, TH, TT}, n(S) = 4. (i) Event E₁ 'at least one head' = {HH, HT, TH}, n(E₁) = 3 P(E₁) = n(E₁)/n(S) = 3/4 = 0.75",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: (ii) Event E₂ 'exactly one tail' = {HT, TH}, n(E₂) = 2 P(E₂) = n(E₂)/n(S) = 2/4 = 1/2 = 0.5 (iii) Event E₃ 'at most one head' = {HT, TH, TT}, n(E₃) = 3",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: P(E₃) = n(E₃)/n(S) = 3/4 = 0.75 Alternative (iii): 'At most one head' is complement of 'two heads' P(two heads) = 1/4, so P(at most one head) = 1 - 1/4 = 3/4 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "  P(two heads) = 1/4, so P(at most one head) = 1 - 1/4 = 3/4 ✓",
+      "memory_hook": "Probability — Coin Tosses"
+    },
+    {
+      "id": "probability-eq5",
+      "question": "Two dice are rolled. Find the probability that the sum is a prime number.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: n(S) = 36. Prime sums possible: 2, 3, 5, 7, 11. Sum 2: (1,1) → 1 outcome",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Sum 3: (1,2), (2,1) → 2 outcomes Sum 5: (1,4), (2,3), (3,2), (4,1) → 4 outcomes",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 outcomes Sum 11: (5,6), (6,5) → 2 outcomes",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Total favorable = 1 + 2 + 4 + 6 + 2 = 15 P(prime sum) = 15/36 = 5/12",
+          "marks": 1
+        }
+      ],
+      "final_answer": "5/12",
+      "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
+    },
+    {
+      "id": "probability-eq6",
+      "question": "A die is thrown 1000 times. Frequencies: 1→179, 2→150, 3→157, 4→149, 5→175, 6→190. Find experimental probability of each outcome.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Total = 1000. P(1) = 179/1000 = 0.179",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: P(2) = 150/1000 = 0.15 P(3) = 157/1000 = 0.157",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: P(4) = 149/1000 = 0.149",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: P(5) = 175/1000 = 0.175 P(6) = 190/1000 = 0.19",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Theoretical P(each) = 1/6 ≈ 0.167. Experimental values are close.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "0.179, 0.15, 0.157, 0.149, 0.175, 0.19",
+      "memory_hook": "Favourable over total, equally likely only; the complement 1 − P rescues long lists."
+    }
+  ],
   "chapterId": "probability",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

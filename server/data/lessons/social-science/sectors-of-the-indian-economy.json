@@ -1268,6 +1268,223 @@
     "GDP measures welfare completely - FALSE: it does not show income distribution, unpaid work, or environmental damage.",
     "The secondary sector includes only large factories - FALSE: small workshops and construction units are also secondary."
   ],
+  "notes": {
+    "overview": "Sectors of the Indian Economy explains how economic activities are grouped into primary, secondary, and tertiary sectors, how each contributes to GDP and employment, and how the economy has shifted over time. It covers the three sectors, comparison of their shares, organised and unorganised sectors, public and private sectors, and the challenges of creating jobs and protecting workers in the unorganised sector.",
+    "sections": [
+      {
+        "id": "three-sectors",
+        "title": "Primary, secondary, and tertiary sectors",
+        "body": "Economic activities are grouped into three sectors. The primary sector produces goods by exploiting natural resources — agriculture, dairy, fishing, forestry, and mining. The secondary sector transforms natural products into other forms through manufacturing — sugar from sugarcane, bricks from clay, cloth from cotton, and steel from iron ore. The tertiary sector provides services that support the other two — transport, banking, communication, trade, education, and health. Over time, as economies develop, the share of the primary sector in GDP falls while the secondary and tertiary sectors rise. Activities that cannot be neatly placed in the first two sectors, such as repairing a vehicle or advising a firm, are counted as services, showing how the tertiary sector grows by supporting and extending all other production.",
+        "key_points": [
+          "Primary sector exploits natural resources (agriculture, mining, fishing, forestry).",
+          "Secondary sector manufactures goods from natural products (sugar, bricks, cloth, steel).",
+          "Tertiary sector provides services (transport, banking, communication, trade, education, health)."
+        ],
+        "memory_hook": "Primary extracts from nature, secondary makes goods from it, tertiary serves both with services."
+      },
+      {
+        "id": "gdp-employment",
+        "title": "GDP and employment across sectors",
+        "body": "GDP is the value of all final goods and services produced in a country during a year. In India, the tertiary sector contributes the largest share of GDP, followed by the secondary and then the primary sector. However, employment tells a different story: the primary sector (mainly agriculture) still employs the largest number of workers, while underemployment is widespread — more people work on farms than are needed. This is called disguised unemployment. The secondary and tertiary sectors employ fewer people relative to their GDP contribution. This gap between where output is produced and where people work explains why India needs more non-farm jobs in manufacturing and services to absorb workers leaving agriculture and raise incomes across the economy.",
+        "key_points": [
+          "GDP is the value of all final goods and services produced in a year.",
+          "Tertiary sector has the largest GDP share in India; primary sector employs the most workers.",
+          "Disguised unemployment: more farm workers than are actually needed."
+        ],
+        "memory_hook": "Tertiary earns the most GDP, primary employs the most people, and many farm jobs are surplus."
+      },
+      {
+        "id": "organised-unorganised",
+        "title": "Organised and unorganised sectors",
+        "body": "The organised sector includes enterprises registered with the government that follow rules such as the Factories Act, Minimum Wages Act, and Provident Fund Act. Workers get regular salaries, paid leave, medical benefits, and job security. The unorganised sector includes small, scattered units outside government control — small farmers, construction workers, street vendors, and domestic workers. Workers here get low, irregular wages, no benefits, and no job security. Protecting unorganised workers through registration, minimum wages, and social security is a major challenge. Small farmers, daily-wage labourers, and home-based workers often have no written contract, so even a minor illness or lean season can push their families into debt because there is no employer-provided support at all.",
+        "key_points": [
+          "Organised sector is registered and follows labour laws; workers get wages, leave, benefits, security.",
+          "Unorganised sector is small, scattered, outside government control; low and irregular wages.",
+          "Unorganised workers need registration, minimum wages, and social security."
+        ],
+        "memory_hook": "Organised = registered, regular pay, benefits, security; unorganised = scattered, low pay, no safety net."
+      },
+      {
+        "id": "public-private-sectors",
+        "title": "Public and private sectors",
+        "body": "The public sector is owned and controlled by the government — railways, banks like SBI, and companies like SAIL and BSNL. Its purpose is public welfare, not just profit. The private sector is owned by individuals or companies — Tata, Reliance, Infosys — and works to earn profit. Many activities need both: the government builds roads and dams, while private firms run hotels and shops. The government raises money through taxes and spends it on public services such as education, health, and defence. In practice most sectors mix public and private roles: government sets rules and builds infrastructure, private firms produce and compete, and regulation tries to keep profit-seeking from harming consumers, workers, or the environment.",
+        "key_points": [
+          "Public sector is government-owned (railways, SBI, SAIL, BSNL) and serves public welfare.",
+          "Private sector is individually owned (Tata, Reliance, Infosys) and earns profit.",
+          "Government funds public services like education, health, and defence through taxes."
+        ],
+        "memory_hook": "Public = government, welfare-first (railways, SBI); private = owners, profit-first (Tata, Reliance)."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "GDP",
+        "formula": "Value of all final goods and services in a year",
+        "note": "Measures total economic output."
+      }
+    ],
+    "quick_revision": [
+      "Primary extracts (agriculture, mining), secondary manufactures (sugar, cloth), tertiary serves (banking, transport).",
+      "Tertiary has the largest GDP share; primary employs the most workers.",
+      "Disguised unemployment = surplus farm workers.",
+      "Organised = registered with labour benefits; unorganised = scattered, low pay, no security.",
+      "Public = government-owned welfare; private = profit-oriented."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "se-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "What is GDP?",
+      "answer_steps": [
+        {
+          "text": "GDP is the value of all final goods and services produced in a country during a particular year.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Value of all final goods and services produced in a year.",
+      "memory_hook": "GDP = total value of everything a country makes in one year.",
+      "keywords": [
+        "GDP",
+        "final goods and services",
+        "year"
+      ]
+    },
+    {
+      "id": "se-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "Which sector employs the most workers in India?",
+      "answer_steps": [
+        {
+          "text": "The primary sector, especially agriculture, employs the largest number of workers in India.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Primary sector (agriculture).",
+      "memory_hook": "Farms employ the most people in India.",
+      "keywords": [
+        "primary sector",
+        "agriculture",
+        "most workers"
+      ]
+    },
+    {
+      "id": "se-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "What is disguised unemployment?",
+      "answer_steps": [
+        {
+          "text": "Disguised unemployment is when more people are employed in a job than are actually needed, so removing some would not reduce output — common in Indian agriculture.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "More workers employed than needed, common in agriculture.",
+      "memory_hook": "Extra farm workers whose removal does not cut output.",
+      "keywords": [
+        "disguised unemployment",
+        "surplus workers",
+        "agriculture"
+      ]
+    },
+    {
+      "id": "se-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between organised and unorganised sectors.",
+      "answer_steps": [
+        {
+          "text": "The organised sector is registered with the government and follows labour laws; workers get regular pay, leave, and benefits. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The unorganised sector is small, scattered, and outside government control; workers get low, irregular pay and no benefits. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Organised examples: factories, banks; unorganised examples: street vendors, small farmers, domestic workers. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Organised = registered with benefits; unorganised = scattered with low pay and no security.",
+      "memory_hook": "Organised is on the books with perks; unorganised is off the books with low pay.",
+      "keywords": [
+        "organised sector",
+        "unorganised sector",
+        "labour laws",
+        "benefits"
+      ]
+    },
+    {
+      "id": "se-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Distinguish between public and private sectors.",
+      "answer_steps": [
+        {
+          "text": "The public sector is owned by the government and works for public welfare (e.g., railways, SBI). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The private sector is owned by individuals or firms and works to earn profit (e.g., Tata, Reliance). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "The government funds public services through taxes; private firms raise their own capital. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Public = government-owned, welfare-oriented; private = individually owned, profit-oriented.",
+      "memory_hook": "Public serves people via taxes; private serves profit via owners.",
+      "keywords": [
+        "public sector",
+        "private sector",
+        "government",
+        "profit",
+        "welfare"
+      ]
+    },
+    {
+      "id": "se-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the three sectors of the Indian economy and explain the shift in their importance over time.",
+      "answer_steps": [
+        {
+          "text": "Primary sector produces goods using natural resources (agriculture, mining, fishing). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Secondary sector manufactures goods from natural products (sugar, bricks, cloth, steel). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Tertiary sector provides services (transport, banking, communication, trade, education, health). [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "As economies develop, the primary sector's share of GDP falls while secondary and tertiary sectors rise. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "In India, tertiary now contributes the largest GDP share though primary still employs the most workers. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Primary extracts, secondary manufactures, tertiary serves; over time tertiary's GDP share grows while primary still employs most.",
+      "memory_hook": "From farms to factories to services — GDP shifts to tertiary, jobs stay in primary.",
+      "keywords": [
+        "three sectors",
+        "primary",
+        "secondary",
+        "tertiary",
+        "GDP share",
+        "employment"
+      ]
+    }
+  ],
   "chapterId": "sectors-of-the-indian-economy",
   "subjectId": "social-science",
   "subjectName": "Social Science",

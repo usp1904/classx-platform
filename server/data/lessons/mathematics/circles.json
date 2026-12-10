@@ -1020,6 +1020,205 @@
     }
   ],
   "chapterNumber": 8,
+  "notes": {
+    "overview": "Circles in this class rests on tangent properties: the tangent at any point is perpendicular to the radius there, the two tangent segments from an external point to a circle are equal, and the angle subtended at the centre is twice the angle at the circumference. Proofs pair congruent right triangles (radius, tangent segment, line to centre) to transfer equality, and lengths follow from the Pythagorean relation inside those triangles.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: tangent length and direct angle recall",
+        "body": "One-mark questions apply one fact: tangent perpendicular to radius at the contact point, equal tangent lengths from an external point, or centre angle equals twice the circumference angle on the same arc. For lengths, draw the radius to the contact point mentally and use Pythagoras: tangent² = distance² − radius². For angle questions, name the arc first; the centre angle standing on an arc is twice the angle at the remaining circumference on that same arc, and the reflex option is the standing MCQ trap. Statement questions test \"tangent touches at exactly one point\" against secant wording; a line cutting the circle twice is a secant, never a tangent.",
+        "key_points": [
+          "Tangent² = OP² − r² for lengths",
+          "Same arc before doubling the angle",
+          "One contact point = tangent; two = secant"
+        ],
+        "memory_hook": "Right angle at contact; twins from outside are equal."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: proving equal tangents",
+        "body": "Two-mark answers compute a tangent length or transfer an angle with the centre-angle theorem. Three-mark answers prove the equal-tangents theorem: join the external point to the centre and to both contact points, note radii equal, angles at contact right angles, common hypotenuse, then congruence by RHS gives the tangent segments equal. Every line of that proof earns its place, so label the right angles in the diagram and cite RHS explicitly. Circumscribed-polygon questions extend the same idea: tangents from each vertex to the incircle sum in pairs around the quadrilateral. Exercise map: Exercise 10.1 — Tangent Basics (4 problems): Understanding tangents and their basic properties Exercise 10.2 — Tangent Theorems (5 problems): Apply tangent theorems to solve problems",
+        "key_points": [
+          "Join P to centre and both contacts",
+          "Cite RHS congruence by name",
+          "Vertex tangents pair up around polygons"
+        ],
+        "memory_hook": "Two right triangles, one hypotenuse, twins proved."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: multi-point tangent proofs",
+        "body": "Long answers combine tangent properties across a figure: a point outside with two tangents, a circumscribed quadrilateral, or tangents at endpoints of a diameter shown parallel. The proof skeleton repeats: draw radii to contact points, mark perpendiculars, prove a congruence or an angle equality, then read the required length or parallel conclusion. Alternating angle chasing uses tangent-chord angles where the syllabus figure provides them. In numeric long questions, establish the right triangle first and only then substitute lengths; substituting into an unproven triangle is the standard way to lose two of five marks. Finish by restating the proved equality in the question's own points and labels.",
+        "key_points": [
+          "Radii to contacts first, algebra second",
+          "Parallel tangents: equal radii, alternate angles",
+          "Restate conclusion in question labels"
+        ],
+        "memory_hook": "Radii, right angles, congruence: the tangent skeleton repeats."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Choose by what is given: a tangent and centre given together → perpendicular radius; an external point with two contacts → equal tangents; an arc with centre and circumference angles → doubling relation; a length hunt → Pythagoras in the tangent triangle. Recorded traps: Students think a tangent can cross the circle — but a tangent touches at exactly one point and does not enter the circle. A line that crosses is a secant. Students believe the radius is always perpendicular to the entire line, not just at the point of tangency. The radius is perpendicular to the tangent only at the point of contact. Students confuse 'length of tangent' (distance from external point to point of tangency) with 'length of tangent segment' (the part of tangent between two points). They are the same when drawn from an external point to a single circle. Students also apply the doubling relation to angles on different arcs, and forget that the reflex centre angle belongs to the major arc. In length questions the hypotenuse is always the line from external point to centre, never the tangent segment itself.",
+        "key_points": [
+          "Hypotenuse is centre-to-external-point",
+          "Doubling needs the same arc",
+          "Contact right angle is the anchor"
+        ],
+        "memory_hook": "Perpendicular, equal twins, double angle: pick by givens."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Tangent–radius",
+        "formula": "Radius ⊥ tangent at point of contact",
+        "note": "The right angle anchors every tangent proof."
+      },
+      {
+        "name": "Equal tangents",
+        "formula": "Tangents from external point P: PA = PB",
+        "note": "Prove via congruent △OPA and △OPB (RHS)."
+      },
+      {
+        "name": "Centre angle",
+        "formula": "∠BOC = 2∠BAC on the same arc",
+        "note": "Minor/major arc decides which angle doubles."
+      },
+      {
+        "name": "Tangent length",
+        "formula": "PT² = OP² − r²",
+        "note": "Pythagoras in △OPT with right angle at T."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "circles-eq1",
+      "question": "State the theorem: Tangent-Radius Perpendicular Theorem. Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: The tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "The tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+      "memory_hook": "Radius meets tangent at right angles; tangents from one outside point are equal twins"
+    },
+    {
+      "id": "circles-eq2",
+      "question": "Fill in the blanks: (i) A tangent to a circle intersects it in _____ point(s). (ii) A line intersecting a circle in two points is called a _____. (iii) A circle can have _____ parallel tangents at most. (iv) The common point of a tangent and the circle is called _____.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: (i) one (ii) secant",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: (iii) two (one at each end of a diameter) (iv) point of contact",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) one (ii) secant (iii) two (iv) point of contact",
+      "memory_hook": "Radius meets tangent at right angles; tangents from one outside point are equal twins."
+    },
+    {
+      "id": "circles-eq3",
+      "question": "A circle touches all sides of a quadrilateral ABCD. Prove that AB + CD = AD + BC.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Circle touches sides AB, BC, CD, DA at points P, Q, R, S respectively. AP = AS (tangents from A to circle) BP = BQ (tangents from B)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: CQ = CR (tangents from C) DR = DS (tangents from D) Now: AB + CD = (AP + PB) + (CR + RD)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = (AS + BQ) + (CQ + DS) (substituting from steps 1-4) = (AS + DS) + (BQ + CQ) = AD + BC Hence proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Hence proved.",
+      "memory_hook": "Tangents with Common External Point"
+    },
+    {
+      "id": "circles-eq4",
+      "question": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T. OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius). AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord). AB = 2 × AT = 8 cm",
+          "marks": 1
+        }
+      ],
+      "final_answer": "AB = 8 cm",
+      "memory_hook": "Radius meets tangent at right angles; tangents from one outside point are equal twins."
+    },
+    {
+      "id": "circles-eq5",
+      "question": "Two tangents TP and TQ are drawn from an external point T to a circle with center O. If ∠PTQ = 80°, find ∠POQ.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: ∠PTQ = 80°, TP and TQ are tangents from T. OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem).",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: ∠OPT = 90° and ∠OQT = 90°. In quadrilateral OPTQ: sum of angles = 360°",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: ∠POQ + 90° + 80° + 90° = 360° ∠POQ + 260° = 360°",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: ∠POQ = 100° To Find: ∠POQ = 100°",
+          "marks": 1
+        }
+      ],
+      "final_answer": "To Find: ∠POQ = 100°",
+      "memory_hook": "Two Tangents from a Point"
+    },
+    {
+      "id": "circles-eq6",
+      "question": "Find the length of the tangent drawn from a point 25 cm away from the center of a circle of radius 7 cm.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: OP = 25 cm (distance from external point P to center O), radius r = 7 cm. Draw the figure. Let T be the point of tangency.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: OT ⟂ PT (Tangent-Radius theorem). Triangle OTP is right-angled at T.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: By Pythagoras: PT² = OP² - OT² = 25² - 7² PT² = 625 - 49 = 576",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: PT = √576 = 24 cm",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: To Find: Length of tangent = 24 cm",
+          "marks": 1
+        }
+      ],
+      "final_answer": "To Find: Length of tangent = 24 cm",
+      "memory_hook": "Tangent Length Calculation"
+    }
+  ],
   "chapterId": "circles",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

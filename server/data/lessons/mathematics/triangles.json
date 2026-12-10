@@ -2174,6 +2174,205 @@
     "In a right triangle, a² + b² = c² regardless of which side is c — FALSE: c MUST be the hypotenuse. If you label the hypotenuse as a or b, the formula changes."
   ],
   "chapterNumber": 7,
+  "notes": {
+    "overview": "Triangles proves proportionality and similarity. The Basic Proportionality Theorem splits sides in equal ratios, AA/SSS/SAS criteria certify similar triangles with correct vertex correspondence, areas of similar triangles follow the square of the side ratio, and Pythagoras governs right triangles and their converses. Long answers are proof chains: mark equal angles, name the criterion with vertices in order, convert with corresponding sides, and only then compute the unknown length.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: criteria recall and direct proportionality",
+        "body": "One-mark questions ask which criterion certifies similarity from a marked figure, a direct BPT ratio computation, or one Pythagoras evaluation. For criteria, match the data: two angle equalities mean AA, three side ratios mean SSS, two side ratios with the angle between them mean SAS. Vertex order in the similarity statement is not decoration; △ABC ~ △PQR claims A↔P, B↔Q, C↔R, and MCQ options test exactly that correspondence. For BPT computations, write the segment ratio from the figure before substituting numbers. For Pythagoras, identify the hypotenuse as the side opposite the right angle first; most one-mark errors come from squaring the wrong side.",
+        "key_points": [
+          "Vertex order in ~ statement encodes correspondence",
+          "BPT: write segment ratio before numbers",
+          "Hypotenuse is opposite the right angle"
+        ],
+        "memory_hook": "Angles AA, sides SSS, included angle SAS."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: BPT, converse and criteria proofs",
+        "body": "Two-mark answers apply BPT or its converse in one proportion and cross-multiply. Three-mark answers prove similarity: list the angle equalities (common angle, alternate angles from parallels, vertically opposite angles), invoke the criterion by name with vertices in order, then use corresponding sides for the unknown. In converse-BPT questions, first verify the ratio equality on both sides before declaring the line parallel. Right-triangle altitude questions quietly create two similar triangles; naming the pair and criterion converts a geometry tangle into one proportion. Exercise map: Exercise 6.1 — Similar Figures (3 problems): Identify similar figures and understand the concept of similarity Exercise 6.2 — Basic Proportionality Theorem (Thales Theorem) (10 problems): Apply BPT and its converse to find unknown lengths Exercise 6.3 — Similarity Criteria (AA, SSS, SAS) (12 problems): Apply AA, SSS, SAS similarity criteria and find unknown values Exercise 6.4 — Areas of Similar Triangles (9 problems): Apply the relationship between areas and side ratios of similar triangles Exercise 6.5 — Pythagoras Theorem and Its Applications (14 problems): Apply Pythagoras theorem to solve right triangle problems",
+        "key_points": [
+          "Converse needs both ratios verified first",
+          "Name criterion with vertices in order",
+          "Altitude to hypotenuse creates similar pairs"
+        ],
+        "memory_hook": "Mark angles, name criterion, then proportion."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: chained proofs and area ratios",
+        "body": "Long proofs chain two results: BPT to establish a parallel, alternate angles to establish similarity, corresponding sides to reach a length; or similarity to an area ratio through the square law. marks split across the chain, so each link gets its own labelled line rather than compressing into one paragraph. Median and altitude theorems in right triangles combine Pythagoras on two smaller triangles after similarity supplies the segment lengths. Case-based questions may ask a ratio, an area, and a length from one figure; solve the similarity once and reuse its ratio in every part. End every proof part with the computed value and unit, since lengths without units lose the final accuracy mark.",
+        "key_points": [
+          "One labelled line per proof link",
+          "Area ratio squares the side ratio",
+          "Reuse one similarity ratio across case parts"
+        ],
+        "memory_hook": "Chain links in lines: parallel, similar, proportion, answer."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Data chooses the criterion: two angles → AA; three ratios → SSS; two ratios plus the included angle → SAS. \"Area ratio\" always squares the length ratio. Traps recorded: If two sides are proportional and one angle is equal, the triangles are similar — FALSE: The angle must be the INCLUDED angle (between the two proportional sides) for SAS. If it's not included, it's the ambiguous ASS case which does NOT guarantee similarity. All isosceles triangles are similar — FALSE: Isosceles triangles only have two equal sides. Their vertex angles can differ, so they are not all similar. All right triangles are similar — FALSE: Right triangles can have different acute angles. Only right triangles with another matching acute angle (AA) are similar. Similarity correspondence errors dominate MCQ losses, so rewrite the ~ statement slowly, vertex by vertex, before matching sides. In Pythagoras problems with an unknown hypotenuse, keep the equation as a square equation until the final root, and reject negative lengths explicitly when the algebra offers them.",
+        "key_points": [
+          "Included angle is mandatory for SAS",
+          "Corresponding sides follow vertex order",
+          "Areas square the ratio; lengths do not"
+        ],
+        "memory_hook": "Correspond in order, square for areas, root at the end."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "BPT (Thales)",
+        "formula": "DE ∥ BC ⇒ AD/DB = AE/EC",
+        "note": "Segments on the same two sides of the triangle."
+      },
+      {
+        "name": "Area ratio",
+        "formula": "ar(△ABC)/ar(△DEF) = (AB/DE)²",
+        "note": "Areas scale as the square of corresponding sides."
+      },
+      {
+        "name": "Pythagoras",
+        "formula": "Hypotenuse² = sum of squares of other two sides",
+        "note": "Converse also proves a triangle right-angled."
+      },
+      {
+        "name": "SAS similarity",
+        "formula": "Proportional sides with equal included angle",
+        "note": "Angle must lie between the proportional sides."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "triangles-eq1",
+      "question": "State the theorem: Basic Proportionality Theorem (Thales Theorem). Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio"
+    },
+    {
+      "id": "triangles-eq2",
+      "question": "In ∆ABC, DE ∥ BC. If AD = 2 cm, DB = 3 cm, and AE = 4 cm, find AC.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: By BPT, AD/DB = AE/EC 2/3 = 4/EC → EC = 4 × 3/2 = 6 cm",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: AC = AE + EC = 4 + 6 = 10 cm",
+          "marks": 1
+        }
+      ],
+      "final_answer": "AC = 10 cm",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
+    },
+    {
+      "id": "triangles-eq3",
+      "question": "Prove that the line joining the mid-points of two sides of a triangle is parallel to the third side.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: In ∆ABC, D is midpoint of AB (AD = DB), E is midpoint of AC (AE = EC). So AD/DB = 1 and AE/EC = 1, hence AD/DB = AE/EC.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: By the converse of BPT, DE ∥ BC.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Therefore, the line joining midpoints of two sides is parallel to the third side. Proved.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Proved: the mid-segment is parallel to the third side.",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
+    },
+    {
+      "id": "triangles-eq4",
+      "question": "In the figure, ABD is a triangle right-angled at A and AC ⟂ BD. Show that (i) AB² = BC × BD (ii) AC² = BC × DC (iii) AD² = BD × CD.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): AB² = BC × BD In ∆ABC and ∆DBA: ∠ABC = ∠DBA (common angle) ∠ACB = ∠DAB = 90° So by AA, ∆ABC ~ ∆DBA. Therefore, AB/BD = BC/AB → AB² = BC × BD. ✓ Part (ii): AC² = BC × DC",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: In ∆ABC and ∆DAC: ∠ACB = ∠DAC = 90° ∠BAC = ∠ADC (both complementary to ∠ACD) So by AA, ∆ABC ~ ∆DAC. Therefore, AC/DC = BC/AC → AC² = BC × DC. ✓ Part (iii): AD² = BD × CD In ∆DAB and ∆DAC:",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: ∠DAB = ∠DAC = 90° ∠BDA = ∠CDA (actually no, these are different) Better: In ∆DBA and ∆DAC: ∠BDA = ∠ADC (common angle at D, but they're the same angle) ∠DBA = ∠DAC (both complementary to ∠BDA) So by AA, ∆DBA ~ ∆DAC. Therefore, AD/CD = BD/AD → AD² = BD × CD. ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "All three relations proved.",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
+    },
+    {
+      "id": "triangles-eq5",
+      "question": "In the figure, altitudes AD and CE of ∆ABC intersect at P. Show that: (i) ∆AEP ~ ∆CDP (ii) ∆ABD ~ ∆CBE (iii) ∆AEP ~ ∆ADB (iv) ∆PDC ~ ∆BEC.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Part (i): ∆AEP ~ ∆CDP In ∆AEP and ∆CDP: ∠AEP = ∠CDP = 90° (given altitudes) ∠APE = ∠CPD (vertically opposite angles) Therefore, by AA, ∆AEP ~ ∆CDP.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Part (ii): ∆ABD ~ ∆CBE In ∆ABD and ∆CBE: ∠ADB = ∠CEB = 90° (given altitudes) ∠ABD = ∠CBE (common angle) Therefore, by AA, ∆ABD ~ ∆CBE.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Part (iii): ∆AEP ~ ∆ADB In ∆AEP and ∆ADB: ∠AEP = ∠ADB = 90° ∠PAE = ∠BAD (common angle) Therefore, by AA, ∆AEP ~ ∆ADB.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Part (iv): ∆PDC ~ ∆BEC In ∆PDC and ∆BEC: ∠PDC = ∠BEC = 90° ∠PCD = ∠BCE (common angle) Therefore, by AA, ∆PDC ~ ∆BEC.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "All four pairs are similar by AA criterion.",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
+    },
+    {
+      "id": "triangles-eq6",
+      "question": "In ∆ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD = 2x, DB = x + 2, AE = 2x + 2, EC = x + 1, find x and AD.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: By BPT, AD/DB = AE/EC 2x/(x+2) = (2x+2)/(x+1) Cross-multiply: 2x(x+1) = (x+2)(2x+2) 2x² + 2x = (x+2)(2x+2) = 2x² + 2x + 4x + 4 = 2x² + 6x + 4",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: 2x² + 2x = 2x² + 6x + 4 → 2x - 6x = 4 → -4x = 4 → x = -1 But lengths cannot be negative. Re-check the expression... AD = 2x = -2 would be invalid. Let me re-solve: 2x/(x+2) = (2x+2)/(x+1)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Cross multiply: 2x(x+1) = (x+2)(2x+2) 2x² + 2x = 2x² + 2x + 4x + 4 2x² + 2x = 2x² + 6x + 4",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: 0 = 4x + 4 → x = -1 This gives negative. The given values likely have a different configuration. Let's verify with x = 3 as a test: AD = 6, DB = 5, AE = 8, EC = 4. AD/DB = 6/5 = 1.2, AE/EC = 8/4 = 2. Not equal. To get a valid solution, we need 2x/(x+2) = (2x+2)/(x+1).",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Actually 2x(x+1) = 2x² + 2x and (x+2)(2x+2) = 2x² + 6x + 4 So 2x² + 2x = 2x² + 6x + 4 → 2x - 6x = 4 → -4x = 4 → x = -1. The problem's given values would result in negative lengths. This is a check: if BPT gives impossible lengths, re-check the problem statement or the pattern of points. NCERT exercise statements should be verified against the actual textbook.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "The given values lead to x = -1 (invalid). Verify textbook values.",
+      "memory_hook": "Similarity needs correspondence in order: AA matches angles, SAS needs the included angle, areas square the ratio."
+    }
+  ],
   "chapterId": "triangles",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

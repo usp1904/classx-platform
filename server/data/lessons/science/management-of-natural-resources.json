@@ -1328,6 +1328,230 @@
       }
     ]
   },
+  "notes": {
+    "overview": "Management of Natural Resources explains how forests, wildlife, water, coal, and petroleum should be used sustainably so they last for future generations. The chapter builds from stakeholders in forests, the 5 Rs (Refuse, Reduce, Reuse, Repurpose, Recycle), dams and water harvesting, and the conservation of coal and petroleum. The central idea is sustainable development: meeting present needs without compromising the ability of future generations to meet theirs.",
+    "sections": [
+      {
+        "id": "forests-wildlife",
+        "title": "Forests and wildlife",
+        "body": "Forests are biodiversity hotspots and provide timber, medicine, and ecological services such as soil conservation and climate regulation. Stakeholders include local people who depend on forests, the forest department, industrialists, and nature activists. The Chipko movement showed how local communities can protect forests by hugging trees to stop felling. Wildlife should be conserved because each species plays a role in the ecosystem; national parks and sanctuaries protect wildlife in their natural habitats. Protecting forests protects the water cycle, soil fertility, and countless species that depend on them, making conservation a shared duty of government and citizens alike.",
+        "key_points": [
+          "Forests are biodiversity hotspots and regulate soil and climate.",
+          "Stakeholders: local people, forest department, industrialists, activists.",
+          "Chipko movement protected forests through community action."
+        ],
+        "memory_hook": "Forests are living supermarkets; Chipko showed people can hug trees to save them."
+      },
+      {
+        "id": "water-management",
+        "title": "Water management and harvesting",
+        "body": "Water is a renewable but unevenly distributed resource. Dams store water for irrigation and electricity but can displace people and harm ecosystems. Water harvesting captures rainwater where it falls; traditional methods include khadins, tanks, and johads in Rajasthan, and kulhs in Himachal Pradesh. Watershed management increases groundwater and reduces runoff. Recharging groundwater through percolation tanks and rooftop harvesting helps meet water needs sustainably. Community-led harvesting revives dry wells, reduces floods by slowing runoff, and ensures water for agriculture even in low-rainfall years, making it vital for rural India's farmers and food security.",
+        "key_points": [
+          "Dams store water but can displace people and damage ecosystems.",
+          "Water harvesting captures rainwater locally (khadins, tanks, johads, kulhs).",
+          "Watershed management raises groundwater and cuts runoff."
+        ],
+        "memory_hook": "Catch rain where it falls — khadins, tanks, johads, kulhs — and let it sink into the ground."
+      },
+      {
+        "id": "coal-petroleum",
+        "title": "Coal and petroleum",
+        "body": "Coal and petroleum are fossil fuels formed over millions of years and are non-renewable. They are being consumed faster than they form, so they must be conserved. Petroleum products such as petrol and diesel should be used efficiently — for example, by switching off engines at red lights and using public transport. Coal is used mainly in power generation. Alternatives such as CNG, solar, and wind reduce dependence on fossil fuels and cut pollution. Every litre saved delays imports, cuts greenhouse gases, and leaves these finite fuels for essential uses where no easy substitute exists.",
+        "key_points": [
+          "Coal and petroleum are non-renewable fossil fuels formed over millions of years.",
+          "Conserve by efficient use: public transport, switch off engines.",
+          "CNG, solar, and wind are cleaner alternatives."
+        ],
+        "memory_hook": "Fossil fuels took millions of years to form — burn less, walk or ride more."
+      },
+      {
+        "id": "5rs-sustainable-development",
+        "title": "The 5 Rs and sustainable development",
+        "body": "The 5 Rs — Refuse, Reduce, Reuse, Repurpose, Recycle — are practical ways to cut waste and conserve resources. Sustainable development means meeting the needs of the present generation without compromising the needs of future generations. It requires equitable distribution of resources so both rich and poor benefit, and long-term thinking over short-term gain. Involving local communities in resource management makes conservation more effective and lasting. Practising them daily reduces landfill load, saves energy in making fresh products, and builds habits that protect resources across a lifetime and in every household.",
+        "key_points": [
+          "5 Rs: Refuse, Reduce, Reuse, Repurpose, Recycle.",
+          "Sustainable development meets present needs without harming future needs.",
+          "Equitable distribution and community involvement aid conservation."
+        ],
+        "memory_hook": "Take only what you need, leave enough for those who come after you."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "5 Rs",
+        "formula": "Refuse, Reduce, Reuse, Repurpose, Recycle",
+        "note": "Waste and resource hierarchy."
+      },
+      {
+        "name": "Sustainable development",
+        "formula": "Present needs ≠ future needs",
+        "note": "Meet now without stealing from later."
+      }
+    ],
+    "quick_revision": [
+      "Forests are biodiversity hotspots; Chipko protected them.",
+      "Dams store water; harvesting (khadins, tanks, johads) captures rain locally.",
+      "Coal and petroleum are non-renewable — conserve them.",
+      "5 Rs: Refuse, Reduce, Reuse, Repurpose, Recycle.",
+      "Sustainable development = present needs met without hurting future needs."
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "mnr-q1",
+      "marks": 1,
+      "type": "short",
+      "question": "Name two stakeholders of forests.",
+      "answer_steps": [
+        {
+          "text": "Local people who depend on forests and the forest department are two stakeholders; industrialists and nature activists are others.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Local people and the forest department (also industrialists and activists).",
+      "memory_hook": "People who live there and people who guard it.",
+      "keywords": [
+        "forests",
+        "stakeholders",
+        "local people",
+        "forest department"
+      ]
+    },
+    {
+      "id": "mnr-q2",
+      "marks": 1,
+      "type": "short",
+      "question": "What is sustainable development?",
+      "answer_steps": [
+        {
+          "text": "Sustainable development means meeting the needs of the present generation without compromising the ability of future generations to meet their own needs.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Meeting present needs without harming future generations' needs.",
+      "memory_hook": "Use today, but leave enough for tomorrow.",
+      "keywords": [
+        "sustainable development",
+        "present needs",
+        "future generations"
+      ]
+    },
+    {
+      "id": "mnr-q3",
+      "marks": 1,
+      "type": "short",
+      "question": "Name one traditional water-harvesting structure.",
+      "answer_steps": [
+        {
+          "text": "Khadins, tanks, and johads in Rajasthan, or kulhs in Himachal Pradesh, are traditional water-harvesting structures.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Khadins / tanks / johads (Rajasthan) or kulhs (Himachal Pradesh).",
+      "memory_hook": "Khadins and kulhs catch rain where it falls.",
+      "keywords": [
+        "water harvesting",
+        "khadins",
+        "johads",
+        "kulhs"
+      ]
+    },
+    {
+      "id": "mnr-q4",
+      "marks": 3,
+      "type": "short",
+      "question": "List the 5 Rs and explain one with an example.",
+      "answer_steps": [
+        {
+          "text": "The 5 Rs are Refuse, Reduce, Reuse, Repurpose, and Recycle. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Refuse means saying no to unnecessary items, such as a single-use plastic straw. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Refusing prevents waste from being created in the first place. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Refuse, Reduce, Reuse, Repurpose, Recycle; e.g., refuse a plastic straw.",
+      "memory_hook": "Say no first — refusing beats recycling.",
+      "keywords": [
+        "5 Rs",
+        "Refuse",
+        "Reduce",
+        "Reuse",
+        "Repurpose",
+        "Recycle"
+      ]
+    },
+    {
+      "id": "mnr-q5",
+      "marks": 3,
+      "type": "short",
+      "question": "Why should coal and petroleum be used judiciously?",
+      "answer_steps": [
+        {
+          "text": "Coal and petroleum are non-renewable fossil fuels formed over millions of years.",
+          "marks": 1
+        },
+        {
+          "text": "They are being consumed far faster than they can be replenished, so reserves will run out.",
+          "marks": 1
+        },
+        {
+          "text": "Burning them also causes air pollution, so judicious use conserves resources and reduces pollution.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Non-renewable, finite, and polluting — use them sparingly.",
+      "memory_hook": "Millions of years to make, seconds to burn — use less, pollute less.",
+      "keywords": [
+        "coal",
+        "petroleum",
+        "non-renewable",
+        "conserve",
+        "pollution"
+      ]
+    },
+    {
+      "id": "mnr-q6",
+      "marks": 5,
+      "type": "long",
+      "question": "Describe the Chipko movement and explain why local community involvement is important in conservation.",
+      "answer_steps": [
+        {
+          "text": "The Chipko movement began in the Himalayas when villagers, especially women, hugged trees to prevent contractors from felling them.",
+          "marks": 1
+        },
+        {
+          "text": "It showed that local communities, who depend directly on forests, can protect them effectively. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Local involvement makes conservation lasting because people guard what sustains them. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "It gave forest rights importance and inspired similar movements across India. [1 Mark]",
+          "marks": 1
+        },
+        {
+          "text": "Community-led conservation balances resource use with protection better than top-down rules alone. [1 Mark]",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Chipko villagers hugged trees to stop felling; local involvement makes conservation effective and lasting.",
+      "memory_hook": "Hug a tree, save a forest — people who live with the land protect it best.",
+      "keywords": [
+        "Chipko movement",
+        "local community",
+        "conservation",
+        "forest rights"
+      ]
+    }
+  ],
   "chapterId": "management-of-natural-resources",
   "subjectId": "science",
   "subjectName": "Science",

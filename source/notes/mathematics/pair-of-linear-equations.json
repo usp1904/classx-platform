@@ -1,0 +1,201 @@
+{
+  "notes": {
+    "overview": "A pair of linear equations a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0 can meet once, never, or everywhere, and each case is a different graph and a different algebraic verdict. Graphical, substitution, elimination and cross-multiplication methods all solve the intersecting case, while ratio tests settle consistency without solving. Word problems dominate the long marks: the skill is framing two clean equations from ages, fares, digits or boat speeds before any elimination begins.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: consistency from ratios alone",
+        "body": "One-mark questions rarely ask for x and y; they ask whether the pair is consistent, and the three ratios decide it in seconds. Compute a1/a2 and b1/b2 first: if they differ, the lines intersect and the pair has a unique solution. If they are equal, compare with c1/c2: equal thirds mean coincident lines with infinitely many solutions, a different third ratio means parallel lines with no solution. MCQ traps use equations not yet in standard form, so rewrite each line as ax + by + c = 0 before forming ratios, keeping the signs of c. A second one-mark family asks for the graph type (intersecting, parallel, coincident) from a pictured pair; the same ratio logic in reverse gives the answer.",
+        "key_points": [
+          "Standard form ax + by + c = 0 before any ratio",
+          "a1/a2 ≠ b1/b2 ⇒ unique solution",
+          "Equal a, b ratios: c ratio splits coincident vs parallel"
+        ],
+        "memory_hook": "Two ratios to compare, third ratio breaks the tie."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: choosing substitution or elimination",
+        "body": "Two-mark answers solve a clean pair by whichever method the numbers invite: substitution when one variable already has coefficient 1 or −1, elimination when coefficients are ready-made multiples. Three-mark answers add a consistency statement or a first word-problem framing. In substitution, express one variable from the simpler equation, substitute, and back-substitute, showing both values. In elimination, multiply to equalise one coefficient pair, add or subtract to remove that variable, then use either original equation for the second value. Verify by inserting both values into the unused equation; verification is where careless sign errors are caught before they cost the mark. Exercise map: Exercise 3.1 — Graphical Method (5 problems): Solve pairs of linear equations graphically and interpret their intersection Exercise 3.2 — Substitution Method (5 problems): Solve pairs of linear equations using the substitution method Exercise 3.3 — Elimination Method (5 problems): Solve pairs of linear equations using the elimination method Exercise 3.4 — Word Problems (5 problems): Formulate and solve word problems using pairs of linear equations",
+        "key_points": [
+          "Coefficient 1 or −1 present → substitute",
+          "Matching multiples present → eliminate",
+          "Verify in the equation you did not use"
+        ],
+        "memory_hook": "Unit coefficient substitutes, matching multiples eliminate."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: word problems and framing equations",
+        "body": "Five-mark questions are word problems, and marks split roughly as framing, solving, and stating. Define variables in words first (\"Let x be...\"), translate each condition into one equation, and only then solve by elimination or cross-multiplication. Ages need a present-year base with years added or subtracted consistently; digit problems use 10a + b and 10b + a; fare and speed problems keep units uniform. After solving, reject impossible values (negative ages, fractions of coins) and answer the exact quantity asked, which is often \"the numbers\" or \"the speed upstream\", not x itself. Case-based sets reuse one framing across sub-parts, so fix variable definitions once and reuse them in every part.",
+        "key_points": [
+          "Define x and y in words before equations",
+          "Digits: 10a + b; ages: one base year",
+          "Reject impossible values; answer the asked quantity"
+        ],
+        "memory_hook": "Words to variables to equations: framing earns before solving."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Method selection guide and examiner traps",
+        "body": "Let the coefficients choose the method. A coefficient of 1 or −1 makes substitution one line; ready multiples make elimination one line; otherwise cross-multiplication is the safest long-answer tool, with determinants written carefully. Ratio questions never need solving at all. The standard traps: forming ratios before standard form, dropping the negative sign on c, assuming every pair has a unique solution, and in word problems answering x when the question asked for a sum or a speed. Two recorded misconceptions for this chapter: A pair of linear equations always has a unique solution — FALSE: They can have no solution (parallel) or infinite solutions (coincident). If a₁/a₂ = b₁/b₂, the system always has no solution — FALSE: Check c₁/c₂ too. If a₁/a₂ = b₁/b₂ = c₁/c₂, there are infinite solutions. Substitution method is always slower than elimination — FALSE: It depends on the problem. If one variable has coefficient 1, substitution is actually faster. For coincident pairs, any satisfying values demonstrate infinite solutions; quoting one solution pair with that statement earns the dependent-pair mark.",
+        "key_points": [
+          "Never form ratios before standard form",
+          "Cross-multiplication is the safe default for long answers",
+          "Answer the asked quantity, not just x"
+        ],
+        "memory_hook": "Coefficients pick the method; ratios pick the verdict."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Unique solution",
+        "formula": "a1/a2 ≠ b1/b2",
+        "note": "Lines intersect at exactly one point."
+      },
+      {
+        "name": "No solution",
+        "formula": "a1/a2 = b1/b2 ≠ c1/c2",
+        "note": "Parallel lines: inconsistent pair."
+      },
+      {
+        "name": "Infinite solutions",
+        "formula": "a1/a2 = b1/b2 = c1/c2",
+        "note": "Coincident lines: dependent pair."
+      },
+      {
+        "name": "Cross-multiplication",
+        "formula": "x/(b1c2−b2c1) = y/(c1a2−c2a1) = 1/(a1b2−a2b1)",
+        "note": "Fastest safe method when ratios already differ."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "pair-of-linear-equations-eq1",
+      "question": "Determine by inspection if the system 3x + 2y = 7 and 6x + 4y = 14 is consistent. If yes, how many solutions?",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Compare ratios: a₁/a₂ = 3/6 = 1/2, b₁/b₂ = 2/4 = 1/2, c₁/c₂ = 7/14 = 1/2. Since a₁/a₂ = b₁/b₂ = c₁/c₂, the system is CONSISTENT with infinitely many solutions. The second equation is just 2 times the first equation. They are equivalent — same line!",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Consistent with infinitely many solutions (dependent system).",
+      "memory_hook": "Inspection saves time: check if one equation is a multiple of the other"
+    },
+    {
+      "id": "pair-of-linear-equations-eq2",
+      "question": "Solve by elimination: x + y = 2a and x - y = 2b (where a, b are constants).",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Add equations: (x + y) + (x - y) = 2a + 2b → 2x = 2(a + b) → x = a + b. Subtract: (x + y) - (x - y) = 2a - 2b → 2y = 2(a - b) → y = a - b.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Solution: x = a + b, y = a - b. Verification: (a+b)+(a-b)=2a ✓, (a+b)-(a-b)=2b ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "x = a + b, y = a - b",
+      "memory_hook": "When equations are in the form x+y and x-y, adding and subtracting gives the solution directly — a standard result"
+    },
+    {
+      "id": "pair-of-linear-equations-eq3",
+      "question": "Show graphically that x + y = 5 and 2x + 2y = 10 have infinitely many solutions.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Equation (1): x + y = 5 → y = 5 - x Points: (0,5), (5,0) Equation (2): 2x + 2y = 10 → divide by 2: x + y = 5 → same as equation (1)!",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Both equations represent the SAME line. Every point on the line satisfies both equations.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Infinitely many solutions (coincident lines). Check: a₁/a₂ = 1/2, b₁/b₂ = 1/2, c₁/c₂ = 5/10 = 1/2. All equal → dependent system.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Infinitely many solutions (coincident lines, system is dependent).",
+      "memory_hook": "When a₁/a₂ = b₁/b₂ = c₁/c₂, the lines coincide → infinite solutions"
+    },
+    {
+      "id": "pair-of-linear-equations-eq4",
+      "question": "Solve by elimination: 9x - 4y = 8 and 7x - 2y = 6.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: (1) 9x - 4y = 8, (2) 7x - 2y = 6 Make coefficients of y equal. Multiply equation (2) by 2: (2) × 2: 14x - 4y = 12 Subtract equation (1) from the new equation: (14x - 4y) - (9x - 4y) = 12 - 8",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: → 14x - 4y - 9x + 4y = 4 → 5x = 4 → x = 4/5 Substitute x = 4/5 in equation (1): 9(4/5) - 4y = 8 → 36/5 - 4y = 8",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: → -4y = 8 - 36/5 = (40 - 36)/5 = 4/5 → y = -1/5 Solution: x = 4/5, y = -1/5 Verification: 9(0.8)-4(-0.2)=7.2+0.8=8 ✓, 7(0.8)-2(-0.2)=5.6+0.4=6 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Verification: 9(0.8)-4(-0.2)=7.2+0.8=8 ✓, 7(0.8)-2(-0.2)=5.6+0.4=6 ✓",
+      "memory_hook": "Elimination Method"
+    },
+    {
+      "id": "pair-of-linear-equations-eq5",
+      "question": "A boat travels 30 km upstream and 44 km downstream in 10 hours. It travels 40 km upstream and 55 km downstream in 13 hours. Find the speed of the boat in still water and the speed of the stream.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Let speed in still water = x km/h, stream speed = y km/h. Upstream speed = x - y, Downstream speed = x + y. Time = distance/speed.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Condition 1: 30/(x-y) + 44/(x+y) = 10 Condition 2: 40/(x-y) + 55/(x+y) = 13 Let u = 1/(x-y), v = 1/(x+y). Then:",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: 30u + 44v = 10, 40u + 55v = 13 Multiply (1) by 4 and (2) by 3: 120u + 176v = 40, 120u + 165v = 39 Subtract: 11v = 1 → v = 1/11 → x + y = 11.",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: From (1): 30u + 44/11 = 10 → 30u + 4 = 10 → 30u = 6 → u = 1/5 → x - y = 5. Solving: x + y = 11, x - y = 5 → 2x = 16 → x = 8, y = 3. Boat speed = 8 km/h, Stream speed = 3 km/h.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Boat in still water = 8 km/h, Stream = 3 km/h",
+      "memory_hook": "Boat problems: use substitution 1/(x-y) and 1/(x+y) to convert to linear equations in u and v"
+    },
+    {
+      "id": "pair-of-linear-equations-eq6",
+      "question": "Solve graphically: x + y = 5 and 2x - y = 1.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given equations: (1) x + y = 5, (2) 2x - y = 1 Find points for equation (1): x + y = 5 → y = 5 - x If x = 0, y = 5 → (0, 5)",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: If x = 5, y = 0 → (5, 0) Plot line through (0,5) and (5,0)",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Find points for equation (2): 2x - y = 1 → y = 2x - 1 If x = 0, y = -1 → (0, -1)",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: If x = 3, y = 5 → (3, 5) Plot line through (0,-1) and (3,5)",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: The lines intersect at (2, 3). Verification: 2 + 3 = 5 ✓, 2(2) - 3 = 4 - 3 = 1 ✓",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Verification: 2 + 3 = 5 ✓, 2(2) - 3 = 4 - 3 = 1 ✓",
+      "memory_hook": "Graphical Method — Finding Intersection"
+    }
+  ]
+}

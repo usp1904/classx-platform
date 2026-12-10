@@ -1,0 +1,206 @@
+{
+  "notes": {
+    "overview": "Areas Related to Circles computes circumferences and areas of circles, sectors and segments, then combines circle pieces with squares, rectangles and triangles. Three formulas carry the chapter: C = 2πr, A = πr², and sector area = (θ/360°)πr² with arc length (θ/360°)2πr. Segments subtract a triangle from its sector, rings subtract inner from outer circles, and composite figures add or subtract named pieces in a written plan before numbers enter.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: direct circumference, sector and arc recall",
+        "body": "One-mark questions substitute once: circumference from radius, area from diameter (halve it first — the standard trap), sector area from a named central angle, or arc length from the same fraction. For a semicircle, perimeter is πr + 2r including the diameter edge, while area is πr²/2; options swap these halves deliberately. Decimal π questions use π = 22/7 only when the radius is a multiple of 7, otherwise keep π symbolic until the final line. Angle fractions: 90° is one quarter, 60° one sixth, 120° one third of the full circle; writing the fraction explicitly prevents the common θ/360 slip.",
+        "key_points": [
+          "Diameter halved before any formula",
+          "Semicircle perimeter includes diameter",
+          "Write θ/360 fraction before substituting"
+        ],
+        "memory_hook": "Halve the diameter, add the edge, fraction first."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: sectors, segments and rings",
+        "body": "Two-mark answers compute one sector or arc with the fraction shown. Three-mark answers take one extra step: a segment needs its triangle subtracted (equilateral or right-isosceles triangles in board figures), and a ring or path needs outer minus inner area with R and r identified from the diagram. For segment-in-an-equilateral-triangle questions, compute the 120° sector at one vertex and subtract the equilateral triangle. Label every radius on the diagram before writing π(R² − r²); examiners plant inner/outer swaps in options and longer parts. Exercise map: Exercise — Area of Circle, Sector, and Segment (NCERT Ex 12.1 / Ex 11.1 in new edition) (9 problems): Apply formulas for areas of circles, sectors, and segments Exercise — Areas of Combinations of Plane Figures (NCERT Ex 12.3 / Ex 11.3 in new edition) (8 problems): Calculate areas of composite figures involving circles, squares, rectangles, and triangles",
+        "key_points": [
+          "Segment = sector − triangle, always in that order",
+          "Ring: π(R² − r²) with labelled R, r",
+          "π = 22/7 only for radii multiples of 7"
+        ],
+        "memory_hook": "Sector minus triangle is a segment; outer minus inner is a ring."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: composite figures and shaded regions",
+        "body": "Long answers plan a composite figure in words before computing: name each piece, state add or subtract, then evaluate piece by piece. Shaded-region questions usually total area minus unshaded pieces; write that plan line first because it earns marks independently of arithmetic. Combination figures (square with four semicircles, rectangle with a circular path) reward drawing each component radius and side on the figure. Case-based sets (wheels, fields, designs) ask circumference/area sub-parts reusing one r, so complete the radius identification once. Keep π symbolic through cancellations (R² − r² factorises) and substitute 22/7 only at the end to avoid rounding drift.",
+        "key_points": [
+          "Written add/subtract plan before numbers",
+          "Total minus unshaded for shaded regions",
+          "Keep π symbolic until the final line"
+        ],
+        "memory_hook": "Plan pieces in words, compute in pieces, round once."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Match the boundary: a curved perimeter asks circumference or arc; a filled slice asks sector; a chord cutting off a piece asks segment (sector minus triangle); two concentric circles ask the ring difference. Recorded traps: The area of a semicircle is πr² — FALSE: A semicircle is half a circle, so area = πr²/2. The circumference of a semicircle = πr + 2r (the curved part + the diameter), not just πr. The perimeter of a sector is just the arc length — FALSE: The perimeter of a sector includes two radii plus the arc length: P = 2r + (θ/360) × 2πr. If the angle θ is in radians, the sector area formula is different — CORRECT: Area = (1/2)r²θ, but in NCERT Class 10, we always use degrees and the formula (θ/360)πr². Using diameter as radius, forgetting the diameter term in a semicircular perimeter, and applying sector formulas with the reflex angle when the minor sector is drawn account for most lost marks. When θ is not given but the chord/triangle is equilateral, the sector angle at each vertex is 120° — derive it, do not guess 90°.",
+        "key_points": [
+          "Boundary asks arc; filled slice asks sector",
+          "Never guess θ: derive from the figure",
+          "Minor sector unless reflex is drawn"
+        ],
+        "memory_hook": "Curved asks arc, slice asks sector, chord asks segment."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Circumference",
+        "formula": "C = 2πr",
+        "note": "Semicircle perimeter adds the diameter: πr + 2r."
+      },
+      {
+        "name": "Sector area",
+        "formula": "(θ/360°) × πr²",
+        "note": "θ is the central angle of the sector."
+      },
+      {
+        "name": "Arc length",
+        "formula": "(θ/360°) × 2πr",
+        "note": "Same fraction of circumference as sector of area."
+      },
+      {
+        "name": "Segment area",
+        "formula": "Sector area − triangle area",
+        "note": "Triangle from the two radii and chord."
+      },
+      {
+        "name": "Ring (annulus)",
+        "formula": "π(R² − r²)",
+        "note": "Outer area minus inner area."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "areas-related-to-circles-eq1",
+      "question": "Find the area of a sector of a circle with radius 6 cm if the angle of the sector is 60°.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: r = 6 cm, θ = 60° Area of sector = (θ/360°) × πr² = (60/360) × 3.14 × 6² = (1/6) × 3.14 × 36 = 3.14 × 6 = 18.84 cm²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Area of sector = 18.84 cm² (or 132/7 cm² using π = 22/7).",
+      "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
+    },
+    {
+      "id": "areas-related-to-circles-eq2",
+      "question": "A horse is tied to a peg at one corner of a square-shaped grass field of side 15 m by means of a 5 m long rope. Find: (i) the area of that part of the field in which the horse can graze. (ii) the increase in the grazing area if the rope were 10 m long instead of 5 m. (Use π = 3.14)",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Square field of side 15 m. Rope length = radius r. Horse tied at corner can graze in a quadrant (90° sector) of radius r. Part (i): r = 5 m Grazing area = (90/360) × π × 5² = (1/4) × 3.14 × 25 = 19.625 m²",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Part (ii): r = 10 m Grazing area = (1/4) × 3.14 × 100 = 78.5 m² Increase = 78.5 - 19.625 = 58.875 m²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) 19.625 m², (ii) Increase = 58.875 m².",
+      "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
+    },
+    {
+      "id": "areas-related-to-circles-eq3",
+      "question": "A round table cover has six equal designs as shown in the figure (not drawn). If the radius of the cover is 28 cm, find the cost of making the designs at the rate of ₹0.35 per cm². (Use √3 = 1.7)",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Radius R = 28 cm, 6 equal designs (hexagonal pattern). Each design is likely a segment of the circle formed by the sides of an inscribed regular hexagon. For a regular hexagon inscribed in a circle of radius R: Side = R = 28 cm. Central angle for each side = 60°.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Area of one segment (between hexagon side and circular arc): = Area of sector (60°) - Area of equilateral triangle (side R) = (60/360) × πR² - (√3/4)R² = (1/6) × (22/7) × 784 - (√3/4) × 784 = (1/6) × 22 × 112 - 196√3",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = (2464)/6 - 196 × 1.7 = 410.67 - 333.2 = 77.47 cm² Area of 6 designs = 6 × 77.47 = 464.82 cm² Cost = 464.82 × 0.35 = ₹162.69",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Cost of making designs = ₹162.69.",
+      "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
+    },
+    {
+      "id": "areas-related-to-circles-eq4",
+      "question": "In a circle of radius 21 cm, an arc subtends an angle of 60° at the center. Find: (i) the length of the arc, (ii) area of the sector formed by the arc, (iii) area of the segment formed by the corresponding chord.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: r = 21 cm, θ = 60° Part (i): Length of arc = (θ/360°) × 2πr = (60/360) × 2 × (22/7) × 21 = (1/6) × 2 × 22 × 3 = (1/6) × 132 = 22 cm",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Part (ii): Area of sector = (θ/360°) × πr² = (60/360) × (22/7) × 21² = (1/6) × (22/7) × 441 = (1/6) × 22 × 63 = (1/6) × 1386 = 231 cm²",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Part (iii): Area of segment = Area of sector - Area of triangle The triangle has two sides 21 cm with included angle 60°. Area of triangle = (1/2)r² sin 60° = (1/2) × 441 × (√3/2) = 441√3/4 = 441 × 1.732/4 = 763.81/4 = 190.95 cm² Area of segment = 231 - 190.95 = 40.05 cm²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) Arc length = 22 cm, (ii) Sector area = 231 cm², (iii) Segment area ≈ 40.05 cm².",
+      "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
+    },
+    {
+      "id": "areas-related-to-circles-eq5",
+      "question": "Find the area of the minor segment of a circle of radius 14 cm, when the central angle is 60°.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: r = 14 cm, θ = 60° Area of sector = (60/360) × (22/7) × 14² = (1/6) × (22/7) × 196 = (1/6) × 22 × 28",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: = (1/6) × 616 = 102.67 cm² The sector triangle is formed by two radii (14 cm each) and the chord. Since θ = 60°, the triangle is equilateral.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Area of equilateral triangle = (√3/4) × side² = (√3/4) × 14² = (√3/4) × 196 = 49√3 cm² = 49 × 1.732 = 84.87 cm² Area of minor segment = Sector area - Triangle area = 102.67 - 84.87 = 17.80 cm²",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Alternative: Area of minor segment = r²[(πθ/360°) - (sin θ)/2] = 14²[(π × 60/360) - (sin 60°)/2] = 196[π/6 - √3/4] = 196[0.5236 - 0.4330] = 196 × 0.0906 = 17.76 cm²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "= 196[0.5236 - 0.4330] = 196 × 0.0906 = 17.76 cm²",
+      "memory_hook": "Area of a Segment"
+    },
+    {
+      "id": "areas-related-to-circles-eq6",
+      "question": "A brooch is made with silver wire in the form of a circle with diameter 35 mm. The wire is also used in making 5 diameters which divide the circle into 10 equal sectors. Find: (i) the total length of the silver wire required, (ii) the area of each sector of the brooch.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Diameter = 35 mm, so radius r = 17.5 mm. Part (i): Length of wire for outer circle = Circumference = 2πr = 2 × (22/7) × 17.5 = 2 × 22 × 2.5 = 110 mm",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Length of wire for 5 diameters = 5 × 35 = 175 mm Total length of wire = 110 + 175 = 285 mm",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Part (ii): Circle divided into 10 equal sectors. Angle of each sector = 360°/10 = 36° Area of each sector = (36/360) × πr² = (1/10) × (22/7) × (17.5)²",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: = (1/10) × (22/7) × 306.25 = (1/10) × 22 × 43.75",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: = (1/10) × 962.5 = 96.25 mm²",
+          "marks": 1
+        }
+      ],
+      "final_answer": "(i) Total wire = 285 mm, (ii) Each sector area = 96.25 mm².",
+      "memory_hook": "Sector is a fraction of the full circle; segment = sector minus the triangle."
+    }
+  ]
+}

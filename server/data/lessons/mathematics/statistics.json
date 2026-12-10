@@ -1056,6 +1056,210 @@
     }
   ],
   "chapterNumber": 13,
+  "notes": {
+    "overview": "Statistics summarises grouped data three ways: the mean (direct, assumed-mean or step-deviation), the mode located in the modal class by formula, and the median interpolated between cumulative frequencies, read graphically where less-than and more-than ogives cross. Tables dominate: marks go to correct class marks, deviations, fx products and cumulative columns before the final substitution, so layout discipline is the chapter's real skill.",
+    "sections": [
+      {
+        "id": "one-mark",
+        "title": "1-mark questions: empirical relation and direct reading",
+        "body": "One-mark questions use the empirical relation Mode = 3 Median − 2 Mean (or its rearrangements), read a frequency from a table, or identify the median/mode class from cumulative frequencies. Rearrange the relation for the asked quantity before substituting; sign slips on the rearranged term are the planted trap. For ogive questions, the median is read where the less-than and more-than curves cross, at cumulative frequency N/2. Class-mark questions test (lower + upper)/2 and nothing else — do not compute a mean when a class mark is asked. Keep two decimal places where the division is inexact; rounding to integers mid-question corrupts later parts.",
+        "key_points": [
+          "Rearrange empirical relation before substituting",
+          "Median class: cumulative crosses N/2",
+          "Class mark = midpoint, nothing more"
+        ],
+        "memory_hook": "Empirical rearranges, ogives cross at N/2."
+      },
+      {
+        "id": "two-three",
+        "title": "2 and 3-mark questions: mean by three methods",
+        "body": "Two-mark answers compute a direct mean from a short table: class marks, fx column, Σfx/Σf. Three-mark answers choose the efficient method: assumed mean when values cluster, step deviation when class width h is uniform and large, with A and h declared in the answer. The table layout (class, fi, xi, d_i or y_i, fi·d_i) earns method marks column by column, so draw it completely even when values are small. Exercise map: Exercise 14.1 — Mean of Grouped Data (3 problems): Calculate mean using direct, assumed mean, and step-deviation methods Exercise 14.2 — Mode of Grouped Data (1 problems): Calculate mode using the modal class formula Exercise 14.3 — Median of Grouped Data (1 problems): Calculate median using cumulative frequency interpolation Exercise 14.4 — Ogive Curves (1 problems): Draw cumulative frequency curves and estimate median",
+        "key_points": [
+          "Full table columns earn method marks",
+          "Declare A and h before step deviation",
+          "Wide uniform classes → step deviation"
+        ],
+        "memory_hook": "Table first, formula second, quotient last."
+      },
+      {
+        "id": "four-five",
+        "title": "4 and 5-mark questions: mode, median and ogives from one table",
+        "body": "Long answers extract mode and median from the same frequency table. Mode: identify the modal class by highest frequency, then apply l + [(f1 − f0)/(2f1 − f0 − f2)] × h, naming f1, f0, f2 from the modal class and its neighbours. Median: build cumulative frequencies, locate the class crossing N/2, then interpolate with l + [((N/2) − cf)/f] × h. Ogive questions plot less-than and more-than cumulative curves on the same axes and project the intersection to the median. Missing-frequency questions use the known mean as one equation in the missing f. Verify the median lies inside its class and the mode inside the modal class before boxing answers.",
+        "key_points": [
+          "Mode neighbours f0, f2 flank the modal class",
+          "Median interpolates inside its class only",
+          "Ogive intersection projects to N/2"
+        ],
+        "memory_hook": "Modal by frequency, median by cumulative crossing."
+      },
+      {
+        "id": "formula-guide",
+        "title": "Formula selection guide and examiner traps",
+        "body": "Signal reading: \"average marks\" with a small table → direct mean; large class values with common width → step deviation; \"most frequent class\" → mode formula; \"middle value\" → median interpolation or ogive. Recorded traps: Students think the mean, median, and mode are always equal — they are equal only for symmetric distributions. Most real data is skewed. Students use the direct method for mean when step-deviation would be much faster. When class intervals are equal, always use step-deviation. In median calculation, students mistakenly include the median class frequency in the cumulative frequency before (cf) used in the formula. cf is the cumulative frequency just BEFORE the median class, NOT including it. Using class upper limits as xi, taking f0/f2 from the wrong neighbours, and reading the median from cumulative frequency N instead of N/2 are the recurring mark losses. In step deviation, forgetting to multiply back by h at the end is endemic; the final line must restore the original units.",
+        "key_points": [
+          "xi is class mark, never upper limit",
+          "Median uses N/2, mode uses neighbour frequencies",
+          "Step deviation multiplies back by h"
+        ],
+        "memory_hook": "Marks average, classes mode, cumulative median."
+      }
+    ],
+    "formula_sheet": [
+      {
+        "name": "Mean (direct)",
+        "formula": "x̄ = Σfixi / Σfi",
+        "note": "xi is the class mark (midpoint of each class)."
+      },
+      {
+        "name": "Step deviation",
+        "formula": "x̄ = A + (Σfiyi / Σfi) × h",
+        "note": "yi = (xi − A)/h; use when classes are wide."
+      },
+      {
+        "name": "Mode",
+        "formula": "l + [(f1−f0)/(2f1−f0−f2)] × h",
+        "note": "l = lower limit of modal (highest f) class."
+      },
+      {
+        "name": "Median",
+        "formula": "l + [((N/2) − cf)/f] × h",
+        "note": "Median class is where cumulative frequency passes N/2."
+      },
+      {
+        "name": "Empirical relation",
+        "formula": "3 Median = Mode + 2 Mean",
+        "note": "For moderately skewed distributions; a direct one-mark tool."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "statistics-eq1",
+      "question": "State the theorem: Empirical Relationship: 3 Median = Mode + 2 Mean. Write the statement in symbols.",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Step 1: For a moderately skewed distribution, the empirical relationship 3 Median = Mode + 2 Mean holds approximately.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "For a moderately skewed distribution, the empirical relationship 3 Median = Mode + 2 Mean holds approximately.",
+      "memory_hook": "Mean averages with assumed shortcuts, mode needs the modal class, median interpolates cumulative frequency"
+    },
+    {
+      "id": "statistics-eq2",
+      "question": "Draw a 'less than' ogive for the data on marks obtained by 100 students. Estimate the median.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Step 1: Convert to 'less than' cumulative frequencies. Plot upper class limits vs cumulative frequencies.",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Locate n/2 = 50 on the y-axis, draw a horizontal line to the curve, then drop to x-axis. The x-coordinate gives the median ≈ 55 (varies by data).",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Median ≈ 55 marks (graphical estimation)",
+      "memory_hook": "Mean averages with assumed shortcuts, mode needs the modal class, median interpolates cumulative frequency."
+    },
+    {
+      "id": "statistics-eq3",
+      "question": "Find the mode for the following data on ages of patients in a hospital.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: Modal class = 35-45 (highest frequency 23). l = 35, h = 10, f₁ = 23, f₀ = 21, f₂ = 14",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Mode = 35 + 10 × [(23-21)/(46-21-14)] = 35 + 10 × [2/11]",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: = 35 + 1.82 = 36.82",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Mode ≈ 36.82 years",
+      "memory_hook": "Mean averages with assumed shortcuts, mode needs the modal class, median interpolates cumulative frequency."
+    },
+    {
+      "id": "statistics-eq4",
+      "question": "Draw 'less than' and 'more than' ogives for the data and find the median.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Step 1: 'Less than' cumulative frequency: less than 10: 3 less than 20: 10 less than 30: 20 less than 40: 32 less than 50: 40 less than 60: 45",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: 'More than' cumulative frequency: more than 0: 45 more than 10: 42 more than 20: 35 more than 30: 25 more than 40: 13 more than 50: 5",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Plot both ogives on the same graph: 'Less than' — points (10,3), (20,10), (30,20), (40,32), (50,40), (60,45) 'More than' — points (0,45), (10,42), (20,35), (30,25), (40,13), (50,5) The x-coordinate of the intersection point gives the median. From the graph, the curves intersect at approximately x = 33.2. To Find: Median ≈ 33.2",
+          "marks": 1
+        }
+      ],
+      "final_answer": "To Find: Median ≈ 33.2",
+      "memory_hook": "Ogive — Less Than and More Than"
+    },
+    {
+      "id": "statistics-eq5",
+      "question": "Find the median of the following distribution.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Class intervals and frequencies. Compute cumulative frequencies (cf): 0-10: cf = 5 10-20: cf = 5 + 8 = 13 20-30: cf = 13 + 12 = 25",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: 30-40: cf = 25 + 15 = 40 40-50: cf = 40 + 7 = 47 50-60: cf = 47 + 3 = 50 n = 50, n/2 = 25.",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Find median class — the class where cumulative frequency first exceeds n/2. cf = 25 at class 20-30. The next class (30-40) has cf = 40 that exceeds 25. So median class = 30-40. l = 30, h = 10, f = 15 (frequency of median class), cf = 25 (cumulative frequency before median class).",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Median = l + h × [(n/2 - cf) / f] = 30 + 10 × [(25 - 25) / 15] = 30 + 10 × 0 = 30 To Find: Median = 30",
+          "marks": 1
+        }
+      ],
+      "final_answer": "To Find: Median = 30",
+      "memory_hook": "Median of Grouped Data"
+    },
+    {
+      "id": "statistics-eq6",
+      "question": "Find the mean daily wages of 50 workers using both direct and step-deviation methods.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Step 1: Given: Class intervals and frequencies. Direct Method: Find midpoints (xi): 110, 130, 150, 170, 190",
+          "marks": 1
+        },
+        {
+          "text": "Step 2: Multiply each xi by frequency (fi): 110×12 = 1320, 130×14 = 1820, 150×8 = 1200, 170×6 = 1020, 190×10 = 1900 Σfixi = 1320 + 1820 + 1200 + 1020 + 1900 = 7260",
+          "marks": 1
+        },
+        {
+          "text": "Step 3: Σfi = 12 + 14 + 8 + 6 + 10 = 50 Mean = Σfixi / Σfi = 7260/50 = ₹145.20 Step-Deviation Method:",
+          "marks": 1
+        },
+        {
+          "text": "Step 4: Choose assumed mean a = 150 (midpoint of class with highest frequency) Find di = xi - a: -40, -20, 0, 20, 40 Find ui = di/h where h = 20: -2, -1, 0, 1, 2",
+          "marks": 1
+        },
+        {
+          "text": "Step 5: Σfiui = 12(-2) + 14(-1) + 8(0) + 6(1) + 10(2) = -24 - 14 + 0 + 6 + 20 = -12 Mean = a + h(Σfiui/Σfi) = 150 + 20(-12/50) = 150 - 4.80 = ₹145.20 To Find: Mean = ₹145.20 (both methods match)",
+          "marks": 1
+        }
+      ],
+      "final_answer": "To Find: Mean = ₹145.20 (both methods match)",
+      "memory_hook": "Mean of Grouped Data — Direct & Step-Deviation"
+    }
+  ],
   "chapterId": "statistics",
   "subjectId": "mathematics",
   "subjectName": "Mathematics",

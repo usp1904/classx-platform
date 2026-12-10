@@ -1,0 +1,138 @@
+{
+  "notes": {
+    "overview": "Prepositions link nouns to the rest of the sentence and carry time, place, direction, cause and fixed-phrase meanings: at/in/on for time and place, to/for/from/since/until for relations and spans, by/with/of/about for means and topics. Class X tests omission-versus-insertion, fixed combinations (afraid of, interested in, since versus for), and phrasal-verb particles. The noun after the preposition decides the familiar patterns.",
+    "sections": [
+      {
+        "id": "time",
+        "title": "Time: at, in, on, since, for, by, until",
+        "body": "At takes points (at 5 pm, at noon, at night), in takes months, years, seasons and long periods (in June, in 2024, in winter), and on takes days and dates (on Monday, on 15 August). Since takes a starting point (since morning, since 2020) with perfect tenses; for takes a duration (for three hours, for ages) with any perfect or continuous form. By means \"not later than\" (by Friday = deadline), until means \"up to the point in time\" (wait until Friday), and within means inside a period from now. Examination items plant since/for swaps and at/in month errors; naming the time unit (point, month, day, duration) before choosing is the reliable method.",
+        "key_points": [
+          "At point, in month/year, on day/date",
+          "Since = point, for = duration",
+          "By = deadline, until = up to"
+        ],
+        "memory_hook": "Point at, month in, day on; since starts, for lasts."
+      },
+      {
+        "id": "place",
+        "title": "Place and movement: in, at, on, to, into, onto",
+        "body": "In marks enclosed or area place (in the room, in India), at marks a point or address (at the gate, at 42 Market Road), and on marks surfaces (on the table, on the first floor). Movement distinguishes to (destination: go to school), into (entering: jumped into the river), onto (surface contact: climbed onto the roof) and towards (direction without arrival). Between joins two items, among joins a group. Above/below describe position without contact; over/under add covering or passage senses. Board items test entered-versus-to and in-versus-at swaps; picturing enclosed, surface or point geography settles each choice before grammar is consulted.",
+        "key_points": [
+          "In area, at point, on surface",
+          "To destination, into entering, onto surface",
+          "Between two, among a group"
+        ],
+        "memory_hook": "Area in, point at, surface on."
+      },
+      {
+        "id": "fixed",
+        "title": "Fixed phrases and verb dependents",
+        "body": "Many prepositions are selected by the word before them and must be memorised as units: afraid of, proud of, fond of, tired of, good at, weak in, interested in, married to, angry with a person but angry at a thing, depend on, insist on, succeed in, suffer from, die of a disease but die in an accident, congratulate on, apologise to a person for a thing. Missing the fixed preposition (depend the plan) or substituting a near synonym (interested for sports) are the planted errors. Phrasal particles (look after, put off, carry out, give up) behave the same way: the particle is part of the verb's meaning and changes it entirely, so learn verb + particle together, never separately.",
+        "key_points": [
+          "Preposition belongs to the word before it",
+          "Angry with person, at thing; die of disease",
+          "Particle completes phrasal verb meaning"
+        ],
+        "memory_hook": "Fixed pairs travel together; learn them as units."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the preposition checklist",
+        "body": "Recurring losses: since with durations, for with starting points, at for months, in for clock times, entered/ reached followed by to, and missing fixed prepositions after adjectives and verbs. Checklist per item: time unit named (point/month/day/duration), place geography pictured (area/surface/point), governing word identified for fixed phrases, and the completed phrase read for the relation the sentence needs (deadline, cause, topic, means). Omitting a required preposition scores the same zero as choosing the wrong one, so where a noun follows a verb or adjective that normally governs one, insert it deliberately rather than leaving the gap bare.",
+        "key_points": [
+          "Time unit named before choosing",
+          "Governing word checked for fixed phrases",
+          "Never leave a governed gap bare"
+        ],
+        "memory_hook": "Unit, geography, governor: three checks."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "prep-eq1",
+      "question": "Fill in: \"The match starts ___ 4 pm.\" (at / in / on)",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Clock time is a point → at.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "at",
+      "memory_hook": "Points of time take at."
+    },
+    {
+      "id": "prep-eq2",
+      "question": "Fill in: \"She has lived here ___ 2019.\" (since / for)",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "2019 is a starting point, not a duration.",
+          "marks": 1
+        },
+        {
+          "text": "Starting points take since.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "since",
+      "memory_hook": "Since marks starts; for marks spans."
+    },
+    {
+      "id": "prep-eq3",
+      "question": "Fill in: \"He is afraid ___ dogs.\" (from / of)",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Fixed phrase: afraid selects of.",
+          "marks": 2
+        },
+        {
+          "text": "Completed phrase: afraid of dogs.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "of",
+      "memory_hook": "Afraid of is a fixed pair."
+    },
+    {
+      "id": "prep-eq4",
+      "question": "Correct the error: \"She entered into the hall quietly.\"",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Enter is transitive here; into is redundant/wrong.",
+          "marks": 2
+        },
+        {
+          "text": "Correct form: entered the hall (to is only for go/come).",
+          "marks": 2
+        }
+      ],
+      "final_answer": "She entered the hall quietly.",
+      "memory_hook": "Enter takes no preposition; go takes to."
+    },
+    {
+      "id": "prep-eq5",
+      "question": "Fill in both: \"Submit the form ___ Monday, ___ the morning.\" (by / on / in)",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Deadline by Monday.",
+          "marks": 2
+        },
+        {
+          "text": "Day/month naming: on Monday.",
+          "marks": 2
+        },
+        {
+          "text": "Part of day: in the morning — final: by Monday morning / on Monday in the morning corrected as \"by Monday morning\".",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Submit the form by Monday morning. (Deadline: by + day; in the morning = part-of-day phrase.)",
+      "memory_hook": "Deadline by, date on, part of day in."
+    }
+  ]
+}

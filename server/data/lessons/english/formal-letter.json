@@ -1,0 +1,161 @@
+{
+  "title": "Formal Letter",
+  "chapter": "Formal Letter",
+  "notes": {
+    "overview": "The formal letter is the highest-certainty writing task in Class X English: fixed format blocks carry direct marks, and the body is scored on task coverage, coherence and accuracy. Letters go to officials, editors or institutions about a problem, an enquiry, a request or a complaint. Format first, content second, signature last — an examiner can award most of the format marks before reading a single body sentence.",
+    "sections": [
+      {
+        "id": "format",
+        "title": "Format blocks and their marks",
+        "body": "The fixed frame has seven blocks: sender's address (top left or top right per the adopted convention), date, receiver's designation and address, subject line, salutation, body, and subscription with signature. The subject line is a noun phrase summarising the purpose (\"Subject: Poor street lighting in Sector 4\") and earns its own mark. Salutation and subscription must match: \"Sir/Madam\" pairs with \"Yours faithfully\", while \"Respected Sir\" pairs with \"Yours obediently\" for students. Omit the sender's name below the address; the signature block carries the name, and examination format expects no printed name at the top. Every block on its own line; format is visual before it is verbal.",
+        "key_points": [
+          "Seven blocks, each on its own line",
+          "Subject = noun phrase of purpose",
+          "Salutation and subscription must pair"
+        ],
+        "memory_hook": "Frame first: seven blocks harvest ready marks."
+      },
+      {
+        "id": "body",
+        "title": "Body: three paragraphs with assigned jobs",
+        "body": "Paragraph one states the purpose in one or two sentences and names the problem or request with its place and duration. Paragraph two carries the evidence: two or three specific details (dates, figures, places, affected people) and the effect on the public, because particulars earn the content marks that general complaints cannot. Paragraph three requests action politely and specifically — what exactly should be done, by whom, and by when — then closes with an expectation sentence. Keep one idea per paragraph and link them with sequencers (further, moreover, therefore). A formal letter never uses contractions, slang, questions to the reader, or first-person grievance language; describe the public problem, not your mood about it.",
+        "key_points": [
+          "P1 purpose, P2 evidence, P3 action request",
+          "Specifics: dates, figures, places, affected groups",
+          "No contractions, slang or reader questions"
+        ],
+        "memory_hook": "Purpose, proof, polite demand: one job per paragraph."
+      },
+      {
+        "id": "tone",
+        "title": "Tone, word limit and the enquiry variant",
+        "body": "The tone stays courteous even when the subject is a complaint: state facts firmly, suggest remedies respectfully, and avoid blame words (negligence, corruption) unless the question itself supplies them. Word limits commonly sit near 100–120 words for the body; overwriting costs accuracy marks faster than it gains coverage, so plan three content points maximum and develop each fully. Enquiry letters invert the structure: paragraph one introduces the writer and the requirement, paragraph two asks numbered or sequenced questions (fees, dates, facilities, last date), and paragraph three requests a reply by a stated date. Editor letters add a public-awareness closing sentence after the request. Underscore nothing; formal letters contain no underlining.",
+        "key_points": [
+          "Courteous firmness; no blame words unless supplied",
+          "Body near 100–120 words; three content points max",
+          "Enquiry: sequenced questions plus reply-by date"
+        ],
+        "memory_hook": "Firm facts, polite close: tone is marked, temper is not."
+      },
+      {
+        "id": "errors",
+        "title": "Common errors and the 60-second format check",
+        "body": "The recurring losses: missing or misplaced subject line, salutation-subscription mismatch, sender name printed at the top, receiver addressed by personal name instead of designation, and a body that complains generally without a single specific detail. Before writing the final line, run the sixty-second check: address block present, date written in full, designation correct, subject a noun phrase, salutation matched, three-paragraph body with specifics, action request named, subscription paired, signature and name at the end. That check costs under a minute and protects the entire format component, which is where unprepared candidates lose the easiest marks in the paper.",
+        "key_points": [
+          "Designation, not personal name, for receiver",
+          "Specific detail in paragraph two, always",
+          "Sixty-second seven-block check before closing"
+        ],
+        "memory_hook": "Check the frame in sixty seconds; format marks are free."
+      }
+    ]
+  },
+  "exam_questions": [
+    {
+      "id": "fl-eq1",
+      "question": "Which subscription pairs with the salutation \"Respected Sir\"?",
+      "marks": 1,
+      "answer_steps": [
+        {
+          "text": "Recall the pairing rule for student letters to officials.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "\"Yours obediently\".",
+      "memory_hook": "Salutation and subscription travel as a matched pair."
+    },
+    {
+      "id": "fl-eq2",
+      "question": "Write a subject line for a letter about frequent power cuts in your locality.",
+      "marks": 2,
+      "answer_steps": [
+        {
+          "text": "Noun phrase naming the problem and place.",
+          "marks": 1
+        },
+        {
+          "text": "No verb sentence; format: Subject: Frequent power cuts in Ashok Nagar.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "Subject: Frequent power cuts in Ashok Nagar.",
+      "memory_hook": "Subject lines are noun phrases, never sentences."
+    },
+    {
+      "id": "fl-eq3",
+      "question": "Draft the opening paragraph of a letter to the Municipal Commissioner about overflowing drains.",
+      "marks": 3,
+      "answer_steps": [
+        {
+          "text": "Purpose sentence naming the problem and locality.",
+          "marks": 1
+        },
+        {
+          "text": "Duration and households affected with a specific detail.",
+          "marks": 1
+        },
+        {
+          "text": "Public-health effect stated factually.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "I wish to draw your attention to overflowing drains in Gandhi Market lanes, a problem persisting since June and affecting nearly 200 households, with stagnant water breeding mosquitoes near the school gate.",
+      "memory_hook": "Opening paragraph: problem, duration, who is affected."
+    },
+    {
+      "id": "fl-eq4",
+      "question": "Write the evidence paragraph of the same letter with two specific details.",
+      "marks": 4,
+      "answer_steps": [
+        {
+          "text": "Specific 1: lanes 3–5 blocked since 12 June; complaint filed 20 June (receipt no. given).",
+          "marks": 2
+        },
+        {
+          "text": "Specific 2: waterlogging forces residents to wade through knee-deep sewage near the bus stop.",
+          "marks": 2
+        }
+      ],
+      "final_answer": "Lanes 3 to 5 have remained blocked since 12 June despite a complaint filed on 20 June, and residents must wade through knee-deep sewage at the bus stop.",
+      "memory_hook": "Evidence paragraph counts dates, places and people."
+    },
+    {
+      "id": "fl-eq5",
+      "question": "Write the closing paragraph requesting action, politely and specifically.",
+      "marks": 5,
+      "answer_steps": [
+        {
+          "text": "Specific action requested: desilting and repair of lanes 3–5.",
+          "marks": 2
+        },
+        {
+          "text": "Requested timeframe and inspection visit.",
+          "marks": 2
+        },
+        {
+          "text": "Courteous expectation sentence and thanks.",
+          "marks": 1
+        }
+      ],
+      "final_answer": "I request urgent desilting and repair of lanes 3 to 5 with an inspection this week; residents would be grateful for prompt action.",
+      "memory_hook": "Close with the exact action, timeframe and thanks."
+    }
+  ],
+  "id": "formal-letter",
+  "chapterId": "formal-letter",
+  "subjectId": "english",
+  "subjectName": "English Language & Literature",
+  "unitId": "english-writing-skills-with-grammar",
+  "unitName": "Writing Skills with Grammar",
+  "examWeightage": 20,
+  "stats": {
+    "concepts": 0,
+    "theorems": 0,
+    "examples": 0,
+    "exercises": 0,
+    "quizzes": 0,
+    "visuals": 0,
+    "misconceptions": 0,
+    "authored": false
+  }
+}
