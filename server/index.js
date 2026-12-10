@@ -25,6 +25,7 @@ import { buildKnowledgeHub } from './lib/knowledge-hub.js';
 import { getPlayerConfig, searchVideos, validateVideo } from './lib/youtube.js';
 import { resolveCommit } from './lib/runtime-info.js';
 import { resolveRole, canAccess, identityKey, createQuota, moderateText, createAuditLog } from './lib/control-plane.js';
+import { applyValidationGate, createTutorCache, tutorCacheKey } from './lib/response-guard.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -198,6 +199,9 @@ function positiveIntEnv(name, fallback) {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 const tutorQuota = createQuota({ limit: positiveIntEnv('TUTOR_QUOTA_PER_DAY', 500), windowMs: 24 * 60 * 60 * 1000 });
+// Repeat-question cache (60s TTL, history-free requests only): repeat hits
+// skip retrieval/synthesis entirely; only validated ok responses are stored.
+const tutorCache = createTutorCache({ ttlMs: 60 * 1000, maxEntries: 200 });
 const auditLog = createAuditLog({ maxEntries: positiveIntEnv('AUDIT_LOG_MAX', 500) });
 
 function recordAudit(req, action, outcome) {
@@ -339,6 +343,7 @@ app.get('/api/admin/status', requireAdmin('admin:status'), (req, res) => {
     ok: true,
     role: req.controlRole,
     quota: tutorQuota.snapshot(),
+    tutorCache: tutorCache.snapshot(),
     audit: auditLog.snapshot(),
     sessionStore: sessionStoreKind(),
     uptimeSec: Math.round((Date.now() - startedAt) / 1000),
@@ -442,6 +447,13 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
     recordAudit(req, 'tutor:moderation', 'blocked');
     return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
   }
+  const safeModeEarly = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'socratic';
+  const cacheable = !Array.isArray(history) || history.length === 0;
+  const cacheKey = tutorCacheKey({ question, mode: safeModeEarly, subjectId, chapterId, persona });
+  if (cacheable) {
+    const hit = tutorCache.get(cacheKey);
+    if (hit) return res.json(hit);
+  }
   const quota = tutorQuota.consume(identityKey(req));
   if (!quota.allowed) {
     recordAudit(req, 'tutor:quota', 'denied');
@@ -463,7 +475,10 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
       intentMode,
       history: Array.isArray(history) ? history.slice(-6) : [],
     });
-    res.json(result);
+    const gated = applyValidationGate(result);
+    if (!gated.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
+    else if (cacheable && gated.ok) tutorCache.set(cacheKey, gated);
+    res.json(gated);
   } catch (error) {
     const fallbackAnalysis = analyzeQuery({
       question: question.trim(),
@@ -499,7 +514,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
             ? fallback.retrieval.usedChunkIds
             : alignedSources.map((s) => s.chunkId).filter(Boolean))
         : [];
-      return res.json({
+      const gatedFallback = applyValidationGate({
         ...fallback,
         ok: fallbackOk,
         sources: alignedSources,
@@ -515,6 +530,9 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
           { node: 'pedagogical_generator', status: fallbackOk ? 'completed' : 'failed', output: fallbackOk ? 'FALLBACK_LAYERS' : 'OMITTED' },
         ],
       });
+      if (!gatedFallback.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
+      else if (cacheable && gatedFallback.ok) tutorCache.set(cacheKey, gatedFallback);
+      return res.json(gatedFallback);
     } catch {
       const payload = {
         ok: false,
@@ -552,7 +570,9 @@ app.post('/api/rag/analyze', ragAnalyzeRateLimit, async (req, res) => {
       intentMode,
       history: Array.isArray(history) ? history.slice(-6) : [],
     });
-    res.json(result);
+    const gated = applyValidationGate(result);
+    if (!gated.validation.passed) recordAudit(req, 'rag:validation', 'denied');
+    res.json(gated);
   } catch (error) {
     const safeIntent = intentMode === 'COMPETITIVE_BRIDGE' ? 'COMPETITIVE_BRIDGE' : 'BOARD_EXAM';
     const payload = {
@@ -866,5 +886,20 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`ClassX Platform API on http://0.0.0.0:${PORT}`);
-  console.log(`curriculum: ${getStats().chapters} chapters · ${getStats().questions} questions · ${ragStats().chunks} RAG chunks`);
+  console.log(`curriculum: ${getStats().chapters} chapters � ${getStats().questions} questions � ${ragStats().chunks} RAG chunks`);
+  // Background RAG warmup (opt out with RAG_WARMUP=false): build the index
+  // once shortly after boot so the first student search/tutor does not pay
+  // the ~15s cold build. Health stays lazy/fast until the build finishes;
+  // the build itself is synchronous CPU work, hence the post-listen delay.
+  if (process.env.RAG_WARMUP !== 'false') {
+    const timer = setTimeout(() => {
+      try {
+        getIndex().search('real numbers');
+        console.log('[rag] index warmed in background');
+      } catch (err) {
+        console.warn('[rag] background warmup failed:', err.message);
+      }
+    }, 2000);
+    timer.unref?.();
+  }
 });
