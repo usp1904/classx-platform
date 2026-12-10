@@ -467,6 +467,8 @@ export default function ChapterPage() {
   };
 
   const lesson = detail?.lesson || null;
+  const hasLessonBody = Boolean(lesson?.concepts?.length);
+  const showSyllabusOnly = !hasLessonBody && !(lesson && tab === 'notes');
   const tabs = useMemo(() => ([
     { id: 'learn' as const, label: 'Learn', count: lesson?.concepts?.length },
     { id: 'notes' as const, label: 'Notes', count: (lesson?.notes?.sections?.length || 0) + (lesson?.exam_questions?.length || 0) },
@@ -537,16 +539,16 @@ export default function ChapterPage() {
 
       <div className="chapter-layout">
         <section className="chapter-content">
-          {!lesson && <SyllabusOnly detail={detail} />}
-          {lesson && tab === 'learn' && <Concepts lesson={lesson} />}
+          {showSyllabusOnly && <SyllabusOnly detail={detail} />}
+          {lesson && hasLessonBody && tab === 'learn' && <Concepts lesson={lesson} />}
           {lesson && tab === 'notes' && <Notes lesson={lesson} />}
-          {lesson && tab === 'theorems' && (
+          {lesson && hasLessonBody && tab === 'theorems' && (
             <div className="lesson-stack">
               {lesson.theorems?.length ? lesson.theorems.map((theorem, index) => <TheoremCard key={index} theorem={theorem} index={index} />) : <Card className="empty-state small"><h3>No theorems in this chapter</h3><p>This chapter is concept- and application-led. Switch to Learn or Examples.</p></Card>}
             </div>
           )}
-          {lesson && tab === 'examples' && <WorkedExamples lesson={lesson} />}
-          {lesson && tab === 'practice' && (
+          {lesson && hasLessonBody && tab === 'examples' && <WorkedExamples lesson={lesson} />}
+          {lesson && hasLessonBody && tab === 'practice' && (
             <div className="inline-practice">
               <div className="practice-intro">
                 <div className="eyebrow"><Target size={14} /> Adaptive drill</div>
@@ -556,8 +558,8 @@ export default function ChapterPage() {
               <PracticeRunner key={key} subjectId={subjectId} chapterId={chapterId} count={10} onComplete={(result) => recordPractice(result, subjectId)} />
             </div>
           )}
-          {lesson && tab === 'revision' && <Revision lesson={lesson} />}
-          {lesson && tab === 'visuals' && (
+          {lesson && hasLessonBody && tab === 'revision' && <Revision lesson={lesson} />}
+          {lesson && hasLessonBody && tab === 'visuals' && (
             <div className="lesson-stack">
               {lesson.visualizations?.map((viz, index) => <VisualBlock key={index} viz={viz} />)}
               {lesson.concept_maps?.nodes && (

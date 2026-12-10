@@ -272,8 +272,9 @@ export default function VideoLesson() {
         <ShieldCheck size={18} className="text-[#1B4332] shrink-0 mt-0.5" />
         <div className="text-xs text-[#18181B] leading-relaxed">
           <strong className="text-[#1B4332] font-semibold block mb-0.5">Verified before students see it:</strong>
-          Every video is checked through the YouTube Data API for public, embeddable, age-safe playback in this region,
-          matched to this CBSE chapter, and played through the privacy-enhanced YouTube nocookie player. YouTube may still show platform ads;
+          Every video is checked through YouTube's public oEmbed metadata for public, embeddable, age-safe playback in this region,
+          matched to this CBSE chapter, and played through the privacy-enhanced YouTube nocookie player only when you press play, so the page stays fast.
+          Videos belong to their creators; ClassX earns no money from playback and shows them free of cost for students across India. YouTube may still show platform ads;
           we cannot disable ads inside a third-party player. If a video is ever blocked, use the notes and practice sections below — they are the primary lesson.
         </div>
       </div>

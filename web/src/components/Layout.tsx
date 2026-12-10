@@ -49,8 +49,6 @@ const nav = [
   ] },
   { section: 'Data', items: [
     { to: '/concept-map/mathematics/real-numbers', label: 'Concept Maps', icon: Network },
-    { to: '/okf-metadata', label: 'OKF Metadata', icon: BookOpen },
-    { to: '/rag-search', label: 'RAG Search', icon: Search },
     { to: '/offline-status', label: 'Offline Status', icon: Cloud },
   ] },
 ];
