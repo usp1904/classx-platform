@@ -139,6 +139,49 @@ function loadKnowledgeHub(subjectId?: string): Promise<KnowledgeHubFile> {
   return knowledgeHubPromises[half]!;
 }
 
+// Static parity: generated curriculum + per-chapter lessons, lazy-loaded so
+// static builds serve real chapter data instead of the embedded mini dataset.
+let realCurriculumPromise: Promise<Curriculum | null> | null = null;
+
+function loadRealCurriculum(): Promise<Curriculum | null> {
+  realCurriculumPromise ??= import('../../../server/data/curriculum.json', { with: { type: 'json' } })
+    .then((mod) => mod.default as unknown as Curriculum)
+    .catch(() => null);
+  return realCurriculumPromise;
+}
+
+const mockLessonCache = new Map<string, Promise<Lesson | null>>();
+// Vite statically analyzes glob imports (variable dynamic imports outside
+// the project root cannot be bundled). In Node tests import.meta.glob is
+// unavailable, so the loader falls back to a file-URL dynamic import there.
+const generatedLessonModules: Record<string, () => Promise<unknown>> =
+  typeof import.meta.glob === 'function'
+    ? import.meta.glob('../../../server/data/lessons/**/*.json')
+    : {};
+
+function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | null> {
+  const key = `${subjectId}:${chapterId}`;
+  if (!mockLessonCache.has(key)) {
+    const safe = /^[a-z0-9-]+$/.test(subjectId) && /^[a-z0-9-]+$/.test(chapterId);
+    const fallback = (): Lesson | null => (subjectId === 'mathematics' && chapterId === 'real-numbers' ? MOCK_LESSON_REAL_NUMBERS : null);
+    if (!safe) {
+      mockLessonCache.set(key, Promise.resolve(null));
+    } else {
+      const globLoader = generatedLessonModules[`../../../server/data/lessons/${subjectId}/${chapterId}.json`];
+      if (globLoader) {
+        mockLessonCache.set(key, globLoader()
+          .then((mod) => (mod as { default: Lesson }).default)
+          .catch(() => fallback()));
+      } else {
+        mockLessonCache.set(key, import(/* @vite-ignore */ new URL(`../../../server/data/lessons/${subjectId}/${chapterId}.json`, import.meta.url).href, { with: { type: 'json' } })
+          .then((mod) => (mod as unknown as { default: Lesson }).default)
+          .catch(() => fallback()));
+      }
+    }
+  }
+  return mockLessonCache.get(key)!;
+}
+
 async function getMockVideoPayload(subjectId: string, chapterId: string): Promise<VideoCatalog | null> {
   const [videoCatalogData, knowledgeHubData] = await Promise.all([loadVideoCatalog(), loadKnowledgeHub(subjectId)]);
   const entry = videoCatalogData.entries.find(
@@ -1376,10 +1419,11 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
 
   // 2. GET /api/curriculum
   if (method === 'GET' && pathname === '/api/curriculum') {
+    const real = await loadRealCurriculum();
     return {
       ok: true,
-      meta: MOCK_CURRICULUM.meta,
-      subjects: MOCK_CURRICULUM.subjects,
+      meta: real?.meta || MOCK_CURRICULUM.meta,
+      subjects: real?.subjects || MOCK_CURRICULUM.subjects,
     } as unknown as T;
   }
 
@@ -1389,12 +1433,20 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
     const subjectId = parts[0] || 'mathematics';
     const chapterId = parts[1] || 'real-numbers';
 
-    const subject = MOCK_SUBJECTS.find((s) => s.id === subjectId);
+    let subject = MOCK_SUBJECTS.find((s) => s.id === subjectId) as Subject | undefined;
+    let chapter = subject?.chapters.find((c) => c.id === chapterId);
+    if (!subject || !chapter) {
+      const real = await loadRealCurriculum();
+      const realSubject = real?.subjects.find((s) => s.id === subjectId);
+      const realChapter = realSubject?.chapters.find((c) => c.id === chapterId);
+      if (realSubject && realChapter) {
+        subject = realSubject as Subject;
+        chapter = realChapter;
+      }
+    }
     if (!subject) {
       return { ok: false, error: 'Subject not found' } as unknown as T;
     }
-
-    const chapter = subject.chapters.find((c) => c.id === chapterId);
     if (!chapter) {
       // Graceful fallback for unknown chapters (tested in T2.1)
       const gracefulChapter: Chapter & { subjectName: string; subjectId: string } = {
@@ -1441,7 +1493,22 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
       return detail as unknown as T;
     }
 
-    const lesson = chapterId === 'real-numbers' ? MOCK_LESSON_REAL_NUMBERS : null;
+    const lesson = await loadMockLesson(subjectId, chapterId);
+    const siblings = subject.chapters || [];
+    const idx = siblings.findIndex((c) => c.id === chapterId);
+    const byDistance = idx >= 0
+      ? (a: Chapter, b: Chapter) => Math.abs((a.order || 0) - (siblings[idx].order || 0)) - Math.abs((b.order || 0) - (siblings[idx].order || 0))
+      : () => 0;
+    const related = [
+      ...siblings.filter((c) => c.id !== chapterId && c.unitId === chapter.unitId).sort(byDistance),
+      ...siblings.filter((c) => c.id !== chapterId && c.unitId !== chapter.unitId).sort(byDistance),
+    ].slice(0, 4).map((c) => ({
+      subjectId,
+      chapterId: c.id,
+      chapterName: c.name,
+      title: c.name,
+      type: 'concept',
+    }));
     const detail: ChapterDetail = {
       ok: true,
       chapter: {
@@ -1450,7 +1517,12 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         subjectId: subject.id,
       },
       lesson,
-      graph: {
+      graph: lesson?.concept_maps?.nodes?.length ? {
+        title: lesson.concept_maps.title || `${chapter.name} Concept Graph`,
+        nodes: lesson.concept_maps.nodes,
+        edges: lesson.concept_maps.edges || [],
+        source: 'Authored concept map',
+      } : {
         title: `${chapter.name} Concept Graph`,
         nodes: [
           { id: 'n1', label: 'Prime Numbers', group: 'core' },
@@ -1465,10 +1537,10 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         ],
         source: 'mock-graph',
       },
-      related: [
+      related: related.length ? related : [
         { subjectId: 'mathematics', chapterId: 'polynomials', chapterName: 'Polynomials', title: 'Zeroes of Polynomials', type: 'prerequisite' },
       ],
-      available: { practice: true, notes: Boolean(lesson), mock: true },
+      available: { practice: true, notes: Boolean(lesson?.notes || lesson?.exam_questions?.length), mock: true },
     };
     return detail as unknown as T;
   }

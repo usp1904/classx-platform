@@ -131,6 +131,19 @@ test('Tier 1: Client-Side Mock Endpoint Contract Coverage (29 endpoints)', {
     assert.ok(res.available.practice !== undefined);
   });
 
+  await t.test('3b. GET /api/chapters serves real generated lessons beyond real-numbers (static parity)', async () => {
+    const sci = await handleMockRequest('/api/chapters/science/life-processes');
+    assert.ok(sci.lesson, 'science chapter detail must include its generated lesson in static mode');
+    assert.ok((sci.lesson.concepts || []).length >= 4, 'science lesson concepts present');
+    assert.ok(sci.lesson.notes?.sections?.length >= 4, 'science lesson notes present');
+    const eng = await handleMockRequest('/api/chapters/english/formal-letter');
+    assert.equal(eng.ok, true);
+    assert.ok(eng.lesson, 'english chapter detail must resolve real curriculum chapter and lesson in static mode');
+    assert.ok((eng.lesson.concepts || []).length >= 4, 'english lesson concepts present');
+    assert.ok(eng.lesson.notes?.sections?.length >= 4, 'english lesson notes present');
+    assert.ok(eng.related?.length >= 1, 'english related neighbours present');
+  });
+
   await t.test('4. GET /api/search returns results array and diagnostics', async () => {
     const res = await handleMockRequest('/api/search?q=theorem&limit=5');
     assert.equal(res.ok, true);
