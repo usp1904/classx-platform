@@ -367,7 +367,7 @@ function buildCurriculum() {
         const unit = units.find((u) => u.name.toLowerCase().includes('number') && chapterId === 'real-numbers') ||
           units.find((u) => u.name.includes('Algebra') && ['polynomials', 'pair-of-linear-equations', 'quadratic-equations', 'arithmetic-progressions'].includes(lesson.slug)) ||
           units.find((u) => u.name.includes('Coordinate') && chapterId === 'coordinate-geometry') ||
-          units.find((u) => u.name.includes('Geometry') && ['triangles', 'circles', 'constructions'].includes(lesson.slug)) ||
+          units.find((u) => u.name === 'Geometry' && ['triangles', 'circles', 'constructions'].includes(lesson.slug)) ||
           units.find((u) => u.name.includes('Trigonometry') && chapterId.includes('trigonometry')) ||
           units.find((u) => u.name.includes('Mensuration') && ['areas-related-to-circles', 'surface-areas-and-volumes'].includes(lesson.slug)) ||
           units.find((u) => u.name.includes('Statistics') && ['statistics', 'probability'].includes(lesson.slug)) ||
@@ -393,7 +393,7 @@ function buildCurriculum() {
       }
       const constructions = lessons.find((l) => l.slug === 'constructions');
       if (constructions && !chapters.some((c) => c.id === 'constructions')) {
-        const unit = units.find((u) => u.name.includes('Geometry'));
+        const unit = units.find((u) => u.name === 'Geometry');
         const stats = lessonStats(constructions.data);
         chapters.push({
           id: 'constructions',
@@ -401,8 +401,8 @@ function buildCurriculum() {
           order: 9,
           unitId: unit?.id || 'geometry',
           unitName: unit?.name || 'Geometry',
-          marks: null,
-          periods: null,
+          marks: unit?.marks ?? null,
+          periods: unit?.periods ?? null,
           summary: 'Formal construction of similar triangles and tangents using ruler and compass.',
           difficulty: 'Intermediate',
           lessonId: 'constructions',
