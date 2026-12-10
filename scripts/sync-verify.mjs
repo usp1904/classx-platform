@@ -68,9 +68,14 @@ async function dockerCheck(sha) {
     const build = trySh('docker', ['build', '--build-arg', `GIT_SHA=${sha}`, '-t', image, '.']);
     assert(build.ok, `docker build failed: ${build.out.split('\n').pop()}`);
     trySh('docker', ['rm', '-f', name]);
-    const run = trySh('docker', ['run', '-d', '--name', name, '-p', `${PORT}:8787`,
+    // create + start separately: `docker run -d` intermittently hangs at the
+    // start step on busy Docker Desktop hosts (container stuck in Created),
+    // while create/start complete reliably. Verified manually 2026-12-09.
+    const created = trySh('docker', ['create', '--name', name, '-p', `${PORT}:8787`,
       '-e', 'NODE_ENV=production', '-e', 'PORT=8787', '-e', 'COOKIE_SECURE=false', image]);
-    assert(run.ok, `docker run failed: ${run.out}`);
+    assert(created.ok, `docker create failed: ${created.out}`);
+    const started = trySh('docker', ['start', name]);
+    assert(started.ok, `docker start failed: ${started.out}`);
 
     let body = null;
     for (let i = 0; i < 90; i += 1) {

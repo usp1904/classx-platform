@@ -22,7 +22,9 @@ services:
         max-size: "10m"
         max-file: "3"
     ports:
-      - "8787:8787"
+      # Loopback only: external/host traffic must enter via the nginx
+      # service (or not at all); never publish the API port directly.
+      - "127.0.0.1:8787:8787"
     env_file:
       - path: .env
         required: false
