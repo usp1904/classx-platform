@@ -24,6 +24,7 @@ export function buildEmbedUrl(options: {
   mode?: YouTubeEmbedMode;
   origin?: string | null;
   start?: number;
+  autoplay?: boolean;
   educationBase?: string | null;
   educationToken?: string | null;
 }): string {
@@ -39,6 +40,7 @@ export function buildEmbedUrl(options: {
     url.searchParams.set('enablejsapi', '1');
     url.searchParams.set('playsinline', '1');
     url.searchParams.set('controls', '1');
+    if (options.autoplay) url.searchParams.set('autoplay', '1');
     if (origin) url.searchParams.set('origin', origin);
     if (start > 0) url.searchParams.set('start', String(start));
     if (educationToken) url.searchParams.set('session_token', educationToken);
@@ -52,6 +54,7 @@ export function buildEmbedUrl(options: {
   url.searchParams.set('playsinline', '1');
   url.searchParams.set('controls', '1');
   url.searchParams.set('enablejsapi', '1');
+  if (options.autoplay) url.searchParams.set('autoplay', '1');
   if (origin) url.searchParams.set('origin', origin);
   if (start > 0) url.searchParams.set('start', String(start));
   return url.toString();

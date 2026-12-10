@@ -104,10 +104,25 @@ type CatalogEntry = {
 };
 
 type VideoCatalogFile = { generatedAt: string; entries: CatalogEntry[] };
-type KnowledgeHubFile = { hubs: Record<string, NonNullable<VideoCatalog['hub']>> };
+type KnowledgeHubFile = {
+  generatedAt?: string;
+  count?: number;
+  subjects?: Record<string, string[]>;
+  hubs: Record<string, NonNullable<VideoCatalog['hub']>>;
+};
+type KnowledgeHubHalf = 'a' | 'b';
+// Hub data ships as two lazy halves (see scripts/build-knowledge-hub.mjs):
+// A = mathematics + social-science, B = science + english. Each half stays
+// under the 500 kB chunk line; only the half for the requested subject loads.
+const KNOWLEDGE_HUB_HALF_BY_SUBJECT: Record<string, KnowledgeHubHalf> = {
+  mathematics: 'a',
+  'social-science': 'a',
+  science: 'b',
+  english: 'b',
+};
 
 let videoCatalogPromise: Promise<VideoCatalogFile> | null = null;
-let knowledgeHubPromise: Promise<KnowledgeHubFile> | null = null;
+const knowledgeHubPromises: Record<KnowledgeHubHalf, Promise<KnowledgeHubFile> | null> = { a: null, b: null };
 
 function loadVideoCatalog(): Promise<VideoCatalogFile> {
   videoCatalogPromise ??= import('../../../server/data/video-catalog.json', { with: { type: 'json' } })
@@ -115,14 +130,17 @@ function loadVideoCatalog(): Promise<VideoCatalogFile> {
   return videoCatalogPromise;
 }
 
-function loadKnowledgeHub(): Promise<KnowledgeHubFile> {
-  knowledgeHubPromise ??= import('../data/knowledge-hub.json', { with: { type: 'json' } })
-    .then((mod) => mod.default as unknown as KnowledgeHubFile);
-  return knowledgeHubPromise;
+function loadKnowledgeHub(subjectId?: string): Promise<KnowledgeHubFile> {
+  const half = KNOWLEDGE_HUB_HALF_BY_SUBJECT[subjectId || ''] || 'a';
+  knowledgeHubPromises[half] ??= (half === 'a'
+    ? import('../data/knowledge-hub-a.json', { with: { type: 'json' } })
+    : import('../data/knowledge-hub-b.json', { with: { type: 'json' } })
+  ).then((mod) => mod.default as unknown as KnowledgeHubFile);
+  return knowledgeHubPromises[half]!;
 }
 
 async function getMockVideoPayload(subjectId: string, chapterId: string): Promise<VideoCatalog | null> {
-  const [videoCatalogData, knowledgeHubData] = await Promise.all([loadVideoCatalog(), loadKnowledgeHub()]);
+  const [videoCatalogData, knowledgeHubData] = await Promise.all([loadVideoCatalog(), loadKnowledgeHub(subjectId)]);
   const entry = videoCatalogData.entries.find(
     (item) => item.subjectId === subjectId && item.chapterId === chapterId,
   );
@@ -2214,7 +2232,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
 
     const [payload, knowledgeHubData] = await Promise.all([
       getMockVideoPayload(subjectId, chapterId),
-      loadKnowledgeHub(),
+      loadKnowledgeHub(subjectId),
     ]);
     const hub = knowledgeHubData.hubs[`${subjectId}:${chapterId}`];
 
@@ -2251,7 +2269,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
 
     const [payload, knowledgeHubData] = await Promise.all([
       getMockVideoPayload(subjectId, chapterId),
-      loadKnowledgeHub(),
+      loadKnowledgeHub(subjectId),
     ]);
     const hub = knowledgeHubData.hubs[`${subjectId}:${chapterId}`];
     if (!hub) return { ok: false, error: 'Knowledge hub not found' } as unknown as T;

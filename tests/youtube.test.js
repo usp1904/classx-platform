@@ -109,6 +109,13 @@ test('youtube: education embed uses partner base and session token', () => {
   assert.equal(url.searchParams.get('start'), '10');
 });
 
+test('youtube: autoplay param only when explicitly requested (click-to-play)', () => {
+  const plain = new URL(buildEmbedUrl({ videoId: VIDEO_ID, origin: 'https://classx.example' }));
+  assert.equal(plain.searchParams.has('autoplay'), false);
+  const auto = new URL(buildEmbedUrl({ videoId: VIDEO_ID, origin: 'https://classx.example', autoplay: true }));
+  assert.equal(auto.searchParams.get('autoplay'), '1');
+});
+
 test('youtube: invalid ids are rejected by URL builders', () => {
   assert.throws(() => buildEmbedUrl({ videoId: 'nope' }), /Invalid YouTube video id/);
   assert.throws(() => buildWatchUrl('nope'), /Invalid YouTube video id/);

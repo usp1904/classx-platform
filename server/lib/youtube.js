@@ -1,3 +1,10 @@
+/*
+ * Educational-use note: videos served through this module are embedded via
+ * YouTube's official player and remain their creators' property. ClassX
+ * earns no advertising or other monetary benefit from playback; clips are
+ * shown free of cost solely to deliver the right learning content at the
+ * right time to students across India, in line with YouTube's embed terms.
+ */
 import { searchCatalog } from './video-catalog.js';
 
 const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;

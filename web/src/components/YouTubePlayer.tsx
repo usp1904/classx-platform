@@ -1,9 +1,20 @@
+/*
+ * Educational-use note: every clip on ClassX is embedded through YouTube's
+ * official IFrame player and remains the property of its creator. ClassX
+ * receives no advertising or other monetary benefit from playback and shows
+ * these videos free of cost, only to deliver the right learning content at
+ * the right time to students across India, in line with YouTube's embed terms.
+ * Performance: the player uses a click-to-play facade — no player code or
+ * video bytes load until the student intends to watch, the IFrame API is
+ * preloaded on hover/focus intent, and connections are preconnected.
+ */
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, ExternalLink, Loader2 } from 'lucide-react';
+import { AlertCircle, ExternalLink, Loader2, Play } from 'lucide-react';
 import { api } from '../api';
 import type { YouTubePlayerConfig, YouTubeValidation } from '../types';
 import {
   buildEmbedUrl,
+  buildThumbnailUrl,
   buildWatchUrl,
   describeEmbedError,
   describeValidationFailure,
@@ -20,6 +31,7 @@ interface YouTubePlayerProps {
 
 interface YouTubePlayerInstance {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  playVideo: () => void;
   destroy: () => void;
 }
 
@@ -35,6 +47,32 @@ declare global {
 }
 
 let iframeApiPromise: Promise<void> | null = null;
+let configPromise: ReturnType<typeof api.youtubeConfig> | null = null;
+const validationCache = new Map<string, ReturnType<typeof api.youtubeValidate>>();
+
+function loadConfigOnce() {
+  configPromise ??= api.youtubeConfig();
+  return configPromise;
+}
+
+function loadValidationCached(videoId: string) {
+  if (!validationCache.has(videoId)) validationCache.set(videoId, api.youtubeValidate(videoId));
+  return validationCache.get(videoId)!;
+}
+
+let preconnected = false;
+
+function warmYouTubeConnections() {
+  if (typeof document === 'undefined' || preconnected) return;
+  preconnected = true;
+  for (const href of ['https://www.youtube-nocookie.com', 'https://i.ytimg.com', 'https://www.youtube.com']) {
+    const link = document.createElement('link');
+    link.rel = 'preconnect';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  void loadIframeApi().catch(() => { /* facade click retries; failure falls back to plain iframe */ });
+}
 
 function loadIframeApi(): Promise<void> {
   if (typeof window === 'undefined') return Promise.reject(new Error('no-window'));
@@ -68,6 +106,9 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
   const [checking, setChecking] = useState(true);
   const [playerError, setPlayerError] = useState<string | null>(null);
   const [apiFailed, setApiFailed] = useState(false);
+  const [activated, setActivated] = useState(false);
+  const [buffering, setBuffering] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
 
   startRef.current = start;
 
@@ -76,8 +117,11 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
     setChecking(true);
     setPlayerError(null);
     setApiFailed(false);
+    setActivated(false);
+    setBuffering(false);
+    setThumbFailed(false);
 
-    Promise.allSettled([api.youtubeConfig(), api.youtubeValidate(videoId)]).then(([configResult, validationResult]) => {
+    Promise.allSettled([loadConfigOnce(), loadValidationCached(videoId)]).then(([configResult, validationResult]) => {
       if (!active) return;
       if (configResult.status === 'fulfilled' && configResult.value?.ok) {
         setConfig(configResult.value);
@@ -102,13 +146,14 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
         mode,
         origin,
         start,
+        autoplay: activated,
         educationBase: config?.educationBase,
         educationToken: config?.educationToken,
       })
     : '';
 
   useEffect(() => {
-    if (checking || blocked || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
+    if (!activated || checking || blocked || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
     let active = true;
     const container = containerRef.current;
     if (!container) return;
@@ -131,11 +176,23 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
             modestbranding: 1,
             playsinline: 1,
             controls: 1,
+            autoplay: 1,
             iv_load_policy: 3,
             origin,
             start: Math.max(0, Math.floor(startRef.current)),
           },
           events: {
+            onReady: (event: { target: YouTubePlayerInstance }) => {
+              if (!active) return;
+              setBuffering(true);
+              event.target.playVideo();
+            },
+            onStateChange: (event: { data: number }) => {
+              if (!active) return;
+              // YT.PlayerState: BUFFERING = 3, PLAYING = 1, CUED = 5.
+              if (event.data === 3) setBuffering(true);
+              if (event.data === 1 || event.data === 5 || event.data === 2) setBuffering(false);
+            },
             onError: (event: { data: number }) => {
               if (!active) return;
               setPlayerError(describeEmbedError(event.data));
@@ -153,7 +210,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
       playerRef.current = null;
       if (container) container.replaceChildren();
     };
-  }, [checking, blocked, playerError, mode, videoId, origin, apiFailed]);
+  }, [activated, checking, blocked, playerError, mode, videoId, origin, apiFailed]);
 
   useEffect(() => {
     if (playerRef.current && start > 0) {
@@ -186,8 +243,36 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
 
   return (
     <>
-    <div className={`aspect-video w-full rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E2DD] ${className}`}>
-      {mode === 'education' ? (
+    <div className={`aspect-video relative w-full rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E2DD] ${className}`}>
+      {!activated ? (
+        <button
+          type="button"
+          className="absolute inset-0 h-full w-full text-left"
+          onClick={() => { warmYouTubeConnections(); setActivated(true); }}
+          onPointerEnter={warmYouTubeConnections}
+          onFocus={warmYouTubeConnections}
+          aria-label={`Play video: ${title}`}
+        >
+          {!thumbFailed && (
+            <img
+              src={buildThumbnailUrl(videoId)}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="eager"
+              decoding="async"
+              onError={() => setThumbFailed(true)}
+            />
+          )}
+          <span className="absolute inset-0 bg-black/45" />
+          <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#DC2626] shadow-lg">
+              <Play size={28} fill="currentColor" />
+            </span>
+            <span className="px-4 text-center text-sm font-semibold">{title}</span>
+            <span className="text-[11px] text-white/80">Tap to play — loads only when you watch, so the page stays fast</span>
+          </span>
+        </button>
+      ) : mode === 'education' ? (
         <iframe
           className="w-full h-full border-0"
           src={embedUrl}
@@ -208,7 +293,17 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
       ) : (
         <div ref={containerRef} className="w-full h-full" aria-label={title} />
       )}
+      {activated && buffering && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 text-xs text-white">
+            <Loader2 size={14} className="spin" /> Buffering…
+          </span>
+        </div>
+      )}
     </div>
+    <p className="mt-2 text-[11px] text-[#52525B]">
+      Videos are embedded from YouTube and belong to their creators. ClassX is free for students and earns no money from playback.
+    </p>
     {validation && !validation.validated && (
       <p className="mt-2 px-3 py-2 rounded-lg text-[11px] text-[#92400E] bg-[#FEF08A] border border-[#E4E2DD]">
         Public metadata check is unavailable offline. Playback may still be restricted by the video owner;
