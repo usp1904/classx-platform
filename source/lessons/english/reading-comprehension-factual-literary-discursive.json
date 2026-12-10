@@ -1,0 +1,477 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 1,
+  "chapter": "Reading Comprehension (Factual, Literary, Discursive)",
+  "lesson": 1,
+  "title": "Reading Comprehension (Factual, Literary, Discursive) — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Locate evidence in a passage and answer in complete sentences",
+    "Infer meaning and vocabulary from context, not the dictionary",
+    "Compress a passage into claims without outside opinion"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "reading-comprehension-factual-literary-discursive-c1",
+      "title": "The three passage types and what each demands",
+      "explanation": "Factual passages (reports, surveys, descriptions of processes) test sequence, data and main-versus-detail discrimination; answers stay close to the text and preserve figures exactly. Literary passages (narratives, extracts of stories or poems) test mood, character inference and figurative language, so answers name the feeling or trait and quote the line that proves it. Discursive passages (opinions and arguments) test the writer's stand, reasons and tone, and the best answers separate the claim from its supporting reasons. In all three, \"according to the passage\" is the silent instruction: outside opinions, however sensible, score zero.",
+      "key_points": [
+        "Factual: preserve data and sequence exactly",
+        "Literary: name trait/mood, then quote proof",
+        "Discursive: claim first, reasons second"
+      ]
+    },
+    {
+      "id": "reading-comprehension-factual-literary-discursive-c2",
+      "title": "1 and 2-mark questions: retrieval and vocabulary",
+      "explanation": "One-mark questions ask for a detail, a synonym or antonym in context, or the meaning of a word as used in the passage — never its dictionary meaning. Locate the word, read the full sentence around it, and choose the meaning that fits that sentence. Two-mark questions ask \"why\" or \"how\", and the answer needs the reason plus its evidence in one or two complete sentences. Copying a whole line verbatim wastes time and can hide the point; lift the key phrase and rebuild it as your own sentence. Underline names, dates and figures while first reading so retrieval questions become searches, not re-reads.",
+      "key_points": [
+        "Vocabulary = meaning in that sentence, not dictionary",
+        "Why/how answers: reason + evidence, one sentence each",
+        "Underline names, dates, figures on first read"
+      ]
+    },
+    {
+      "id": "reading-comprehension-factual-literary-discursive-c3",
+      "title": "3 to 5-mark strands: inference, title and summary",
+      "explanation": "Longer reading questions ask for inference (what the passage implies but does not state), the writer's purpose or tone, a suitable title, or short-note help. Inference answers follow the pattern observation plus evidence plus conclusion, in that order, so the examiner can tick each element. Title questions reward the central idea, not a striking detail: run the who, what and where test over the whole passage. Tone questions (critical, hopeful, humorous) need one quoted word as proof. Summary writing compresses by deleting examples first, merging related sentences, and keeping only claims the passage itself makes, in third person and past tense where the passage is past.",
+      "key_points": [
+        "Inference = observation + evidence + conclusion",
+        "Title test: who/what/where over whole passage",
+        "Summary deletes examples before details"
+      ]
+    },
+    {
+      "id": "reading-comprehension-factual-literary-discursive-c4",
+      "title": "Common errors and the reading checklist",
+      "explanation": "The recurring losses are copying without answering, using dictionary meanings for contextual vocabulary, answering from general knowledge against the passage, and writing fragments instead of sentences. Grammar penalty is minimal in reading answers, but incomplete answers lose regardless of correctness elsewhere. Final checklist before moving on: every question answered, each answer a complete sentence, every factual figure copied exactly, vocabulary answers tested against their sentence, and no answer contradicting the passage. Budget reading time by questions, not by passage length: one slow passage must never starve the writing section, which carries firm format marks.",
+      "key_points": [
+        "Complete sentences, never copied fragments alone",
+        "Figures copied exactly as printed",
+        "Time-box passages; protect writing-section marks"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "reading-comprehension-factual-literary-discursive-we-1",
+      "topic": "Context vocabulary",
+      "problem": "In \"The canopy cooled the street\", what does \"canopy\" mean here?",
+      "board_mode": [
+        "Read the full sentence and the next one about shade.",
+        "Test each option inside that sentence.",
+        "Choose the meaning that fits the sentence: the leafy top layer."
+      ],
+      "final_answer": "Canopy = the leafy top layer of the trees."
+    },
+    {
+      "id": "reading-comprehension-factual-literary-discursive-we-2",
+      "topic": "Why/how two-mark pattern",
+      "problem": "Why does the passage say evening markets stay busy?",
+      "board_mode": [
+        "Find the sentence giving the reason (cooler air after sunset).",
+        "Lift the key phrase and rebuild it as your own sentence.",
+        "Add the evidence detail (temperatures drop several degrees)."
+      ],
+      "final_answer": "Evening markets stay busy because the air cools after sunset under the trees."
+    },
+    {
+      "id": "reading-comprehension-factual-literary-discursive-we-3",
+      "topic": "Inference chain",
+      "problem": "What does the writer imply about neglected trees?",
+      "board_mode": [
+        "Observation: neglected trees get little water and pruning.",
+        "Evidence: stunted canopies and broken pavements in the passage.",
+        "Conclusion: neglect reduces benefits and raises costs."
+      ],
+      "final_answer": "Neglect shrinks canopies and raises costs; planned care is essential."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Reading Comprehension (Factual, Literary, Discursive) (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex1-1",
+          "question": "In a passage on urban trees, \"canopy\" most nearly means (a) the selling price (b) the leafy top layer (c) the root system (d) the trunk width. Choose the meaning as used in the passage.",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Locate \"canopy\" and read its sentence: it shades streets and shelters birds."
+          ],
+          "final_answer": "(b) the leafy top layer"
+        },
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex1-2",
+          "question": "Why do cities plant avenue trees, according to the passage?",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Reason: avenues shade roads and cool surrounding streets.",
+            "Evidence: passage states temperatures under canopies run several degrees lower."
+          ],
+          "final_answer": "Avenue trees shade roads and measurably cool the surrounding streets."
+        },
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex1-3",
+          "question": "What does the writer imply about neglected street trees?",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Observation: neglected trees get little water and pruning.",
+            "Evidence: passage notes stunted canopies and broken pavements.",
+            "Conclusion: neglect reduces canopy benefits and raises maintenance costs."
+          ],
+          "final_answer": "Neglect shrinks canopies and raises costs, implying planned care is essential."
+        },
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex1-4",
+          "question": "Give a suitable title for a passage on tree-lined streets and justify it in two lines.",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Title capturing whole passage: \"The Streets Our Trees Shade\".",
+            "Justification: passage covers planting, care and benefits, all under that idea."
+          ],
+          "final_answer": "\"The Streets Our Trees Shade\" — it covers planting, care and benefits together."
+        },
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex1-5",
+          "question": "Summarise in about 40 words how cities benefit from avenue trees, in your own words.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Delete examples; keep claims: shade, cooling, air quality, habitat.",
+            "Merge related points into two sentences in own words.",
+            "Name one condition: benefits need regular water and pruning."
+          ],
+          "final_answer": "Planned avenue trees shade and cool streets, filter air and shelter birds; these gains depend on steady watering and pruning."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Reading Comprehension (Factual, Literary, Discursive)",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex2-1",
+          "question": "Give a suitable title for a passage covering planting, care and benefits of street trees, with a one-line justification.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Name the whole-passage idea, not one detail.",
+            "Title: \"The Streets Our Trees Shade\".",
+            "Justify: planting, care and benefits all sit under that idea."
+          ],
+          "final_answer": "Suggested title: \"The Streets Our Trees Shade\" — it covers planting, care and benefits together."
+        },
+        {
+          "id": "reading-comprehension-factual-literary-discursive-ex2-2",
+          "question": "State the writer's tone in a passage criticising plastic dumping and quote one tone-bearing word.",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Name the tone: critical/disapproving.",
+            "Quote the tone word from the passage (e.g. \"shameful\").",
+            "Link word to claim in one sentence."
+          ],
+          "final_answer": "The tone is critical, shown by the word \"shameful\" used for the dumping."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-1",
+        "question": "In a passage, \"canopy\" most nearly means:",
+        "options": [
+          "selling price",
+          "leafy top layer",
+          "root system",
+          "trunk width"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The sentence uses canopy for shade-giving leaves above the street.",
+          "wrong_options": {
+            "0": "Price is unrelated to the shade sentence.",
+            "2": "Roots are underground and do not cool streets.",
+            "3": "Trunk width does not form the shade layer."
+          }
+        }
+      },
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-4",
+        "question": "A discursive passage mainly requires you to identify:",
+        "options": [
+          "dates and figures",
+          "the writer's stand and supporting reasons",
+          "character traits",
+          "the setting"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Discursive passages argue a position; separate claim from reasons.",
+          "wrong_options": {
+            "0": "Dates belong to factual passages.",
+            "2": "Traits belong to literary passages.",
+            "3": "Setting belongs to narratives."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-2",
+        "question": "A \"why\" question in reading is best answered by:",
+        "options": [
+          "copying the longest line",
+          "reason plus evidence in complete sentences",
+          "your personal opinion",
+          "the passage title"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Two-mark why/how answers pair the reason with its evidence.",
+          "wrong_options": {
+            "0": "Length copied is not the reason asked.",
+            "2": "Personal opinion is not rewarded in reading.",
+            "3": "Titles do not state reasons."
+          }
+        }
+      },
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-5",
+        "question": "For inference answers, the safe pattern is:",
+        "options": [
+          "opinion, example, story",
+          "observation, evidence, conclusion",
+          "title, summary, quotation",
+          "question, answer, title"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Inference is marked element by element: observation, evidence, conclusion.",
+          "wrong_options": {
+            "0": "Opinion-first reverses the evidence order.",
+            "2": "Title and summary do different jobs.",
+            "3": "Question restatement earns nothing."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-3",
+        "question": "Antonym-in-context questions ask for:",
+        "options": [
+          "dictionary opposite",
+          "opposite meaning as used in that sentence",
+          "the next word in the passage",
+          "a synonym instead"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Context decides; the sentence around the word controls the meaning.",
+          "wrong_options": {
+            "0": "Dictionary opposites may not fit the sentence.",
+            "2": "Neighbouring words are not antonyms by position.",
+            "3": "Synonym is the opposite task."
+          }
+        }
+      },
+      {
+        "id": "reading-comprehension-factual-literary-discursive-q-6",
+        "question": "Figures in a factual passage should be:",
+        "options": [
+          "rounded freely",
+          "copied exactly as printed",
+          "converted to words only",
+          "omitted as unimportant"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Data accuracy is scored; figures must match the passage exactly.",
+          "wrong_options": {
+            "0": "Free rounding corrupts scored data.",
+            "2": "Conversion alone risks transcription error.",
+            "3": "Figures often carry the mark."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Reading Comprehension (Factual, Literary, Discursive) — Mind Map",
+    "type": "hierarchical",
+    "root": "Reading Comprehension (Factual, Literary, Discursive)",
+    "branches": [
+      {
+        "concept": "The three passage types and what each demands",
+        "sub_nodes": [
+          "Factual: preserve data and sequence exactly",
+          "Literary: name trait/mood, then quote proof",
+          "Discursive: claim first, reasons second"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "1 and 2-mark questions: retrieval and vocabulary",
+        "sub_nodes": [
+          "Vocabulary = meaning in that sentence, not dictionary",
+          "Why/how answers: reason + evidence, one sentence each",
+          "Underline names, dates, figures on first read"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "3 to 5-mark strands: inference, title and summary",
+        "sub_nodes": [
+          "Inference = observation + evidence + conclusion",
+          "Title test: who/what/where over whole passage",
+          "Summary deletes examples before details"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the reading checklist",
+        "sub_nodes": [
+          "Complete sentences, never copied fragments alone",
+          "Figures copied exactly as printed",
+          "Time-box passages; protect writing-section marks"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Reading Comprehension (Factual, Literary, Discursive) — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Reading Comprehension (Factual, Literary, Discursive)",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "The three passage types and what each demands",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Factual: preserve data and sequence exactly",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Literary: name trait/mood, then quote proof",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "1 and 2-mark questions: retrieval and vocabulary",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Vocabulary = meaning in that sentence, not dictionary",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Why/how answers: reason + evidence, one sentence each",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "3 to 5-mark strands: inference, title and summary",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Inference = observation + evidence + conclusion",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Title test: who/what/where over whole passage",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the reading checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Complete sentences, never copied fragments alone",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Figures copied exactly as printed",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Dictionary meaning answers vocabulary questions — FALSE: the meaning that fits the sentence in the passage is scored.",
+    "Copying a full line answers the question — FALSE: lift the key phrase and answer in your own complete sentence.",
+    "General knowledge can substitute for the passage — FALSE: \"according to the passage\" answers only, outside opinion scores zero."
+  ]
+}

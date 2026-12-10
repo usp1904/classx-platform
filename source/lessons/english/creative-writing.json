@@ -1,0 +1,476 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 5,
+  "chapter": "Creative Writing",
+  "lesson": 5,
+  "title": "Creative Writing — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Open with a hook question and resolve it through character choice",
+    "Write diary entries in consistent first-person voice",
+    "Control tense, dialogue tags and length"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "creative-writing-c1",
+      "title": "Story structure: hook, complication, resolution",
+      "explanation": "Open inside the action or with the character's want, not with scene-setting for its own sake: the first two lines should raise the question the reader keeps turning pages to answer. The middle complicates: each paragraph adds one obstacle, decision or discovery, and cause-and-effect links (\"because\", \"without realising\", \"meanwhile\") carry the plot forward. The resolution must answer the opening question and ideally echo its image or phrase, which examiners read as coherence. Endings that arrive by coincidence (a stranger conveniently solves everything) lose coherence marks; endings earned by the character's earlier choice gain them. Name the moral only if the story truly grows it; a pasted-on moral reads as decoration, not meaning.",
+      "key_points": [
+        "Open with want or action, not scenery",
+        "Each paragraph adds one complication",
+        "Resolution answers the opening question"
+      ]
+    },
+    {
+      "id": "creative-writing-c2",
+      "title": "Diary entries: date, address and voice",
+      "explanation": "A diary entry carries its date and day at the top (and a place, if the prompt sets one), then writes in first person, past tense for reported events and present tense for feelings. It is a conversation with yourself: selective detail, honest reaction, and one forward-looking line at the close. Diary marks reward voice consistency more than event coverage, so react to the day's key moment in two or three sentences rather than narrating every hour. Do not address the reader, explain the format, or summarise unlike a report. If the prompt supplies a date and day, copy them exactly; invented dates against the prompt lose the format point.",
+      "key_points": [
+        "Date/day copied exactly from prompt",
+        "First person; events past, feelings present",
+        "React to the key moment, then look forward"
+      ]
+    },
+    {
+      "id": "creative-writing-c3",
+      "title": "Language tools: dialogue, description and connectives",
+      "explanation": "Dialogue carries character and tension faster than narration: short exchanges with said/asked tags, one beat of action per exchange. Description earns marks when it selects only story-relevant detail (the storm that delays, the locked door that matters), not inventories of weather and furniture. Connectives are the grammar of plot: firstly for order, however for reversal, consequently for result, finally for resolution. Tense slips are the main accuracy leak in stories, so anchor the narration in past tense and let dialogue run present. Sensory verbs and precise nouns (slammed, crept, flickered) outperform sequences of adjectives; one strong verb per sentence is enough.",
+      "key_points": [
+        "Dialogue: short exchanges, action beats",
+        "Describe only plot-relevant detail",
+        "Past narration, present dialogue: never drift"
+      ]
+    },
+    {
+      "id": "creative-writing-c4",
+      "title": "Common errors and the story checklist",
+      "explanation": "The recurring losses: openings that spend three lines on scenery, middles that list events without complication, endings by coincidence, tense drift between past and present, and morals pasted on after an unrelated plot. Checklist before finishing: opening question planted, every paragraph complicates or resolves, character choice causes the ending, dialogue tagged, narration past tense throughout, title (where asked) echoes the theme, and length near the limit without padding. Stories that run far over the limit trade accuracy for volume and reliably score lower than tight, complete stories of the asked length.",
+      "key_points": [
+        "Every paragraph complicates or resolves",
+        "Ending caused by character choice",
+        "Length discipline: complete beats long"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "creative-writing-we-1",
+      "topic": "Opening hook",
+      "problem": "Hint: Ravi found a wallet in the library. Opening line?",
+      "board_mode": [
+        "Start at the find, not the scenery.",
+        "Plant a question (warm wallet — whose?).",
+        "Keep it to one striking line."
+      ],
+      "final_answer": "Ravi found a wallet wedged between the atlases — and it was still warm."
+    },
+    {
+      "id": "creative-writing-we-2",
+      "topic": "Dialogue beat",
+      "problem": "Shopkeeper refuses a torn note — two lines.",
+      "board_mode": [
+        "Dialogue line with said tag.",
+        "Refusal with a reason.",
+        "One action beat (holds note to light)."
+      ],
+      "final_answer": "\"This note is torn,\" said the shopkeeper, holding it to the light. \"I can't accept it.\""
+    },
+    {
+      "id": "creative-writing-we-3",
+      "topic": "Earned ending",
+      "problem": "Resolve the warm-wallet hook by Ravi's choice.",
+      "board_mode": [
+        "Echo the wallet image.",
+        "Ravi hands it in (choice, not coincidence).",
+        "Close on the owner's reaction."
+      ],
+      "final_answer": "Ravi handed the warm wallet to the librarian at once — and watched its surprised owner fold her hands in thanks."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Creative Writing (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "creative-writing-ex1-1",
+          "question": "A story hint begins: Ravi found a wallet in the library. Give a one-line opening hook.",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Open with the find and a question it raises."
+          ],
+          "final_answer": "Ravi found a wallet wedged between the atlases — and it was still warm."
+        },
+        {
+          "id": "creative-writing-ex1-2",
+          "question": "Write the diary-entry heading for a prompt dated Monday, 14 April, at home.",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Day and date exactly as prompted.",
+            "Place line if set by the prompt."
+          ],
+          "final_answer": "Monday, 14 April\nHome"
+        },
+        {
+          "id": "creative-writing-ex1-3",
+          "question": "Write a two-line dialogue beat where a shopkeeper refuses a torn note.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "First exchange with said tag.",
+            "Refusal with a reason.",
+            "One action beat (examines the note under light)."
+          ],
+          "final_answer": "\"This note is torn,\" said the shopkeeper, holding it to the light. \"I can't accept it.\""
+        },
+        {
+          "id": "creative-writing-ex1-4",
+          "question": "Give a resolution sentence that answers the opening hook about the warm wallet.",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Echo the wallet image from the opening.",
+            "Resolve through Ravi's choice to hand it in, not coincidence."
+          ],
+          "final_answer": "Ravi handed the warm wallet to the librarian at once — and watched its surprised owner fold her hands in thanks."
+        },
+        {
+          "id": "creative-writing-ex1-5",
+          "question": "Draft the closing diary lines reacting to winning a closely fought match, looking forward.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Reaction in first person, past event.",
+            "One specific moment recalled.",
+            "Forward-looking closing line."
+          ],
+          "final_answer": "My hands still shake when I think of the last over. Tomorrow we train earlier — and defend the cup properly."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Creative Writing",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "creative-writing-ex2-1",
+          "question": "Write the diary heading for Monday, 14 April, at home.",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Day and date exactly as prompted.",
+            "Place line as set."
+          ],
+          "final_answer": "Monday, 14 April\nHome"
+        },
+        {
+          "id": "creative-writing-ex2-2",
+          "question": "Draft closing diary lines reacting to winning a close match, looking forward.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "First-person reaction to one key moment.",
+            "Past tense for the event.",
+            "Forward-looking final line."
+          ],
+          "final_answer": "My hands still shake when I think of the last over. Tomorrow we train earlier — and defend the cup properly."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "creative-writing-q-1",
+        "question": "A story opening should first:",
+        "options": [
+          "describe the weather at length",
+          "plant a question or character want",
+          "introduce every character",
+          "state the moral"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Hooks beat scenery for opening marks.",
+          "wrong_options": {
+            "0": "Weather inventories delay the hook.",
+            "2": "Cast lists stall momentum.",
+            "3": "Morals belong at the end, if earned."
+          }
+        }
+      },
+      {
+        "id": "creative-writing-q-4",
+        "question": "Strong endings are:",
+        "options": [
+          "coincidences",
+          "earned by earlier character choices",
+          "longer than middles",
+          "unrelated twists"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Earned resolution answers the opening question.",
+          "wrong_options": {
+            "0": "Coincidence loses coherence.",
+            "2": "Length is not resolution.",
+            "3": "Twists must grow from choices."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "creative-writing-q-2",
+        "question": "Diary entries are written in:",
+        "options": [
+          "third person report style",
+          "first person, events past, feelings present",
+          "future tense throughout",
+          "no tense consistency needed"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Diary voice is first-person and reactive.",
+          "wrong_options": {
+            "0": "Reports kill diary voice.",
+            "2": "Future-only misdates events.",
+            "3": "Tense drift loses accuracy marks."
+          }
+        }
+      },
+      {
+        "id": "creative-writing-q-5",
+        "question": "Narration in stories stays in:",
+        "options": [
+          "present tense",
+          "past tense; dialogue runs present",
+          "mixed freely",
+          "future tense"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Past narration with present dialogue is the scored pattern.",
+          "wrong_options": {
+            "0": "Present narration drifts from convention.",
+            "2": "Free mixing loses accuracy marks.",
+            "3": "Future narration misplaces events."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "creative-writing-q-3",
+        "question": "Dialogue beats should include:",
+        "options": [
+          "tags and reasons",
+          "only exclamations",
+          "no action",
+          "unpunctuated speech"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Tags, reasons and action beats carry character.",
+          "wrong_options": {
+            "0": "Exclamations alone are flat.",
+            "2": "Action grounds exchanges.",
+            "3": "Punctuation is scored."
+          }
+        }
+      },
+      {
+        "id": "creative-writing-q-6",
+        "question": "Diary headings must:",
+        "options": [
+          "be invented freely",
+          "copy date/day exactly from the prompt",
+          "be omitted",
+          "use Roman numerals"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Prompt-exact headings earn the format point.",
+          "wrong_options": {
+            "0": "Free invention contradicts the prompt.",
+            "2": "Omission loses format marks.",
+            "3": "Numerals are not required."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Creative Writing — Mind Map",
+    "type": "hierarchical",
+    "root": "Creative Writing",
+    "branches": [
+      {
+        "concept": "Story structure: hook, complication, resolution",
+        "sub_nodes": [
+          "Open with want or action, not scenery",
+          "Each paragraph adds one complication",
+          "Resolution answers the opening question"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Diary entries: date, address and voice",
+        "sub_nodes": [
+          "Date/day copied exactly from prompt",
+          "First person; events past, feelings present",
+          "React to the key moment, then look forward"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Language tools: dialogue, description and connectives",
+        "sub_nodes": [
+          "Dialogue: short exchanges, action beats",
+          "Describe only plot-relevant detail",
+          "Past narration, present dialogue: never drift"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the story checklist",
+        "sub_nodes": [
+          "Every paragraph complicates or resolves",
+          "Ending caused by character choice",
+          "Length discipline: complete beats long"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Creative Writing — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Creative Writing",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Story structure: hook, complication, resolution",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Open with want or action, not scenery",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Each paragraph adds one complication",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Diary entries: date, address and voice",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Date/day copied exactly from prompt",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "First person; events past, feelings present",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Language tools: dialogue, description and connectives",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Dialogue: short exchanges, action beats",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Describe only plot-relevant detail",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the story checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Every paragraph complicates or resolves",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Ending caused by character choice",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Long scenery openings build atmosphere for marks — FALSE: open with want or action; scenery-only openings lose hook credit.",
+    "Coincidence endings resolve plots — FALSE: endings earned by character choice gain coherence marks.",
+    "Stories told over the limit score more — FALSE: complete, tight stories beat padded long ones."
+  ]
+}

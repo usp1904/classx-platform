@@ -26,9 +26,9 @@ test('coverage labels match authored depth', () => {
   const full = flat.filter((chapter) => chapter.hasContent && !chapter.isPartial);
   const starter = flat.filter((chapter) => chapter.isPartial);
   const maps = flat.filter((chapter) => !chapter.hasContent);
-  assert.equal(full.length, 52);
+  assert.equal(full.length, 67);
   assert.equal(starter.length, 0);
-  assert.equal(maps.length, 15);
+  assert.equal(maps.length, 0);
   assert.deepEqual(full.filter((chapter) => chapter.stats.quizzes === 0), []);
 });
 

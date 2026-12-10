@@ -1,0 +1,474 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 12,
+  "chapter": "Prepositions",
+  "lesson": 12,
+  "title": "Prepositions — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Choose at/in/on by time unit and place geography",
+    "Distinguish since (point) from for (duration), by from until",
+    "Use fixed verb/adjective preposition pairs correctly"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "prepositions-c1",
+      "title": "Time: at, in, on, since, for, by, until",
+      "explanation": "At takes points (at 5 pm, at noon, at night), in takes months, years, seasons and long periods (in June, in 2024, in winter), and on takes days and dates (on Monday, on 15 August). Since takes a starting point (since morning, since 2020) with perfect tenses; for takes a duration (for three hours, for ages) with any perfect or continuous form. By means \"not later than\" (by Friday = deadline), until means \"up to the point in time\" (wait until Friday), and within means inside a period from now. Examination items plant since/for swaps and at/in month errors; naming the time unit (point, month, day, duration) before choosing is the reliable method.",
+      "key_points": [
+        "At point, in month/year, on day/date",
+        "Since = point, for = duration",
+        "By = deadline, until = up to"
+      ]
+    },
+    {
+      "id": "prepositions-c2",
+      "title": "Place and movement: in, at, on, to, into, onto",
+      "explanation": "In marks enclosed or area place (in the room, in India), at marks a point or address (at the gate, at 42 Market Road), and on marks surfaces (on the table, on the first floor). Movement distinguishes to (destination: go to school), into (entering: jumped into the river), onto (surface contact: climbed onto the roof) and towards (direction without arrival). Between joins two items, among joins a group. Above/below describe position without contact; over/under add covering or passage senses. Board items test entered-versus-to and in-versus-at swaps; picturing enclosed, surface or point geography settles each choice before grammar is consulted.",
+      "key_points": [
+        "In area, at point, on surface",
+        "To destination, into entering, onto surface",
+        "Between two, among a group"
+      ]
+    },
+    {
+      "id": "prepositions-c3",
+      "title": "Fixed phrases and verb dependents",
+      "explanation": "Many prepositions are selected by the word before them and must be memorised as units: afraid of, proud of, fond of, tired of, good at, weak in, interested in, married to, angry with a person but angry at a thing, depend on, insist on, succeed in, suffer from, die of a disease but die in an accident, congratulate on, apologise to a person for a thing. Missing the fixed preposition (depend the plan) or substituting a near synonym (interested for sports) are the planted errors. Phrasal particles (look after, put off, carry out, give up) behave the same way: the particle is part of the verb's meaning and changes it entirely, so learn verb + particle together, never separately.",
+      "key_points": [
+        "Preposition belongs to the word before it",
+        "Angry with person, at thing; die of disease",
+        "Particle completes phrasal verb meaning"
+      ]
+    },
+    {
+      "id": "prepositions-c4",
+      "title": "Common errors and the preposition checklist",
+      "explanation": "Recurring losses: since with durations, for with starting points, at for months, in for clock times, entered/ reached followed by to, and missing fixed prepositions after adjectives and verbs. Checklist per item: time unit named (point/month/day/duration), place geography pictured (area/surface/point), governing word identified for fixed phrases, and the completed phrase read for the relation the sentence needs (deadline, cause, topic, means). Omitting a required preposition scores the same zero as choosing the wrong one, so where a noun follows a verb or adjective that normally governs one, insert it deliberately rather than leaving the gap bare.",
+      "key_points": [
+        "Time unit named before choosing",
+        "Governing word checked for fixed phrases",
+        "Never leave a governed gap bare"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "prepositions-we-1",
+      "topic": "Clock point",
+      "problem": "Fill: \"The match starts ___ 4 pm.\"",
+      "board_mode": [
+        "Clock time is a point.",
+        "Points take at.",
+        "Answer at."
+      ],
+      "final_answer": "at"
+    },
+    {
+      "id": "prepositions-we-2",
+      "topic": "Since point",
+      "problem": "Fill: \"She has lived here ___ 2019.\"",
+      "board_mode": [
+        "2019 is a starting point.",
+        "Points with perfect tenses take since.",
+        "Answer since."
+      ],
+      "final_answer": "since"
+    },
+    {
+      "id": "prepositions-we-3",
+      "topic": "Enter rule",
+      "problem": "Correct: \"She entered into the hall.\"",
+      "board_mode": [
+        "Enter takes no preposition.",
+        "Into is redundant with enter.",
+        "Bare entered + place."
+      ],
+      "final_answer": "She entered the hall."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Prepositions (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "prepositions-ex1-1",
+          "question": "Fill in: \"The match starts ___ 4 pm.\" (at / in / on)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Clock time is a point → at."
+          ],
+          "final_answer": "at"
+        },
+        {
+          "id": "prepositions-ex1-2",
+          "question": "Fill in: \"She has lived here ___ 2019.\" (since / for)",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "2019 is a starting point, not a duration.",
+            "Starting points take since."
+          ],
+          "final_answer": "since"
+        },
+        {
+          "id": "prepositions-ex1-3",
+          "question": "Fill in: \"He is afraid ___ dogs.\" (from / of)",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Fixed phrase: afraid selects of.",
+            "Completed phrase: afraid of dogs."
+          ],
+          "final_answer": "of"
+        },
+        {
+          "id": "prepositions-ex1-4",
+          "question": "Correct the error: \"She entered into the hall quietly.\"",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Enter is transitive here; into is redundant/wrong.",
+            "Correct form: entered the hall (to is only for go/come)."
+          ],
+          "final_answer": "She entered the hall quietly."
+        },
+        {
+          "id": "prepositions-ex1-5",
+          "question": "Fill in both: \"Submit the form ___ Monday, ___ the morning.\" (by / on / in)",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Deadline by Monday.",
+            "Day/month naming: on Monday.",
+            "Part of day: in the morning — final: by Monday morning / on Monday in the morning corrected as \"by Monday morning\"."
+          ],
+          "final_answer": "Submit the form by Monday morning. (Deadline: by + day; in the morning = part-of-day phrase.)"
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Prepositions",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "prepositions-ex2-1",
+          "question": "Fill the fixed pair: \"He is afraid ___ dogs.\"",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Fixed phrase: afraid selects of.",
+            "Completed phrase afraid of."
+          ],
+          "final_answer": "of"
+        },
+        {
+          "id": "prepositions-ex2-2",
+          "question": "Fill both: submit ___ Monday morning deadline. (by/on/in)",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Deadline: by + day.",
+            "Part of day inside: by Monday morning / in the morning phrase."
+          ],
+          "final_answer": "Submit the form by Monday morning."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "prepositions-q-1",
+        "question": "Months and years take:",
+        "options": [
+          "at",
+          "in",
+          "on",
+          "by"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Long periods take in.",
+          "wrong_options": {
+            "0": "At takes points.",
+            "2": "On takes days/dates.",
+            "3": "By marks deadlines."
+          }
+        }
+      },
+      {
+        "id": "prepositions-q-4",
+        "question": "Between is used for:",
+        "options": [
+          "groups of many",
+          "two items",
+          "surfaces",
+          "durations"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Between joins two; among joins groups.",
+          "wrong_options": {
+            "0": "Groups take among.",
+            "2": "Surfaces take on.",
+            "3": "Durations take for."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "prepositions-q-2",
+        "question": "\"By Friday\" means:",
+        "options": [
+          "during all Friday",
+          "not later than Friday",
+          "starting Friday",
+          "since Friday"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "By is the deadline preposition.",
+          "wrong_options": {
+            "0": "During-all is throughout.",
+            "2": "Starting is since/from.",
+            "3": "Since needs perfect aspect."
+          }
+        }
+      },
+      {
+        "id": "prepositions-q-5",
+        "question": "\"Die ___ cancer\" takes:",
+        "options": [
+          "in",
+          "of",
+          "by",
+          "with"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Diseases take die of; accidents take die in.",
+          "wrong_options": {
+            "0": "In is for accidents.",
+            "2": "By is agent/means.",
+            "3": "With is accompaniment."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "prepositions-q-3",
+        "question": "Surfaces take:",
+        "options": [
+          "in",
+          "at",
+          "on",
+          "into"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "On marks surfaces (on the table).",
+          "wrong_options": {
+            "0": "In is enclosed area.",
+            "2": "At is point.",
+            "3": "Into is movement."
+          }
+        }
+      },
+      {
+        "id": "prepositions-q-6",
+        "question": "\"Depend ___\" completes with:",
+        "options": [
+          "from",
+          "on",
+          "at",
+          "in"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Depend on is the fixed pair.",
+          "wrong_options": {
+            "0": "From reverses direction.",
+            "2": "At is point place.",
+            "3": "In succeeds objects (succeed in)."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Prepositions — Mind Map",
+    "type": "hierarchical",
+    "root": "Prepositions",
+    "branches": [
+      {
+        "concept": "Time: at, in, on, since, for, by, until",
+        "sub_nodes": [
+          "At point, in month/year, on day/date",
+          "Since = point, for = duration",
+          "By = deadline, until = up to"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Place and movement: in, at, on, to, into, onto",
+        "sub_nodes": [
+          "In area, at point, on surface",
+          "To destination, into entering, onto surface",
+          "Between two, among a group"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Fixed phrases and verb dependents",
+        "sub_nodes": [
+          "Preposition belongs to the word before it",
+          "Angry with person, at thing; die of disease",
+          "Particle completes phrasal verb meaning"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the preposition checklist",
+        "sub_nodes": [
+          "Time unit named before choosing",
+          "Governing word checked for fixed phrases",
+          "Never leave a governed gap bare"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Prepositions — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Prepositions",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Time: at, in, on, since, for, by, until",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "At point, in month/year, on day/date",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Since = point, for = duration",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Place and movement: in, at, on, to, into, onto",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "In area, at point, on surface",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "To destination, into entering, onto surface",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Fixed phrases and verb dependents",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Preposition belongs to the word before it",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Angry with person, at thing; die of disease",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the preposition checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Time unit named before choosing",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Governing word checked for fixed phrases",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Since and for swap freely — FALSE: since = point, for = duration.",
+    "Enter needs to/into — FALSE: enter takes a direct object, no preposition.",
+    "Near-synonym prepositions are interchangeable in fixed phrases — FALSE: afraid of, interested in are fixed pairs."
+  ]
+}

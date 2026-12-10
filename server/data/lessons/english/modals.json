@@ -1,6 +1,477 @@
 {
-  "title": "Modals",
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 7,
   "chapter": "Modals",
+  "lesson": 7,
+  "title": "Modals — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Match modal meaning (ability, permission, obligation, advice) to context",
+    "Write modal + bare verb with correct negatives and questions",
+    "Distinguish must not (forbidden) from need not (not required)"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "modals-c1",
+      "title": "Meanings: the seven jobs modals do",
+      "explanation": "Ability: can/could (present/past ability), be able to when no modal fits grammatically. Permission: may/can (formal/informal asking), may not for refusal. Possibility: may/might (might is weaker), could for tentative possibility. Obligation: must/have to (strong, external for have to), need to for necessity. Advice: should and ought to. Requests: would/could/will for politeness at rising strength. Habit in the past: used to + base verb. Examination items give a context line (a notice, a rule, a polite request) and the correct modal is the one whose job matches that context; translating the Hindi or first-language equivalent word-by-word is the trap to avoid.",
+      "key_points": [
+        "Ability can/could; permission may; possibility might",
+        "Obligation must/have to; advice should/ought to",
+        "Context job selects the modal, not translation"
+      ]
+    },
+    {
+      "id": "modals-c2",
+      "title": "Form rules: base verb, no -s, modal first",
+      "explanation": "A modal is followed by the bare infinitive without to and without -s agreement: \"she can sing\", never \"she cans sing\" or \"she can to sing\". Negative modals insert not after the modal (cannot, must not, need not); questions invert modal and subject. There is one modal per verb phrase: \"must can\" and \"will should\" are impossible, which is why semi-modals (have to, be able to, used to) exist for the gaps — no modal exists for \"will be able\" in the past except could, and future ability uses will be able to. Have to changes form with tense (has to, had to) while true modals never change.",
+      "key_points": [
+        "Modal + base verb: no to, no -s, one per phrase",
+        "Have to inflects; true modals never change",
+        "Gaps filled by be able to / have to"
+      ]
+    },
+    {
+      "id": "modals-c3",
+      "title": "Negatives and questions: must not versus need not",
+      "explanation": "Must not prohibits: it is forbidden. Need not removes necessity: it is not required, but allowed. Confusing these reverses the meaning and is the favourite examination trap (\"You ___ bring a calculator\" in an open-book instruction expects need not, safety instructions expect must not). Can not is written cannot in formal school grammar; could not and would not follow the same placement. Questions invert only the modal: \"May I leave?\", \"Should we wait?\" Tag questions after modals use the modal itself: \"You can swim, can't you?\" Short answers repeat the modal: \"Yes, I can\" — never \"Yes, I do\" for a modal question.",
+      "key_points": [
+        "Must not = forbidden; need not = not required",
+        "Cannot written as one word formally",
+        "Short answers and tags repeat the modal"
+      ]
+    },
+    {
+      "id": "modals-c4",
+      "title": "Common errors and the modal checklist",
+      "explanation": "Recurring losses: modal + to (\"must to go\"), agreeing -s on modals, two modals in one phrase, must not used where need not is meant, and will used for polite requests where would/could is scored. Checklist per item: name the job (ability/permission/possibility/duty/advice/request), pick the modal strength (may over might, must over should), write modal + bare verb, match negative type to prohibition versus non-necessity, and invert for questions. In completion items, read the completed sentence aloud; a modal that changes the notice's meaning (permission where obligation belongs) announces itself in one reading.",
+      "key_points": [
+        "Name the modal's job before choosing",
+        "Prohibition vs non-necessity decided deliberately",
+        "Read the completed sentence aloud once"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "modals-we-1",
+      "topic": "Prohibition choice",
+      "problem": "Museum notice: touch prohibited. Choose must not / need not.",
+      "board_mode": [
+        "Job = prohibition.",
+        "Forbidden takes must not.",
+        "Need not would mean optional contact."
+      ],
+      "final_answer": "You must not touch the exhibits."
+    },
+    {
+      "id": "modals-we-2",
+      "topic": "Base verb rule",
+      "problem": "Correct: \"She must to finish today.\"",
+      "board_mode": [
+        "Modal + to is ungrammatical.",
+        "Bare verb follows modal.",
+        "Rewrite without to."
+      ],
+      "final_answer": "She must finish today."
+    },
+    {
+      "id": "modals-we-3",
+      "topic": "Polite request",
+      "problem": "Ask to join the library tour with a modal question.",
+      "board_mode": [
+        "Could + subject + base verb, inverted.",
+        "Polite framing with could.",
+        "Short answer repeats modal: Yes, you may."
+      ],
+      "final_answer": "Question: \"Could I join the library tour?\" Reply: \"Yes, you may.\""
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Modals (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "modals-ex1-1",
+          "question": "Choose the modal: \"___ I borrow your pen, please?\" (polite classroom request)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Job = permission/request, polite → may (or can)."
+          ],
+          "final_answer": "May I borrow your pen, please?"
+        },
+        {
+          "id": "modals-ex1-2",
+          "question": "Complete: \"You ___ touch the exhibits.\" (museum notice prohibiting touch)",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Job = prohibition, not non-necessity.",
+            "Prohibition modal: must not."
+          ],
+          "final_answer": "You must not touch the exhibits."
+        },
+        {
+          "id": "modals-ex1-3",
+          "question": "Correct the error: \"She must to finish today.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Modal + to is ungrammatical.",
+            "Bare verb after modal: finish.",
+            "Corrected sentence."
+          ],
+          "final_answer": "She must finish today."
+        },
+        {
+          "id": "modals-ex1-4",
+          "question": "Choose between must not and need not: \"Candidates ___ carry calculators; calculators are not allowed.\"",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Context: calculators are not allowed = prohibition.",
+            "Select must not (forbidden), not need not (optional)."
+          ],
+          "final_answer": "Candidates must not carry calculators."
+        },
+        {
+          "id": "modals-ex1-5",
+          "question": "Ask politely whether you may join the library tour, using a modal question and short-answer form.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Modal could + subject + base verb question.",
+            "Polite framing: \"Could I join...\"",
+            "Short answer repeats the modal in the reply line."
+          ],
+          "final_answer": "Question: \"Could I join the library tour?\" Reply form: \"Yes, you may.\""
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Modals",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "modals-ex2-1",
+          "question": "Choose: \"___ I borrow your pen, please?\" (polite request)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Job = permission/request.",
+            "Formal polite form: May."
+          ],
+          "final_answer": "May I borrow your pen, please?"
+        },
+        {
+          "id": "modals-ex2-2",
+          "question": "Complete: \"Candidates ___ carry calculators; calculators are not allowed.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Context = not allowed = prohibition.",
+            "Select must not over need not."
+          ],
+          "final_answer": "Candidates must not carry calculators."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "modals-q-1",
+        "question": "After a modal, the main verb is:",
+        "options": [
+          "-ing form",
+          "base form without to",
+          "past form",
+          "third form"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Modals take the bare infinitive.",
+          "wrong_options": {
+            "0": "-ing needs be.",
+            "2": "Past marking doubles.",
+            "3": "Third form needs have."
+          }
+        }
+      },
+      {
+        "id": "modals-q-4",
+        "question": "Future ability with no modal gap uses:",
+        "options": [
+          "can to",
+          "will be able to",
+          "must can",
+          "shall cans"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Semi-modal fills the gap outside modal range.",
+          "wrong_options": {
+            "0": "To after can is ungrammatical.",
+            "2": "Stacking modals is barred.",
+            "3": "-s agreement never applies."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "modals-q-2",
+        "question": "\"You need not come\" means:",
+        "options": [
+          "coming is forbidden",
+          "coming is not required",
+          "you must come",
+          "you came yesterday"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Need not removes necessity.",
+          "wrong_options": {
+            "0": "Forbidden is must not.",
+            "2": "Must reverses the meaning.",
+            "3": "Past time needs tense marking."
+          }
+        }
+      },
+      {
+        "id": "modals-q-5",
+        "question": "\"Have to\" differs from true modals because it:",
+        "options": [
+          "never changes",
+          "inflects: has to / had to",
+          "takes -ing",
+          "needs do"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Semi-modals conjugate like normal verbs.",
+          "wrong_options": {
+            "0": "True modals never change.",
+            "2": "No -ing follows have to directly.",
+            "3": "Do-support is unneeded."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "modals-q-3",
+        "question": "Short answer to \"Can you swim?\" is:",
+        "options": [
+          "\"Yes, I do.\"",
+          "\"Yes, I can.\"",
+          "\"Yes, I am.\"",
+          "\"Yes, I will.\""
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Answers repeat the modal.",
+          "wrong_options": {
+            "0": "Do answers non-modal questions.",
+            "2": "Am answers be-questions.",
+            "3": "Will changes the modal."
+          }
+        }
+      },
+      {
+        "id": "modals-q-6",
+        "question": "Tag after \"You can swim\" is:",
+        "options": [
+          "\"do you?\"",
+          "\"can't you?\"",
+          "\"will you?\"",
+          "\"are you?\""
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Tags repeat the modal, negated.",
+          "wrong_options": {
+            "0": "Do tags plain verbs.",
+            "2": "Will changes meaning.",
+            "3": "Are tags be-verbs."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Modals — Mind Map",
+    "type": "hierarchical",
+    "root": "Modals",
+    "branches": [
+      {
+        "concept": "Meanings: the seven jobs modals do",
+        "sub_nodes": [
+          "Ability can/could; permission may; possibility might",
+          "Obligation must/have to; advice should/ought to",
+          "Context job selects the modal, not translation"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Form rules: base verb, no -s, modal first",
+        "sub_nodes": [
+          "Modal + base verb: no to, no -s, one per phrase",
+          "Have to inflects; true modals never change",
+          "Gaps filled by be able to / have to"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Negatives and questions: must not versus need not",
+        "sub_nodes": [
+          "Must not = forbidden; need not = not required",
+          "Cannot written as one word formally",
+          "Short answers and tags repeat the modal"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the modal checklist",
+        "sub_nodes": [
+          "Name the modal's job before choosing",
+          "Prohibition vs non-necessity decided deliberately",
+          "Read the completed sentence aloud once"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Modals — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Modals",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Meanings: the seven jobs modals do",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Ability can/could; permission may; possibility might",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Obligation must/have to; advice should/ought to",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Form rules: base verb, no -s, modal first",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Modal + base verb: no to, no -s, one per phrase",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Have to inflects; true modals never change",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Negatives and questions: must not versus need not",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Must not = forbidden; need not = not required",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Cannot written as one word formally",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the modal checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Name the modal's job before choosing",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Prohibition vs non-necessity decided deliberately",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Modals take to + verb like want to — FALSE: modals take the bare verb.",
+    "Must not and need not mean the same — FALSE: forbidden versus not required, opposite meanings.",
+    "Two modals can stack (must can) — FALSE: one modal per phrase; gaps use have to/be able to."
+  ],
   "notes": {
     "overview": "Modals are auxiliary verbs that colour the main verb with ability, permission, possibility, obligation or advice: can, could, may, might, must, should, would, ought to, need to and the semi-modals have to and used to. Class X tests modal choice in context and modal-based sentence completion. The modal comes first, the main verb stays in base form, and the meaning (not the subject) selects the modal.",
     "sections": [
@@ -149,13 +620,13 @@
   "unitName": "Writing Skills with Grammar",
   "examWeightage": 20,
   "stats": {
-    "concepts": 0,
+    "concepts": 4,
     "theorems": 0,
-    "examples": 0,
-    "exercises": 0,
-    "quizzes": 0,
-    "visuals": 0,
-    "misconceptions": 0,
-    "authored": false
+    "examples": 3,
+    "exercises": 7,
+    "quizzes": 6,
+    "visuals": 2,
+    "misconceptions": 3,
+    "authored": true
   }
 }

@@ -1,0 +1,476 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 3,
+  "chapter": "Formal Letter",
+  "lesson": 3,
+  "title": "Formal Letter — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Write all seven format blocks correctly, including subject and matched salutation/subscription",
+    "Build a three-paragraph body: purpose, evidence, action request",
+    "Keep formal tone with specific details and no contractions"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "formal-letter-c1",
+      "title": "Format blocks and their marks",
+      "explanation": "The fixed frame has seven blocks: sender's address (top left or top right per the adopted convention), date, receiver's designation and address, subject line, salutation, body, and subscription with signature. The subject line is a noun phrase summarising the purpose (\"Subject: Poor street lighting in Sector 4\") and earns its own mark. Salutation and subscription must match: \"Sir/Madam\" pairs with \"Yours faithfully\", while \"Respected Sir\" pairs with \"Yours obediently\" for students. Omit the sender's name below the address; the signature block carries the name, and examination format expects no printed name at the top. Every block on its own line; format is visual before it is verbal.",
+      "key_points": [
+        "Seven blocks, each on its own line",
+        "Subject = noun phrase of purpose",
+        "Salutation and subscription must pair"
+      ]
+    },
+    {
+      "id": "formal-letter-c2",
+      "title": "Body: three paragraphs with assigned jobs",
+      "explanation": "Paragraph one states the purpose in one or two sentences and names the problem or request with its place and duration. Paragraph two carries the evidence: two or three specific details (dates, figures, places, affected people) and the effect on the public, because particulars earn the content marks that general complaints cannot. Paragraph three requests action politely and specifically — what exactly should be done, by whom, and by when — then closes with an expectation sentence. Keep one idea per paragraph and link them with sequencers (further, moreover, therefore). A formal letter never uses contractions, slang, questions to the reader, or first-person grievance language; describe the public problem, not your mood about it.",
+      "key_points": [
+        "P1 purpose, P2 evidence, P3 action request",
+        "Specifics: dates, figures, places, affected groups",
+        "No contractions, slang or reader questions"
+      ]
+    },
+    {
+      "id": "formal-letter-c3",
+      "title": "Tone, word limit and the enquiry variant",
+      "explanation": "The tone stays courteous even when the subject is a complaint: state facts firmly, suggest remedies respectfully, and avoid blame words (negligence, corruption) unless the question itself supplies them. Word limits commonly sit near 100–120 words for the body; overwriting costs accuracy marks faster than it gains coverage, so plan three content points maximum and develop each fully. Enquiry letters invert the structure: paragraph one introduces the writer and the requirement, paragraph two asks numbered or sequenced questions (fees, dates, facilities, last date), and paragraph three requests a reply by a stated date. Editor letters add a public-awareness closing sentence after the request. Underscore nothing; formal letters contain no underlining.",
+      "key_points": [
+        "Courteous firmness; no blame words unless supplied",
+        "Body near 100–120 words; three content points max",
+        "Enquiry: sequenced questions plus reply-by date"
+      ]
+    },
+    {
+      "id": "formal-letter-c4",
+      "title": "Common errors and the 60-second format check",
+      "explanation": "The recurring losses: missing or misplaced subject line, salutation-subscription mismatch, sender name printed at the top, receiver addressed by personal name instead of designation, and a body that complains generally without a single specific detail. Before writing the final line, run the sixty-second check: address block present, date written in full, designation correct, subject a noun phrase, salutation matched, three-paragraph body with specifics, action request named, subscription paired, signature and name at the end. That check costs under a minute and protects the entire format component, which is where unprepared candidates lose the easiest marks in the paper.",
+      "key_points": [
+        "Designation, not personal name, for receiver",
+        "Specific detail in paragraph two, always",
+        "Sixty-second seven-block check before closing"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "formal-letter-we-1",
+      "topic": "Subject line",
+      "problem": "Subject line for frequent power cuts in Ashok Nagar?",
+      "board_mode": [
+        "Name the problem as a noun phrase.",
+        "Add the place; use no verb sentence.",
+        "Format: Subject: Frequent power cuts in Ashok Nagar."
+      ],
+      "final_answer": "Subject: Frequent power cuts in Ashok Nagar."
+    },
+    {
+      "id": "formal-letter-we-2",
+      "topic": "Evidence paragraph",
+      "problem": "Draft evidence lines for overflowing drains in Gandhi Market.",
+      "board_mode": [
+        "Specific 1: lanes blocked since a stated date; complaint receipt.",
+        "Specific 2: who is affected and where (bus stop, school gate).",
+        "Keep facts firm and courteous, no blame words."
+      ],
+      "final_answer": "Lanes 3–5 blocked since 12 June despite a complaint filed on 20 June; residents wade through sewage at the bus stop."
+    },
+    {
+      "id": "formal-letter-we-3",
+      "topic": "Closing request",
+      "problem": "Close the drains letter requesting action.",
+      "board_mode": [
+        "Name the exact action (desilting + repair).",
+        "Add timeframe and an inspection request.",
+        "End courteously with thanks."
+      ],
+      "final_answer": "I request urgent desilting and repair of lanes 3–5 with an inspection this week; residents would be grateful for prompt action."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Formal Letter (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "formal-letter-ex1-1",
+          "question": "Which subscription pairs with the salutation \"Respected Sir\"?",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Recall the pairing rule for student letters to officials."
+          ],
+          "final_answer": "\"Yours obediently\"."
+        },
+        {
+          "id": "formal-letter-ex1-2",
+          "question": "Write a subject line for a letter about frequent power cuts in your locality.",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Noun phrase naming the problem and place.",
+            "No verb sentence; format: Subject: Frequent power cuts in Ashok Nagar."
+          ],
+          "final_answer": "Subject: Frequent power cuts in Ashok Nagar."
+        },
+        {
+          "id": "formal-letter-ex1-3",
+          "question": "Draft the opening paragraph of a letter to the Municipal Commissioner about overflowing drains.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Purpose sentence naming the problem and locality.",
+            "Duration and households affected with a specific detail.",
+            "Public-health effect stated factually."
+          ],
+          "final_answer": "I wish to draw your attention to overflowing drains in Gandhi Market lanes, a problem persisting since June and affecting nearly 200 households, with stagnant water breeding mosquitoes near the school gate."
+        },
+        {
+          "id": "formal-letter-ex1-4",
+          "question": "Write the evidence paragraph of the same letter with two specific details.",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Specific 1: lanes 3–5 blocked since 12 June; complaint filed 20 June (receipt no. given).",
+            "Specific 2: waterlogging forces residents to wade through knee-deep sewage near the bus stop."
+          ],
+          "final_answer": "Lanes 3 to 5 have remained blocked since 12 June despite a complaint filed on 20 June, and residents must wade through knee-deep sewage at the bus stop."
+        },
+        {
+          "id": "formal-letter-ex1-5",
+          "question": "Write the closing paragraph requesting action, politely and specifically.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Specific action requested: desilting and repair of lanes 3–5.",
+            "Requested timeframe and inspection visit.",
+            "Courteous expectation sentence and thanks."
+          ],
+          "final_answer": "I request urgent desilting and repair of lanes 3 to 5 with an inspection this week; residents would be grateful for prompt action."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Formal Letter",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "formal-letter-ex2-1",
+          "question": "State the salutation-subscription pairing for a student letter beginning \"Respected Sir\".",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Match the formal pair.",
+            "Respected Sir pairs with Yours obediently."
+          ],
+          "final_answer": "“Respected Sir” pairs with “Yours obediently”."
+        },
+        {
+          "id": "formal-letter-ex2-2",
+          "question": "Rewrite as an enquiry-letter middle paragraph: ask fees, dates and facilities in sequence.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Introduce the requirement first.",
+            "Sequence questions: fees, dates, facilities.",
+            "End the paragraph by requesting a reply by a stated date."
+          ],
+          "final_answer": "I seek admission details for my ward: please intimate the fee structure, session dates, transport and hostel facilities, and the last date for application."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "formal-letter-q-1",
+        "question": "A formal letter subject line is:",
+        "options": [
+          "a full sentence",
+          "a noun phrase naming the purpose",
+          "a greeting",
+          "a question"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Subject lines summarise purpose as noun phrases.",
+          "wrong_options": {
+            "0": "Sentences belong in the body.",
+            "2": "Greetings are the salutation.",
+            "3": "Questions are not subjects."
+          }
+        }
+      },
+      {
+        "id": "formal-letter-q-4",
+        "question": "Evidence paragraph should contain:",
+        "options": [
+          "general feelings",
+          "specific dates, figures, places",
+          "quotations from poems",
+          "questions to the reader"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Specifics earn the content marks.",
+          "wrong_options": {
+            "0": "Feelings are not evidence.",
+            "2": "Poetry is irrelevant here.",
+            "3": "Reader questions break formal tone."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "formal-letter-q-2",
+        "question": "\"Respected Sir\" pairs with:",
+        "options": [
+          "Yours faithfully",
+          "Yours obediently",
+          "With love",
+          "Thanking you only"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Student-to-official letters use the obediently pairing.",
+          "wrong_options": {
+            "0": "Faithfully pairs with Sir/Madam.",
+            "2": "Love is informal.",
+            "3": "Thanking you alone is not a subscription."
+          }
+        }
+      },
+      {
+        "id": "formal-letter-q-5",
+        "question": "Contractions in a formal letter are:",
+        "options": [
+          "required for brevity",
+          "avoided; formal tone stays uncontracted",
+          "scored higher",
+          "only allowed at the end"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Formal letters avoid contractions.",
+          "wrong_options": {
+            "0": "Brevity never justifies informality here.",
+            "2": "Contractions lower tone marks.",
+            "3": "Position does not excuse them."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "formal-letter-q-3",
+        "question": "The receiver is addressed by:",
+        "options": [
+          "personal name",
+          "designation and address",
+          "first name only",
+          "nickname"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Formal letters use designation, not personal names.",
+          "wrong_options": {
+            "0": "Personal names assume familiarity.",
+            "2": "First name only is informal.",
+            "3": "Nicknames never appear."
+          }
+        }
+      },
+      {
+        "id": "formal-letter-q-6",
+        "question": "Enquiry letters end the middle section by:",
+        "options": [
+          "demanding action",
+          "requesting a reply by a stated date",
+          "thanking repeatedly",
+          "repeating the subject"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Enquiries ask sequenced questions and fix a reply-by date.",
+          "wrong_options": {
+            "0": "Demands belong to complaint letters.",
+            "2": "Thanks close the letter, not the enquiry.",
+            "3": "Repeating the subject wastes words."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Formal Letter — Mind Map",
+    "type": "hierarchical",
+    "root": "Formal Letter",
+    "branches": [
+      {
+        "concept": "Format blocks and their marks",
+        "sub_nodes": [
+          "Seven blocks, each on its own line",
+          "Subject = noun phrase of purpose",
+          "Salutation and subscription must pair"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Body: three paragraphs with assigned jobs",
+        "sub_nodes": [
+          "P1 purpose, P2 evidence, P3 action request",
+          "Specifics: dates, figures, places, affected groups",
+          "No contractions, slang or reader questions"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Tone, word limit and the enquiry variant",
+        "sub_nodes": [
+          "Courteous firmness; no blame words unless supplied",
+          "Body near 100–120 words; three content points max",
+          "Enquiry: sequenced questions plus reply-by date"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the 60-second format check",
+        "sub_nodes": [
+          "Designation, not personal name, for receiver",
+          "Specific detail in paragraph two, always",
+          "Sixty-second seven-block check before closing"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Formal Letter — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Formal Letter",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Format blocks and their marks",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Seven blocks, each on its own line",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Subject = noun phrase of purpose",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Body: three paragraphs with assigned jobs",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "P1 purpose, P2 evidence, P3 action request",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Specifics: dates, figures, places, affected groups",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Tone, word limit and the enquiry variant",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Courteous firmness; no blame words unless supplied",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Body near 100–120 words; three content points max",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the 60-second format check",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Designation, not personal name, for receiver",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Specific detail in paragraph two, always",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Salutation and subscription can be mixed freely — FALSE: Sir/Madam pairs with Yours faithfully; Respected Sir with Yours obediently.",
+    "Printing your name under the sender address is correct — FALSE: the name belongs only in the signature block.",
+    "General complaints without specifics earn content marks — FALSE: dates, figures, places and affected people carry the evidence marks."
+  ]
+}

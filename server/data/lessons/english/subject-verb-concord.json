@@ -1,6 +1,476 @@
 {
-  "title": "Subject-Verb Concord",
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 8,
   "chapter": "Subject-Verb Concord",
+  "lesson": 8,
+  "title": "Subject-Verb Concord — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Find the true subject under intervening phrases",
+    "Apply indefinite-pronoun and or/nor proximity rules",
+    "Handle collectives, fractions and there-sentences"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "subject-verb-concord-c1",
+      "title": "The core rule and intervening phrases",
+      "explanation": "The verb agrees with the grammatical subject, not with the nearest noun. In \"The quality of the mangoes is good\", the subject is quality (singular), and the plural phrase \"of the mangoes\" between subject and verb changes nothing. Prepositional phrases, relative clauses and parenthetical additions introduced by with, along with, together with and as well as never change the subject's number. Underline the subject first, cross out everything between it and the verb, then decide. Titles of works and quoted names take singular verbs (\"Gitanjali is...\"), as do sums of money and measures treated as single units (\"Ten kilometres is a long walk\").",
+      "key_points": [
+        "True subject underlined; intervening phrases ignored",
+        "With/along with phrases never pluralise",
+        "Titles and unit sums take singular verbs"
+      ]
+    },
+    {
+      "id": "subject-verb-concord-c2",
+      "title": "Indefinite pronouns and either/neither pairs",
+      "explanation": "Everyone, somebody, anybody, nobody, each, every, either, neither, one and much take singular verbs even when their sense feels plural: \"Everyone has submitted\", \"Each of the boys was present\". Either...or and neither...nor agree with the nearer subject: \"Neither the teacher nor the students were present\" because students is nearer. When one subject is singular and the other plural, proximity decides; when both share number, the verb follows that number. None can take singular or plural by sense in modern usage, but school items generally treat none + uncountable content as singular and a countable remainder contextually; the safer examination choice follows the noun after of. A pair joined by and normally takes plural (\"Ram and Shyam are\"), except for single-unit pairs (bread and butter is...).",
+      "key_points": [
+        "Everyone/each/either/neither: singular",
+        "Or/nor pairs agree with the nearer subject",
+        "And-pairs plural except single-unit pairs"
+      ]
+    },
+    {
+      "id": "subject-verb-concord-c3",
+      "title": "Collectives, fractions and there-sentences",
+      "explanation": "Collective nouns (team, committee, jury, government) take singular verbs when the group acts as one unit, the normal school-grammar expectation in Indian examinations, and plural only when members act separately — choose singular unless the sentence stresses separate actions. Fractions and percentages agree with the noun after of: \"half of the cake is...\" versus \"half of the mangoes are...\". There-sentences invert the order: the verb agrees with the subject after there (\"There are five reasons\", \"There is a reason\"), which is why delayed subjects are a favourite trap. Subjects joined by as well as, besides and in addition to stay singular with their first subject.",
+      "key_points": [
+        "Collectives singular as one unit (school norm)",
+        "Fractions agree with the noun after of",
+        "There agrees with what follows it"
+      ]
+    },
+    {
+      "id": "subject-verb-concord-c4",
+      "title": "Common errors and the concord checklist",
+      "explanation": "Recurring losses: agreeing with the nearest noun instead of the subject, plural verbs after everyone/each, proximity ignored in or/nor pairs, and there-sentences answered from the word there itself. Checklist per item: true subject underlined, intervening phrase crossed out, pronoun class checked (indefinite?), or/nor proximity applied, there inverted mentally, collective sense decided as unit or members, and the verb's -s ending matched to singular subjects in present tense. Reading the sentence once with the chosen verb aloud catches most remaining slips, because concord errors sound wrong even when they look plausible on paper.",
+      "key_points": [
+        "Underline subject, cross out the middle",
+        "Proximity rule for or/nor written explicitly",
+        "Read aloud with chosen verb once"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "subject-verb-concord-we-1",
+      "topic": "Intervening phrase",
+      "problem": "Choose: \"The quality of the apples ___ good.\" (is/are)",
+      "board_mode": [
+        "True subject = quality (singular).",
+        "Cross out \"of the apples\".",
+        "Singular verb: is."
+      ],
+      "final_answer": "is"
+    },
+    {
+      "id": "subject-verb-concord-we-2",
+      "topic": "Proximity rule",
+      "problem": "Choose: \"Neither the captain nor the players ___ present.\"",
+      "board_mode": [
+        "Or/nor agrees with nearer subject.",
+        "Nearer subject = players (plural).",
+        "Plural verb: were."
+      ],
+      "final_answer": "were"
+    },
+    {
+      "id": "subject-verb-concord-we-3",
+      "topic": "There-sentence",
+      "problem": "Choose: \"There ___ five reasons.\" (is/are)",
+      "board_mode": [
+        "Verb agrees with subject after there.",
+        "Five reasons is plural.",
+        "Plural verb: are."
+      ],
+      "final_answer": "are"
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Subject-Verb Concord (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "subject-verb-concord-ex1-1",
+          "question": "Choose the verb: \"Everyone ___ submitted the form.\" (has / have)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Everyone is an indefinite singular pronoun."
+          ],
+          "final_answer": "has"
+        },
+        {
+          "id": "subject-verb-concord-ex1-2",
+          "question": "Choose the verb: \"The quality of the apples ___ good.\" (is / are)",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "True subject = quality (singular); ignore \"of the apples\".",
+            "Singular verb: is."
+          ],
+          "final_answer": "is"
+        },
+        {
+          "id": "subject-verb-concord-ex1-3",
+          "question": "Choose the verb: \"Neither the captain nor the players ___ in the hall.\" (was / were)",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Or/nor pair: verb follows nearer subject \"players\" (plural).",
+            "Plural verb: were."
+          ],
+          "final_answer": "were"
+        },
+        {
+          "id": "subject-verb-concord-ex1-4",
+          "question": "Choose the verb: \"There ___ five reasons for the delay.\" (is / are)",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "There-sentence: verb agrees with the following subject.",
+            "Subject \"five reasons\" is plural → are."
+          ],
+          "final_answer": "are"
+        },
+        {
+          "id": "subject-verb-concord-ex1-5",
+          "question": "Correct the concord: \"Bread and butter are served hot.\" (Treat as one dish.)",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "And-pair naming one dish acts as a single unit.",
+            "Single-unit pairs take singular verbs.",
+            "Corrected: Bread and butter is served hot."
+          ],
+          "final_answer": "Bread and butter is served hot."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Subject-Verb Concord",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "subject-verb-concord-ex2-1",
+          "question": "Choose: \"Everyone ___ submitted the form.\" (has/have)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Everyone is singular indefinite.",
+            "Singular verb: has."
+          ],
+          "final_answer": "has"
+        },
+        {
+          "id": "subject-verb-concord-ex2-2",
+          "question": "Correct treating as one dish: \"Bread and butter are served hot.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Pair names one dish = single unit.",
+            "Single units take singular verbs.",
+            "Rewrite with is."
+          ],
+          "final_answer": "Bread and butter is served hot."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "subject-verb-concord-q-1",
+        "question": "\"Each of the boys ___ present.\" takes:",
+        "options": [
+          "were",
+          "was",
+          "are",
+          "have"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Each is singular despite the plural phrase after it.",
+          "wrong_options": {
+            "0": "Plural verbs follow the nearest noun wrongly.",
+            "2": "Are/have are plural forms."
+          }
+        }
+      },
+      {
+        "id": "subject-verb-concord-q-4",
+        "question": "\"Half of the cake ___ eaten.\" takes:",
+        "options": [
+          "are",
+          "is",
+          "were",
+          "have"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Fractions agree with the noun after of (cake, singular).",
+          "wrong_options": {
+            "0": "Are would fit plural nouns.",
+            "2": "Were is plural past.",
+            "3": "Have is plural."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "subject-verb-concord-q-2",
+        "question": "\"Bread and butter ___ my breakfast.\" (as one meal) takes:",
+        "options": [
+          "are",
+          "is",
+          "were",
+          "have"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Single-unit pairs take singular verbs.",
+          "wrong_options": {
+            "0": "Plural breaks the single-unit sense.",
+            "2": "Were mismatches tense and number.",
+            "3": "Have is plural."
+          }
+        }
+      },
+      {
+        "id": "subject-verb-concord-q-5",
+        "question": "\"Neither Ram nor Shyam ___ guilty.\" (both singular) takes:",
+        "options": [
+          "were",
+          "was",
+          "are",
+          "have been"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Both singular → singular verb by proximity.",
+          "wrong_options": {
+            "0": "Plural contradicts both subjects.",
+            "2": "Are is present plural.",
+            "3": "Have been is plural perfect."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "subject-verb-concord-q-3",
+        "question": "Titles of works take:",
+        "options": [
+          "plural verbs",
+          "singular verbs",
+          "verbs by word count",
+          "no verb"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Gitanjali is… — titles are single units.",
+          "wrong_options": {
+            "0": "Plural treats letters as subjects.",
+            "2": "Word count never decides.",
+            "3": "Sentences need verbs."
+          }
+        }
+      },
+      {
+        "id": "subject-verb-concord-q-6",
+        "question": "Collective \"committee\" acting as one unit takes:",
+        "options": [
+          "plural verb always",
+          "singular verb (school norm)",
+          "no verb",
+          "verb by members' count"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Units acting as one take singular verbs in school grammar.",
+          "wrong_options": {
+            "0": "Always-plural is wrong.",
+            "2": "Verbs are obligatory.",
+            "3": "Member counting is not the test."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Subject-Verb Concord — Mind Map",
+    "type": "hierarchical",
+    "root": "Subject-Verb Concord",
+    "branches": [
+      {
+        "concept": "The core rule and intervening phrases",
+        "sub_nodes": [
+          "True subject underlined; intervening phrases ignored",
+          "With/along with phrases never pluralise",
+          "Titles and unit sums take singular verbs"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Indefinite pronouns and either/neither pairs",
+        "sub_nodes": [
+          "Everyone/each/either/neither: singular",
+          "Or/nor pairs agree with the nearer subject",
+          "And-pairs plural except single-unit pairs"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Collectives, fractions and there-sentences",
+        "sub_nodes": [
+          "Collectives singular as one unit (school norm)",
+          "Fractions agree with the noun after of",
+          "There agrees with what follows it"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the concord checklist",
+        "sub_nodes": [
+          "Underline subject, cross out the middle",
+          "Proximity rule for or/nor written explicitly",
+          "Read aloud with chosen verb once"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Subject-Verb Concord — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Subject-Verb Concord",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "The core rule and intervening phrases",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "True subject underlined; intervening phrases ignored",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "With/along with phrases never pluralise",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Indefinite pronouns and either/neither pairs",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Everyone/each/either/neither: singular",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Or/nor pairs agree with the nearer subject",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Collectives, fractions and there-sentences",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Collectives singular as one unit (school norm)",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Fractions agree with the noun after of",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the concord checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Underline subject, cross out the middle",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Proximity rule for or/nor written explicitly",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "The nearest noun controls agreement — FALSE: the head subject controls; intervening phrases are ignored.",
+    "Everyone feels plural so takes a plural verb — FALSE: indefinite pronouns listed take singular verbs.",
+    "There is the subject in there-sentences — FALSE: the verb agrees with the noun after there."
+  ],
   "notes": {
     "overview": "Subject–verb concord means the verb agrees with its subject in number and person. Class X tests the traps: intervening phrases, indefinite pronouns, collective nouns, either/neither pairs, titles, fractions and there-sentences. The method never changes — find the true subject, ignore everything between it and the verb, then choose singular or plural.",
     "sections": [
@@ -145,13 +615,13 @@
   "unitName": "Writing Skills with Grammar",
   "examWeightage": 20,
   "stats": {
-    "concepts": 0,
+    "concepts": 4,
     "theorems": 0,
-    "examples": 0,
-    "exercises": 0,
-    "quizzes": 0,
-    "visuals": 0,
-    "misconceptions": 0,
-    "authored": false
+    "examples": 3,
+    "exercises": 7,
+    "quizzes": 6,
+    "visuals": 2,
+    "misconceptions": 3,
+    "authored": true
   }
 }

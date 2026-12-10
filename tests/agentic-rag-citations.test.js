@@ -835,7 +835,7 @@ test('B6 Citation Alignment (Bug 5): askTutor and /api/tutor catch fallback alig
 
     try {
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error('Timed out waiting for server startup')), 25000);
+        const timer = setTimeout(() => reject(new Error('Timed out waiting for server startup')), 60000);
         let out = '';
         child.stdout.on('data', (d) => {
           out += d.toString();

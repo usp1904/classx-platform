@@ -1,0 +1,474 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 11,
+  "chapter": "Determiners",
+  "lesson": 11,
+  "title": "Determiners — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Choose a/an by sound and the by mention order",
+    "Match quantifiers to countable vs uncountable nouns",
+    "Avoid double determiners and match demonstrative number"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "determiners-c1",
+      "title": "Articles: a/an, the, and zero article",
+      "explanation": "A/an introduces a singular countable noun for the first or indefinite mention and follows the sound rule: an before vowel sounds (an hour, an honest man), a before consonant sounds (a university, a one-rupee note). The marks a specific or already-mentioned noun, unique things (the sun, the Principal) and superlatives. Zero article appears with plural general statements (Dogs are loyal), uncountable general nouns (Water is precious), most proper names, languages, games and school subjects, and fixed phrases (at home, by bus). Examination items hinge on first-versus-second mention and sound-versus-spelling; reading the noun's first sound aloud catches the a/an trap that spelling hides.",
+      "key_points": [
+        "Sound, not spelling, chooses a/an",
+        "The = specific, previously mentioned, unique",
+        "Zero with plurals, uncountables, games, languages"
+      ]
+    },
+    {
+      "id": "determiners-c2",
+      "title": "Quantifiers: much/many, little/few, some/any",
+      "explanation": "Many and few quantify countable plurals (many books, few friends); much and little quantify uncountables (much water, little hope). A little and a few carry positive sense (some amount remains); little and few alone carry negative sense (almost none). Some appears in affirmatives and polite offers/requests; any in negatives and questions. Each and every are singular determiners taking singular nouns and verbs, with every + adjective + noun patterns common. Enough precedes adjectives but follows nouns (enough money, rich enough). All of/both/either/neither structure follows the noun class: both + plural, either/neither + singular, all + plural or uncountable.",
+      "key_points": [
+        "Countable many/few, uncountable much/little",
+        "A little/a few positive; bare forms negative",
+        "Some affirmative, any negative/question"
+      ]
+    },
+    {
+      "id": "determiners-c3",
+      "title": "Demonstratives and possessives",
+      "explanation": "This/these point near, that/those point far; singular pairs with this/that, plural with these/those, and the noun number must match the determiner every time. Possessives (my, your, his, her, its, our, their) precede nouns directly and never take apostrophes in school grammar items (its is possessive; it's is it is). Demonstratives as pronouns replace the noun entirely (this is mine) while possessive determiners always accompany a noun (this book). Double determiners are barred: \"the my book\" and \"a this pen\" are the planted errors. In completion items, match determiner number to the noun and distance to the picture or context the item supplies.",
+      "key_points": [
+        "Near this/these, far that/those; number matches",
+        "Possessive determiners precede nouns, no apostrophe",
+        "No double determiners ever"
+      ]
+    },
+    {
+      "id": "determiners-c4",
+      "title": "Common errors and the determiner checklist",
+      "explanation": "Recurring losses: a/an by spelling instead of sound, much with countable nouns, the inserted where general statements need zero article, and both/either number mismatches. Checklist per item: noun classed countable or uncountable, first or later mention decided, sound checked for a/an, determiner number matched to noun, and fixed phrases (by bus, at night, in general) left article-free. Reading the completed phrase aloud once catches most wrong articles, because the ear registers \"an university\" faster than the eye does. In mixed sets, answer the noun's determiners in order and recheck the quantifier family (amount words) against countability before moving on.",
+      "key_points": [
+        "Countable classed before quantifier chosen",
+        "Fixed phrases stay article-free",
+        "Read the phrase aloud for a/an sound"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "determiners-we-1",
+      "topic": "Sound rule",
+      "problem": "Fill: \"an honest officer\" vs \"a university\" — why?",
+      "board_mode": [
+        "Honest: h silent, vowel sound → an.",
+        "University: consonant sound \"yu\" → a.",
+        "Sound decides, spelling misleads."
+      ],
+      "final_answer": "an honest (vowel sound); a university (consonant sound)."
+    },
+    {
+      "id": "determiners-we-2",
+      "topic": "Countability",
+      "problem": "Fill: \"There is ___ water.\" (much/many)",
+      "board_mode": [
+        "Water is uncountable.",
+        "Uncountables take much.",
+        "Answer with much."
+      ],
+      "final_answer": "much"
+    },
+    {
+      "id": "determiners-we-3",
+      "topic": "Zero article",
+      "problem": "Why no article in \"Dogs are loyal\"?",
+      "board_mode": [
+        "Plural general statement about the class.",
+        "General plurals take zero article.",
+        "The would narrow to specific dogs."
+      ],
+      "final_answer": "Zero article: general plural statements name the whole class."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Determiners (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "determiners-ex1-1",
+          "question": "Fill in: \"She is ___ honest officer.\" (a / an)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Honest begins with a vowel sound (h silent)."
+          ],
+          "final_answer": "an"
+        },
+        {
+          "id": "determiners-ex1-2",
+          "question": "Fill in: \"There is ___ water in the bottle.\" (much / many)",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Water is uncountable.",
+            "Uncountables take much."
+          ],
+          "final_answer": "much"
+        },
+        {
+          "id": "determiners-ex1-3",
+          "question": "Fill in: \"___ students passed.\" meaning almost none passed (few / a few).",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Almost none = negative sense.",
+            "Bare few carries negative sense; a few would mean some did."
+          ],
+          "final_answer": "Few students passed."
+        },
+        {
+          "id": "determiners-ex1-4",
+          "question": "Fill in: \"Dogs are loyal animals.\" Why is there no article before Dogs?",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Plural general statement about a class.",
+            "General plural statements take zero article."
+          ],
+          "final_answer": "Zero article: general plural statements name the whole class."
+        },
+        {
+          "id": "determiners-ex1-5",
+          "question": "Correct the error: \"The my bicycle needs repair.\"",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Two determiners (the + my) before one noun is barred.",
+            "Possessive determiner alone identifies the bicycle.",
+            "Corrected sentence."
+          ],
+          "final_answer": "My bicycle needs repair."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Determiners",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "determiners-ex2-1",
+          "question": "Fill: \"___ students passed\" meaning almost none. (few/a few)",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Almost none = negative sense.",
+            "Bare few carries negative sense."
+          ],
+          "final_answer": "Few students passed."
+        },
+        {
+          "id": "determiners-ex2-2",
+          "question": "Correct: \"The my bicycle needs repair.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Two determiners before one noun is barred.",
+            "Keep possessive my alone."
+          ],
+          "final_answer": "My bicycle needs repair."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "determiners-q-1",
+        "question": "\"An hour\" uses an because:",
+        "options": [
+          "h is a vowel letter",
+          "the first sound is a vowel (h silent)",
+          "hour is plural",
+          "hour is uncountable"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Sound, not spelling, decides a/an.",
+          "wrong_options": {
+            "0": "H is a consonant letter.",
+            "2": "Hour here is singular.",
+            "3": "Countability is irrelevant."
+          }
+        }
+      },
+      {
+        "id": "determiners-q-4",
+        "question": "Demonstrative agreement: \"___ books\" near speaker:",
+        "options": [
+          "that",
+          "these",
+          "this",
+          "those"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Near + plural = these.",
+          "wrong_options": {
+            "0": "That is far singular.",
+            "2": "This is near singular.",
+            "3": "Those is far plural."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "determiners-q-2",
+        "question": "\"Few friends\" vs \"a few friends\": bare few means:",
+        "options": [
+          "some friends exist",
+          "almost none",
+          "every friend",
+          "two friends"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Bare few/little are negative; a few is positive.",
+          "wrong_options": {
+            "0": "Some-exist is a few.",
+            "2": "Every is a different determiner.",
+            "3": "Two needs numerals."
+          }
+        }
+      },
+      {
+        "id": "determiners-q-5",
+        "question": "Fixed phrase \"by bus\" takes:",
+        "options": [
+          "the",
+          "zero article",
+          "a",
+          "an"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Transport phrases take zero article.",
+          "wrong_options": {
+            "0": "The narrows to a specific bus.",
+            "2": "A/an need singular countables.",
+            "3": "An needs vowel sound."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "determiners-q-3",
+        "question": "Some appears naturally in:",
+        "options": [
+          "negatives only",
+          "affirmatives and polite offers",
+          "questions only",
+          "superlatives"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Some: affirmatives, offers, requests.",
+          "wrong_options": {
+            "0": "Negatives prefer any.",
+            "2": "Questions prefer any generally.",
+            "3": "Superlatives take the."
+          }
+        }
+      },
+      {
+        "id": "determiners-q-6",
+        "question": "\"Statements\" determiners: general truths about uncountables (Water is…) take:",
+        "options": [
+          "the",
+          "zero article",
+          "a",
+          "an"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "General uncountable statements take zero article.",
+          "wrong_options": {
+            "0": "The specificises the mention.",
+            "2": "A/an need singular countables.",
+            "3": "An needs vowel sound."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Determiners — Mind Map",
+    "type": "hierarchical",
+    "root": "Determiners",
+    "branches": [
+      {
+        "concept": "Articles: a/an, the, and zero article",
+        "sub_nodes": [
+          "Sound, not spelling, chooses a/an",
+          "The = specific, previously mentioned, unique",
+          "Zero with plurals, uncountables, games, languages"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Quantifiers: much/many, little/few, some/any",
+        "sub_nodes": [
+          "Countable many/few, uncountable much/little",
+          "A little/a few positive; bare forms negative",
+          "Some affirmative, any negative/question"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Demonstratives and possessives",
+        "sub_nodes": [
+          "Near this/these, far that/those; number matches",
+          "Possessive determiners precede nouns, no apostrophe",
+          "No double determiners ever"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the determiner checklist",
+        "sub_nodes": [
+          "Countable classed before quantifier chosen",
+          "Fixed phrases stay article-free",
+          "Read the phrase aloud for a/an sound"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Determiners — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Determiners",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Articles: a/an, the, and zero article",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Sound, not spelling, chooses a/an",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "The = specific, previously mentioned, unique",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Quantifiers: much/many, little/few, some/any",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Countable many/few, uncountable much/little",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "A little/a few positive; bare forms negative",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Demonstratives and possessives",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Near this/these, far that/those; number matches",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Possessive determiners precede nouns, no apostrophe",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the determiner checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Countable classed before quantifier chosen",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Fixed phrases stay article-free",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "A/an follows spelling — FALSE: it follows the first sound (an hour, a university).",
+    "Much fits countable plurals — FALSE: many for countable, much for uncountable.",
+    "More determiners add emphasis — FALSE: one determiner slot per noun phrase."
+  ]
+}

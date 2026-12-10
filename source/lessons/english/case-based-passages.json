@@ -1,0 +1,477 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 2,
+  "chapter": "Case-based Passages",
+  "lesson": 2,
+  "title": "Case-based Passages — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Read a visual (title, units, axes) before the case text",
+    "Answer linked parts independently from case data only",
+    "State trends with direction, period and end values"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "case-based-passages-c1",
+      "title": "Reading the case: visual first, text second",
+      "explanation": "Begin with the visual (table, bar graph, pie chart or timetable): read its title, units and axes before the prose, because half the linked questions usually refer to the visual. Note totals and extremes — maximum, minimum, given percentages — while reading the text once. Then read the case text for the narrative facts the visual does not carry. Linked questions depend on shared context, so write down the key figures once and reuse them; re-reading the case for every sub-question is the main time leak in this format. If a figure is given as a percentage, convert it to actual numbers only when a question asks for counts.",
+      "key_points": [
+        "Visual title, units, axes before prose",
+        "Note totals, extremes, percentages on first pass",
+        "Reuse copied figures across linked parts"
+      ]
+    },
+    {
+      "id": "case-based-passages-c2",
+      "title": "Linked questions: data extraction by mark band",
+      "explanation": "One-mark parts ask for a single value read from the visual or a definition used in the case. Two-mark parts compare two values or compute a simple difference or percentage. Three-mark parts combine the visual with a line of the case text, for example explaining a trend the chart shows. Four and five-mark sets ask for conclusions, recommendations or a short paragraph based only on case evidence. Each part is independent for marking even when it depends on the same case, so answer every part separately and never leave a later part blank because an earlier one was hard; partial credit follows the written figure or reason.",
+      "key_points": [
+        "1-mark: single value; 2-mark: compare or compute",
+        "3-mark: visual plus case line combined",
+        "Every part marked independently: never leave blank"
+      ]
+    },
+    {
+      "id": "case-based-passages-c3",
+      "title": "Trends, conclusions and recommendations",
+      "explanation": "Trend questions ask what is increasing, decreasing or stable, and the answer names the direction, the period, and the numbers at both ends. Conclusion questions must stay inside the case: \"the data shows\" is the safe frame, and any claim beyond the figures (causes the case never mentions) is penalised. Recommendation questions earn marks for suggestions tied to the problem shown — if the case is about library usage falling, recommend timing, stock or publicity changes, each tied to a figure. Round computed percentages sensibly and show the working fraction so a small arithmetic slip still earns method credit.",
+      "key_points": [
+        "Trend answer: direction + period + end values",
+        "Conclusions stay inside case evidence",
+        "Show working fraction for method credit"
+      ]
+    },
+    {
+      "id": "case-based-passages-c4",
+      "title": "Common errors and the case checklist",
+      "explanation": "The standard losses: reading the visual without its units, using last chapter's facts instead of the case, computing percentages with the wrong base, and giving opinions where the case demands data. Grammar and spelling carry little weight here; completeness and accuracy carry everything. Checklist: units noted, extremes noted, every part attempted, percentages computed on the stated total, conclusions framed with \"the data shows\", and final answers carrying the unit the question asked for (lakhs, percent, hours). Where a question asks \"how many more\", subtract in the order the wording gives and present the difference positively with its label.",
+      "key_points": [
+        "Units before numbers, always",
+        "Percentage base = stated total of the case",
+        "Difference answers keep their label and sign order"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "case-based-passages-we-1",
+      "topic": "Extreme reading",
+      "problem": "Library visits Mon 120, Tue 150, Wed 90 — highest day?",
+      "board_mode": [
+        "Scan the visual column for the maximum.",
+        "Read off the day and value together.",
+        "Answer with label and unit: Tuesday, 150 visits."
+      ],
+      "final_answer": "Tuesday, 150 visits."
+    },
+    {
+      "id": "case-based-passages-we-2",
+      "topic": "Difference computation",
+      "problem": "How many more visits on Tuesday than Wednesday?",
+      "board_mode": [
+        "Take Tuesday = 150, Wednesday = 90.",
+        "Subtract in wording order: 150 − 90.",
+        "State the difference with its label: 60 visits."
+      ],
+      "final_answer": "60 more visits on Tuesday."
+    },
+    {
+      "id": "case-based-passages-we-3",
+      "topic": "Percentage on stated total",
+      "problem": "In a case, 40 of 200 students chose science. Percentage?",
+      "board_mode": [
+        "Base is the stated total, 200.",
+        "Compute 40/200 × 100.",
+        "Answer with % unit: 20%."
+      ],
+      "final_answer": "20%."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Case-based Passages (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "case-based-passages-ex1-1",
+          "question": "A case table shows library visits: Mon 120, Tue 150, Wed 90. What was the highest day and its visits?",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Scan the visual column for the maximum value."
+          ],
+          "final_answer": "Tuesday, 150 visits."
+        },
+        {
+          "id": "case-based-passages-ex1-2",
+          "question": "How many more visits did Tuesday record than Wednesday?",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Values: Tuesday 150, Wednesday 90.",
+            "Difference: 150 − 90 = 60 visits."
+          ],
+          "final_answer": "60 more visits on Tuesday."
+        },
+        {
+          "id": "case-based-passages-ex1-3",
+          "question": "Describe the trend in library visits from Monday to Wednesday using the case data.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Direction: rose then fell.",
+            "Period and values: 120 (Mon) → 150 (Tue) → 90 (Wed).",
+            "Net change: Wednesday ended 30 below Monday."
+          ],
+          "final_answer": "Visits rose from 120 on Monday to 150 on Tuesday, then fell to 90 on Wednesday."
+        },
+        {
+          "id": "case-based-passages-ex1-4",
+          "question": "The case shows Wednesday footfall fell after a timetable change. Give two conclusions the data supports.",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Conclusion 1: Wednesday dropped 40% from Tuesday (150 → 90).",
+            "Conclusion 2: The fall aligns with the timetable-change day named in the case."
+          ],
+          "final_answer": "Wednesday fell 40% from Tuesday, coinciding with the timetable change stated in the case."
+        },
+        {
+          "id": "case-based-passages-ex1-5",
+          "question": "Recommend two measures to raise Wednesday library visits, tying each to a case figure.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Measure 1 tied to the clash: shift activities away from the changed period.",
+            "Measure 2 tied to the 90-visit low: publicity for Wednesday slots like Tuesday's peak.",
+            "State expected check: compare next Wednesday against the 90 baseline."
+          ],
+          "final_answer": "Avoid the clashed period and publicise Wednesday slots as on Tuesday; judge success against the 90-visit baseline."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Case-based Passages",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "case-based-passages-ex2-1",
+          "question": "The case shows footfall fell after a timetable change. Give one conclusion the data supports.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Name the change day from the case.",
+            "Quote before/after figures.",
+            "Conclude only inside the data: fall coincides with the change."
+          ],
+          "final_answer": "Footfall fell on the timetable-change day, e.g. 150 → 90 visits, coinciding with the change."
+        },
+        {
+          "id": "case-based-passages-ex2-2",
+          "question": "Recommend one measure to raise Wednesday visits, tied to a case figure.",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Tie the measure to the 90-visit low.",
+            "Suggest shifting activities away from the clashed period.",
+            "State the check: compare next Wednesday with 90."
+          ],
+          "final_answer": "Move activities off the clashed period and judge success against the 90-visit Wednesday baseline."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "case-based-passages-q-1",
+        "question": "First step with a case-based visual is to read:",
+        "options": [
+          "the last question",
+          "title, units and axes",
+          "the author name",
+          "your guess at the trend"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Units and axes decide how every figure must be read.",
+          "wrong_options": {
+            "0": "Questions come after the visual is understood.",
+            "2": "Author names carry no data.",
+            "3": "Guesses before reading corrupt data."
+          }
+        }
+      },
+      {
+        "id": "case-based-passages-q-4",
+        "question": "Conclusions in case answers should begin:",
+        "options": [
+          "\"In my opinion\"",
+          "\"The data shows\"",
+          "\"It is well known\"",
+          "\"Probably always\""
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Conclusions must stay inside case evidence.",
+          "wrong_options": {
+            "0": "Opinion framing leaves the evidence.",
+            "2": "Well-known claims import outside facts.",
+            "3": "Always-claims exceed the data."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "case-based-passages-q-2",
+        "question": "Trend answers must contain:",
+        "options": [
+          "only the direction",
+          "direction, period and end values",
+          "a personal opinion",
+          "the chart title repeated"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Trend = direction + period + numbers at both ends.",
+          "wrong_options": {
+            "0": "Direction alone is incomplete.",
+            "2": "Opinion is not case evidence.",
+            "3": "Repeating the title is not analysis."
+          }
+        }
+      },
+      {
+        "id": "case-based-passages-q-5",
+        "question": "Percentages in cases are computed on:",
+        "options": [
+          "100 always",
+          "the stated total of the case",
+          "the largest figure",
+          "the smallest figure"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The case states its own total; that is the base.",
+          "wrong_options": {
+            "0": "100 is only the reporting scale.",
+            "2": "Extremes are not bases.",
+            "3": "Smallest figure is not a total."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "case-based-passages-q-3",
+        "question": "\"How many more\" questions require:",
+        "options": [
+          "adding the two values",
+          "subtracting in wording order",
+          "averaging them",
+          "finding the percentage"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Difference = first named minus second named, positively labelled.",
+          "wrong_options": {
+            "0": "Addition answers a total question.",
+            "2": "Averages answer a mean question.",
+            "3": "Percentages need an explicit percent ask."
+          }
+        }
+      },
+      {
+        "id": "case-based-passages-q-6",
+        "question": "If one linked part is hard, you should:",
+        "options": [
+          "leave all parts blank",
+          "answer the parts you can; parts mark independently",
+          "copy the case text",
+          "skip to the next passage"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Independent marking rewards every attempted part.",
+          "wrong_options": {
+            "0": "Blank parts earn nothing.",
+            "2": "Copying text is not an answer.",
+            "3": "Skipping loses scored parts."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Case-based Passages — Mind Map",
+    "type": "hierarchical",
+    "root": "Case-based Passages",
+    "branches": [
+      {
+        "concept": "Reading the case: visual first, text second",
+        "sub_nodes": [
+          "Visual title, units, axes before prose",
+          "Note totals, extremes, percentages on first pass",
+          "Reuse copied figures across linked parts"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Linked questions: data extraction by mark band",
+        "sub_nodes": [
+          "1-mark: single value; 2-mark: compare or compute",
+          "3-mark: visual plus case line combined",
+          "Every part marked independently: never leave blank"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Trends, conclusions and recommendations",
+        "sub_nodes": [
+          "Trend answer: direction + period + end values",
+          "Conclusions stay inside case evidence",
+          "Show working fraction for method credit"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the case checklist",
+        "sub_nodes": [
+          "Units before numbers, always",
+          "Percentage base = stated total of the case",
+          "Difference answers keep their label and sign order"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Case-based Passages — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Case-based Passages",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Reading the case: visual first, text second",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Visual title, units, axes before prose",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Note totals, extremes, percentages on first pass",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Linked questions: data extraction by mark band",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "1-mark: single value; 2-mark: compare or compute",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "3-mark: visual plus case line combined",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Trends, conclusions and recommendations",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Trend answer: direction + period + end values",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Conclusions stay inside case evidence",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the case checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Units before numbers, always",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Percentage base = stated total of the case",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Assumed totals from other chapters can fill case gaps — FALSE: only figures stated in the case are scored.",
+    "Percentages can use any convenient base — FALSE: the base is the stated total of the case.",
+    "Leaving a hard linked part blank protects marks — FALSE: parts are marked independently; a written figure can earn partial credit."
+  ]
+}

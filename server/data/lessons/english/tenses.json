@@ -1,6 +1,478 @@
 {
-  "title": "Tenses",
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 6,
   "chapter": "Tenses",
+  "lesson": 6,
+  "title": "Tenses — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Read time signals and choose the tense family",
+    "Build auxiliary chains without agreement or participle errors",
+    "Handle two-clause sequences and stative verbs correctly"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "tenses-c1",
+      "title": "Time signals: reading the tense the sentence demands",
+      "explanation": "Everyday, usually, always and every morning signal simple present for habits and truths. Right now, at present and look! signal present continuous for actions happening as we speak. Since 2019 and for five years signal perfect or perfect-continuous, with since taking a point of time and for a period. Yesterday, last week and ago signal simple past. By 2030 and next year signal future forms. The examination method is mechanical: underline the signal first, choose the tense family it names, then build the verb from that family's pattern. Sentences with two clauses need the signal checked in each clause separately, because one sentence can carry a past main verb and a present subordinate state.",
+      "key_points": [
+        "Underline the time signal before choosing",
+        "Since = point, for = period (perfect tenses)",
+        "Check each clause separately in two-clause sentences"
+      ]
+    },
+    {
+      "id": "tenses-c2",
+      "title": "Form patterns: auxiliaries that build each tense",
+      "explanation": "Simple forms use the base verb (present) or its past form (past): writes, wrote. Continuous forms add be + verb-ing with be matched to the subject: is writing, was writing, will be writing. Perfect forms add have/had/will have + past participle: has written, had written. Perfect-continuous adds have/had + been + verb-ing: has been writing since morning. Future uses will/shall + base verb, or going to for planned near future. The commonest formation errors are missing auxiliaries (she writing), double past markings (did went), and using the simple past participle where the perfect needs the third form (has went). Write the full auxiliary chain before the main verb every time.",
+      "key_points": [
+        "Continuous = be + -ing, be agrees with subject",
+        "Perfect = have/had + third form",
+        "Never write \"did went\" or bare \"she writing\""
+      ]
+    },
+    {
+      "id": "tenses-c3",
+      "title": "Choice traps: habits, states and two-clause sequences",
+      "explanation": "Stative verbs (know, believe, own, like, contain) resist continuous forms: \"I am knowing\" is always wrong, however the signal reads. Universal truths stay simple present even inside past reporting in school grammar. Two-clause sequences follow patterns: when + past with past for interrupted actions (was reading when she called), past perfect for the earlier of two past events (had left before we arrived), and present forms after when/until/if for future meaning (when I reach, not when I will reach). Habitual past uses used to + base verb. Duration questions cross-check since/for with the perfect-continuous; a since-signal with a simple form is the planted error to spot and correct.",
+      "key_points": [
+        "Statives never take continuous forms",
+        "Earlier of two past events → past perfect",
+        "When/if/until + future meaning takes present form"
+      ]
+    },
+    {
+      "id": "tenses-c4",
+      "title": "Common errors and the tense checklist",
+      "explanation": "Recurring losses: answering the signal in one clause and forgetting the other, since/for swapped, perfect forms built with the second verb form instead of the third, and continuous forms forced onto stative verbs. Checklist per item: signal underlined, tense family named, auxiliary chain written, third form verified for participles, subject agreement on be/have checked, and the finished sentence read aloud once for sequence sense. In transformation items (change the tense), change only the verb phrase and keep time words consistent with the new tense — a rewritten sentence that still says \"yesterday\" in present tense contradicts itself and scores zero.",
+      "key_points": [
+        "Both clauses checked, every item",
+        "Third form verified aloud before writing",
+        "Time words must match the new tense"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "tenses-we-1",
+      "topic": "Perfect continuous",
+      "problem": "Rewrite with perfect continuous: \"He plays cricket since 2020.\"",
+      "board_mode": [
+        "Signal since + point → perfect continuous.",
+        "Chain: has + been + playing.",
+        "Keep the since-phrase unchanged."
+      ],
+      "final_answer": "He has been playing cricket since 2020."
+    },
+    {
+      "id": "tenses-we-2",
+      "topic": "Stative correction",
+      "problem": "Correct: \"I am knowing the answer.\"",
+      "board_mode": [
+        "Know is stative; continuous is blocked.",
+        "Use simple present.",
+        "State the reason in one line."
+      ],
+      "final_answer": "I know the answer. (Stative verbs do not take continuous forms.)"
+    },
+    {
+      "id": "tenses-we-3",
+      "topic": "Earlier past event",
+      "problem": "Combine: train left / we reached station (past perfect first).",
+      "board_mode": [
+        "Earlier event takes had + participle.",
+        "Later event takes simple past.",
+        "Link with when-clause."
+      ],
+      "final_answer": "When we reached the station, the train had already left."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Tenses (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "tenses-ex1-1",
+          "question": "Choose the correct form: \"She ___ (write) letters every Sunday.\"",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Signal \"every Sunday\" = habit → simple present."
+          ],
+          "final_answer": "writes"
+        },
+        {
+          "id": "tenses-ex1-2",
+          "question": "Rewrite using perfect continuous: \"He plays cricket since 2020.\"",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Since + point → perfect continuous family.",
+            "has been playing since 2020."
+          ],
+          "final_answer": "He has been playing cricket since 2020."
+        },
+        {
+          "id": "tenses-ex1-3",
+          "question": "Correct the error: \"I am knowing the answer.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "know is stative; continuous forms are blocked.",
+            "Use simple present: I know.",
+            "State the reason: stative verbs stay simple."
+          ],
+          "final_answer": "I know the answer. (Know is stative and does not take continuous forms.)"
+        },
+        {
+          "id": "tenses-ex1-4",
+          "question": "Combine correctly: \"The train left. We reached the station.\" (Use past perfect for the earlier event.)",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Earlier event first: train had left.",
+            "Later event in simple past with time link."
+          ],
+          "final_answer": "When we reached the station, the train had already left."
+        },
+        {
+          "id": "tenses-ex1-5",
+          "question": "Change the tense: \"She is reading a novel.\" (to simple past, keeping meaning of a completed read yesterday — add the time word.)",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Present continuous → simple past family.",
+            "Copy base meaning: read (past of read).",
+            "Add matching time word: yesterday evening."
+          ],
+          "final_answer": "She read a novel yesterday evening."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Tenses",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "tenses-ex2-1",
+          "question": "Choose and justify: \"She ___ letters every Sunday.\" (writes/is writing)",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Signal \"every Sunday\" = habit.",
+            "Habits take simple present: writes."
+          ],
+          "final_answer": "writes — habit signal takes simple present."
+        },
+        {
+          "id": "tenses-ex2-2",
+          "question": "Change tense and time word together: \"She is reading a novel\" → simple past with yesterday.",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Present continuous → simple past.",
+            "Past form: read.",
+            "Add matching time word: yesterday evening."
+          ],
+          "final_answer": "She read a novel yesterday evening."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "tenses-q-1",
+        "question": "\"Every morning\" signals:",
+        "options": [
+          "present continuous",
+          "simple present (habit)",
+          "past perfect",
+          "future continuous"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Habit signals take simple present.",
+          "wrong_options": {
+            "0": "Continuous needs a now-signal.",
+            "2": "Past perfect needs two past events.",
+            "3": "Future needs a future signal."
+          }
+        }
+      },
+      {
+        "id": "tenses-q-4",
+        "question": "Stative verbs resist:",
+        "options": [
+          "simple forms",
+          "continuous forms",
+          "past forms",
+          "negatives"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Know/own/believe stay simple.",
+          "wrong_options": {
+            "0": "Simple is their home form.",
+            "2": "Past statives are normal.",
+            "3": "Negatives are fine."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "tenses-q-2",
+        "question": "\"Has been playing since 2019\" is:",
+        "options": [
+          "simple present",
+          "present perfect continuous",
+          "past continuous",
+          "future perfect"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Has been + -ing with since is perfect continuous.",
+          "wrong_options": {
+            "0": "Simple has no auxiliary chain.",
+            "2": "Past would need had been.",
+            "3": "Future would need will have been."
+          }
+        }
+      },
+      {
+        "id": "tenses-q-5",
+        "question": "Earlier of two past events takes:",
+        "options": [
+          "simple past",
+          "past perfect",
+          "present perfect",
+          "future perfect"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Had + participle marks the earlier past event.",
+          "wrong_options": {
+            "0": "Both simple pasts lose sequence.",
+            "2": "Present perfect misplaces time.",
+            "3": "Future perfect is unrelated."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "tenses-q-3",
+        "question": "Correct form: \"did ___\" (went / go)",
+        "options": [
+          "went",
+          "go",
+          "gone",
+          "going"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Did takes the base form.",
+          "wrong_options": {
+            "0": "Went doubles the past marking.",
+            "2": "Gone needs have.",
+            "3": "Going needs an auxiliary."
+          }
+        }
+      },
+      {
+        "id": "tenses-q-6",
+        "question": "\"When I reach\" (future meaning) uses present form because:",
+        "options": [
+          "reach is irregular",
+          "after when/if/until future meaning takes present",
+          "reach is a stative",
+          "reach is plural"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Time conjunctions take present forms for future events.",
+          "wrong_options": {
+            "0": "Irregularity is irrelevant.",
+            "2": "Reach is not stative.",
+            "3": "Number is irrelevant."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Tenses — Mind Map",
+    "type": "hierarchical",
+    "root": "Tenses",
+    "branches": [
+      {
+        "concept": "Time signals: reading the tense the sentence demands",
+        "sub_nodes": [
+          "Underline the time signal before choosing",
+          "Since = point, for = period (perfect tenses)",
+          "Check each clause separately in two-clause sentences"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Form patterns: auxiliaries that build each tense",
+        "sub_nodes": [
+          "Continuous = be + -ing, be agrees with subject",
+          "Perfect = have/had + third form",
+          "Never write \"did went\" or bare \"she writing\""
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Choice traps: habits, states and two-clause sequences",
+        "sub_nodes": [
+          "Statives never take continuous forms",
+          "Earlier of two past events → past perfect",
+          "When/if/until + future meaning takes present form"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the tense checklist",
+        "sub_nodes": [
+          "Both clauses checked, every item",
+          "Third form verified aloud before writing",
+          "Time words must match the new tense"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Tenses — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Tenses",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Time signals: reading the tense the sentence demands",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Underline the time signal before choosing",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Since = point, for = period (perfect tenses)",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Form patterns: auxiliaries that build each tense",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Continuous = be + -ing, be agrees with subject",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Perfect = have/had + third form",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Choice traps: habits, states and two-clause sequences",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Statives never take continuous forms",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Earlier of two past events → past perfect",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the tense checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Both clauses checked, every item",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Third form verified aloud before writing",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Continuous forms suit every verb — FALSE: statives (know, own, believe) stay simple.",
+    "Since and for are interchangeable — FALSE: since takes a point, for a duration.",
+    "Shifting tense means shifting only the verb — FALSE: time words must move with the new tense."
+  ],
   "notes": {
     "overview": "Tenses place every verb on a time line and a completeness scale: present, past and future, each in simple, continuous, perfect and perfect-continuous forms. Class X grammar tests choice and transformation — read the time signal, pick the form, and keep auxiliary and main verb in agreement. One mark per correct form; the signal word in the sentence almost always announces the answer.",
     "sections": [
@@ -149,13 +621,13 @@
   "unitName": "Writing Skills with Grammar",
   "examWeightage": 20,
   "stats": {
-    "concepts": 0,
+    "concepts": 4,
     "theorems": 0,
-    "examples": 0,
-    "exercises": 0,
-    "quizzes": 0,
-    "visuals": 0,
-    "misconceptions": 0,
-    "authored": false
+    "examples": 3,
+    "exercises": 7,
+    "quizzes": 6,
+    "visuals": 2,
+    "misconceptions": 3,
+    "authored": true
   }
 }

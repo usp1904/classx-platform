@@ -1,6 +1,479 @@
 {
-  "title": "First Flight - Prose",
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 13,
   "chapter": "First Flight - Prose",
+  "lesson": 13,
+  "title": "First Flight - Prose — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Answer extract questions with reference, evidence and inference",
+    "Characterise through trait–action–effect chains",
+    "Build value-point answers on faith, courage, freedom and grief"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "first-flight-prose-c1",
+      "title": "Text map: what each prose piece is really about",
+      "explanation": "A Letter to God is about Lencho's unshaken faith after hail destroys his crop, answered by post-office strangers who collect money for him. Long Walk to Freedom traces Mandela from fear of authority to leading a movement, defining freedom as extending responsible freedom to others. Two Stories About Flying contrasts a pilot's trust in instruments and a mysterious guide through storm clouds with a young seagull's fear of flying. Anne Frank's diary records a thirteen-year-old hiding from persecution yet insisting on hope and self-knowledge. Glimpses of India gathers regional sketches (Goa bakers, Coorg landscape, Assam tea). Mijbil the Otter builds companionship between Gavin Maxwell and an otter; Madam Rides the Bus follows eight-year-old Valli's first independent journey; the Sermon at Benares converts Kisa Gotami's grief into acceptance; The Proposal stages comic misunderstanding over marriage and property.",
+      "key_points": [
+        "Faith tested: Lencho and the letter to God",
+        "Freedom defined by responsibility: Mandela",
+        "Courage and trust: flying stories and Valli"
+      ]
+    },
+    {
+      "id": "first-flight-prose-c2",
+      "title": "Extract-based questions: reference, context, meaning",
+      "explanation": "Extract sets quote four to six lines and ask linked parts worth about four marks: reference to context (who speaks, where, to whom), a vocabulary-in-context item, an inference about character or mood, and a theme line. Answer reference parts in one factual sentence each — setting and speaker from the extract, not from memory of the whole chapter. Vocabulary always means the word as used in those lines. Inference parts need the quoted phrase as evidence: quote two or three words after the claim so the examiner sees the link. Never answer an extract question from general knowledge about the author; if the extract does not contain it, the question is not asking it.",
+      "key_points": [
+        "Reference = speaker, setting, listener in one line",
+        "Vocabulary tested in the quoted lines only",
+        "Inference claims carry a quoted phrase"
+      ]
+    },
+    {
+      "id": "first-flight-prose-c3",
+      "title": "Short and long answers: character, theme and values",
+      "explanation": "Two to three-mark answers stay inside one incident: state the character trait, prove it with the specific action, and close with the effect. Long five to six-mark answers work on theme: faith and resilience (Lencho), courage learned through fear (the seagull, Mandela's widening definition of freedom), dignity of labour and curiosity (Valli, the Goan baker), compassion after loss (Kisa Gotami), and honesty under misunderstanding (The Proposal). Structure long answers as three or four value points, each point one sentence of claim plus one sentence of textual support. Character sketches follow trait–evidence–verdict order. Quotations are welcome but paraphrased evidence earns the same marks when the incident is accurately named, so never stall hunting for an exact line.",
+      "key_points": [
+        "Short answers: trait + action + effect",
+        "Long answers: 3–4 value points, each evidenced",
+        "Paraphrased incident evidence scores equally"
+      ]
+    },
+    {
+      "id": "first-flight-prose-c4",
+      "title": "Common errors and the literature checklist",
+      "explanation": "The recurring losses: retelling the whole plot when one incident was asked, naming traits without the action that proves them, answering extract vocabulary from the dictionary, and writing themes the text does not carry (for example calling Lencho foolish rather than examining his faith and the postmaster's compassion). Checklist per answer: text named, incident located, trait or theme stated, evidence quoted or closely paraphrased, and a closing line that answers the exact question wording. For \"character sketch\" items keep to three traits maximum and resist biography; the examiner marks what the character does in the chapter, not the author's life.",
+      "key_points": [
+        "Incident asked, incident answered: no full retelling",
+        "Traits need actions as proof",
+        "Closing line must echo the question wording"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "first-flight-prose-we-1",
+      "topic": "Lencho faith",
+      "problem": "What does Lencho's \"I will believe it until I have the money\" show?",
+      "board_mode": [
+        "Reference: Lencho after hail destroys his crop.",
+        "Trait: unquestioning faith.",
+        "Evidence: he trusts the money will arrive via God."
+      ],
+      "final_answer": "Complete, unquestioning faith in God's help."
+    },
+    {
+      "id": "first-flight-prose-we-2",
+      "topic": "Mandela freedom",
+      "problem": "How does Mandela's definition of freedom change?",
+      "board_mode": [
+        "Early: personal escape from oppression.",
+        "Later: freedom chained to others' freedom.",
+        "Conclusion: responsible, shared freedom."
+      ],
+      "final_answer": "From personal freedom to responsible freedom extending to all."
+    },
+    {
+      "id": "first-flight-prose-we-3",
+      "topic": "Kisa Gotami lesson",
+      "problem": "Mustard-seed condition — what lesson follows?",
+      "board_mode": [
+        "No house untouched by death exists.",
+        "Kisa Gotami accepts mortality as universal.",
+        "Grief turns to acceptance."
+      ],
+      "final_answer": "Death is universal; acceptance loosens grief."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — First Flight - Prose (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "first-flight-prose-ex1-1",
+          "question": "How much money did Lencho ask God for in his letter after the hailstorm?",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Recall the letter's request after crop loss."
+          ],
+          "final_answer": "One hundred pesos."
+        },
+        {
+          "id": "first-flight-prose-ex1-2",
+          "question": "Why did Valli refuse to take the bus money from the conductor as a gift?",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Age/self-respect: eight-year-old Valli insists on paying.",
+            "She had saved carefully and treats the ride as her own achievement."
+          ],
+          "final_answer": "Valli had saved for the fare herself and wanted the journey to be her own doing, not a gift."
+        },
+        {
+          "id": "first-flight-prose-ex1-3",
+          "question": "How does Mandela define freedom differently from his early understanding?",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Early: freedom as personal escape from oppression.",
+            "Later: freedom chained to others' freedom; responsible freedom.",
+            "Conclusion: he could not be free while his people were unfree."
+          ],
+          "final_answer": "Mandela moves from personal freedom to responsible freedom: no one is truly free while others are oppressed."
+        },
+        {
+          "id": "first-flight-prose-ex1-4",
+          "question": "Extract: \"I start right away — I’ll believe it until I have the money.\" Reference to Lencho and state what the line shows about his faith.",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Reference: Lencho writing/sealing his letter to God after the storm.",
+            "Trait: unquestioning faith — he trusts help will arrive.",
+            "Evidence phrase: \"I’ll believe it until I have the money.\""
+          ],
+          "final_answer": "Lencho, after losing his crop to hail, trusts God will send the money; the line shows complete, unquestioning faith."
+        },
+        {
+          "id": "first-flight-prose-ex1-5",
+          "question": "Discuss how Kisa Gotami's story in The Sermon at Benares teaches acceptance of death.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Grief: she seeks a cure for her dead child house to house.",
+            "Buddha's condition: a handful of mustard from a house untouched by death.",
+            "Lesson: death is universal; grief loosened when she accepts this truth."
+          ],
+          "final_answer": "Denied a house untouched by death, Kisa Gotami accepts mortality as universal, and her grief turns to quiet acceptance."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — First Flight - Prose",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "first-flight-prose-ex2-1",
+          "question": "Why does Valli refuse the conductor's gifted money?",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "She saved the fare herself.",
+            "She wants the journey as her own achievement."
+          ],
+          "final_answer": "Valli had saved for the fare and wanted the ride to be her own doing, not a gift."
+        },
+        {
+          "id": "first-flight-prose-ex2-2",
+          "question": "Discuss how The Sermon at Benares teaches acceptance of death.",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Grief: Kisa seeks a cure house to house.",
+            "Condition: mustard from a house untouched by death.",
+            "Lesson: mortality is universal; grief loosens with acceptance."
+          ],
+          "final_answer": "Denied a house untouched by death, Kisa accepts mortality as universal and her grief turns to quiet acceptance."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "first-flight-prose-q-1",
+        "question": "Lencho asked God for how much money?",
+        "options": [
+          "10 pesos",
+          "100 pesos",
+          "1000 pesos",
+          "50 pesos"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The letter asks for one hundred pesos to re-sow.",
+          "wrong_options": {
+            "0": "Ten is too small for the crop loss.",
+            "2": "Thousand inflates the letter.",
+            "3": "Fifty appears in later collections, not the ask."
+          }
+        }
+      },
+      {
+        "id": "first-flight-prose-q-4",
+        "question": "Anne Frank's diary is written while:",
+        "options": [
+          "travelling",
+          "in hiding during persecution",
+          "at school openly",
+          "after the war"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The diary records hiding in the annexe.",
+          "wrong_options": {
+            "0": "Travel is not the diary setting.",
+            "2": "Open schooling contradicts hiding.",
+            "3": "Diary predates the war's end."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "first-flight-prose-q-2",
+        "question": "Valli is how old in Madam Rides the Bus?",
+        "options": [
+          "Six",
+          "Eight",
+          "Ten",
+          "Twelve"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Valli is an eight-year-old travelling alone.",
+          "wrong_options": {
+            "0": "Six is her brother's age range in the story world.",
+            "2": "Ten is the bus conductor's teasing range, not her age.",
+            "3": "Twelve contradicts the text."
+          }
+        }
+      },
+      {
+        "id": "first-flight-prose-q-5",
+        "question": "Kisa Gotami learns:",
+        "options": [
+          "death can be cured",
+          "a house untouched by death cannot be found",
+          "mustard cures grief",
+          "Buddha rejects grieving"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The condition teaches universality of death.",
+          "wrong_options": {
+            "0": "Cures are what she sought, not found.",
+            "2": "Mustard is the test, not medicine.",
+            "3": "Buddha teaches acceptance, not rejection."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "first-flight-prose-q-3",
+        "question": "Mandela's mature freedom means:",
+        "options": [
+          "personal escape only",
+          "freedom chained to others' freedom",
+          "freedom from all rules",
+          "freedom bought with money"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Responsible freedom extends to the whole people.",
+          "wrong_options": {
+            "0": "Personal-only is his early view.",
+            "2": "Rule-free freedom is licence, not his claim.",
+            "3": "Money never defines his freedom."
+          }
+        }
+      },
+      {
+        "id": "first-flight-prose-q-6",
+        "question": "In Two Stories About Flying, the seagull's problem is:",
+        "options": [
+          "broken wing",
+          "fear of falling/flight",
+          "lost nest",
+          "storm damage"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "The young seagull fears flying and hunger drives the first flight.",
+          "wrong_options": {
+            "0": "No injury is stated.",
+            "2": "Nest loss is not the theme.",
+            "3": "Storm belongs to the pilot story."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "First Flight - Prose — Mind Map",
+    "type": "hierarchical",
+    "root": "First Flight - Prose",
+    "branches": [
+      {
+        "concept": "Text map: what each prose piece is really about",
+        "sub_nodes": [
+          "Faith tested: Lencho and the letter to God",
+          "Freedom defined by responsibility: Mandela",
+          "Courage and trust: flying stories and Valli"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Extract-based questions: reference, context, meaning",
+        "sub_nodes": [
+          "Reference = speaker, setting, listener in one line",
+          "Vocabulary tested in the quoted lines only",
+          "Inference claims carry a quoted phrase"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Short and long answers: character, theme and values",
+        "sub_nodes": [
+          "Short answers: trait + action + effect",
+          "Long answers: 3–4 value points, each evidenced",
+          "Paraphrased incident evidence scores equally"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the literature checklist",
+        "sub_nodes": [
+          "Incident asked, incident answered: no full retelling",
+          "Traits need actions as proof",
+          "Closing line must echo the question wording"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "First Flight - Prose — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "First Flight - Prose",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "Text map: what each prose piece is really about",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Faith tested: Lencho and the letter to God",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Freedom defined by responsibility: Mandela",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Extract-based questions: reference, context, meaning",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "Reference = speaker, setting, listener in one line",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "Vocabulary tested in the quoted lines only",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Short and long answers: character, theme and values",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Short answers: trait + action + effect",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Long answers: 3–4 value points, each evidenced",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the literature checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Incident asked, incident answered: no full retelling",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Traits need actions as proof",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "Retelling the whole plot answers literature questions — FALSE: answer the incident asked, with trait/theme as the point.",
+    "Lencho is simply foolish — FALSE: examine his faith and the postmaster's compassion as the text presents them.",
+    "Extract vocabulary uses dictionary meanings — FALSE: meaning comes from the quoted lines."
+  ],
   "notes": {
     "overview": "First Flight prose studies ten texts — A Letter to God, Nelson Mandela: Long Walk to Freedom, Two Stories About Flying, From the Diary of Anne Frank, Glimpses of India, Mijbil the Otter, Madam Rides the Bus, The Sermon at Benares and The Proposal among them. Questions follow three shapes: extract-based sets tied to a quoted line, short answers on character and incident, and long answers on theme and value. Every answer needs a moment from the text as evidence; plot summary alone earns partial credit at best.",
     "sections": [
@@ -153,13 +626,13 @@
   "unitName": "Literature Textbook & Supplementary Reading",
   "examWeightage": 40,
   "stats": {
-    "concepts": 0,
+    "concepts": 4,
     "theorems": 0,
-    "examples": 0,
-    "exercises": 0,
-    "quizzes": 0,
-    "visuals": 0,
-    "misconceptions": 0,
-    "authored": false
+    "examples": 3,
+    "exercises": 7,
+    "quizzes": 6,
+    "visuals": 2,
+    "misconceptions": 3,
+    "authored": true
   }
 }

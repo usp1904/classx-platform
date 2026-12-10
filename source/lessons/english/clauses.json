@@ -1,0 +1,475 @@
+{
+  "subject": "English",
+  "board_source": "CBSE Class X English (Language and Literature) skill chapter",
+  "chapterNumber": 10,
+  "chapter": "Clauses",
+  "lesson": 10,
+  "title": "Clauses — Complete Learning Module",
+  "schemaVersion": "2.0",
+  "outcomes": [
+    "Name clause jobs: noun (what), adjective (which one), adverb (when/why)",
+    "Control defining vs non-defining punctuation",
+    "Combine sentences with logic-matched linkers"
+  ],
+  "prerequisite_nodes": [],
+  "concepts": [
+    {
+      "id": "clauses-c1",
+      "title": "The three dependent clause types",
+      "explanation": "Noun clauses act as subjects, objects or complements and answer \"what\": \"I know that the train is late\" (object), \"What she said surprised us\" (subject), introduced by that, what, whether, if or a wh-word. Adjective (relative) clauses describe a noun and answer \"which one\": \"the book that won the prize\", introduced by who, whom, whose, which, that, where or when. Adverb clauses give time, place, reason, condition, purpose or contrast and answer \"when/where/why/under what condition\": \"because it rained\", \"if you hurry\", \"although she was tired\". Identify the job first (subject/object, descriptor, or circumstance), and the linker usually confirms it.",
+      "key_points": [
+        "Noun clause answers \"what\" as subject/object",
+        "Adjective clause describes its noun",
+        "Adverb clause gives time/reason/condition"
+      ]
+    },
+    {
+      "id": "clauses-c2",
+      "title": "Relative clauses: defining versus non-defining",
+      "explanation": "Defining relatives identify which person or thing is meant and take no commas: \"The students who passed cheered\" (only the passers). Non-defining relatives add extra information about an already-identified noun and sit between commas: \"The students, who had passed, cheered\" (all the students, additionally). That cannot start a non-defining clause; which and who must. Whom is the object form (rare in speech, common in formal examination prose) and whose shows possession for people and things. Where and when act as relative adverbs for place and time nouns. Omitting a defining clause changes the meaning; omitting a non-defining clause only removes detail — examinations test exactly that difference.",
+      "key_points": [
+        "No commas = defining; commas = non-defining",
+        "That cannot open non-defining clauses",
+        "Whose for possession, whom for objects"
+      ]
+    },
+    {
+      "id": "clauses-c3",
+      "title": "Combining sentences with clause linkers",
+      "explanation": "Combining replaces repeated subjects and pronouns with a linker clause. Relative combining turns the second sentence's subject into who/which/that: \"The girl won. She spoke well.\" becomes \"The girl who spoke well won.\" Noun-clause combining embeds a statement: \"He said. The match was cancelled\" becomes \"He said that the match was cancelled\". Adverbial combining uses because/so/although/when according to the logical link, and the linker must match the intended relation — although for contrast, because for cause, so that for purpose, unless for negative condition. Keep the main clause first or the subordinate first deliberately; a fronted adverb clause takes a comma, a trailing one usually does not.",
+      "key_points": [
+        "Linker must match the logical relation",
+        "Fronted adverb clauses take a comma",
+        "Subject of second sentence becomes the relative word"
+      ]
+    },
+    {
+      "id": "clauses-c4",
+      "title": "Common errors and the clause checklist",
+      "explanation": "Recurring losses: that opening a non-defining clause, missing commas around non-defining clauses, who used for things (or which for people in formal items), and adverb linkers that reverse the logic (because where although belongs). Checklist per item: job of the clause named (what/which one/when-why), linker matched to that job, commas decided by defining status, subject/object case of who/whom checked, and the combined sentence read to confirm it says one complete thought. In identification items, the linker plus the gap it fills (subject gap versus object gap) decides whose/who/whom/which/that before any meaning is considered.",
+      "key_points": [
+        "Job named before linker chosen",
+        "Defining status decides commas",
+        "Gap type decides who/whom/that"
+      ]
+    }
+  ],
+  "theorems": [],
+  "worked_examples": [
+    {
+      "id": "clauses-we-1",
+      "topic": "Noun clause",
+      "problem": "Identify: \"I know that the library opens at nine.\"",
+      "board_mode": [
+        "Clause is object of know.",
+        "Answers \"what do I know\".",
+        "Noun clause."
+      ],
+      "final_answer": "Noun clause (object of \"know\")."
+    },
+    {
+      "id": "clauses-we-2",
+      "topic": "Combining with who",
+      "problem": "Combine: \"The award went to the scientist. She discovered the vaccine.\"",
+      "board_mode": [
+        "Second subject She → who.",
+        "Attach as adjective clause to scientist.",
+        "One sentence, no repetition."
+      ],
+      "final_answer": "The award went to the scientist who discovered the vaccine."
+    },
+    {
+      "id": "clauses-we-3",
+      "topic": "Non-defining commas",
+      "problem": "Punctuate: \"My uncle who lives in Jaipur is a doctor.\" (extra info)",
+      "board_mode": [
+        "Uncle already identified → non-defining.",
+        "Commas around who-clause.",
+        "That cannot open non-defining clauses."
+      ],
+      "final_answer": "My uncle, who lives in Jaipur, is a doctor."
+    }
+  ],
+  "exercises": {
+    "exercise_1": {
+      "title": "Practice — Clauses (mark-weighted)",
+      "objective": "Answer exam-style questions by mark band using the steps in each solution",
+      "problems": [
+        {
+          "id": "clauses-ex1-1",
+          "question": "Identify the clause: \"I know that the library opens at nine.\"",
+          "difficulty": "simple",
+          "marks": 1,
+          "solution": [
+            "Clause acts as object of know, answers \"what\"."
+          ],
+          "final_answer": "Noun clause (object of \"know\")."
+        },
+        {
+          "id": "clauses-ex1-2",
+          "question": "Combine: \"The award went to the scientist. She discovered the vaccine.\"",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Second subject She → who describing scientist.",
+            "Joined sentence without repetition."
+          ],
+          "final_answer": "The award went to the scientist who discovered the vaccine."
+        },
+        {
+          "id": "clauses-ex1-3",
+          "question": "Add commas correctly: \"My uncle who lives in Jaipur is a doctor.\" (Extra information about an identified uncle.)",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Non-defining relative: uncle already identified.",
+            "Commas around the clause; that would be wrong here."
+          ],
+          "final_answer": "My uncle, who lives in Jaipur, is a doctor."
+        },
+        {
+          "id": "clauses-ex1-4",
+          "question": "Combine with an adverb clause of reason: \"The match was cancelled. It was raining.\"",
+          "difficulty": "complex",
+          "marks": 4,
+          "solution": [
+            "Logical link = reason → because.",
+            "Subordinate clause attached without reversing logic."
+          ],
+          "final_answer": "The match was cancelled because it was raining."
+        },
+        {
+          "id": "clauses-ex1-5",
+          "question": "Choose and justify: \"The gold medal, ___ she won last year, is kept safely.\" (who / that)",
+          "difficulty": "complex",
+          "marks": 5,
+          "solution": [
+            "Medal already identified → non-defining clause.",
+            "Non-defining relatives cannot use that.",
+            "Subject gap for a person after medal context: who."
+          ],
+          "final_answer": "who — a non-defining clause after already-identified referent cannot begin with that."
+        }
+      ]
+    },
+    "exercise_2": {
+      "title": "Extension — Clauses",
+      "objective": "Additional worked practice beyond the notes exam questions",
+      "problems": [
+        {
+          "id": "clauses-ex2-1",
+          "question": "Combine with a reason adverb clause: \"The match was cancelled. It was raining.\"",
+          "difficulty": "simple",
+          "marks": 2,
+          "solution": [
+            "Logical link = reason.",
+            "Linker: because."
+          ],
+          "final_answer": "The match was cancelled because it was raining."
+        },
+        {
+          "id": "clauses-ex2-2",
+          "question": "Choose who/that: \"The gold medal, ___ she won last year, is kept safely.\"",
+          "difficulty": "medium",
+          "marks": 3,
+          "solution": [
+            "Medal already identified → non-defining.",
+            "Non-defining cannot use that.",
+            "Subject gap for person: who."
+          ],
+          "final_answer": "who — non-defining clauses cannot begin with that."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "simple": [
+      {
+        "id": "clauses-q-1",
+        "question": "A clause answering \"what\" as subject/object is a:",
+        "options": [
+          "adjective clause",
+          "noun clause",
+          "adverb clause",
+          "main clause"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "What-jobs are noun clauses.",
+          "wrong_options": {
+            "0": "Adjective describes nouns.",
+            "2": "Adverb gives circumstances.",
+            "3": "Main clauses stand alone."
+          }
+        }
+      },
+      {
+        "id": "clauses-q-4",
+        "question": "Fronted adverb clauses usually take:",
+        "options": [
+          "no punctuation",
+          "a comma after the clause",
+          "a colon",
+          "semicolon always"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Fronted subordinate clauses are comma-separated.",
+          "wrong_options": {
+            "0": "Bare joining blurs structure.",
+            "2": "Colons introduce lists.",
+            "3": "Semicolons join equals."
+          }
+        }
+      }
+    ],
+    "medium": [
+      {
+        "id": "clauses-q-2",
+        "question": "Defining relative clauses take:",
+        "options": [
+          "commas around",
+          "no commas",
+          "quotation marks",
+          "capitals"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Defining clauses identify; no commas.",
+          "wrong_options": {
+            "0": "Commas mark non-defining.",
+            "2": "Quotes are for speech.",
+            "3": "Capitals start sentences."
+          }
+        }
+      },
+      {
+        "id": "clauses-q-5",
+        "question": "Combining needs the linker to match:",
+        "options": [
+          "sentence length",
+          "logical relation (cause/contrast/condition)",
+          "alphabet order",
+          "rhyme"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Because/although/unless encode different logics.",
+          "wrong_options": {
+            "0": "Length never chooses linkers.",
+            "2": "Alphabet is irrelevant.",
+            "3": "Rhyme is poetry, not clauses."
+          }
+        }
+      }
+    ],
+    "complex": [
+      {
+        "id": "clauses-q-3",
+        "question": "\"Whose\" is used for:",
+        "options": [
+          "possession",
+          "subject gaps only",
+          "time",
+          "place"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Whose shows possession for people and things.",
+          "wrong_options": {
+            "0": "Subjects take who.",
+            "2": "Time takes when.",
+            "3": "Place takes where."
+          }
+        }
+      },
+      {
+        "id": "clauses-q-6",
+        "question": "Object gaps in relative clauses take (formal):",
+        "options": [
+          "who only",
+          "whom/that",
+          "whose",
+          "where"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Whom is the formal object form; that also serves.",
+          "wrong_options": {
+            "0": "Who as subject form is informal here.",
+            "2": "Whose is possession.",
+            "3": "Where is place."
+          }
+        }
+      }
+    ]
+  },
+  "mind_maps": {
+    "title": "Clauses — Mind Map",
+    "type": "hierarchical",
+    "root": "Clauses",
+    "branches": [
+      {
+        "concept": "The three dependent clause types",
+        "sub_nodes": [
+          "Noun clause answers \"what\" as subject/object",
+          "Adjective clause describes its noun",
+          "Adverb clause gives time/reason/condition"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Relative clauses: defining versus non-defining",
+        "sub_nodes": [
+          "No commas = defining; commas = non-defining",
+          "That cannot open non-defining clauses",
+          "Whose for possession, whom for objects"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Combining sentences with clause linkers",
+        "sub_nodes": [
+          "Linker must match the logical relation",
+          "Fronted adverb clauses take a comma",
+          "Subject of second sentence becomes the relative word"
+        ],
+        "connections": ""
+      },
+      {
+        "concept": "Common errors and the clause checklist",
+        "sub_nodes": [
+          "Job named before linker chosen",
+          "Defining status decides commas",
+          "Gap type decides who/whom/that"
+        ],
+        "connections": ""
+      }
+    ]
+  },
+  "concept_maps": {
+    "title": "Clauses — Concept Map",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Clauses",
+        "group": "foundation"
+      },
+      {
+        "id": "n1",
+        "label": "The three dependent clause types",
+        "group": "concept"
+      },
+      {
+        "id": "n1-1",
+        "label": "Noun clause answers \"what\" as subject/object",
+        "group": "detail"
+      },
+      {
+        "id": "n1-2",
+        "label": "Adjective clause describes its noun",
+        "group": "detail"
+      },
+      {
+        "id": "n2",
+        "label": "Relative clauses: defining versus non-defining",
+        "group": "concept"
+      },
+      {
+        "id": "n2-1",
+        "label": "No commas = defining; commas = non-defining",
+        "group": "detail"
+      },
+      {
+        "id": "n2-2",
+        "label": "That cannot open non-defining clauses",
+        "group": "detail"
+      },
+      {
+        "id": "n3",
+        "label": "Combining sentences with clause linkers",
+        "group": "concept"
+      },
+      {
+        "id": "n3-1",
+        "label": "Linker must match the logical relation",
+        "group": "detail"
+      },
+      {
+        "id": "n3-2",
+        "label": "Fronted adverb clauses take a comma",
+        "group": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Common errors and the clause checklist",
+        "group": "concept"
+      },
+      {
+        "id": "n4-1",
+        "label": "Job named before linker chosen",
+        "group": "detail"
+      },
+      {
+        "id": "n4-2",
+        "label": "Defining status decides commas",
+        "group": "detail"
+      }
+    ],
+    "edges": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n1-1"
+      ],
+      [
+        "n1",
+        "n1-2"
+      ],
+      [
+        "n0",
+        "n2"
+      ],
+      [
+        "n2",
+        "n2-1"
+      ],
+      [
+        "n2",
+        "n2-2"
+      ],
+      [
+        "n0",
+        "n3"
+      ],
+      [
+        "n3",
+        "n3-1"
+      ],
+      [
+        "n3",
+        "n3-2"
+      ],
+      [
+        "n0",
+        "n4"
+      ],
+      [
+        "n4",
+        "n4-1"
+      ],
+      [
+        "n4",
+        "n4-2"
+      ]
+    ]
+  },
+  "common_misconceptions": [
+    "That can open any relative clause — FALSE: non-defining clauses refuse that.",
+    "Commas around relative clauses are decorative — FALSE: they mark defining vs extra information.",
+    "Any linker works when combining — FALSE: because/although/unless must match the logic."
+  ]
+}

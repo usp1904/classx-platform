@@ -1,6 +1,6 @@
 # ClassX Coverage Audit
 
-Generated 2026-12-07T14:50:32.044Z from `server/data`.
+Generated 2026-12-10T02:02:29.620Z from `server/data`.
 
 Legend: `[x]` authored and verified by structure, `[~]` starter notes, `[ ]` syllabus map only. A tick is structural coverage, not a claim of pedagogical completeness.
 
@@ -11,9 +11,9 @@ Legend: `[x]` authored and verified by structure, `[~]` starter notes, `[ ]` syl
 | Mathematics | 15 | 0 | 0 | 15 | 769 | 39 |
 | Science | 15 | 0 | 0 | 15 | 744 | 30 |
 | Social Science | 22 | 0 | 0 | 22 | 1056 | 44 |
-| English Language & Literature | 0 | 0 | 15 | 15 | 0 | 0 |
+| English Language & Literature | 15 | 0 | 0 | 15 | 195 | 30 |
 
-Total: 2569 questions, 1505 MCQs, 4 source PDFs.
+Total: 2764 questions, 1595 MCQs, 4 source PDFs.
 
 ## Chapter checklist
 
@@ -80,24 +80,23 @@ Total: 2569 questions, 1505 MCQs, 4 source PDFs.
 
 ### English Language & Literature
 
-- [ ] **Reading Comprehension (Factual, Literary, Discursive)** (Reading Skills, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Case-based Passages** (Reading Skills, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Formal Letter** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Analytical Paragraph** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Creative Writing** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Tenses** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Modals** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Subject-Verb Concord** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Reported Speech** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Clauses** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Determiners** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **Prepositions** (Writing Skills with Grammar, 20 marks, 1 official topics) — syllabus map only
-- [ ] **First Flight - Prose** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — syllabus map only
-- [ ] **First Flight - Poetry** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — syllabus map only
-- [ ] **Footprints without Feet - Supplementary** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — syllabus map only
+- [x] **Reading Comprehension (Factual, Literary, Discursive)** (Reading Skills, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Case-based Passages** (Reading Skills, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Formal Letter** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Analytical Paragraph** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Creative Writing** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Tenses** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Modals** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Subject-Verb Concord** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Reported Speech** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Clauses** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Determiners** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Prepositions** (Writing Skills with Grammar, 20 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **First Flight - Prose** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **First Flight - Poetry** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
+- [x] **Footprints without Feet - Supplementary** (Literature Textbook & Supplementary Reading, 40 marks, 1 official topics) — concepts 4, examples 3, exercises 7, MCQs 6, visuals 2
 
 ## Remaining authoring batches
 
-- English Language & Literature: Reading Comprehension (Factual, Literary, Discursive), Case-based Passages, Formal Letter, Analytical Paragraph, Creative Writing, Tenses, Modals, Subject-Verb Concord, Reported Speech, Clauses, Determiners, Prepositions, First Flight - Prose, First Flight - Poetry, Footprints without Feet - Supplementary
 
 The tutor can orient a student on any mapped syllabus chapter through retrieval. It cannot replace an authored lesson for depth, worked examples, or visuals. Do not mark a map as full without authoring the pack.
