@@ -973,7 +973,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     return distinctiveTerms.some((t) => norm.includes(` ${t} `) || norm.includes(t));
   };
   const matchedExercise = exactExercise
-    || (matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 5 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
+    || (matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
     || (askedNumbers.length === 0 && matchedExerciseRes.item && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
   const strongExercise = Boolean(exactExercise)
     || Boolean(matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2);

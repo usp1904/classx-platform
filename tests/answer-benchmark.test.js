@@ -31,6 +31,21 @@ test('benchmark maths: Euclid HCF 135/225 shows the actual division steps and an
   assert.match(board, /45/, 'HCF 45 present');
 });
 
+test('benchmark maths: HCF exercise match is curriculum-corpus independent (no retrieved chunks)', async () => {
+  const { synthesizePedagogicalAnswer: synth } = await import('../server/lib/agentic-rag.js');
+  const layers = synth({
+    question: "Use Euclid's division algorithm to find the HCF of 135 and 225",
+    mode: 'board',
+    subjectId: 'mathematics',
+    chapterId: 'real-numbers',
+    lesson: getLesson('mathematics', 'real-numbers'),
+    chunks: [],
+    intentMode: 'BOARD_EXAM',
+  });
+  assert.match(layers.boardAnswer, /225\s*=\s*135/, 'exact exercise steps emitted without retrieved chunks');
+  assert.match(layers.boardAnswer, /45/, 'HCF present');
+});
+
 test('benchmark maths: square-of-integer proof shows case forms 3m and 3m + 1', async () => {
   const board = await ask('Use Euclid\'s division lemma to show that the square of any positive integer is either of the form 3m or 3m + 1 for some integer m', 'mathematics', 'real-numbers');
   assert.match(board, /3q/, 'lemma case variable present');
