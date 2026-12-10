@@ -29,6 +29,7 @@ const ACCESS_MATRIX = {
   tutor: ['guest', 'user', 'admin'],
   'admin:status': ['admin'],
   'admin:audit': ['admin'],
+  'admin:traces': ['admin'],
 };
 
 export function canAccess(role, action) {

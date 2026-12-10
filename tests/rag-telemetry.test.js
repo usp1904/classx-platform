@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordRagMetric, ragMetricsSnapshot, resetRagMetrics } from '../server/lib/rag-telemetry.js';
+import { recordRagMetric, ragMetricsSnapshot, resetRagMetrics, recordRagTrace, ragTracesSnapshot, resetRagTraces } from '../server/lib/rag-telemetry.js';
 
 test('RAG telemetry: empty snapshot is not-run', () => {
   resetRagMetrics();
@@ -34,6 +34,27 @@ test('RAG telemetry: retains only the rolling window', () => {
     recordRagMetric({ latencyMs: index, candidates: 1, topScore: 1, engine: 'test', answerable: true });
   }
   assert.equal(ragMetricsSnapshot().samples, 200);
+});
+
+test('RAG traces: whitelisted fields only, capped ring, copy isolation', () => {
+  resetRagTraces();
+  assert.equal(ragTracesSnapshot().status, 'not-run');
+  recordRagTrace({ questionHash: 'abc123def4567890', latencyMs: 42, candidates: 8, topScore: 0.91, engine: 'grounded-fallback', outcome: 'ok', validationPassed: true, sourceCount: 3, question: 'RAW PRIVATE QUESTION', ip: '1.2.3.4' });
+  const snap = ragTracesSnapshot();
+  assert.equal(snap.status, 'ok');
+  assert.equal(snap.traces.length, 1);
+  assert.equal(snap.traces[0].questionHash, 'abc123def4567890');
+  assert.equal(snap.traces[0].outcome, 'ok');
+  const serialized = JSON.stringify(snap);
+  assert.doesNotMatch(serialized, /RAW PRIVATE QUESTION/);
+  assert.doesNotMatch(serialized, /1\.2\.3\.4/);
+  snap.traces[0].outcome = 'tampered';
+  assert.equal(ragTracesSnapshot().traces[0].outcome, 'ok');
+  for (let i = 0; i < 105; i++) recordRagTrace({ questionHash: `h${i}`, latencyMs: i, outcome: 'ok' });
+  const capped = ragTracesSnapshot();
+  assert.equal(capped.traces.length, 100);
+  assert.equal(capped.traces[0].questionHash, 'h5');
+  assert.equal(ragTracesSnapshot({ limit: 2 }).traces.length, 2);
 });
 
 test('RAG telemetry: ignores query text and does not expose PII', () => {

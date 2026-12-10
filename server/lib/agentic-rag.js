@@ -421,7 +421,14 @@ export function assessAnswerability({ analysis, chunks = [] } = {}) {
       .map((term) => String(term || '').toLowerCase().trim())
       .filter((term) => term.length >= 2),
   )];
-  const usableChunks = (Array.isArray(chunks) ? chunks : []).filter((chunk) => chunk && typeof chunk === 'object');
+  const allUsable = (Array.isArray(chunks) ? chunks : []).filter((chunk) => chunk && typeof chunk === 'object');
+  // Coverage is a topical-evidence gate: auxiliary notes/formula/examq chunks
+  // are paraphrase-rich and would inflate coverage for off-syllabus queries
+  // (union over more chunks always wins). Measure on core chunks when any
+  // exist; auxiliary chunks still serve synthesis and citations.
+  const AUX_TYPES = new Set(['notes', 'formula', 'examq']);
+  const coreChunks = allUsable.filter((chunk) => !AUX_TYPES.has(chunk.type));
+  const usableChunks = coreChunks.length ? coreChunks : allUsable;
 
   if (!terms.length || !usableChunks.length) {
     return {

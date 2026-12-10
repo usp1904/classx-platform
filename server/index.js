@@ -16,7 +16,7 @@ import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, 
 import { askTutor } from './lib/ai.js';
 import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer } from './lib/agentic-rag.js';
 import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
-import { ragMetricsSnapshot } from './lib/rag-telemetry.js';
+import { ragMetricsSnapshot, recordRagTrace, ragTracesSnapshot } from './lib/rag-telemetry.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
 import { getProgressAsync as getProgress, updateProgressAsync as updateProgress, awardXpAsync as awardXp, getBadges, getLeaderboard, getParentView, linkParent } from './lib/progress.js';
 import { sessionSet, sessionGet, sessionStoreKind, initRedis, getRedis, isRedisReady } from './lib/session-store.js';
@@ -349,6 +349,7 @@ app.get('/api/admin/status', requireAdmin('admin:status'), (req, res) => {
     role: req.controlRole,
     quota: tutorQuota.snapshot(),
     tutorCache: tutorCache.snapshot(),
+    traces: { window: 100, retained: ragTracesSnapshot().traces.length },
     audit: auditLog.snapshot(),
     sessionStore: sessionStoreKind(),
     uptimeSec: Math.round((Date.now() - startedAt) / 1000),
@@ -359,6 +360,13 @@ app.get('/api/admin/audit', requireAdmin('admin:audit'), (req, res) => {
   recordAudit(req, 'admin:audit', 'allowed');
   const limit = Number.parseInt(String(req.query.limit || ''), 10);
   res.json({ ok: true, entries: auditLog.list({ limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, 100) : undefined }) });
+});
+
+app.get('/api/admin/traces', requireAdmin('admin:traces'), (req, res) => {
+  recordAudit(req, 'admin:traces', 'allowed');
+  const limit = Number.parseInt(String(req.query.limit || ''), 10);
+  const snap = ragTracesSnapshot({ limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, 100) : undefined });
+  res.json({ ok: true, status: snap.status, window: snap.window, traces: snap.traces });
 });
 
 app.get('/api/eval/persona', async (req, res) => {
@@ -444,24 +452,37 @@ app.get('/api/search', (req, res) => {
 });
 
 app.post('/api/tutor', tutorRateLimit, async (req, res) => {
+  const traceStart = Date.now();
   const { question, mode, subjectId, chapterId, history, intentMode, persona } = req.body || {};
   if (!question || typeof question !== 'string') return res.status(400).json({ ok: false, error: 'question is required' });
   if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const safeModeEarly = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'socratic';
+  const cacheKey = tutorCacheKey({ question, mode: safeModeEarly, subjectId, chapterId, persona });
+  const trace = (outcome, validationPassed, result) => recordRagTrace({
+    questionHash: cacheKey,
+    latencyMs: Date.now() - traceStart,
+    candidates: result?.retrieval?.diagnostics?.candidateCount ?? result?.sources?.length ?? 0,
+    topScore: result?.retrieval?.diagnostics?.topScore ?? 0,
+    engine: result?.provider?.mode || 'unknown',
+    outcome,
+    validationPassed,
+    sourceCount: result?.sources?.length ?? 0,
+  });
   const moderation = moderateText(question);
   if (moderation.blocked) {
     recordAudit(req, 'tutor:moderation', 'blocked');
+    trace('moderation', false);
     return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
   }
-  const safeModeEarly = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'socratic';
   const cacheable = !Array.isArray(history) || history.length === 0;
-  const cacheKey = tutorCacheKey({ question, mode: safeModeEarly, subjectId, chapterId, persona });
   if (cacheable) {
     const hit = await tutorCache.get(cacheKey);
-    if (hit) return res.json(hit);
+    if (hit) { trace('cache-hit', true, hit); return res.json(hit); }
   }
   const quota = tutorQuota.consume(identityKey(req));
   if (!quota.allowed) {
     recordAudit(req, 'tutor:quota', 'denied');
+    trace('quota', false);
     res.setHeader('Retry-After', Math.ceil((quota.resetAt - Date.now()) / 1000));
     return res.status(429).json({
       ok: false,
@@ -483,6 +504,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
     const gated = applyValidationGate(result);
     if (!gated.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
     else if (cacheable && gated.ok) await tutorCache.set(cacheKey, gated);
+    trace(gated.validation.passed ? 'ok' : 'validation-denied', gated.validation.passed, gated);
     res.json(gated);
   } catch (error) {
     const fallbackAnalysis = analyzeQuery({
@@ -537,6 +559,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
       });
       if (!gatedFallback.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
       else if (cacheable && gatedFallback.ok) await tutorCache.set(cacheKey, gatedFallback);
+      trace(gatedFallback.validation.passed ? 'ok' : 'validation-denied', gatedFallback.validation.passed, gatedFallback);
       return res.json(gatedFallback);
     } catch {
       const payload = {
@@ -550,6 +573,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         pipelineStages: [{ node: 'query_analyzer', status: 'failed', output: 'ERROR' }],
       };
       if (process.env.NODE_ENV !== 'production') payload.detail = error.message;
+      trace('error', false);
       return res.status(500).json(payload);
     }
   }

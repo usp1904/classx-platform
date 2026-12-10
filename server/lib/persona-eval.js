@@ -3,6 +3,11 @@ import { getMultimodelRag } from './rag-multimodel.js';
 
 const round = (value) => Math.round(value * 10000) / 10000;
 
+// Drift floors (post-Phase-7 observability): the golden harness fails ok
+// when overall pass rate or chapter Recall@4 drops below these floors,
+// even if every case superficially "hits" within the wider result window.
+export const DRIFT_FLOORS = { passRate: 0.9, recallAt4: 0.9 };
+
 export const PERSONA_GOLDEN_SET = [
   {
     id: 'student-chem-activity',
@@ -190,6 +195,10 @@ export async function runPersonaGoldenSet({ search } = {}) {
     const { results } = await searchFn(entry.query, { subjectId: entry.subjectId, limit: 8 });
     const chapters = [...new Set(results.map((result) => result.chapterId).filter(Boolean))];
     const hit = entry.expectedChapterId ? chapters.includes(entry.expectedChapterId) : false;
+    const rankIndex = entry.expectedChapterId ? chapters.indexOf(entry.expectedChapterId) : -1;
+    const rank = rankIndex >= 0 ? rankIndex + 1 : null;
+    const hitAt1 = rank === 1;
+    const hitAt4 = rank !== null && rank <= 4;
     const chunks = results.map((result) => ({
       ...result,
       title: result.title || '',
@@ -209,6 +218,9 @@ export async function runPersonaGoldenSet({ search } = {}) {
       exam: persona.exam,
       expectedAnswerable: entry.expectedAnswerable,
       hit,
+      rank,
+      hitAt1,
+      hitAt4,
       refused,
       depthOk,
       orderOk,
@@ -232,17 +244,26 @@ export async function runPersonaGoldenSet({ search } = {}) {
   const positives = cases.filter((entry) => entry.expectedAnswerable);
   const negatives = cases.filter((entry) => !entry.expectedAnswerable);
   const passed = cases.filter((entry) => entry.passed).length;
+  const passRate = cases.length ? round(passed / cases.length) : 1;
+  const recallAt1 = positives.length ? round(positives.filter((entry) => entry.hitAt1).length / positives.length) : 1;
+  const recallAt4 = positives.length ? round(positives.filter((entry) => entry.hitAt4).length / positives.length) : 1;
+  const breached = [];
+  if (passRate < DRIFT_FLOORS.passRate) breached.push('passRate');
+  if (recallAt4 < DRIFT_FLOORS.recallAt4) breached.push('recallAt4');
 
   return {
-    ok: passed === cases.length,
+    ok: passed === cases.length && breached.length === 0,
     generatedAt: new Date().toISOString(),
     total: cases.length,
     passed,
     failed: cases.length - passed,
     hitRate: positives.length ? round(positives.filter((entry) => entry.hit).length / positives.length) : 1,
+    recallAt1,
+    recallAt4,
     refusalRate: negatives.length ? round(negatives.filter((entry) => entry.refused).length / negatives.length) : 1,
     depthRate: round(cases.filter((entry) => entry.depthOk).length / cases.length),
     orderRate: round(cases.filter((entry) => entry.orderOk).length / cases.length),
+    drift: { floors: { ...DRIFT_FLOORS }, breached },
     byPersona,
     cases,
   };

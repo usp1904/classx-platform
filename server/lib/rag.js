@@ -407,6 +407,53 @@ class HybridIndex {
             });
           });
         });
+        // Authored notes sections (Chapter Notes tab content)
+        (lesson.notes?.sections || []).forEach((section, index) => {
+          const text = [section.title, section.body, flatten(section.key_points), section.memory_hook].join(' ');
+          const chunks = splitIntoChunks(text, 500 * 1024, 100);
+          chunks.forEach((chunkText, idx) => {
+            this.add({
+              ...base,
+              anchor: `notes-${index}${idx > 0 ? `_part${idx}` : ''}`,
+              id: `${subject.id}:${chapter.id}:notes:${index}${idx > 0 ? `_${idx}` : ''}`,
+              type: 'notes',
+              title: section.title || `Chapter notes ${index + 1}`,
+              text: chunkText,
+            });
+          });
+        });
+        // Formula sheet rows
+        (lesson.notes?.formula_sheet || []).forEach((row, index) => {
+          if (!row?.name && !row?.formula) return;
+          const text = [row.name, row.formula, row.note].filter(Boolean).join(': ');
+          const chunks = splitIntoChunks(text, 500 * 1024, 100);
+          chunks.forEach((chunkText, idx) => {
+            this.add({
+              ...base,
+              anchor: `formula-${index}${idx > 0 ? `_part${idx}` : ''}`,
+              id: `${subject.id}:${chapter.id}:formula:${index}${idx > 0 ? `_${idx}` : ''}`,
+              type: 'formula',
+              title: row.name || `Formula ${index + 1}`,
+              text: chunkText,
+            });
+          });
+        });
+        // Authored exam questions (mark-weighted model answers)
+        (lesson.exam_questions || []).forEach((item, index) => {
+          const steps = (item.answer_steps || []).map((s) => (typeof s === 'string' ? s : s?.text || '')).filter(Boolean);
+          const text = [item.question, steps.join(' '), item.final_answer].filter(Boolean).join(' ');
+          const chunks = splitIntoChunks(text, 500 * 1024, 100);
+          chunks.forEach((chunkText, idx) => {
+            this.add({
+              ...base,
+              anchor: `examq-${index}${idx > 0 ? `_part${idx}` : ''}`,
+              id: `${subject.id}:${chapter.id}:examq:${index}${idx > 0 ? `_${idx}` : ''}`,
+              type: 'examq',
+              title: `${item.marks || ''}-mark exam question`.trim(),
+              text: chunkText,
+            });
+          });
+        });
         // Mind maps
         const branches = lesson.mind_maps?.branches || [];
         branches.forEach((branch, index) => {

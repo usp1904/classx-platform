@@ -77,3 +77,47 @@ export function ragMetricsSnapshot() {
 export function resetRagMetrics() {
   samples.length = 0;
 }
+
+// Per-query trace ring (admin-only surface): whitelisted fields only —
+// caller passes a hashed question key, never raw text or IPs.
+const MAX_TRACES = 100;
+const traces = [];
+
+export function recordRagTrace({
+  questionHash = '',
+  latencyMs = 0,
+  candidates = 0,
+  topScore = 0,
+  engine = 'unknown',
+  outcome = '',
+  validationPassed = null,
+  sourceCount = 0,
+} = {}) {
+  const entry = {
+    at: new Date().toISOString(),
+    questionHash: String(questionHash || '').slice(0, 32),
+    latencyMs: Math.max(0, numberOrZero(latencyMs)),
+    candidates: Math.max(0, numberOrZero(candidates)),
+    topScore: Math.min(1, Math.max(0, numberOrZero(topScore))),
+    engine: String(engine || 'unknown').slice(0, 64),
+    outcome: String(outcome || '').slice(0, 32),
+    validationPassed: validationPassed === null || validationPassed === undefined ? null : Boolean(validationPassed),
+    sourceCount: Math.max(0, numberOrZero(sourceCount)),
+  };
+  traces.push(entry);
+  if (traces.length > MAX_TRACES) traces.splice(0, traces.length - MAX_TRACES);
+  return { ...entry };
+}
+
+export function ragTracesSnapshot({ limit } = {}) {
+  if (!traces.length) {
+    return { status: 'not-run', window: MAX_TRACES, traces: [] };
+  }
+  const n = Number(limit);
+  const slice = Number.isFinite(n) && n > 0 ? traces.slice(-Math.floor(n)) : traces;
+  return { status: 'ok', window: MAX_TRACES, traces: slice.map((t) => ({ ...t })) };
+}
+
+export function resetRagTraces() {
+  traces.length = 0;
+}

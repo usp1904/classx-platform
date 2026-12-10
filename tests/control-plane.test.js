@@ -29,6 +29,8 @@ test('control-plane access matrix: tutor open to all, admin actions admin-only',
   assert.equal(canAccess('admin', 'admin:audit'), true);
   assert.equal(canAccess('admin', 'admin:status'), true);
   assert.equal(canAccess('user', 'admin:status'), false);
+  assert.equal(canAccess('admin', 'admin:traces'), true);
+  assert.equal(canAccess('user', 'admin:traces'), false);
   assert.equal(canAccess('admin', 'unknown:action'), false);
 });
 
