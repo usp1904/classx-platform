@@ -37,7 +37,7 @@ npm start                      # http://localhost:8787/api/health
 ```
 
 Expected: 4 subjects, 67 chapters, 3079 questions, 14 supplement packs, full test suite green
-(441 JS + 29 Python tests as of 2026-12-09), and clean production/static builds. If `npm test` hangs: it is a synchronous
+(447 JS + 29 Python tests as of 2026-12-09), and clean production/static builds. If `npm test` hangs: it is a synchronous
 loop, not a slow test. The last known one was `splitIntoChunks()` in `server/lib/rag.js`
 (fixed). Re-introducing a tail-overlap loop will hang the tutor tests again.
 
@@ -302,11 +302,11 @@ Phases 0–7 are DONE (§10 table). Owner directed continued building of the rem
 
 Owner-reported defects on the live/local app. Registered before fixing (no rework, token-safe). Fix in this order, verify on canonical http://localhost:8787 + deployed Render, tick each item here in its completing commit.
 
-- [ ] `[INCOMPLETE]` **D1 — OKF Metadata / RAG Search still visible in navigation.** Owner hid them 2026-12-09 (nav entries removed from `Layout.tsx`); user still sees them. Diagnose every surface that can render these links (sidebar, quick-access bar, command palette, dashboard cards, stale service-worker cache) and remove/hide all of them. Nobody is authorised to un-hide them without explicit owner instruction recorded here.
-- [ ] `[INCOMPLETE]` **D2 — Notes tab not visible** for subjects/chapters/lessons. Chapter page must show a working Notes tab for every subject and chapter (including static-mock builds), with authored notes + mark-weighted exam Q&A.
-- [ ] `[INCOMPLETE]` **D3 — Learning Aids generate no real input.** `/api/learning-aids/:subject/:chapter` content must be real lesson-grounded material for every subject (not generic filler/fallback), verified per subject.
-- [ ] `[INCOMPLETE]` **D4 — No guidance on what to ask the tutor.** Tutor empty state must show chapter-aware starter prompts and textbook/chapter context so a student knows what to ask without guessing.
-- [ ] `[INCOMPLETE]` **D5 — Simple user guide missing.** Add plain-language in-app guidance (Dashboard) + §16 below: where each feature lives and how to get its best; written for a Class X student/parent, no jargon.
+- [x] `[COMPLETED]` **D1 — OKF Metadata / RAG Search still visible (2026-12-09).** Root cause: source nav entries were already removed, but `web/public/sw.js` cache `classx-v1` was never bumped and navigations were cache-first, so returning users kept the stale shell (old hashed bundles) indefinitely. Fixed: cache bumped to `classx-v2`, navigations network-first (hashed assets stay cache-first), old caches deleted on activate. Grep of current source: no nav links to either route on any surface. Nobody may un-hide them without explicit owner instruction recorded here.
+- [x] `[COMPLETED]` **D2 — Notes tab visibility (2026-12-09).** Root cause was the same stale shell; current code always renders the Notes tab and static-mock chapter detail now serves real lessons (notes verified in `tests/mock-api.test.js` 3b for Science + English). SW fix above delivers the current bundle to returning users.
+- [x] `[COMPLETED]` **D3 — Learning Aids real input (2026-12-09).** API was already real for all subjects (30/30 aids hasContent, verified Maths/English/Social payloads); the UX hid it — aids were collapsed with no preview. Fixed: TL;DR auto-expands on load and every collapsed card shows a real content preview snippet. Gate: `tests/defect-fixes.test.js` D3.
+- [x] `[COMPLETED]` **D4 — Tutor ask-guidance (2026-12-09).** Prompts were static per-subject defaults. Now chapter-aware (derived from active chapter topics + lesson outcomes) with an explicit textbook context line (NCERT Class X · Subject · Chapter · Unit) above the prompts. Gate: defect-fixes D4.
+- [x] `[COMPLETED]` **D5 — Simple user guide (2026-12-09).** In-app "How to use ClassX" card on Dashboard (numbered best-use order with links) + §16 below. Gate: defect-fixes D5.
 
 ## 16. Simple user guide — how to use ClassX at its best
 
@@ -327,7 +327,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 
 ### 8.1 Core Platform, Curriculum & Offline Data
 - [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 67 full authored lessons, 0 syllabus maps, 3079 questions (1655 MCQs incl. 60 Assertion-Reason, 1424 subjective).
-- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 441/441 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
+- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 447/447 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
 - [x] `[COMPLETED]` **TypeScript Compilation**: `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) clean with 0 compilation errors across 177 source files.
 - [x] `[COMPLETED]` **Production Bundling**: `npm run build` and `npm run build:static` compile clean; initial JS is ~319 kB raw / ~97 kB gzip with lazy routes, and the knowledge hub loads only on the video lesson route, as two subject halves (`knowledge-hub-a` 478.63 kB for mathematics + social-science, `knowledge-hub-b` 302.88 kB for science + english; no chunk over the 500 kB warning line — see §7i).
 - [x] `[COMPLETED]` **Docker Parity & Sync Gate**: `npm run verify:sync:docker` passes on `main` @ `ce23fd431bcc`: image `classx-platform:verify-ce23fd431bcc` is healthy, `/api/health.commit` matches HEAD, and secret/tree/branch/port checks pass. The Render deploy reports the same commit.

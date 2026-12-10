@@ -1,4 +1,4 @@
-const CACHE = 'classx-v1';
+const CACHE = 'classx-v2';
 const ASSETS = [
   './',
   './manifest.json',
@@ -37,7 +37,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Navigations: network-first so a new deploy's index.html (and its hashed
+  // bundles) is picked up immediately instead of a stale cached shell.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).then((response) => {
+        const clone = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(request, clone));
+        return response;
+      }).catch(() => caches.match(request).then((cached) => cached || fetch('/index.html').catch(() => new Response('', { status: 504 })))),
+    );
+    return;
+  }
+
   // Static assets: cache-first, then network with a safe offline fallback.
+  // Hashed asset filenames are immutable, so cache-first stays correct here.
   event.respondWith(
     caches.match(request).then((cached) => cached || fetch(request).catch(() => new Response('', { status: 504 }))),
   );

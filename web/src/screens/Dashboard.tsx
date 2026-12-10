@@ -128,6 +128,19 @@ export default function Dashboard() {
             <Stat icon={<Trophy size={18} />} label="Chapters done" value={`${totals.completed}/${totals.authored}`} hint="Authored chapters" tone="rose" />
           </div>
 
+          <Card className="p-5">
+            <SectionHeader eyebrow="Start here" title="How to use ClassX" description="Simple order that works best: read the Notes, then practise, then test yourself." />
+            <div className="space-y-2 text-sm text-[#3F3F46]">
+              <p><strong>1. Open a chapter → Notes tab.</strong> Chapter notes, formula sheet and mark-wise exam answers (1/2/3/4/5 marks). Read this first. <Link className="link-arrow" to="/courses">Browse subjects <ArrowRight size={13} /></Link></p>
+              <p><strong>2. Learn + Examples tabs.</strong> Concepts in order, then solved problems step by step.</p>
+              <p><strong>3. Learning Aids.</strong> 30 quick views of the same chapter — TL;DR shows first; tap any card to expand it. <Link className="link-arrow" to="/learning-aids/mathematics/real-numbers">Open Learning Aids <ArrowRight size={13} /></Link></p>
+              <p><strong>4. Practice.</strong> Chapter MCQs with explanations after each answer. <Link className="link-arrow" to="/practice">Start practice <ArrowRight size={13} /></Link></p>
+              <p><strong>5. Mock Tests → Full.</strong> Official 2026-27 blueprint paper, 80 marks. <Link className="link-arrow" to="/mock-tests">Open Mock Tests <ArrowRight size={13} /></Link></p>
+              <p><strong>6. Tutor (Study Workspace).</strong> Pick a suggested question for your chapter, or type your own in simple words, e.g. “Explain photosynthesis in 3 marks”. Answers stay inside that textbook chapter. <Link className="link-arrow" to="/tutor">Ask the tutor <ArrowRight size={13} /></Link></p>
+              <p><strong>7. Video Lessons.</strong> Press play only when you want to watch — it loads on click, so pages stay fast. <Link className="link-arrow" to="/video/mathematics/real-numbers">Watch a lesson <ArrowRight size={13} /></Link></p>
+            </div>
+          </Card>
+
           <section>
             <SectionHeader
               eyebrow="Your course map"

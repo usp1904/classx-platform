@@ -22,6 +22,23 @@ const GROUP_LABELS: Record<string, { label: string; icon: any; color: string; de
   other: { label: 'Additional Resources', icon: Menu, color: 'text-[#52525B]', desc: 'Supplemental syllabus reference tools' },
 };
 
+function aidPreview(data: any): string {
+  if (!data) return '';
+  if (typeof data === 'string') return data.slice(0, 160);
+  if (Array.isArray(data)) {
+    const first = data[0];
+    if (typeof first === 'string') return first.slice(0, 160);
+    if (first && typeof first === 'object') return String(first.title || first.question || first.summary || first.explanation || first.content || '').slice(0, 160);
+    return '';
+  }
+  if (typeof data === 'object') {
+    for (const key of ['summary', 'title', 'statement', 'description', 'content', 'explanation']) {
+      if (typeof data[key] === 'string' && data[key]) return data[key].slice(0, 160);
+    }
+  }
+  return '';
+}
+
 function renderAidData(data: any, aidId: string): React.ReactNode {
   if (!data) return <span className="text-muted">No content available for this aid yet.</span>;
 
@@ -241,6 +258,7 @@ export default function LearningAids() {
       if (payload && payload.aids && payload.aids.length > 0) {
         setData(payload);
         setFetchError(false);
+        if (payload.aids.some((a: { id: string }) => a.id === 'tldr')) setExpandedAid('tldr');
       } else {
         setFetchError(true);
       }
@@ -400,6 +418,9 @@ export default function LearningAids() {
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FAF9F6] border border-[#E4E2DD] text-[#52525B] uppercase">{aid.id}</span>
                     </div>
                     <span className="text-xs text-[#52525B] block break-words">{groupInfo.label}</span>
+                    {!isExpanded && aid.hasContent && aidPreview(aid.data) && (
+                      <span className="text-xs text-[#3F3F46] block break-words mt-1 line-clamp-2">{aidPreview(aid.data)}</span>
+                    )}
                   </div>
                 </div>
 

@@ -254,7 +254,17 @@ export function StudyWorkspace({
   });
 
   const activeTabObj = model.mainPane.tabs.find((t) => t.id === model.mainPane.activeTab);
-  const prompts = DEFAULT_PROMPTS[subjectId] || DEFAULT_PROMPTS.mathematics;
+  const prompts = useMemo(() => {
+    const topics = (activeChapter?.topics || []).slice(0, 3).map((t) => (typeof t === 'string' ? t : t.name)).filter(Boolean);
+    const outcomes = ((chapterDetail?.lesson?.outcomes as string[] | undefined) || []).slice(0, 2);
+    const derived = [
+      ...topics.map((t) => `Explain ${t} from ${activeChapter?.name} with one example`),
+      ...outcomes.map((o) => `Teach me: ${o}`),
+      activeChapter ? `Solve a 3-mark board question from ${activeChapter.name}` : null,
+      activeChapter ? `What are the most important formulas and facts to remember from ${activeChapter.name}?` : null,
+    ].filter(Boolean) as string[];
+    return derived.length >= 3 ? derived : (DEFAULT_PROMPTS[subjectId] || DEFAULT_PROMPTS.mathematics);
+  }, [activeChapter, chapterDetail, subjectId]);
 
   return (
     <section
@@ -487,9 +497,10 @@ export function StudyWorkspace({
         {/* Empty state prompt chips when no answer yet */}
         {!response && !loading && (
           <div className="p-4 rounded border border-[#E4E2DD] bg-[#F3F1EC]">
-            <div className="eyebrow mb-2">Suggested Workbook Prompts</div>
+            <div className="eyebrow mb-2">Suggested questions for this chapter</div>
             <p className="text-xs text-[#52525B] mb-3">
-              Select a prompt or enter your own question above to generate a 4-layer NCERT &amp; Competitive answer.
+              textbook: NCERT Class X · {activeSubject?.name || subjectId} · {activeChapter?.name || 'this chapter'}{activeChapter?.unitName ? ` · ${activeChapter.unitName}` : ''}.
+              Pick a prompt or type your own question above — answers stay inside this textbook chapter.
             </p>
             <div className="space-y-2">
               {prompts.map((p) => (
