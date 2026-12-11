@@ -33,15 +33,11 @@ import { normalizeAcademicPayload } from './lib/sanitize.ts';
 export { isMockMode, setMockMode, handleMockRequest };
 
 function engageAutoMock() {
+  // Session-only: one transient network/server failure must not pin the
+  // student in the degraded mock dataset across reloads. A reload retries
+  // the real API; explicit static-mock builds still engage via env.
   if (typeof window !== 'undefined') {
     (window as unknown as { __classx_auto_mock?: boolean }).__classx_auto_mock = true;
-  }
-  try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('classx_mock_mode', 'true');
-    }
-  } catch {
-    // Ignore storage issues
   }
 }
 
@@ -130,8 +126,8 @@ export const api = {
     json<{ ok: boolean; query: string; results: OkfSearchResult[]; diagnostics: any }>(
       `/api/search/multimodel?q=${encodeURIComponent(q)}&limit=${opts?.limit || 10}${opts?.subjectId ? `&subjectId=${encodeURIComponent(opts.subjectId)}` : ''}${opts?.chapterId ? `&chapterId=${encodeURIComponent(opts.chapterId)}` : ''}${opts?.difficulty ? `&difficulty=${encodeURIComponent(opts.difficulty)}` : ''}${opts?.tags ? `&tags=${encodeURIComponent(opts.tags)}` : ''}`,
     ),
-  learningAids: (subjectId: string, chapterId: string) =>
-    json<{ ok: boolean } & LearningAidsData>(`/api/learning-aids/${subjectId}/${chapterId}`),
+  learningAids: (subjectId: string, chapterId: string, userId?: string) =>
+    json<{ ok: boolean } & LearningAidsData>(`/api/learning-aids/${subjectId}/${chapterId}${userId ? `?userId=${encodeURIComponent(userId)}` : ''}`),
   learningAidsIds: () => json<{ ok: boolean } & LearningAidsIds>('/api/learning-aids/ids'),
   learningAidsGroup: (group: string) => json<{ ok: boolean; group: string; aids: string[] }>(`/api/learning-aids/group/${group}`),
   youtubeConfig: () => json<YouTubePlayerConfig>('/api/youtube/player-config'),

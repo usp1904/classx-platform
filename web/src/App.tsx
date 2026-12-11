@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { Component, lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppDataProvider } from './lib/store';
 import { ThemeProvider } from './lib/theme';
@@ -28,11 +28,57 @@ function NotFound() {
   return <Card className="empty-state"><h2>Page not found</h2><p>That route does not exist in the Class X platform.</p></Card>;
 }
 
+const CHUNK_RELOAD_KEY = 'classx_chunk_reload_at';
+
+function isChunkLoadError(error: unknown): boolean {
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error ?? '');
+  return /ChunkLoadError|Loading chunk [\w-]+ failed|Failed to fetch dynamically imported module|Importing a module script failed/i.test(message);
+}
+
+// Screens are React.lazy hashed chunks. After a deploy, an already-open tab
+// (or browser back/forward into a not-yet-loaded route) can request a chunk
+// that no longer exists. Without a boundary that failure is a blank screen;
+// recover once by reloading the fresh shell, then show a manual fallback.
+class RouteErrorBoundary extends Component<{ children: React.ReactNode }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error) {
+    if (!isChunkLoadError(error)) return;
+    try {
+      const last = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0);
+      if (Date.now() - last > 15000) {
+        sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+        window.location.reload();
+      }
+    } catch {
+      window.location.reload();
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <Card className="empty-state">
+          <h2>This page could not be loaded</h2>
+          <p>The app was updated or the connection dropped while loading this screen. Reload to get the latest version.</p>
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Reload</button>
+        </Card>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ThemeProvider>
         <AppDataProvider>
+          <RouteErrorBoundary>
           <Suspense fallback={<div className="page-loading"><div className="loader-ring" /><span>Loading…</span></div>}>
             <Routes>
               <Route element={<Layout />}>
@@ -67,6 +113,7 @@ export default function App() {
               </Route>
             </Routes>
           </Suspense>
+          </RouteErrorBoundary>
         </AppDataProvider>
       </ThemeProvider>
     </BrowserRouter>

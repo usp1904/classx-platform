@@ -209,6 +209,9 @@ function isBinary(buffer) {
 /**
  * Recursively scans directory trees for files matching target extensions,
  * strictly skipping node_modules, .git, and lockfiles without self-exclusion.
+ * server/public is also skipped: it is gitignored generated build output
+ * (minified vendor chunks such as mermaid/react) rebuilt from the scanned
+ * web/src sources, so authored-content rules apply to the sources instead.
  */
 export function scanDirectory(dirPath, options = {}) {
   const {
@@ -227,7 +230,8 @@ export function scanDirectory(dirPath, options = {}) {
       const fullPath = path.join(current, entry.name);
 
       if (entry.isDirectory()) {
-        if (!excludedDirs.includes(entry.name) && !entry.name.startsWith('.')) {
+        const isGeneratedServerPublic = entry.name === 'public' && path.basename(current) === 'server';
+        if (!excludedDirs.includes(entry.name) && !isGeneratedServerPublic && !entry.name.startsWith('.')) {
           traverse(fullPath);
         }
       } else if (entry.isFile()) {

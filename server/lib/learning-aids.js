@@ -1,58 +1,24 @@
 import { getLesson, getChapter, subjects, subjectById } from './data.js';
 import { getConceptGraph } from './rag.js';
+import { AGENT_SPECS, getAgentSpec, getAgentSpecs } from './agents/registry.js';
+import { buildSharedContext } from './agents/context.js';
+import { buildEli } from './agents/eli.js';
+import { buildFlashcards, normalizeDifficulty, firstSentence } from './agents/flashcards.js';
+import { mindmapSource, flowchartSource, conceptRelations, diagramSource } from './agents/mermaid.js';
+import { buildTrueFalse, buildFillBlank } from './agents/quizmodes.js';
 
-const AID_IDS = [
-  'tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters',
-  'cheatsheet', 'recap', 'examnotes', 'mindmap', 'conceptmap',
-  'flowchart', 'diagram', 'visualsummary', 'formulasheet',
-  'solveliketeacher', 'shortcutmethods', 'mistakeguide', 'problempatterns',
-  'workedexamples', 'causeeffect', 'processbreakdown', 'mechanism',
-  'scientificstory', 'breakitdown', 'learnfromscratch', 'tutormode',
-  'storymethodwithmemoryhooks', 'conceptconnections', 'learningpath', 'quizme',
-];
+export { getAgentSpec, getAgentSpecs };
 
-export const AID_LABELS = {
-  tldr: 'TL;DR',
-  keyideas: 'Key Ideas',
-  bigpicture: 'Big Picture',
-  chapteroverview: 'Chapter Overview',
-  whyitmatters: 'Why It Matters',
-  cheatsheet: 'Cheat Sheet',
-  recap: 'Recap',
-  examnotes: 'Exam Notes',
-  mindmap: 'Mind Map',
-  conceptmap: 'Concept Map',
-  flowchart: 'Flow Chart',
-  diagram: 'Diagram',
-  visualsummary: 'Visual Summary',
-  formulasheet: 'Formula Sheet',
-  solveliketeacher: 'Solve Like a Teacher',
-  shortcutmethods: 'Shortcut Methods',
-  mistakeguide: 'Mistake Guide',
-  problempatterns: 'Problem Patterns',
-  workedexamples: 'Worked Examples',
-  causeeffect: 'Cause & Effect',
-  processbreakdown: 'Process Breakdown',
-  mechanism: 'Mechanism',
-  scientificstory: 'Scientific Story',
-  breakitdown: 'Break It Down',
-  learnfromscratch: 'Learn from Scratch',
-  tutormode: 'Tutor Mode',
-  storymethodwithmemoryhooks: 'Story Method with Memory Hooks',
-  conceptconnections: 'Concept Connections',
-  learningpath: 'Learning Path',
-  quizme: 'Quiz Me',
-};
+// Catalog derived from the agent registry (single source of truth):
+// 32 skills = original 30 + eli + flashcards, appended in spec order.
+const AID_IDS = AGENT_SPECS.map((spec) => spec.id);
 
-const AID_GROUPS = {
-  overview: ['tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters'],
-  quickrevise: ['cheatsheet', 'recap', 'examnotes', 'formulasheet'],
-  visual: ['mindmap', 'conceptmap', 'flowchart', 'diagram', 'visualsummary'],
-  practice: ['solveliketeacher', 'workedexamples', 'quizme'],
-  shortcuts: ['shortcutmethods', 'mistakeguide', 'problempatterns'],
-  deepdive: ['causeeffect', 'processbreakdown', 'mechanism', 'scientificstory', 'breakitdown', 'learnfromscratch'],
-  connect: ['tutormode', 'storymethodwithmemoryhooks', 'conceptconnections', 'learningpath'],
-};
+export const AID_LABELS = Object.fromEntries(AGENT_SPECS.map((spec) => [spec.id, spec.label]));
+
+const AID_GROUPS = {};
+for (const spec of AGENT_SPECS) {
+  (AID_GROUPS[spec.group] ||= []).push(spec.id);
+}
 
 const ALL_AIDS = Object.values(AID_GROUPS).flat();
 
@@ -124,11 +90,15 @@ function buildSolvedExercise(problem, subjectId) {
   const shortcut = problem.competitive_shortcut || problem.board_tip || '';
   const bookSource = problem.book_source || 'NCERT Textbook';
 
-  // ELI5-ify each step with comments
+  const formulaUsed = extractFormulaUsed(steps.join(' '), subjectId);
+  // ELI5-ify each step with a per-step WHY (formula purpose when known)
   const eli5Steps = steps.map((s, i) => ({
     stepNumber: i + 1,
     text: s,
     eli5: eli5(s, subjectId),
+    why: i === 0 ? 'Start here: identify what is given.' :
+         i === steps.length - 1 ? 'Final step: write the answer with units.' :
+         formulaUsed.formula ? `Use this method: ${formulaUsed.when}` : `Step ${i + 1}: ${s}`,
     comment: i === 0 ? 'Start here: identify what is given.' :
              i === steps.length - 1 ? 'Final step: write the answer.' :
              `Step ${i + 1}: follow the logic carefully.`,
@@ -141,7 +111,7 @@ function buildSolvedExercise(problem, subjectId) {
     steps: eli5Steps,
     finalAnswer,
     shortcut,
-    formulaUsed: extractFormulaUsed(steps.join(' '), subjectId),
+    formulaUsed,
     whyThisMethod: extractWhyThisMethod(shortcut),
     bookSource,
     difficulty: problem.difficulty || 'medium',
@@ -360,7 +330,7 @@ function buildSocialStudiesData(lesson, chapterName) {
   };
 }
 
-export function buildLearningAids(subjectId, chapterId) {
+export function buildLearningAids(subjectId, chapterId, opts = {}) {
   let chapter = getChapter(subjectId, chapterId);
   if (!chapter) {
     const sub = subjects.find((s) => s.id === subjectId) || subjects[0];
@@ -431,16 +401,27 @@ export function buildLearningAids(subjectId, chapterId) {
   const visualizations = (lesson && lesson.visualizations) || [];
   const chapterStats = chapter ? chapter.stats : {};
 
+  // Foundation layer: shared context (curriculum structure + proficiency
+  // from learning history). Agents below read it for personalization;
+  // opts.progress is optional (guest/static builds pass none).
+  const sharedContext = buildSharedContext({ subjectId, chapterId: effectiveChapterId, progress: opts?.progress || null });
+
   // ---- Source References ----
   const source_references = lesson?.source_references || {};
   const web_references = lesson?.web_references || [];
   const educational_disclaimer = lesson?.educational_disclaimer || 'This content is for educational purposes only.';
 
   // ---- TL;DR ----
-  const tldr = firstNonEmpty(
+  const tldrSummary = firstNonEmpty(
     lesson && lesson.outcomes && lesson.outcomes[0],
     chapter && chapter.summary
   ) || `This chapter covers ${chapter.name}. Study the concepts, solve the exercises, and revise using the learning aids below.`;
+  const tldr = {
+    title: 'TL;DR',
+    summary: tldrSummary,
+    points: (lesson?.outcomes || []).slice(0, 5),
+    takeaway: (lesson?.outcomes || []).slice(-1)[0] || tldrSummary,
+  };
 
   // ---- Key Ideas ----
   const keyideas = concepts.slice(0, 6).map((c, i) => ({
@@ -452,37 +433,62 @@ export function buildLearningAids(subjectId, chapterId) {
   }));
 
   // ---- Big Picture ----
-  const bigpicture = lesson && lesson.outcomes ? lesson.outcomes.slice(0, 5) : [
+  const bigpictureOutcomes = lesson && lesson.outcomes ? lesson.outcomes.slice(0, 5) : [
     `Understand the core concepts of ${chapter.name}`,
     `Apply knowledge to solve problems`,
     `Connect learning to real-life situations`,
   ];
+  const bigpicture = {
+    title: 'Big Picture',
+    problem: concepts[0]?.purpose || chapter?.summary || `What ${chapter.name} enables you to understand and solve.`,
+    fit: `${chapter.unitName || chapter.unitId || subjectId} · chapter ${sharedContext.curriculumStructure.order || ''} of ${sharedContext.curriculumStructure.totalChapters || ''}`.trim(),
+    interactions: bigpictureOutcomes,
+    summary: bigpictureOutcomes[0] || '',
+  };
 
   // ---- Chapter Overview ----
-  const chapteroverview = chapter && chapter.summary ? chapter.summary : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`;
+  const chapteroverview = {
+    title: 'Chapter Overview',
+    summary: chapter && chapter.summary ? chapter.summary : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
+    sections: concepts.slice(0, 8).map((c) => ({
+      title: c.name || c.title || 'Section',
+      objective: c.purpose || c.explanation || c.key_points?.[0] || '',
+    })),
+  };
 
   // ---- Why It Matters ----
-  const whyitmatters = concepts.slice(0, 5).map((c) => ({
-    concept: c.name || c.title || 'Concept',
-    reason: c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '',
-  }));
+  const whyitmatters = concepts.slice(0, 5).map((c) => {
+    const reason = c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '';
+    return {
+      concept: c.name || c.title || 'Concept',
+      title: c.name || c.title || 'Concept',
+      reason,
+      summary: reason,
+      realWorld: reason,
+      exam: chapter.marks ? `Carries weightage in the ${chapter.marks}-mark board section` : (chapter.examWeightage ? `Exam weightage: ${chapter.examWeightage}` : ''),
+      practical: c.real_life_example || c.real_life_application || '',
+    };
+  });
 
   // ---- Cheat Sheet ----
   const cheatsheet = [
-    ...theorems.slice(0, 3).map((t) => ({ name: t.name, statement: t.statement || '', type: 'theorem' })),
-    ...concepts.slice(0, 3).map((c) => ({ name: c.name || c.title, statement: c.explanation || c.key_points?.[0] || '', type: 'concept' })),
+    ...theorems.slice(0, 3).map((t) => ({ name: t.name, statement: t.statement || '', type: 'theorem', kind: 'formula', formula: t.statement || '' })),
+    ...concepts.slice(0, 3).map((c) => ({ name: c.name || c.title, statement: c.explanation || c.key_points?.[0] || '', type: 'concept', kind: 'definition' })),
   ];
 
   // ---- Recap ----
-  const recap = concepts.slice(0, 5).map((c) => ({
-    concept: c.name || c.title || 'Concept',
-    summary: c.key_points?.[0] || c.explanation || '',
-  }));
+  const recap = {
+    title: 'Recap',
+    learned: concepts.slice(0, 6).map((c) => c.name || c.title || 'Concept'),
+    remember: concepts.flatMap((c) => (Array.isArray(c.key_points) ? c.key_points.slice(0, 1) : [])).slice(0, 6),
+  };
 
   // ---- Exam Notes ----
   const examnotes = [
     ...examQuestions.map((q, index) => ({
       id: q.id || `exam-q-${index + 1}`,
+      kind: 'question',
+      frequency: q.marks >= 4 ? 'high' : 'medium',
       type: `Exam Question (${q.marks} mark${q.marks === 1 ? '' : 's'})`,
       marks: q.marks,
       content: `Q: ${q.question}`,
@@ -490,9 +496,9 @@ export function buildLearningAids(subjectId, chapterId) {
       answer: q.final_answer || '',
       memoryHook: q.memory_hook || '',
     })),
-    ...theorems.slice(0, 2).map((t) => ({ type: 'Theorem', content: `Theorem: ${t.name} — ${t.statement || ''}` })),
-    ...exercises.slice(0, 3).map((e) => ({ type: 'Practice Question', content: `Q: ${e.question}` })),
-    ...misconceptions.slice(0, 2).map((m) => ({ type: 'Common Mistake', content: `Avoid: ${m.misconception || m}. Correct: ${m.correction || ''}` })),
+    ...theorems.slice(0, 2).map((t) => ({ kind: 'formula', frequency: 'medium', type: 'Theorem', content: `Theorem: ${t.name} — ${t.statement || ''}` })),
+    ...exercises.slice(0, 3).map((e) => ({ kind: 'question', frequency: 'medium', type: 'Practice Question', content: `Q: ${e.question}` })),
+    ...misconceptions.slice(0, 2).map((m) => ({ kind: 'definition', frequency: 'medium', type: 'Common Mistake', content: `Avoid: ${m.misconception || m}. Correct: ${m.correction || ''}` })),
   ];
 
   // ---- Solved Exercises (Solve Like a Teacher) ----
@@ -519,6 +525,9 @@ export function buildLearningAids(subjectId, chapterId) {
         title: ex.topic || ex.title || 'Worked Example',
         problem: ex.problem || ex.title || '',
         steps: ex.board_mode || ex.solution || [],
+        reasoning: ex.board_mode || ex.solution || [],
+        lesson: ex.topic || ex.title || '',
+        difficulty: normalizeDifficulty(ex.difficulty),
         answer: ex.answer || '',
         shortcut: ex.competitive_shortcut || ex.speed_mode || '',
         subject: subjectId,
@@ -545,6 +554,7 @@ export function buildLearningAids(subjectId, chapterId) {
         method: s.method || s.description || '',
         whenToUse: s.when_to_use || 'Use when the standard method is too lengthy for board exams.',
         example: s.example || '',
+        traditional: exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '',
       }))
     : [
         {
@@ -569,8 +579,8 @@ export function buildLearningAids(subjectId, chapterId) {
         id: m.misconception || 'mistake',
         misconception: typeof m === 'string' ? m : (m.misconception || ''),
         correction: typeof m === 'string' ? '' : (m.correction || ''),
-        whyItHappens: 'Students often confuse similar concepts or skip steps in reasoning.',
-        howToAvoid: 'Read the question carefully, write down each step, and verify your answer.',
+        whyItHappens: typeof m === 'string' ? '' : (m.why || m.cause || m.reason || ''),
+        howToAvoid: typeof m === 'string' ? '' : (m.howToAvoid || m.avoid || ''),
       }))
     : [
         {
@@ -591,13 +601,20 @@ export function buildLearningAids(subjectId, chapterId) {
 
   // ---- Problem Patterns ----
   const problempatterns = exercises.length > 0
-    ? exercises.slice(0, 8).map((e, i) => ({
-        id: `pattern-${i + 1}`,
-        pattern: e.question,
-        type: e.difficulty || 'medium',
-        solutionApproach: 'Identify the concept, apply the relevant formula/theorem, solve step-by-step, verify.',
-        similarQuestions: `See exercises in the same difficulty level (${e.difficulty || 'medium'}).`,
-      }))
+    ? exercises.slice(0, 8).map((e, i) => {
+        const matched = concepts.find((c) => e.question && (c.name || c.title) && e.question.toLowerCase().includes(String(c.name || c.title).toLowerCase().split(' ').slice(0, 3).join(' ')));
+        const patternType = matched ? (matched.name || matched.title) : `${normalizeDifficulty(e.difficulty)} level problem`;
+        return {
+          id: `pattern-${i + 1}`,
+          patternType,
+          identifyWhen: [patternType, normalizeDifficulty(e.difficulty)],
+          solveSteps: ['Identify the concept', 'Apply the relevant formula/theorem', 'Solve step-by-step', 'Verify'],
+          pattern: e.question,
+          type: e.difficulty || 'medium',
+          solutionApproach: 'Identify the concept, apply the relevant formula/theorem, solve step-by-step, verify.',
+          similarQuestions: `See exercises in the same difficulty level (${e.difficulty || 'medium'}).`,
+        };
+      })
     : concepts.slice(0, 5).map((c, i) => ({
         id: `pattern-${i + 1}`,
         pattern: `Direct conceptual or descriptive question testing ${c.name || c.title}`,
@@ -608,16 +625,18 @@ export function buildLearningAids(subjectId, chapterId) {
 
   // ---- Formulasheet ----
   const rawFormulasheet = [
-    ...theorems.map((t) => ({ name: t.name, statement: t.statement || '', formula: t.statement || '', whenToUse: t.real_world_utility || 'Apply when the theorem condition is met' })),
-    ...shortcuts.map((s) => ({ name: s.name || s.title || 'Shortcut', statement: s.description || '', formula: s.method || '', whenToUse: 'Use for quick calculation in board exams' })),
+    ...theorems.map((t) => ({ name: t.name, kind: 'formula', statement: t.statement || '', formula: t.statement || '', whenToUse: t.real_world_utility || 'Apply when the theorem condition is met', example: t.examples?.[0]?.problem || '' })),
+    ...shortcuts.map((s) => ({ name: s.name || s.title || 'Shortcut', kind: 'rule', statement: s.description || '', formula: s.method || '', whenToUse: 'Use for quick calculation in board exams', example: s.example || '' })),
   ];
   const formulasheet = rawFormulasheet.length > 0
     ? rawFormulasheet
     : concepts.slice(0, 5).map((c) => ({
         name: c.name || c.title,
+        kind: subjectId === 'mathematics' || subjectId === 'science' ? 'rule' : 'pattern',
         statement: c.explanation || '',
         formula: c.purpose || c.key_points?.[0] || 'Standard syllabus rule',
         whenToUse: 'Apply when analyzing or writing board exam answers',
+        example: c.real_life_example || '',
       }));
 
   // ---- Science-specific: Experiments ----
@@ -641,15 +660,26 @@ export function buildLearningAids(subjectId, chapterId) {
   const causeeffect = concepts.map((c) => ({
     cause: c.name || c.title || 'Concept',
     effect: c.real_life_example || c.real_life_application || c.explanation || c.key_points?.[0] || '',
+    secondaryEffects: (c.key_points || []).slice(1, 3),
   })).filter((row) => row.effect);
 
   // ---- Process Breakdown ----
-  const processbreakdown = flowcharts.length ? {
-    title: flowcharts[0].title || 'Process Breakdown',
-    steps: flowcharts[0].steps || [],
-  } : {
-    title: 'Process Breakdown',
-    steps: concepts.slice(0, 5).map((c, i) => ({ step: i + 1, name: c.name || c.title, description: c.explanation || '' })),
+  const normalizeSteps = (rawSteps, fallbackConcepts) => {
+    const list = Array.isArray(rawSteps) && rawSteps.length ? rawSteps : null;
+    if (list) {
+      return list.map((s, i) => (typeof s === 'string'
+        ? { step: i + 1, name: s, description: '' }
+        : { step: s.step || i + 1, name: s.name || s.label || s.title || `Step ${i + 1}`, description: s.description || s.detail || '' }));
+    }
+    return fallbackConcepts.slice(0, 5).map((c, i) => ({ step: i + 1, name: c.name || c.title, description: c.explanation || '' }));
+  };
+  const processSteps = normalizeSteps(flowcharts[0]?.steps, concepts);
+  const processbreakdown = {
+    title: flowcharts[0]?.title || 'Process Breakdown',
+    input: (lesson?.prerequisite_nodes || []).join(', ') || `${chapter.name} concepts and given data`,
+    steps: processSteps,
+    output: (lesson?.outcomes || [])[0] || `Understood ${chapter.name} process and solved board-style answers`,
+    mermaid: flowchartSource(flowcharts[0]?.title || 'Process Breakdown', processSteps.map((s) => s.name)),
   };
 
   // ---- Mechanism ----
@@ -657,104 +687,199 @@ export function buildLearningAids(subjectId, chapterId) {
     concept: c.name || c.title || 'Concept',
     explanation: c.explanation || c.key_points?.[0] || '',
     howItWorks: c.day_to_day_usage?.[0] || '',
+    components: concepts.slice(0, 5).map((x) => x.name || x.title || ''),
+    interactions: conceptRelations(
+      concepts.slice(0, 6).map((x, idx) => ({ id: `n-${idx}`, label: x.name || x.title })),
+      concepts.slice(1, 6).map((_, idx) => [`n-${idx}`, `n-${idx + 1}`]),
+    ).slice(0, 4),
+    outcome: c.purpose || '',
   }));
 
   // ---- Scientific Story ----
   const scientificstory = (theorems && theorems.length) ? {
     title: 'Scientific Story',
+    problem: chapter.summary || `A problem in ${chapter.name} needed solving.`,
+    discovery: theorems[0].statement || '',
+    experiment: scienceExperiments[0]?.objective || '',
+    result: theorems[0].historical_context || theorems[0].why_proposed || '',
+    impact: theorems[0].real_world_utility || concepts[0]?.real_life_example || '',
     story: theorems[0].historical_context || theorems[0].why_proposed || '',
     scientist: theorems[0].proposed_by?.name || 'Historical Scholar',
     era: theorems[0].proposed_by?.era || '',
   } : {
     title: 'Scientific Story & Historical Arc',
+    problem: chapter.summary || `The progressive development of ${chapter.name}.`,
+    discovery: '',
+    experiment: scienceExperiments[0]?.objective || '',
+    result: chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
+    impact: concepts[0]?.real_life_example || '',
     story: chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
     scientist: 'Core Educational Tradition',
     era: 'Curriculum Foundations',
   };
 
   // ---- Break It Down ----
-  const breakitdown = concepts.slice(0, 6).map((c) => ({
+  const breakitdown = concepts.slice(0, 6).map((c, i) => ({
     part: c.name || c.title || 'Part',
     detail: c.key_points ? c.key_points.join('; ') : c.explanation || '',
+    depth: i + 1,
+    dependsOn: i > 0 ? [concepts[i - 1].name || concepts[i - 1].title || ''] : [],
   }));
 
   // ---- Learn from Scratch ----
   const learnfromscratch = chapter && chapter.summary ? {
     title: 'Learn from Scratch',
     summary: chapter.summary,
+    what: chapter.summary,
+    why: (lesson?.outcomes || [])[0] || concepts[0]?.purpose || '',
+    how: ['Read each concept carefully.', 'Solve the worked examples.', 'Attempt practice exercises.', 'Review using Cheat Sheet and Exam Notes.'],
+    examples: workedexamples.slice(0, 3).map((w) => w.problem || w.title || ''),
+    practice: exercises.slice(0, 3).map((e) => e.question || ''),
     prerequisites: lesson && lesson.prerequisite_nodes ? lesson.prerequisite_nodes : [],
     firstStep: 'Start by reading the NCERT chapter summary.',
     nextSteps: ['Read each concept carefully.', 'Solve the worked examples.', 'Attempt practice exercises.', 'Review using Cheat Sheet and Exam Notes.'],
   } : null;
 
   // ---- Tutor Mode ----
-  const tutormode = { title: 'Tutor Mode', subjectId, chapterId, mode: 'eli5', chapterName: chapter.name };
+  const tutormode = {
+    title: 'Tutor Mode',
+    subjectId,
+    chapterId,
+    mode: 'socratic',
+    chapterName: chapter.name,
+    prompts: concepts.slice(0, 5).map((c) => ({
+      concept: c.name || c.title || 'Concept',
+      question: `Explain ${c.name || c.title} in your own words.`,
+      hint: c.key_points?.[0] || c.purpose || '',
+      expectedPoints: c.key_points || [],
+    })),
+    gaps: misconceptions.slice(0, 4).map((m) => ({
+      concept: typeof m === 'string' ? '' : (m.concept || ''),
+      check: typeof m === 'string' ? m : (m.misconception || ''),
+      hint: typeof m === 'string' ? '' : (m.correction || ''),
+    })),
+  };
 
   // ---- Story Method with Memory Hooks ----
-  const storymethodwithmemoryhooks = concepts.slice(0, 5).map((c) => ({
-    id: c.name || c.title || 'hook',
-    hook: c.name || c.title || 'Concept',
-    story: c.real_life_example || c.real_life_application || c.purpose || c.explanation || '',
-    memoryHook: c.day_to_day_usage?.[0] || c.key_points?.[1] || c.key_points?.[0] || c.real_life_example || '',
-  }));
+  const storymethodwithmemoryhooks = concepts.slice(0, 5).map((c) => {
+    const memoryHook = c.day_to_day_usage?.[0] || c.key_points?.[1] || c.key_points?.[0] || c.real_life_example || '';
+    const name = c.name || c.title || 'Concept';
+    return {
+      id: name,
+      hook: name,
+      concept: name,
+      story: c.real_life_example || c.real_life_application || c.purpose || c.explanation || '',
+      memoryHook,
+      recallTrigger: memoryHook ? `When you see "${name}", think: ${memoryHook}` : '',
+    };
+  });
 
   // ---- Concept Connections ----
-  const conceptconnections = conceptMaps ? {
-    nodes: conceptMaps.nodes || [],
-    edges: conceptMaps.edges || [],
-  } : (graph ? {
-    nodes: graph.nodes || [],
-    edges: graph.edges || [],
-  } : { nodes: [], edges: [] });
+  const internalNodes = conceptMaps ? (conceptMaps.nodes || []) : (graph?.nodes || []);
+  const internalEdges = conceptMaps ? (conceptMaps.edges || []) : (graph?.edges || []);
+  const externalConnections = [];
+  {
+    const order = sharedContext.curriculumStructure.order;
+    const keywords = new Set(concepts.flatMap((c) => String(c.name || c.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 4)));
+    for (const other of subjects) {
+      if (other.id === subjectId || !order) continue;
+      const sibling = other.chapters[order - 1];
+      if (!sibling) continue;
+      const siblingLesson = getLesson(other.id, sibling.id);
+      for (const sc of (siblingLesson?.concepts || []).slice(0, 6)) {
+        const words = String(sc.name || sc.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 4);
+        if (words.some((w) => keywords.has(w))) {
+          externalConnections.push({ subjectId: other.id, subjectName: other.name, chapterId: sibling.id, chapterName: sibling.name, concept: sc.name || sc.title, relation: 'applies' });
+          break;
+        }
+      }
+    }
+  }
+  const conceptconnections = {
+    internal: { nodes: internalNodes, edges: internalEdges, relations: conceptRelations(internalNodes, internalEdges) },
+    external: externalConnections.slice(0, 6),
+    nodes: internalNodes,
+    edges: internalEdges,
+  };
 
   // ---- Learning Path ----
+  const chapterDone = sharedContext.completedChapterIds.includes(`${subjectId}:${effectiveChapterId}`);
+  const practiced = sharedContext.proficiency.answered > 0;
   const learningpath = {
     subjectId, chapterId, chapterName: chapter.name, unitName: chapter.unitName || '',
+    levels: [
+      { level: 1, label: 'Foundations', prerequisites: (lesson?.prerequisite_nodes || []).map(String), dependsOn: [], aidIds: ['chapteroverview', 'keyideas'], completed: chapterDone },
+      { level: 2, label: 'Core Concepts', prerequisites: [], dependsOn: [1], aidIds: ['solveliketeacher', 'workedexamples', 'eli'], completed: chapterDone },
+      { level: 3, label: 'Applications', prerequisites: [], dependsOn: [2], aidIds: ['flashcards', 'shortcutmethods'], completed: practiced },
+      { level: 4, label: 'Mastery', prerequisites: [], dependsOn: [3], aidIds: ['examnotes', 'quizme'], completed: false },
+    ],
     steps: [
-      { step: 1, action: 'Read Chapter Overview', completed: false },
-      { step: 2, action: 'Study Key Ideas', completed: false },
-      { step: 3, action: 'Watch Video Lesson', completed: false },
-      { step: 4, action: 'Solve Worked Examples', completed: false },
-      { step: 5, action: 'Attempt Practice Questions', completed: false },
-      { step: 6, action: 'Review Mistake Guide', completed: false },
+      { step: 1, action: 'Read Chapter Overview', completed: chapterDone },
+      { step: 2, action: 'Study Key Ideas', completed: chapterDone },
+      { step: 3, action: 'Watch Video Lesson', completed: chapterDone },
+      { step: 4, action: 'Solve Worked Examples', completed: chapterDone },
+      { step: 5, action: 'Attempt Practice Questions', completed: practiced },
+      { step: 6, action: 'Review Mistake Guide', completed: practiced },
       { step: 7, action: 'Take Quiz Me', completed: false },
     ],
   };
 
-  // ---- Quiz Me ----
+  // ---- Quiz Me (modes: mcq / true-false / fill-blank / scenario) ----
+  const flashcardsData = buildFlashcards({ concepts, quizzes });
+  const quizScenario = examQuestions.map((q, index) => ({
+    id: q.id || `exam-q-${index + 1}`,
+    type: 'scenario',
+    question: q.question,
+    marks: q.marks,
+    steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
+    answer: q.final_answer || '',
+    explanation: (Array.isArray(q.answer_steps) ? q.answer_steps.join(' ') : '') || q.final_answer || '',
+    memoryHook: q.memory_hook || '',
+  }));
   const quizme = {
     chapterId: effectiveChapterId,
     subjectId,
     count: quizzes.length > 0 ? Math.min(quizzes.length, 10) : 3,
-    questions: quizzes.length > 0
-      ? quizzes.slice(0, 10).map((q, i) => ({
-          id: q.id || `quiz-${i + 1}`,
-          question: q.question,
-          options: q.options || [],
-          correctIndex: q.correct != null ? q.correct : 0,
-          explanation: q.explanation?.correct || 'Refer to NCERT textbook.',
-        }))
-      : concepts.slice(0, 3).map((c, i) => ({
-          id: `quiz-${i + 1}`,
-          question: `Which of the following best characterizes ${c.name || c.title}?`,
-          options: [
-            c.explanation || `Core theoretical requirement under ${chapter.name}`,
-            'Irrelevant topic excluded from CBSE evaluation',
-            'Purely optional background reading without exam weightage',
-            'None of the above',
-          ],
-          correctIndex: 0,
-          explanation: `In the CBSE Class X curriculum, ${c.name || c.title} is an essential assessment benchmark.`,
-        })),
-    examQuestions: examQuestions.map((q, index) => ({
-      id: q.id || `exam-q-${index + 1}`,
-      question: q.question,
-      marks: q.marks,
-      steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
-      answer: q.final_answer || '',
-      memoryHook: q.memory_hook || '',
-    })),
+    adaptive: {
+      targetDifficulty: sharedContext.proficiency.targetDifficulty,
+      minCorrectToAdvance: 3,
+      basedOn: sharedContext.proficiency.accuracy != null ? 'progress' : 'default',
+    },
+    questions: [
+      ...(quizzes.length > 0
+        ? quizzes.slice(0, 10).map((q, i) => ({
+            id: q.id || `quiz-${i + 1}`,
+            type: 'mcq',
+            difficulty: normalizeDifficulty(q.difficulty),
+            question: q.question,
+            options: q.options || [],
+            correctIndex: q.correct != null ? q.correct : 0,
+            explanation: q.explanation?.correct || 'Refer to NCERT textbook.',
+          }))
+        : concepts.slice(0, 3).map((c, i) => ({
+            id: `quiz-${i + 1}`,
+            type: 'mcq',
+            difficulty: 'medium',
+            question: `Which of the following best characterizes ${c.name || c.title}?`,
+            options: [
+              c.explanation || `Core theoretical requirement under ${chapter.name}`,
+              'Irrelevant topic excluded from CBSE evaluation',
+              'Purely optional background reading without exam weightage',
+              'None of the above',
+            ],
+            correctIndex: 0,
+            explanation: `In the CBSE Class X curriculum, ${c.name || c.title} is an essential assessment benchmark.`,
+          }))),
+      ...buildTrueFalse(concepts),
+      ...buildFillBlank(flashcardsData),
+    ],
+    scenario: quizScenario,
+    examQuestions: quizScenario,
   };
+
+  // ---- ELI (age-adapted explanations) ----
+  const eli = buildEli({ concepts }, sharedContext);
+  sharedContext.previousOutputs.eli = 'levels:5,10,15,18';
 
   const aidData = {
     tldr,
@@ -765,36 +890,75 @@ export function buildLearningAids(subjectId, chapterId) {
     cheatsheet,
     recap,
     examnotes,
-    mindmap: mindMaps
-      ? { title: mindMaps.title || 'Mind Map', branches: mindMaps.branches || [] }
-      : {
-          title: `${chapter.name} Mind Map`,
-          branches: concepts.slice(0, 5).map((c) => ({
+    mindmap: (() => {
+      const branches = mindMaps
+        ? (mindMaps.branches || [])
+        : concepts.slice(0, 5).map((c) => ({
             name: c.name || c.title,
             subtopics: (c.key_points || ['Core definition', 'Practical application', 'Exam pattern']).slice(0, 3),
-          })),
-        },
-    conceptmap: conceptMaps
-      ? { title: conceptMaps.title || 'Concept Map', nodes: conceptMaps.nodes || [], edges: conceptMaps.edges || [] }
-      : (graph && graph.nodes && graph.nodes.length
-        ? { title: graph.title || 'Concept Map', nodes: graph.nodes, edges: graph.edges || [] }
-        : {
-            title: `${chapter.name} Concept Map`,
-            nodes: concepts.slice(0, 6).map((c, idx) => ({ id: `n-${idx}`, label: c.name || c.title, group: idx === 0 ? 'foundation' : 'concept' })),
-            edges: concepts.slice(1, 6).map((_, idx) => [`n-0`, `n-${idx + 1}`]),
-          }),
-    flowchart: flowcharts.length
-      ? { title: flowcharts[0].title || 'Flow Chart', steps: flowcharts[0].steps || [] }
-      : {
-          title: `${chapter.name} Logical Workflow`,
-          steps: concepts.slice(0, 5).map((c, idx) => `Step ${idx + 1}: Master ${c.name || c.title}`),
-        },
-    diagram: visualizations.length
-      ? { title: visualizations[0].visualizationProperties?.title || 'Diagram', type: visualizations[0].visualizationProperties?.type || 'visual', props: visualizations[0].visualizationProperties }
-      : { title: `${chapter.name} Structural Diagram`, type: 'concept-diagram', description: `Visual architecture of ${chapter.name}` },
+          }));
+      const title = mindMaps?.title || `${chapter.name} Mind Map`;
+      return { title, root: chapter.name, branches, mermaid: mindmapSource(title, branches) };
+    })(),
+    conceptmap: (() => {
+      const base = conceptMaps
+        ? { title: conceptMaps.title || 'Concept Map', nodes: conceptMaps.nodes || [], edges: conceptMaps.edges || [] }
+        : (graph && graph.nodes && graph.nodes.length
+          ? { title: graph.title || 'Concept Map', nodes: graph.nodes, edges: graph.edges || [] }
+          : {
+              title: `${chapter.name} Concept Map`,
+              nodes: concepts.slice(0, 6).map((c, idx) => ({ id: `n-${idx}`, label: c.name || c.title, group: idx === 0 ? 'foundation' : 'concept' })),
+              edges: concepts.slice(1, 6).map((_, idx) => [`n-0`, `n-${idx + 1}`]),
+            });
+      const relations = conceptRelations(base.nodes, base.edges);
+      return { ...base, relations, mermaid: flowchartSource(base.title, relations.map((r) => `${r.fromLabel} ${r.label} ${r.toLabel}`)) };
+    })(),
+    flowchart: (() => {
+      const steps = flowcharts.length
+        ? (flowcharts[0].steps || [])
+        : concepts.slice(0, 5).map((c, idx) => `Step ${idx + 1}: Master ${c.name || c.title}`);
+      const title = flowcharts[0]?.title || `${chapter.name} Logical Workflow`;
+      return { title, steps, start: 'Start', result: `Master ${chapter.name}`, mermaid: flowchartSource(title, steps) };
+    })(),
+    diagram: (() => {
+      const kindBySubject = { mathematics: 'scientific', science: 'scientific', 'social-science': 'systems', english: 'systems' };
+      if (visualizations.length) {
+        const props = visualizations[0].visualizationProperties;
+        return {
+          title: props?.title || 'Diagram',
+          kind: kindBySubject[subjectId] || 'scientific',
+          type: props?.type || 'visual',
+          props,
+          mermaid: diagramSource(props?.title || 'Diagram', props || {}),
+          caption: props?.description || props?.title || '',
+        };
+      }
+      return {
+        title: `${chapter.name} Structural Diagram`,
+        kind: kindBySubject[subjectId] || 'systems',
+        type: 'concept-diagram',
+        description: `Visual architecture of ${chapter.name}`,
+        mermaid: diagramSource(`${chapter.name} Structural Diagram`, { nodes: concepts.slice(0, 4).map((c) => c.name || c.title) }),
+        caption: `Visual architecture of ${chapter.name}`,
+      };
+    })(),
     visualsummary: visualizations.length > 1
-      ? { title: 'Visual Summary', count: visualizations.length, items: visualizations.map((v) => v.visualizationProperties?.title || 'Visual') }
-      : { title: 'Visual Summary', count: 1, items: [`${chapter.name} Overview Diagram`] },
+      ? {
+          title: 'Visual Summary',
+          count: visualizations.length,
+          items: visualizations.map((v) => v.visualizationProperties?.title || 'Visual'),
+          blocks: visualizations.map((v) => ({
+            kind: 'block',
+            heading: v.visualizationProperties?.title || 'Visual',
+            items: [v.visualizationProperties?.type || 'diagram'].filter(Boolean),
+          })),
+        }
+      : {
+          title: 'Visual Summary',
+          count: 1,
+          items: [`${chapter.name} Overview Diagram`],
+          blocks: [{ kind: 'block', heading: `${chapter.name} Overview`, items: concepts.slice(0, 4).map((c) => c.name || c.title || '') }],
+        },
     formulasheet,
     solveliketeacher,
     shortcutmethods,
@@ -812,6 +976,8 @@ export function buildLearningAids(subjectId, chapterId) {
     conceptconnections,
     learningpath,
     quizme,
+    eli,
+    flashcards: flashcardsData,
     // Subject-specific additions
     scienceExperiments,
     mcqAnswers,
@@ -850,6 +1016,14 @@ export function buildLearningAids(subjectId, chapterId) {
     stats: chapterStats,
     aids,
     aidsWithContent: aids.filter((a) => a.hasContent),
+    sharedContext: {
+      topic: sharedContext.topic,
+      audienceLevel: sharedContext.audienceLevel,
+      learningGoal: sharedContext.learningGoal,
+      proficiency: sharedContext.proficiency,
+      completedChapterIds: sharedContext.completedChapterIds,
+      curriculumStructure: sharedContext.curriculumStructure,
+    },
     scienceExperiments,
     mcqAnswers,
     bibliographyAndEquations,
@@ -863,6 +1037,6 @@ export function buildLearningAids(subjectId, chapterId) {
   };
 }
 
-export function getLearningAids(subjectId, chapterId) {
-  return buildLearningAids(subjectId, chapterId);
+export function getLearningAids(subjectId, chapterId, opts = {}) {
+  return buildLearningAids(subjectId, chapterId, opts);
 }

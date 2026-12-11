@@ -154,10 +154,15 @@ const mockLessonCache = new Map<string, Promise<Lesson | null>>();
 // Vite statically analyzes glob imports (variable dynamic imports outside
 // the project root cannot be bundled). In Node tests import.meta.glob is
 // unavailable, so the loader falls back to a file-URL dynamic import there.
-const generatedLessonModules: Record<string, () => Promise<unknown>> =
-  typeof import.meta.glob === 'function'
-    ? import.meta.glob('../../../server/data/lessons/**/*.json')
-    : {};
+let generatedLessonModules: Record<string, () => Promise<unknown>> = {};
+try {
+  // Direct call: Vite statically replaces import.meta.glob at build time. A
+  // typeof-based feature guard survives into the bundle and discards the map
+  // in browsers (import.meta.glob is undefined there at runtime).
+  generatedLessonModules = import.meta.glob('../../../server/data/lessons/**/*.json');
+} catch {
+  // Node tests run without Vite: glob loaders stay empty, file-URL fallback used.
+}
 
 function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | null> {
   const key = `${subjectId}:${chapterId}`;
@@ -180,6 +185,180 @@ function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | 
     }
   }
   return mockLessonCache.get(key)!;
+}
+
+// Learning-aid catalog mirrors server/lib/learning-aids.js (locked equal by
+// tests/nav-la-video-regressions.test.js). Static/mock mode first tries the
+// generated per-chapter payloads (scripts/build-static.mjs writes
+// server/data/learning-aids/**) and falls back to a lesson-derived build.
+const MOCK_AID_IDS = [
+  'tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters',
+  'cheatsheet', 'recap', 'examnotes', 'mindmap', 'conceptmap',
+  'flowchart', 'diagram', 'visualsummary', 'formulasheet',
+  'solveliketeacher', 'shortcutmethods', 'mistakeguide', 'problempatterns',
+  'workedexamples', 'causeeffect', 'processbreakdown', 'mechanism',
+  'scientificstory', 'breakitdown', 'learnfromscratch', 'tutormode',
+  'storymethodwithmemoryhooks', 'conceptconnections', 'learningpath', 'quizme',
+  'eli', 'flashcards',
+];
+const MOCK_AID_LABELS: Record<string, string> = {
+  tldr: 'TL;DR', keyideas: 'Key Ideas', bigpicture: 'Big Picture', chapteroverview: 'Chapter Overview',
+  whyitmatters: 'Why It Matters', cheatsheet: 'Cheat Sheet', recap: 'Recap', examnotes: 'Exam Notes',
+  mindmap: 'Mind Map', conceptmap: 'Concept Map', flowchart: 'Flow Chart', diagram: 'Diagram',
+  visualsummary: 'Visual Summary', formulasheet: 'Formula Sheet', solveliketeacher: 'Solve Like a Teacher',
+  shortcutmethods: 'Shortcut Methods', mistakeguide: 'Mistake Guide', problempatterns: 'Problem Patterns',
+  workedexamples: 'Worked Examples', causeeffect: 'Cause & Effect', processbreakdown: 'Process Breakdown',
+  mechanism: 'Mechanism', scientificstory: 'Scientific Story', breakitdown: 'Break It Down',
+  learnfromscratch: 'Learn from Scratch', tutormode: 'Tutor Mode',
+  storymethodwithmemoryhooks: 'Story Method with Memory Hooks', conceptconnections: 'Concept Connections',
+  learningpath: 'Learning Path', quizme: 'Quiz Me',
+  eli: 'ELI — Explain Like I\'m…', flashcards: 'Flash Cards',
+};
+const MOCK_AID_GROUPS: Record<string, string[]> = {
+  overview: ['tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters'],
+  quickrevise: ['cheatsheet', 'recap', 'examnotes', 'formulasheet'],
+  visual: ['mindmap', 'conceptmap', 'flowchart', 'diagram', 'visualsummary'],
+  practice: ['solveliketeacher', 'workedexamples', 'quizme', 'flashcards'],
+  shortcuts: ['shortcutmethods', 'mistakeguide', 'problempatterns'],
+  deepdive: ['causeeffect', 'processbreakdown', 'mechanism', 'scientificstory', 'breakitdown', 'learnfromscratch', 'eli'],
+  connect: ['tutormode', 'storymethodwithmemoryhooks', 'conceptconnections', 'learningpath'],
+};
+const MOCK_AID_GROUP_OF: Record<string, string> = Object.fromEntries(
+  Object.entries(MOCK_AID_GROUPS).flatMap(([group, ids]) => ids.map((id) => [id, group])),
+);
+
+let generatedLearningAidModules: Record<string, () => Promise<unknown>> = {};
+try {
+  generatedLearningAidModules = import.meta.glob('../../../server/data/learning-aids/**/*.json');
+} catch {
+  // Node tests run without Vite: file-URL fallback used.
+}
+const mockLearningAidCache = new Map<string, Promise<LearningAidsData | null>>();
+
+function loadGeneratedLearningAids(subjectId: string, chapterId: string): Promise<LearningAidsData | null> {
+  const key = `${subjectId}:${chapterId}`;
+  if (!mockLearningAidCache.has(key)) {
+    const safe = /^[a-z0-9-]+$/.test(subjectId) && /^[a-z0-9-]+$/.test(chapterId);
+    if (!safe) {
+      mockLearningAidCache.set(key, Promise.resolve(null));
+    } else {
+      const globLoader = generatedLearningAidModules[`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`];
+      const load = globLoader
+        ? globLoader().then((mod) => (mod as { default: LearningAidsData }).default)
+        : import(/* @vite-ignore */ new URL(`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`, import.meta.url).href, { with: { type: 'json' } })
+          .then((mod) => (mod as { default: LearningAidsData }).default);
+      mockLearningAidCache.set(key, load.catch(() => null));
+    }
+  }
+  return mockLearningAidCache.get(key)!;
+}
+
+async function loadMockLearningAids(subjectId: string, chapterId: string): Promise<LearningAidsData> {
+  const generated = await loadGeneratedLearningAids(subjectId, chapterId);
+  if (generated && Array.isArray(generated.aids) && generated.aids.length === MOCK_AID_IDS.length) return generated;
+
+  const lesson = await loadMockLesson(subjectId, chapterId) as any;
+  const concepts: any[] = Array.isArray(lesson?.concepts) ? lesson.concepts : [];
+  const theorems: any[] = Array.isArray(lesson?.theorems) ? lesson.theorems : [];
+  const worked: any[] = Array.isArray(lesson?.worked_examples) ? lesson.worked_examples : [];
+  const exercises: any[] = lesson?.exercises && typeof lesson.exercises === 'object'
+    ? Object.values(lesson.exercises).flatMap((ex: any) => (Array.isArray(ex) ? ex : [ex]))
+    : [];
+  const quizzes: any[] = lesson?.quizzes && typeof lesson.quizzes === 'object'
+    ? Object.values(lesson.quizzes).flatMap((list: any) => (Array.isArray(list) ? list : []))
+    : [];
+  const conceptText = (c: any) => String(c?.explanation || c?.summary || c?.purpose || c?.description || c?.content || c?.name || c?.title || '');
+  const names = concepts.map((c) => String(c?.name || c?.title || '')).filter(Boolean);
+  const summary = conceptText(concepts[0]) || names.join(', ');
+  const mcqAnswers = quizzes.slice(0, 8).map((q: any) => ({
+    question: q.question || '', options: q.options || [], correctIndex: q.correctIndex ?? q.correct ?? -1,
+    explanation: q.explanation?.correct || q.explanation || '', difficulty: q.difficulty || 'medium',
+  }));
+  const byId: Record<string, any> = {
+    tldr: { title: 'TL;DR', summary, points: names.slice(0, 5), takeaway: summary },
+    keyideas: names,
+    bigpicture: { summary },
+    chapteroverview: { summary, outcomes: lesson?.outcomes || [] },
+    whyitmatters: { summary: conceptText(concepts[1]) || summary },
+    cheatsheet: theorems.map((t) => ({ name: t.name, statement: t.statement })),
+    recap: names,
+    examnotes: Array.isArray(lesson?.exam_questions) ? lesson.exam_questions : names,
+    mindmap: lesson?.mind_maps ?? null,
+    conceptmap: lesson?.concept_maps ?? null,
+    flowchart: lesson?.flowcharts ?? null,
+    diagram: lesson?.visualizations ?? null,
+    visualsummary: { summary },
+    formulasheet: theorems.map((t) => ({ name: t.name, statement: t.statement, example: t.examples?.[0]?.problem || '' })),
+    solveliketeacher: worked.length ? worked : exercises.slice(0, 3),
+    shortcutmethods: lesson?.vedic_math_shortcuts ?? [],
+    mistakeguide: lesson?.common_misconceptions ?? [],
+    problempatterns: exercises.slice(0, 5),
+    workedexamples: worked,
+    causeeffect: { summary },
+    processbreakdown: { steps: names },
+    mechanism: { summary },
+    scientificstory: { summary: conceptText(concepts[2]) || summary },
+    breakitdown: names,
+    learnfromscratch: { summary },
+    tutormode: { summary },
+    storymethodwithmemoryhooks: names,
+    conceptconnections: { nodes: names.map((name, i) => ({ id: String(i), label: name })) },
+    learningpath: { prerequisites: lesson?.prerequisite_nodes || [], concepts: names },
+    quizme: mcqAnswers,
+    eli: {
+      title: 'ELI — Explain Like I\'m…',
+      defaultLevel: 'eli10',
+      levels: [5, 10, 15, 18].map((level) => ({
+        level,
+        id: `eli${level}`,
+        label: `ELI${level}`,
+        avgSentenceWords: 0,
+        maxSentenceWords: 0,
+        jargonReplaced: [],
+        concepts: concepts.slice(0, 4).map((c) => ({
+          title: c.name || c.title || 'Concept',
+          text: conceptText(c),
+          example: c.real_life_example || c.real_life_application || '',
+        })),
+      })),
+    },
+    flashcards: {
+      title: 'Flash Cards',
+      cards: [
+        ...mcqAnswers.map((q, i) => ({ id: `fc-basic-${i + 1}`, mode: 'basic', front: q.question, back: q.explanation || 'See NCERT explanation.', concept: '', difficulty: q.difficulty })),
+        ...names.slice(0, 4).map((name, i) => ({ id: `fc-reverse-${i + 1}`, mode: 'reverse', front: conceptText(concepts[i]), back: name, concept: name, difficulty: 'medium' })),
+      ],
+    },
+  };
+  const aids = MOCK_AID_IDS.map((id) => ({
+    id,
+    label: MOCK_AID_LABELS[id] || id,
+    group: MOCK_AID_GROUP_OF[id] || 'other',
+    hasContent: byId[id] != null && !(Array.isArray(byId[id]) && byId[id].length === 0),
+    data: byId[id] ?? null,
+  }));
+  const prettify = (slug: string) => slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return {
+    subjectId,
+    chapterId,
+    chapterName: lesson?.chapter || lesson?.title || prettify(chapterId),
+    subjectName: lesson?.subjectName || prettify(subjectId),
+    hasLesson: Boolean(lesson),
+    stats: lesson?.stats || { concepts: concepts.length, theorems: theorems.length, examples: worked.length, exercises: exercises.length },
+    aids,
+    aidsWithContent: aids.filter((a) => a.hasContent),
+    scienceExperiments: [],
+    mcqAnswers,
+    bibliographyAndEquations: { equations: theorems.map((t) => t.statement).filter(Boolean), references: [] },
+    socialStudiesData: null,
+    source_references: lesson?.source_references || {},
+    web_references: lesson?.web_references || [],
+    educational_disclaimer: lesson?.educational_disclaimer || 'For educational use only under CBSE Class X syllabus guidelines.',
+    okf_version: 'OKF-v1',
+    board: 'CBSE',
+    class: 'X',
+    academicYear: '2026-27',
+  } as LearningAidsData;
 }
 
 async function getMockVideoPayload(subjectId: string, chapterId: string): Promise<VideoCatalog | null> {
@@ -2661,106 +2840,27 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
     } as unknown as T;
   }
 
-  // 27. GET /api/learning-aids/:subjectId/:chapterId
+    // 27. GET /api/learning-aids/:subjectId/:chapterId
   if (method === 'GET' && pathname.startsWith('/api/learning-aids/') && !pathname.includes('/ids') && !pathname.includes('/group/')) {
     const parts = pathname.replace('/api/learning-aids/', '').split('/');
     const subjectId = parts[0] || 'mathematics';
     const chapterId = parts[1] || 'real-numbers';
-
-    const aidsData: LearningAidsData = {
-      subjectId,
-      chapterId,
-      chapterName: chapterId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      subjectName: subjectId.charAt(0).toUpperCase() + subjectId.slice(1),
-      hasLesson: true,
-      stats: { concepts: 6, theorems: 2, examples: 8, exercises: 4 },
-      aids: [
-        { id: 'formula_sheet', label: 'Formula Sheet', group: 'quickrevise', hasContent: true, data: { formulaCount: 8 } },
-        { id: 'concept_maps', label: 'Concept Maps', group: 'visuals', hasContent: true, data: { nodes: 6, edges: 5 } },
-        { id: 'mind_maps', label: 'Mind Maps', group: 'visuals', hasContent: true, data: { branches: 3 } },
-        { id: 'mcqs', label: 'Multiple Choice Questions', group: 'assessment', hasContent: true, data: { count: 10 } },
-        { id: 'science_experiments', label: 'Science Experiments', group: 'activities', hasContent: false, data: null },
-      ],
-      aidsWithContent: [
-        { id: 'formula_sheet', label: 'Formula Sheet', group: 'quickrevise', hasContent: true, data: { formulaCount: 8 } },
-        { id: 'concept_maps', label: 'Concept Maps', group: 'visuals', hasContent: true, data: { nodes: 6, edges: 5 } },
-        { id: 'mind_maps', label: 'Mind Maps', group: 'visuals', hasContent: true, data: { branches: 3 } },
-        { id: 'mcqs', label: 'Multiple Choice Questions', group: 'assessment', hasContent: true, data: { count: 10 } },
-      ],
-      scienceExperiments: [],
-      mcqAnswers: [
-        { q: 'HCF of 95 and 152', a: '19' },
-      ],
-      bibliographyAndEquations: {
-        equations: ['HCF(a, b) × LCM(a, b) = a × b', 'x = (-b ± √(b² - 4ac))/(2a)'],
-        references: ['NCERT Mathematics Class X', 'CBSE Curriculum Handbook 2026-27'],
-      },
-      socialStudiesData: null,
-      source_references: { ncert: 'NCERT Textbook Class X' },
-      web_references: [{ title: 'CBSE Academic', url: 'https://cbseacademic.nic.in' }],
-      educational_disclaimer: 'For educational use only under CBSE Class X syllabus guidelines.',
-      okf_version: 'OKF-v1',
-      board: 'CBSE',
-      class: 'X',
-      academicYear: '2026-27',
-    };
-
+    const aidsData = await loadMockLearningAids(subjectId, chapterId);
     return { ok: true, ...aidsData } as unknown as T;
   }
 
   // 28. GET /api/learning-aids/ids
   if (method === 'GET' && pathname === '/api/learning-aids/ids') {
-    const aidsIds: LearningAidsIds = {
-      aidIds: [
-        'formula_sheet',
-        'concept_maps',
-        'mind_maps',
-        'mcqs',
-        'assertion_reasoning',
-        'case_studies',
-        'ncert_solutions',
-        'exemplar_problems',
-        'previous_year_questions',
-        'science_experiments',
-      ],
-      aidLabels: {
-        formula_sheet: 'Formula Sheet & Constants',
-        concept_maps: 'Concept Maps & Visual Graphs',
-        mind_maps: 'Mind Maps & Structured Outlines',
-        mcqs: 'Multiple Choice Questions Bank',
-        assertion_reasoning: 'Assertion and Reasoning Problems',
-        case_studies: 'Case-Based Integrated Assessments',
-        ncert_solutions: 'NCERT In-text & Exercise Solutions',
-        exemplar_problems: 'NCERT Exemplar Higher Order Problems',
-        previous_year_questions: 'Previous 10-Year Board Questions',
-        science_experiments: 'Practical Science Experiments & Labs',
-      },
-      aidGroups: {
-        quickrevise: ['formula_sheet', 'ncert_solutions'],
-        visuals: ['concept_maps', 'mind_maps'],
-        assessment: ['mcqs', 'assertion_reasoning', 'case_studies'],
-        exam_prep: ['exemplar_problems', 'previous_year_questions'],
-        activities: ['science_experiments'],
-      },
-    };
+    const aidsIds: LearningAidsIds = { aidIds: [...MOCK_AID_IDS], aidLabels: MOCK_AID_LABELS, aidGroups: MOCK_AID_GROUPS };
     return { ok: true, ...aidsIds } as unknown as T;
   }
 
   // 29. GET /api/learning-aids/group/:group
   if (method === 'GET' && pathname.startsWith('/api/learning-aids/group/')) {
     const group = pathname.replace('/api/learning-aids/group/', '');
-    const groupMap: Record<string, string[]> = {
-      quickrevise: ['formula_sheet', 'ncert_solutions'],
-      visuals: ['concept_maps', 'mind_maps'],
-      assessment: ['mcqs', 'assertion_reasoning', 'case_studies'],
-      exam_prep: ['exemplar_problems', 'previous_year_questions'],
-      activities: ['science_experiments'],
-    };
-
-    const aids = groupMap[group] || [];
-    return { ok: true, group, aids } as unknown as T;
+    return { ok: true, group, aids: MOCK_AID_GROUPS[group] || [] } as unknown as T;
   }
 
-  // Catch-all fallback for any other route
+// Catch-all fallback for any other route
   return { ok: true, message: 'Mock API fallback fulfilled route' } as unknown as T;
 }

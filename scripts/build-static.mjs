@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { subjects } from '../server/lib/data.js';
+import { getLearningAids } from '../server/lib/learning-aids.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = process.argv[2] || 'all';
@@ -60,7 +62,30 @@ async function buildTarget(name, base, outRelative) {
   console.log(`✓ ${name} build complete in ${outRelative}`);
 }
 
+// Static/mock mode has no API server, so pre-render the real 30-aid payload
+// per chapter (server/lib/learning-aids.js) into gitignored JSON that
+// mockApi glob-loads. Without this the static site served a stub catalog.
+function generateLearningAids() {
+  const outRoot = path.resolve(root, 'server/data/learning-aids');
+  let count = 0;
+  for (const subject of subjects) {
+    for (const chapter of subject.chapters) {
+      try {
+        const payload = getLearningAids(subject.id, chapter.id);
+        const dir = path.join(outRoot, subject.id);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, `${chapter.id}.json`), JSON.stringify(payload));
+        count += 1;
+      } catch (err) {
+        console.warn(`learning-aids generation skipped ${subject.id}/${chapter.id}: ${err.message}`);
+      }
+    }
+  }
+  console.log(`✓ Generated learning-aids payloads for ${count} chapters`);
+}
+
 async function run() {
+  generateLearningAids();
   if (target === 'gh-pages' || target === 'all') {
     await buildTarget('gh-pages', '/classx-platform/', 'dist/gh-pages');
   }

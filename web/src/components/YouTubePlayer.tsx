@@ -99,11 +99,11 @@ function loadIframeApi(): Promise<void> {
 
 export default function YouTubePlayer({ videoId, title, start = 0, className = '' }: YouTubePlayerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const facadeRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubePlayerInstance | null>(null);
   const startRef = useRef(start);
   const [config, setConfig] = useState<YouTubePlayerConfig | null>(null);
   const [validation, setValidation] = useState<YouTubeValidation | null>(null);
-  const [checking, setChecking] = useState(true);
   const [playerError, setPlayerError] = useState<string | null>(null);
   const [apiFailed, setApiFailed] = useState(false);
   const [activated, setActivated] = useState(false);
@@ -114,7 +114,6 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
 
   useEffect(() => {
     let active = true;
-    setChecking(true);
     setPlayerError(null);
     setApiFailed(false);
     setActivated(false);
@@ -129,7 +128,6 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
       if (validationResult.status === 'fulfilled') {
         setValidation(validationResult.value);
       }
-      setChecking(false);
     });
 
     return () => {
@@ -138,6 +136,9 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
   }, [videoId]);
 
   const blocked = Boolean(validation && validation.validated && !validation.ok);
+  // A blocked verdict swaps the facade out only before the student presses
+  // play; once playing, a late verdict must not tear the player down.
+  const blockedBeforePlay = blocked && !activated;
   const mode = config?.educationEnabled && config.educationBase ? 'education' : 'standard';
   const origin = normalizeOrigin(config?.origin) || (typeof window !== 'undefined' ? window.location.origin : null);
   const embedUrl = isValidVideoId(videoId)
@@ -153,7 +154,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
     : '';
 
   useEffect(() => {
-    if (!activated || checking || blocked || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
+    if (!activated || blockedBeforePlay || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
     let active = true;
     const container = containerRef.current;
     if (!container) return;
@@ -210,7 +211,23 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
       playerRef.current = null;
       if (container) container.replaceChildren();
     };
-  }, [activated, checking, blocked, playerError, mode, videoId, origin, apiFailed]);
+  }, [activated, blockedBeforePlay, playerError, mode, videoId, origin, apiFailed]);
+
+  // Warm connections + IFrame API as soon as the facade scrolls into view, so
+  // tap-to-play (no hover on touch devices) does not pay the cold-load cost.
+  useEffect(() => {
+    if (activated || typeof IntersectionObserver === 'undefined') return;
+    const el = facadeRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        warmYouTubeConnections();
+        observer.disconnect();
+      }
+    }, { rootMargin: '240px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activated, videoId]);
 
   useEffect(() => {
     if (playerRef.current && start > 0) {
@@ -222,18 +239,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
     return <Fallback message="This lesson link is not a valid YouTube video." videoId={videoId} />;
   }
 
-  if (checking) {
-    return (
-      <div className={`aspect-video w-full rounded-xl bg-[#F3F1EC] border border-[#E4E2DD] flex items-center justify-center ${className}`}>
-        <div className="flex items-center gap-2 text-xs text-[#52525B]">
-          <Loader2 size={16} className="spin" />
-          <span>Checking video safety…</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (blocked) {
+  if (blockedBeforePlay) {
     return <Fallback message={describeValidationFailure(validation)} videoId={videoId} />;
   }
 
@@ -243,7 +249,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
 
   return (
     <>
-    <div className={`aspect-video relative w-full rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E2DD] ${className}`}>
+    <div ref={facadeRef} className={`aspect-video relative w-full rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E2DD] ${className}`}>
       {!activated ? (
         <button
           type="button"

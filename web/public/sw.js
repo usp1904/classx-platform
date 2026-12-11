@@ -1,4 +1,4 @@
-const CACHE = 'classx-v2';
+const CACHE = 'classx-v3';
 const ASSETS = [
   './',
   './manifest.json',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
         const clone = response.clone();
         caches.open(CACHE).then((cache) => cache.put(request, clone));
         return response;
-      }).catch(() => caches.match(request).then((cached) => cached || fetch('/index.html').catch(() => new Response('', { status: 504 })))),
+      }).catch(() => caches.match(request).then((cached) => cached || fetch(new URL('index.html', self.location.href)).catch(() => new Response('', { status: 504 })))),
     );
     return;
   }

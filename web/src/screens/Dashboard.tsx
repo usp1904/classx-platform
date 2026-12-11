@@ -133,7 +133,7 @@ export default function Dashboard() {
             <div className="space-y-2 text-sm text-[#3F3F46]">
               <p><strong>1. Open a chapter → Notes tab.</strong> Chapter notes, formula sheet and mark-wise exam answers (1/2/3/4/5 marks). Read this first. <Link className="link-arrow" to="/courses">Browse subjects <ArrowRight size={13} /></Link></p>
               <p><strong>2. Learn + Examples tabs.</strong> Concepts in order, then solved problems step by step.</p>
-              <p><strong>3. Learning Aids.</strong> 30 quick views of the same chapter — TL;DR shows first; tap any card to expand it. <Link className="link-arrow" to="/learning-aids/mathematics/real-numbers">Open Learning Aids <ArrowRight size={13} /></Link></p>
+              <p><strong>3. Learning Aids.</strong> Quick views of the same chapter in many cognitive formats — TL;DR shows first; tap any card to expand it. <Link className="link-arrow" to="/learning-aids/mathematics/real-numbers">Open Learning Aids <ArrowRight size={13} /></Link></p>
               <p><strong>4. Practice.</strong> Chapter MCQs with explanations after each answer. <Link className="link-arrow" to="/practice">Start practice <ArrowRight size={13} /></Link></p>
               <p><strong>5. Mock Tests → Full.</strong> Official 2026-27 blueprint paper, 80 marks. <Link className="link-arrow" to="/mock-tests">Open Mock Tests <ArrowRight size={13} /></Link></p>
               <p><strong>6. Tutor (Study Workspace).</strong> Pick a suggested question for your chapter, or type your own in simple words, e.g. “Explain photosynthesis in 3 marks”. Answers stay inside that textbook chapter. <Link className="link-arrow" to="/tutor">Ask the tutor <ArrowRight size={13} /></Link></p>

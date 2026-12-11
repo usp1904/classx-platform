@@ -197,13 +197,15 @@ npm run e2e
 - Ends with one check-for-understanding question in child-friendly language
 - Grounded in curriculum citations; no fabricated facts
 
-## SPEC-23 Learning Aids — 30 understanding features per chapter
+## SPEC-23 Learning Aids — 32 understanding features per chapter
 
-- Every authored chapter exposes 30 learning aids: TLDR, KeyIdeas, BigPicture, ChapterOverview, WhyItMatters, CheatSheet, Recap, ExamNotes, MindMap, ConceptMap, FlowChart, Diagram, VisualSummary, FormulaSheet, SolveLikeATeacher, ShortcutMethods, MistakeGuide, ProblemPatterns, WorkedExamples, CauseEffect, ProcessBreakdown, Mechanism, ScientificStory, BreakItDown, LearnFromScratch, TutorMode, StoryMethodwithMemoryHooks, ConceptConnections, LearningPath, QuizMe
+- Every authored chapter exposes 32 learning aids: TLDR, KeyIdeas, BigPicture, ChapterOverview, WhyItMatters, CheatSheet, Recap, ExamNotes, MindMap, ConceptMap, FlowChart, Diagram, VisualSummary, FormulaSheet, SolveLikeATeacher, ShortcutMethods, MistakeGuide, ProblemPatterns, WorkedExamples, CauseEffect, ProcessBreakdown, Mechanism, ScientificStory, BreakItDown, LearnFromScratch, TutorMode, StoryMethodwithMemoryHooks, ConceptConnections, LearningPath, QuizMe, ELI, FlashCards
+- Each aid is an independent agent skill (`server/lib/agents/registry.js`): declared pedagogical goal, reasoning strategy, inputs, output schema and handoffs. All agents receive the shared foundation context (`server/lib/agents/context.js`): topic, subject, curriculum structure, learning history and proficiency derived from the progress store (guest defaults when anonymous)
 - Each aid is optional; chapters show only aids that have authored content
-- Aids render in a unified Learning Aids viewer accessible from the chapter reader
-- QuizMe generates practice questions from the chapter's question bank
-- MindMap/ConceptMap/FlowChart/Diagram render as SVG visuals
+- Aids render in the existing unified Learning Aids viewer accessible from the chapter reader (no separate page per aid)
+- QuizMe generates practice questions from the chapter's question bank in MCQ, true/false, fill-blank and scenario modes, with adaptive target difficulty from proficiency
+- ELI adapts explanation complexity across levels 5/10/15/18 (sentence caps, jargon replacement/glossing, concrete examples); FlashCards serve basic, cloze and reverse active-recall modes
+- MindMap/FlowChart/Diagram/ProcessBreakdown emit deterministic Mermaid sources rendered as SVG visuals; ConceptMap edges carry relation labels (causes/influences/depends-on)
 - FormulaSheet extracts theorems, shortcuts, and key formulas
 - ExamNotes and CheatSheet are concise revision summaries
 - SolveLikeATeacher walks through a worked example step by step

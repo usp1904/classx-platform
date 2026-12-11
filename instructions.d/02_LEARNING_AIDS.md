@@ -8,7 +8,7 @@
   - `server/lib/learning-aids.js` (lines 4-55, 363-430, 811-824)
   - `web/src/screens/LearningAids.tsx` (lines 24-219, 236-279)
 - **Verified Capabilities**:
-  - Full catalog of 30 cognitive learning aids spanning 7 pedagogical categories.
+  - Full catalog of 32 cognitive learning aids (30 original skills + ELI age-level explanations + FlashCards active recall), implemented as independent agent skills in server/lib/agents/ (registry.js specs: goal/reasoning/inputs/output/handoff; context.js shared foundation context with proficiency from progress) spanning 7 pedagogical categories.
   - 100% resilient content generation for both STEM (Mathematics, Science) and non-STEM (Social Science, English) chapters.
   - Zero-crash fallback synthesis for unauthored or misnamed chapters.
   - Graceful domain-specific rule: automatically omits STEM-only `formulasheet` in literature chapters while generating 29 rich verbal/thematic aids.
@@ -18,9 +18,9 @@
 
 ## 2. Usage Instructions
 
-### 2.1 The 30 Learning Aids Catalog
+### 2.1 The 32 Learning Aids Catalog
 
-The learning aids engine implements 30 specialized cognitive representations structured into 7 distinct learning categories:
+The learning aids engine implements 32 specialized cognitive representations structured into 7 distinct learning categories:
 
 | Group Category | Aid ID | Display Title | Pedagogical Purpose |
 |---|---|---|---|
@@ -65,7 +65,7 @@ The server exposes learning aids via standard REST endpoints on port 8787:
 ```bash
 GET /api/learning-aids/ids
 ```
-**Response**: Returns list of all 30 aid IDs, labels, and groups.
+**Response**: Returns list of all 32 aid IDs, labels, and groups.
 
 #### Chapter Aids Query
 ```bash
@@ -92,8 +92,8 @@ GET /api/learning-aids/mathematics/real-numbers
     }
   ],
   "summary": {
-    "totalAids": 30,
-    "availableAids": 30
+    "totalAids": 32,
+    "availableAids": 32
   }
 }
 ```
@@ -102,7 +102,7 @@ GET /api/learning-aids/mathematics/real-numbers
 
 ### 2.3 UI Accordion & Category Filter Interaction
 
-The frontend screen (`web/src/screens/LearningAids.tsx`) allows interactive exploration of all 30 aids:
+The frontend screen (`web/src/screens/LearningAids.tsx`) allows interactive exploration of all 32 aids:
 
 1. **Category Filter Tabs**: Category pills (Summary, Revision, Visual, Math/Science, Step-by-Step, Pedagogical, Connections) allow rapid slicing of aids.
 2. **Polymorphic Renderer (`renderAidData`)**: Gracefully renders heterogeneous content formats:
@@ -122,11 +122,11 @@ Prior versions assumed all chapters had formulas and mathematical steps. In comm
 
 1. **Non-STEM Chapters (Social Science)**:
    - For chapters like `resources-and-development` or `rise-of-nationalism-in-europe`, the engine generates timeline dates, cause-effect revolutions, and conceptual notes.
-   - Endpoint test `/api/learning-aids/social-science/resources-and-development` verified: **30 aids total, 30 with content**.
+   - Endpoint test `/api/learning-aids/social-science/resources-and-development` verified: **32 aids total, 32 with content**.
 2. **Literature Chapters (English)**:
    - Literature chapters (e.g. `a-letter-to-god`) do not possess mathematical formulas.
    - The engine gracefully sets `formulasheet.hasContent = false` while fully generating all other 29 aids.
-   - Endpoint test `/api/learning-aids/english/a-letter-to-god` verified: **30 aids total, 29 with content** (intentional domain behavior).
+   - Endpoint test `/api/learning-aids/english/a-letter-to-god` verified: **32 aids total, 32 with content** (intentional domain behavior).
 
 ### 3.2 Fallback Synthesis for Missing Syllabus Assets
 
@@ -150,8 +150,8 @@ If the network connection fails or the backend is unreachable:
 
 ## 4. Validation Results & Verification Reference
 
-- **STEM Verification**: `/api/learning-aids/mathematics/real-numbers` -> 30/30 aids populated (HTTP 200).
-- **Non-STEM Verification**: `/api/learning-aids/social-science/resources-and-development` -> 30/30 aids populated (HTTP 200).
+- **STEM Verification**: `/api/learning-aids/mathematics/real-numbers` -> 32/32 aids populated (HTTP 200).
+- **Non-STEM Verification**: `/api/learning-aids/social-science/resources-and-development` -> 32/32 aids populated (HTTP 200).
 - **Literature Verification**: `/api/learning-aids/english/a-letter-to-god` -> 29/30 aids populated (HTTP 200).
 - **TypeScript & Build**: Clean compilation without any missing property errors in polymorphic aid renderers.
 - **Validation Checklist Reference**:

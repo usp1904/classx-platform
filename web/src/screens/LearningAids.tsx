@@ -6,6 +6,10 @@ import {
   AlertTriangle, CheckCircle2, Search,
 } from 'lucide-react';
 import { Badge, Button, Card, SectionHeader } from '../components/ui';
+import { MermaidBlock } from '../components/learning-aids/MermaidBlock';
+import { FlashcardDeck } from '../components/learning-aids/FlashcardDeck';
+import { QuizMeRunner } from '../components/learning-aids/QuizMeRunner';
+import { EliViewer } from '../components/learning-aids/EliViewer';
 import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { api } from '../api';
 import { useApp } from '../lib/store';
@@ -59,12 +63,19 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
               <span>Step-by-Step Pedagogical Walkthrough:</span>
             </div>
             <ol className="list-none space-y-1.5 text-xs text-[#3F3F46] mb-3 pl-1">
-              {(ex.steps || []).map((s: string, j: number) => (
-                <li key={j} className="flex gap-2.5 items-start">
-                  <span className="w-5 h-5 rounded-full bg-[#DCFCE7] border border-[#1B4332] text-[#1B4332] text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">{j + 1}</span>
-                  <span className="text-xs leading-relaxed text-[#18181B]">{s}</span>
-                </li>
-              ))}
+              {(ex.steps || []).map((s: any, j: number) => {
+                const stepText = typeof s === 'string' ? s : (s?.text || '');
+                const stepWhy = typeof s === 'string' ? '' : (s?.why || '');
+                return (
+                  <li key={j} className="flex gap-2.5 items-start">
+                    <span className="w-5 h-5 rounded-full bg-[#DCFCE7] border border-[#1B4332] text-[#1B4332] text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">{j + 1}</span>
+                    <span className="text-xs leading-relaxed text-[#18181B]">
+                      {stepText}
+                      {stepWhy && <span className="block text-[11px] text-[#71717A] mt-0.5">Why: {stepWhy}</span>}
+                    </span>
+                  </li>
+                );
+              })}
             </ol>
             {ex.finalAnswer && (
               <div className="p-3 bg-[#DCFCE7] border border-[#1B4332] rounded-lg mb-2">
@@ -72,16 +83,16 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
                 <p className="text-sm font-semibold text-[#18181B]">{ex.finalAnswer}</p>
               </div>
             )}
-            {data.shortcut && (
+            {(ex.shortcut || data.shortcut) && (
               <div className="p-3 bg-[#FEF08A] border border-[#B45309] rounded-lg mb-2">
                 <span className="text-xs font-semibold text-[#92400E] block mb-0.5">Competitive Shortcut (IIT/DSC/NEET):</span>
-                <p className="text-xs text-[#18181B]">{data.shortcut}</p>
+                <p className="text-xs text-[#18181B]">{ex.shortcut || data.shortcut}</p>
               </div>
             )}
-            {data.memoryHook && (
+            {(ex.memoryHook || data.memoryHook) && (
               <div className="p-3 bg-[#FEF08A] border border-[#E4E2DD] rounded-lg">
                 <span className="text-xs font-semibold text-[#92400E] block mb-0.5">Mnemonic Memory Hook:</span>
-                <p className="text-xs text-[#18181B]">{data.memoryHook}</p>
+                <p className="text-xs text-[#18181B]">{ex.memoryHook || data.memoryHook}</p>
               </div>
             )}
           </div>
@@ -155,8 +166,10 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
 
   // ---- Concept Map Nodes / Connections ----
   if (aidId === 'conceptmap' || aidId === 'conceptconnections') {
-    const nodes = data?.nodes || [];
-    const edges = data?.edges || [];
+    const nodes = data?.nodes || data?.internal?.nodes || [];
+    const edges = data?.edges || data?.internal?.edges || [];
+    const relations = data?.relations || data?.internal?.relations || [];
+    const external = data?.external || [];
     return (
       <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD]">
         <div className="text-xs font-semibold text-[#1B4332] mb-3 flex items-center justify-between">
@@ -178,19 +191,78 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
               {edges.slice(0, 8).map((edge: any, i: number) => {
                 const from = Array.isArray(edge) ? edge[0] : edge.from;
                 const to = Array.isArray(edge) ? edge[1] : edge.to;
+                const label = (Array.isArray(edge) ? edge[2] : edge.label) || relations[i]?.label || '';
+                const fromText = nodes.find((n: any) => n.id === from)?.label || nodes.find((n: any) => n.id === from)?.name || from;
+                const toText = nodes.find((n: any) => n.id === to)?.label || nodes.find((n: any) => n.id === to)?.name || to;
                 return (
                   <div key={i} className="text-[11px] text-[#18181B] bg-[#F3F1EC] px-2.5 py-1 rounded border border-[#E4E2DD] flex items-center gap-1.5">
-                    <span className="text-[#1B4332] font-semibold">{from}</span>
-                    <span className="text-[#71717A]">→</span>
-                    <span className="text-[#D95D39] font-semibold">{to}</span>
+                    <span className="text-[#1B4332] font-semibold">{fromText}</span>
+                    <span className="text-[#71717A]">{label ? `${label} →` : '→'}</span>
+                    <span className="text-[#D95D39] font-semibold">{toText}</span>
                   </div>
                 );
               })}
             </div>
           </div>
         )}
+        {external.length > 0 && (
+          <div className="mt-3 pt-3 border-t border-[#E4E2DD]">
+            <span className="text-[11px] font-semibold text-[#52525B] block mb-2">Connects across subjects:</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {external.slice(0, 6).map((ext: any, i: number) => (
+                <div key={i} className="text-[11px] text-[#18181B] bg-[#F3F1EC] px-2.5 py-1 rounded border border-[#E4E2DD]">
+                  <span className="font-semibold text-[#1B4332]">{ext.concept}</span>
+                  <span className="text-[#71717A]"> · {ext.subjectName || ext.subjectId} — {ext.chapterName}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
+  }
+
+  // ---- Visual agents: Mermaid diagrams ----
+  if ((aidId === 'mindmap' || aidId === 'flowchart' || aidId === 'processbreakdown' || aidId === 'diagram') && typeof data?.mermaid === 'string' && data.mermaid) {
+    return (
+      <div className="space-y-3">
+        <MermaidBlock source={data.mermaid} />
+        {aidId === 'processbreakdown' && (data.input || data.output) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            {data.input && <div className="p-2.5 rounded-lg bg-[#F3F1EC] border border-[#E4E2DD]"><span className="font-semibold text-[#1B4332] block mb-1">Input</span>{data.input}</div>}
+            {data.output && <div className="p-2.5 rounded-lg bg-[#F3F1EC] border border-[#E4E2DD]"><span className="font-semibold text-[#1B4332] block mb-1">Output</span>{data.output}</div>}
+          </div>
+        )}
+        {data.caption && <p className="text-[11px] text-[#71717A]">{data.caption}</p>}
+        {Array.isArray(data.branches) && data.branches.length > 0 && (
+          <div className="space-y-1">
+            {data.branches.map((branch: any, i: number) => (
+              <div key={i} className="p-2.5 rounded-lg bg-[#FAF9F6] border border-[#E4E2DD] text-xs text-[#18181B]">
+                <span className="font-semibold">{branch.name || branch.title}</span>
+                {(branch.subtopics || branch.children || []).length > 0 && (
+                  <span className="text-[#52525B]"> — {(branch.subtopics || branch.children || []).map((s: any) => (typeof s === 'string' ? s : s.name || s.title)).join(', ')}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ---- ELI age-adapted explanations ----
+  if (aidId === 'eli' && Array.isArray(data?.levels)) {
+    return <EliViewer data={data} />;
+  }
+
+  // ---- Flashcards: active recall ----
+  if (aidId === 'flashcards') {
+    return <FlashcardDeck cards={data?.cards || (Array.isArray(data) ? data : [])} />;
+  }
+
+  // ---- QuizMe: MCQ / true-false / fill-blank / scenario ----
+  if (aidId === 'quizme' && (Array.isArray(data?.questions) || Array.isArray(data?.scenario))) {
+    return <QuizMeRunner data={data} />;
   }
 
   // ---- Generic structured rendering ----
@@ -199,7 +271,7 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
       <div className="space-y-2">
         {data.map((item: any, i: number) => (
           <div key={i} className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E4E2DD] text-xs text-[#18181B] leading-relaxed">
-            {typeof item === 'string' ? item : item.summary || item.title || item.statement || item.description || JSON.stringify(item)}
+            {typeof item === 'string' ? item : item.summary || item.title || item.statement || item.description || item.explanation || item.content || item.detail || item.method || item.reason || JSON.stringify(item)}
           </div>
         ))}
       </div>
@@ -239,7 +311,7 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
 export default function LearningAids() {
   const { subjectId: sId, chapterId: cId } = useParams<{ subjectId?: string; chapterId?: string }>();
   const navigate = useNavigate();
-  const { curriculum } = useApp();
+  const { curriculum, progress } = useApp();
 
   const subjectId = sId || 'mathematics';
   const chapterId = cId || 'real-numbers';
@@ -254,7 +326,7 @@ export default function LearningAids() {
   const loadData = () => {
     setLoading(true);
     setFetchError(false);
-    api.learningAids(subjectId, chapterId).then((payload) => {
+    api.learningAids(subjectId, chapterId, progress?.userId).then((payload) => {
       if (payload && payload.aids && payload.aids.length > 0) {
         setData(payload);
         setFetchError(false);
@@ -277,7 +349,7 @@ export default function LearningAids() {
   const currentSubject = curriculum?.subjects?.find((s) => s.id === subjectId);
   const currentChapter = currentSubject?.chapters?.find((c) => c.id === chapterId);
 
-  if (loading) return <div className="page-loading"><div className="loader-ring" /><span>Compiling 30 Master Learning Aids…</span></div>;
+  if (loading) return <div className="page-loading"><div className="loader-ring" /><span>Compiling Learning Aids…</span></div>;
 
   if (fetchError || !data) {
     return (
@@ -317,13 +389,13 @@ export default function LearningAids() {
             <Compass size={14} className="text-[#1B4332]" />
             <span>Class X · CBSE, DSC &amp; UPSC Foundation Companion</span>
           </div>
-          <h1>30 Learning Aids</h1>
+          <h1>{aids.length} Learning Aids</h1>
           <p>
-            Master <strong>{data.chapterName || chapterId}</strong> across 30 cognitive formats — from TL;DR quick cards and examiner cheat sheets to teacher-grade walkthroughs.
+            Master <strong>{data.chapterName || chapterId}</strong> across {aids.length} cognitive formats — from TL;DR quick cards and examiner cheat sheets to teacher-grade walkthroughs.
           </p>
         </div>
         <div className="flex gap-2">
-          <Badge tone="mint" className="text-xs font-bold">{aidsWithContent.length} / 30 Ready</Badge>
+          <Badge tone="mint" className="text-xs font-bold">{aidsWithContent.length} / {aids.length} Ready</Badge>
           <Badge tone={data.hasLesson ? 'forest' : 'neutral'} className="text-xs">{data.hasLesson ? 'Complete Lesson' : 'Syllabus Map'}</Badge>
         </div>
       </div>
@@ -349,7 +421,7 @@ export default function LearningAids() {
           className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors border ${selectedGroup === 'all' ? 'bg-[#1B4332] text-[#FAF9F6] border-[#1B4332]' : 'bg-[#F3F1EC] border-[#E4E2DD] text-[#52525B] hover:bg-[#EAE7E0]'}`}
           onClick={() => setSelectedGroup('all')}
         >
-          All 30 Aids
+          All {aids.length} Aids
         </button>
         {Object.entries(GROUP_LABELS).map(([key, info]) => {
           const count = aids.filter((a) => a.group === key && a.hasContent).length;

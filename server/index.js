@@ -12,7 +12,7 @@ import { curriculum, subjects, getChapter, getLesson, getPlan, getStats, getSubj
 import { getConceptGraph, getIndex, ragStats } from './lib/rag.js';
 import { getMultimodelRag } from './lib/rag-multimodel.js';
 import { okfIndex } from './lib/okf-metadata.js';
-import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, AID_LABELS } from './lib/learning-aids.js';
+import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, getAgentSpecs, AID_LABELS } from './lib/learning-aids.js';
 import { askTutor } from './lib/ai.js';
 import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer } from './lib/agentic-rag.js';
 import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
@@ -852,18 +852,27 @@ app.get('/api/search/multimodel', async (req, res) => {
 });
 
 /* ---- SPEC-23 Learning Aids ---- */
-app.get('/api/learning-aids/:subjectId/:chapterId', (req, res) => {
-  const { subjectId, chapterId } = req.params;
-  const aids = getLearningAids(subjectId, chapterId);
-  res.json({ ok: true, ...aids });
-});
+// Static segments must be registered before :subjectId/:chapterId, otherwise
+// /group/:group is swallowed as subjectId='group'.
 app.get('/api/learning-aids/ids', (req, res) => {
-  res.json({ ok: true, aidIds: getAllAidIds(), aidLabels: AID_LABELS, aidGroups: getAidGroups() });
+  res.json({ ok: true, aidIds: getAllAidIds(), aidLabels: AID_LABELS, aidGroups: getAidGroups(), agentSpecs: getAgentSpecs() });
 });
 app.get('/api/learning-aids/group/:group', (req, res) => {
   const { group } = req.params;
   const aids = getAllAidIds().filter((id) => getAidGroup(id) === group);
   res.json({ ok: true, group, aids });
+});
+app.get('/api/learning-aids/:subjectId/:chapterId', async (req, res) => {
+  const { subjectId, chapterId } = req.params;
+  // Shared context: proficiency + history personalize ELI default level,
+  // QuizMe adaptive target and LearningPath completion. Guests get defaults.
+  let progress = null;
+  try {
+    const userId = resolveUserId(req, String(req.query.userId || '')) || 'guest';
+    progress = await getProgress(userId);
+  } catch { progress = null; }
+  const aids = getLearningAids(subjectId, chapterId, { progress });
+  res.json({ ok: true, ...aids });
 });
 
 app.get('/api/graph/:subjectId/:chapterId', (req, res) => {
@@ -898,9 +907,22 @@ app.get('/api/library', (req, res) => {
 
 const PUBLIC = path.join(__dirname, 'public');
 if (fs.existsSync(PUBLIC)) {
-  app.use(express.static(PUBLIC, { maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0, etag: true }));
+  app.use(express.static(PUBLIC, {
+    maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0,
+    etag: true,
+    // index.html must never be long-cached: a stale shell references hashed
+    // chunks that no longer exist after a deploy (blank page on back-nav).
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html')) res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) return next();
+    // Asset-like misses are real 404s. Serving index.html for a missing .js
+    // chunk makes dynamic import() fail with a MIME error instead of a
+    // recoverable load error.
+    if (path.extname(req.path)) return res.status(404).json({ ok: false, error: 'Asset not found' });
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(path.join(PUBLIC, 'index.html'));
   });
 }
