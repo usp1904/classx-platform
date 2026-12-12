@@ -9,7 +9,7 @@ import { getMultimodelRag } from './rag-multimodel.js';
 import { okfIndex } from './okf-metadata.js';
 import { sanitizePromptInput } from './security.js';
 import { isValidVideoId } from './youtube.js';
-import { resolveProvider } from './ai.js';
+import { resolveProvider, tutorTemperature } from './ai.js';
 import { composePersonaAnswer } from './persona-composer.js';
 import { verifyGroundedLayers } from './grounding-verifier.js';
 import { recordRagMetric } from './rag-telemetry.js';
@@ -1740,7 +1740,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
       },
       body: JSON.stringify({
         model: provider.model,
-        temperature: 0.2,
+        temperature: tutorTemperature(0.2),
         max_tokens: 900,
         response_format: { type: 'json_object' },
         messages: [

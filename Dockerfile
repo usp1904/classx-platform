@@ -3,7 +3,9 @@
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS builder
 WORKDIR /app
 ARG GIT_SHA=dev
-ENV NODE_OPTIONS=--max-old-space-size=512
+# Builder needs more heap than the runtime: Rollup now parses the lazy
+# mermaid chunk graph (512MB OOM-aborts with exit 134 during vite build).
+ENV NODE_OPTIONS=--max-old-space-size=1024
 COPY package.json package-lock.json ./
 RUN npm ci
 ENV VITE_API_BASE_URL=/api
