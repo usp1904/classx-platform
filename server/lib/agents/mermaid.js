@@ -2,11 +2,15 @@
 // from authored lesson data, so every label is stripped of Mermaid syntax.
 
 export function cleanLabel(value, fallback = 'Step') {
-  const cleaned = String(value ?? '')
-    .replace(/[\[\]{}();"]/g, '')
+  let cleaned = String(value ?? '')
+    .replace(/[\[\]{}()";]/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 60);
+    .trim();
+  if (cleaned.length > 60) {
+    const cut = cleaned.slice(0, 60);
+    const space = cut.lastIndexOf(' ');
+    cleaned = (space > 30 ? cut.slice(0, space) : cut).trim();
+  }
   return cleaned || fallback;
 }
 
@@ -39,6 +43,7 @@ export function flowchartSource(title, steps = []) {
 }
 
 export function conceptRelations(nodes = [], edges = []) {
+  const nodeOf = new Map(nodes.map((n) => [n.id, n]));
   const labelOf = new Map(nodes.map((n) => [n.id, n.label || n.name || n.id]));
   return edges.map((edge) => {
     const from = Array.isArray(edge) ? edge[0] : edge.from;
@@ -46,10 +51,18 @@ export function conceptRelations(nodes = [], edges = []) {
     const explicit = Array.isArray(edge) ? null : edge.label || edge.relation;
     const fromLabel = labelOf.get(from) || String(from || '');
     const toLabel = labelOf.get(to) || String(to || '');
-    let label = explicit || 'influences';
+    let label = explicit;
     if (!explicit) {
-      if (/cause|reason|leads|because/i.test(fromLabel) || /effect|result/i.test(toLabel)) label = 'causes';
+      const fromGroup = String(nodeOf.get(from)?.group || '').toLowerCase();
+      const toGroup = String(nodeOf.get(to)?.group || '').toLowerCase();
+      if (/goal/.test(toGroup)) label = 'applies-to';
+      else if (/proof/.test(toGroup)) label = 'supports-proof';
+      else if (/technique/.test(toGroup)) label = 'solved-by';
+      else if (/algorithm/.test(toGroup)) label = 'computed-by';
+      else if (/application/.test(toGroup) || /application/.test(fromGroup)) label = 'used-in';
+      else if (/cause|reason|leads|because/i.test(fromLabel) || /effect|result/i.test(toLabel)) label = 'causes';
       else if (/depend|require|prereq/i.test(toLabel)) label = 'depends-on';
+      else label = 'builds-on';
     }
     return { from, to, label, fromLabel, toLabel };
   });

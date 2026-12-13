@@ -2,12 +2,32 @@ import { getLesson, getChapter, subjects, subjectById } from './data.js';
 import { getConceptGraph } from './rag.js';
 import { AGENT_SPECS, getAgentSpec, getAgentSpecs } from './agents/registry.js';
 import { buildSharedContext } from './agents/context.js';
-import { buildEli } from './agents/eli.js';
+import { buildEli, simplifyEli5 } from './agents/eli.js';
 import { buildFlashcards, normalizeDifficulty, firstSentence } from './agents/flashcards.js';
 import { mindmapSource, flowchartSource, conceptRelations, diagramSource } from './agents/mermaid.js';
 import { buildTrueFalse, buildFillBlank } from './agents/quizmodes.js';
 
 export { getAgentSpec, getAgentSpecs };
+
+// Grounded concept text: the first substantive, authored field on a concept.
+// Subjects store concept prose under different keys (explanation / purpose /
+// key_points / real_life_* / day_to_day_usage); this keeps every aid sourced
+// from real lesson content instead of empty placeholders.
+function conceptText(c = {}) {
+  const candidates = [
+    c.explanation,
+    c.purpose,
+    Array.isArray(c.key_points) ? c.key_points[0] : '',
+    c.real_life_application,
+    c.real_life_example,
+    Array.isArray(c.day_to_day_usage) ? c.day_to_day_usage[0] : c.day_to_day_usage,
+  ];
+  for (const value of candidates) {
+    const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+    if (text.length >= 10) return text;
+  }
+  return '';
+}
 
 // Catalog derived from the agent registry (single source of truth):
 // 32 skills = original 30 + eli + flashcards, appended in spec order.
@@ -54,54 +74,41 @@ function safeStr(value) {
   return String(value);
 }
 
+function truncateWords(value, max) {
+  const s = safeStr(value).replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  const head = space > max * 0.5 ? cut.slice(0, space) : cut;
+  return `${head.replace(/[.,;:!?\-–—]+$/, '')}…`;
+}
+
 /**
  * ELI5-style explanation: simplifies complex text into 5-year-old language.
  */
-function eli5(text, subjectId) {
-  if (!text) return '';
-  let t = String(text);
-  // Replace complex words with simpler equivalents
-  const replacements = [
-    [/photosynthesis/i, 'plants making food from sunlight'],
-    [/respiration/i, 'breathing to get energy'],
-    [/democracy/i, 'everyone voting and choosing together'],
-    [/constitution/i, 'the main rulebook of a country'],
-    [/fraction/i, 'a piece of a whole'],
-    [/theorem/i, 'a math rule that is always true'],
-    [/equation/i, 'a math sentence with = sign'],
-    [/variable/i, 'a mystery number we need to find'],
-    [/polynomial/i, 'a math expression with x'],
-    [/trigonometry/i, 'measuring triangles'],
-    [/circumference/i, 'distance around a circle'],
-    [/hypotenuse/i, 'the longest side of a right triangle'],
-  ];
-  replacements.forEach(([re, repl]) => {
-    t = t.replace(re, repl);
-  });
-  return t;
+function eli5(text) {
+  return simplifyEli5(text);
 }
 
 /**
  * Build solved exercise with ELI5 step-by-step, comments per step, formulas, why it matters.
  */
 function buildSolvedExercise(problem, subjectId) {
-  const steps = problem.solution_step_by_step || problem.solution || [];
+  const steps = (problem.solution_step_by_step || problem.solution || [])
+    .map((s) => String(s ?? '').trim())
+    .filter(Boolean);
   const finalAnswer = problem.final_answer || problem.answer || '';
   const shortcut = problem.competitive_shortcut || problem.board_tip || '';
   const bookSource = problem.book_source || 'NCERT Textbook';
 
-  const formulaUsed = extractFormulaUsed(steps.join(' '), subjectId);
+  const formulaUsed = extractFormulaUsed(steps, subjectId);
   // ELI5-ify each step with a per-step WHY (formula purpose when known)
   const eli5Steps = steps.map((s, i) => ({
     stepNumber: i + 1,
     text: s,
     eli5: eli5(s, subjectId),
-    why: i === 0 ? 'Start here: identify what is given.' :
-         i === steps.length - 1 ? 'Final step: write the answer with units.' :
-         formulaUsed.formula ? `Use this method: ${formulaUsed.when}` : `Step ${i + 1}: ${s}`,
-    comment: i === 0 ? 'Start here: identify what is given.' :
-             i === steps.length - 1 ? 'Final step: write the answer.' :
-             `Step ${i + 1}: follow the logic carefully.`,
+    why: formulaUsed.formula ? formulaUsed.when : s,
+    comment: s,
   }));
 
   return {
@@ -115,20 +122,21 @@ function buildSolvedExercise(problem, subjectId) {
     whyThisMethod: extractWhyThisMethod(shortcut),
     bookSource,
     difficulty: problem.difficulty || 'medium',
-    memoryHook: problem.memoryHook || `Remember: ${problem.question.slice(0, 40)}...`,
+    memoryHook: problem.memoryHook || `Remember: ${truncateWords(problem.question, 40)}`,
   };
 }
 
 function extractFormulaUsed(text, subjectId) {
+  const texts = (Array.isArray(text) ? text : [String(text || '')]).map((s) => String(s || ''));
   const formulaMap = {
     mathematics: [
       { pattern: /hcf|gcd|euclid/i, formula: 'HCF/GCD via Euclid\'s Algorithm', when: 'When finding the largest common divisor of two numbers' },
       { pattern: /lcm/i, formula: 'LCM via Prime Factorization', when: 'When finding the smallest common multiple' },
       { pattern: /a × b = lcm|a.*b.*lcm.*hcf/i, formula: 'a × b = LCM × HCF', when: 'To find one number when LCM, HCF and other number are known' },
       { pattern: /prime factorization|prime factor/i, formula: 'Prime Factorization', when: 'To break down composite numbers into prime factors' },
-      { pattern: /decimal|terminat/i, formula: 'Denominator Prime Factor Rule', when: 'To check if a decimal terminates (only prime factors 2 and 5)' },
-      { pattern: /quadratic/i, formula: 'Quadratic Formula: x = (-b ± √(b²-4ac)) / 2a', when: 'To solve ax² + bx + c = 0' },
-      { pattern: /pythagoras|right.?triangle/i, formula: 'a² + b² = c² (Pythagoras)', when: 'For right-angled triangles' },
+      { pattern: /decimal expansion|terminating decimal|denominator.*\b2\b.*\b5\b/i, formula: 'Denominator Prime Factor Rule', when: 'To check if a decimal terminates (only prime factors 2 and 5)' },
+      { pattern: /quadratic formula|discriminant|ax²\s*\+\s*bx|\(-b\s*±|x²\s*[-+]\s*\d+\s*x/i, formula: 'Quadratic Formula: x = (-b ± √(b²-4ac)) / 2a', when: 'To solve ax² + bx + c = 0' },
+      { pattern: /pythagoras|a²\s*\+\s*b²\s*=\s*c²/i, formula: 'a² + b² = c² (Pythagoras)', when: 'For right-angled triangles' },
     ],
     science: [
       { pattern: /photosynthesis/i, formula: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', when: 'Photosynthesis — plants make food' },
@@ -140,9 +148,9 @@ function extractFormulaUsed(text, subjectId) {
   };
   const subjectFormulas = formulaMap[subjectId] || [];
   for (const { pattern, formula, when } of subjectFormulas) {
-    if (pattern.test(text)) return { formula, when };
+    if (texts.some((s) => pattern.test(s))) return { formula, when };
   }
-  return { formula: 'Step-by-step logical reasoning', when: 'Apply the concept step by step' };
+  return { formula: '', when: '' };
 }
 
 function extractWhyThisMethod(shortcut) {
@@ -171,10 +179,10 @@ function buildScienceExperiments(lesson, chapterName) {
       materialsRequired: ['NCERT Textbook', 'Notebook', 'Pen/Pencil', 'Related lab equipment (as per school lab)'],
       steps: [
         `Step 1: Read the concept "${name}" carefully from your NCERT textbook.`,
-        `Step 2: Write down the definition: ${safeStr(explanation).slice(0, 120)}`,
+        `Step 2: Write down the definition: ${truncateWords(explanation, 120)}`,
         `Step 3: Perform the activity described in the textbook for this concept under teacher supervision.`,
         `Step 4: Record your observations in a table with columns: What I did, What I saw, What it means.`,
-        `Step 5: Write the conclusion connecting to real life: ${safeStr(realLife).slice(0, 120)}`,
+        `Step 5: Write the conclusion connecting to real life: ${truncateWords(realLife, 120)}`,
       ],
       observations: 'Record observations as per your school science lab manual. Note down measurements, colors, changes, and results.',
       conclusion: `The experiment confirms: ${name} works exactly as explained in the textbook.`,
@@ -200,7 +208,7 @@ function buildMcqAnswers(quizzes) {
     correctAnswer: q.options?.[q.correct] || '',
     explanation: q.explanation?.correct || q.explanation?.wrong_options || 'Refer to NCERT textbook for detailed explanation.',
     difficulty: q.difficulty || 'medium',
-    memoryHook: q.memoryHook || `Remember: ${q.question.slice(0, 40)}...`,
+    memoryHook: q.memoryHook || `Remember: ${truncateWords(q.question, 40)}`,
   }));
 }
 
@@ -286,7 +294,7 @@ function buildSocialStudiesData(lesson, chapterName) {
       importantDates.push({
         year: d,
         event: name,
-        description: safeStr(explanation).slice(0, 150),
+        description: truncateWords(explanation, 150),
       });
     });
 
@@ -296,7 +304,7 @@ function buildSocialStudiesData(lesson, chapterName) {
       revoltsAndWars.push({
         name,
         type: /revolt|rebellion|uprising|mutiny/i.test(text) ? 'Revolt/Uprising' : /war|battle/i.test(text) ? 'War' : 'Movement',
-        description: safeStr(explanation).slice(0, 200),
+        description: truncateWords(explanation, 200),
         significance: 'Important event in Indian/World history',
         memoryHook: `Remember ${name}: ${c.key_points?.[0] || ''}`,
       });
@@ -306,7 +314,7 @@ function buildSocialStudiesData(lesson, chapterName) {
       renaissanceEvents.push({
         name,
         period: '14th–19th Century',
-        description: safeStr(explanation).slice(0, 200),
+        description: truncateWords(explanation, 200),
         impact: 'Shaped modern world history',
       });
     }
@@ -429,7 +437,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     title: c.name || c.title || 'Key Concept',
     explanation: c.explanation || c.purpose || c.key_points?.[0] || '',
     eli5: eli5(c.explanation || c.purpose || '', subjectId),
-    realLife: c.real_life_example || c.real_life_application || '',
+    realLife: c.real_life_example || c.real_life_application || c.day_to_day_usage
+      || (Array.isArray(c.key_points) ? c.key_points[0] : '') || c.explanation || c.purpose || '',
   }));
 
   // ---- Big Picture ----
@@ -473,14 +482,19 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Cheat Sheet ----
   const cheatsheet = [
     ...theorems.slice(0, 3).map((t) => ({ name: t.name, statement: t.statement || '', type: 'theorem', kind: 'formula', formula: t.statement || '' })),
-    ...concepts.slice(0, 3).map((c) => ({ name: c.name || c.title, statement: c.explanation || c.key_points?.[0] || '', type: 'concept', kind: 'definition' })),
+    ...concepts.slice(0, 3).map((c) => ({ name: c.name || c.title, statement: conceptText(c), type: 'concept', kind: 'definition' })),
   ];
 
   // ---- Recap ----
   const recap = {
     title: 'Recap',
     learned: concepts.slice(0, 6).map((c) => c.name || c.title || 'Concept'),
-    remember: concepts.flatMap((c) => (Array.isArray(c.key_points) ? c.key_points.slice(0, 1) : [])).slice(0, 6),
+    remember: concepts
+      .map((c) => (Array.isArray(c.key_points) && c.key_points[0])
+        || c.purpose || c.real_life_application || c.real_life_example
+        || c.day_to_day_usage || firstSentence(c.explanation || '') || '')
+      .filter(Boolean)
+      .slice(0, 6),
   };
 
   // ---- Exam Notes ----
@@ -528,7 +542,9 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         reasoning: ex.board_mode || ex.solution || [],
         lesson: ex.topic || ex.title || '',
         difficulty: normalizeDifficulty(ex.difficulty),
-        answer: ex.answer || '',
+        answer: ex.answer || ex.final_answer
+          || (Array.isArray(ex.board_mode) ? String(ex.board_mode.slice(-1)[0] || '').replace(/^Step\s*\d+\s*[:.]\s*/i, '') : '')
+          || (Array.isArray(ex.solution) ? String(ex.solution.slice(-1)[0] || '') : ''),
         shortcut: ex.competitive_shortcut || ex.speed_mode || '',
         subject: subjectId,
       }))
@@ -551,37 +567,49 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     ? shortcuts.map((s) => ({
         id: s.name || s.title || 'shortcut',
         name: s.name || s.title || 'Shortcut Method',
-        method: s.method || s.description || '',
-        whenToUse: s.when_to_use || 'Use when the standard method is too lengthy for board exams.',
-        example: s.example || '',
+        method: s.method || s.description || s.concept || '',
+        whenToUse: s.when_to_use || s.real_numbers_application || s.concept || s.example || 'Use when the standard method is too lengthy for board exams.',
+        example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '',
         traditional: exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '',
       }))
-    : [
-        {
-          id: 'shortcut-1',
-          name: 'Structured 4-Step Solution Method',
-          method: 'Given Data → Formula / Theorem Quote → Stepwise Calculation → Final Answer with Units',
-          whenToUse: 'Universal technique for high-scoring answers in CBSE board exams',
-          example: 'Prevents omission of formula marks even if intermediate arithmetic error occurs',
-        },
-        {
-          id: 'shortcut-2',
-          name: 'Option Elimination in MCQs',
-          method: 'Check extreme values, dimensional consistency, and negative logic',
-          whenToUse: 'Competitive examinations (DSC/UPSC/JEE/NEET foundation) to solve within 30 seconds',
-          example: 'Quickly rules out 2 of 4 distractors before calculating',
-        },
-      ];
+    : concepts.slice(0, 5).map((c, i) => {
+        const name = c.name || c.title || `Concept ${i + 1}`;
+        const keyword = String(name).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4)[0] || '';
+        const example = exercises.find((e) => keyword && String(e.question || '').toLowerCase().includes(keyword))
+          || examples.find((ex) => keyword && String(ex.problem || ex.title || '').toLowerCase().includes(keyword));
+        return {
+          id: `shortcut-c${i + 1}`,
+          name: `${name} — recall-first method`,
+          method: conceptText(c),
+          whenToUse: `When a board question tests ${name}.`,
+          example: example?.question || example?.problem || '',
+          traditional: 'Read the full concept, then answer using the recalled definition and example.',
+        };
+      });
 
   // ---- Mistake Guide ----
+  const splitMisconception = (m) => {
+    if (typeof m !== 'string') return { misconception: m.misconception || '', correction: m.correction || '' };
+    const marker = /\s*(?:—\s*)?\b(FALSE|TRUE)\b[^:—]*[—:]\s*/i;
+    const idx = m.search(marker);
+    if (idx >= 0) {
+      return { misconception: m.slice(0, idx).trim(), correction: m.slice(idx).replace(marker, '').trim() || m };
+    }
+    const dash = m.split(/\s+—\s+/);
+    if (dash.length > 1) return { misconception: dash[0].trim(), correction: dash.slice(1).join(' — ').trim() };
+    return { misconception: m, correction: m };
+  };
   const mistakeguide = misconceptions.length > 0
-    ? misconceptions.map((m) => ({
-        id: m.misconception || 'mistake',
-        misconception: typeof m === 'string' ? m : (m.misconception || ''),
-        correction: typeof m === 'string' ? '' : (m.correction || ''),
-        whyItHappens: typeof m === 'string' ? '' : (m.why || m.cause || m.reason || ''),
-        howToAvoid: typeof m === 'string' ? '' : (m.howToAvoid || m.avoid || ''),
-      }))
+    ? misconceptions.map((m, index) => {
+        const split = splitMisconception(m);
+        return {
+          id: (typeof m === 'string' ? `mistake-${index + 1}` : (m.id || m.misconception || 'mistake')),
+          misconception: split.misconception,
+          correction: split.correction,
+          whyItHappens: typeof m === 'string' ? '' : (m.why || m.cause || m.reason || ''),
+          howToAvoid: typeof m === 'string' ? '' : (m.howToAvoid || m.avoid || ''),
+        };
+      })
     : [
         {
           id: 'mistake-1',
@@ -626,15 +654,15 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Formulasheet ----
   const rawFormulasheet = [
     ...theorems.map((t) => ({ name: t.name, kind: 'formula', statement: t.statement || '', formula: t.statement || '', whenToUse: t.real_world_utility || 'Apply when the theorem condition is met', example: t.examples?.[0]?.problem || '' })),
-    ...shortcuts.map((s) => ({ name: s.name || s.title || 'Shortcut', kind: 'rule', statement: s.description || '', formula: s.method || '', whenToUse: 'Use for quick calculation in board exams', example: s.example || '' })),
+    ...shortcuts.map((s) => ({ name: s.name || s.title || 'Shortcut', kind: 'rule', statement: s.concept || s.description || '', formula: s.method || s.concept || '', whenToUse: s.when_to_use || s.real_numbers_application || s.concept || 'Use for quick calculation in board exams', example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '' })),
   ];
   const formulasheet = rawFormulasheet.length > 0
     ? rawFormulasheet
     : concepts.slice(0, 5).map((c) => ({
         name: c.name || c.title,
         kind: subjectId === 'mathematics' || subjectId === 'science' ? 'rule' : 'pattern',
-        statement: c.explanation || '',
-        formula: c.purpose || c.key_points?.[0] || 'Standard syllabus rule',
+        statement: conceptText(c),
+        formula: c.purpose || conceptText(c),
         whenToUse: 'Apply when analyzing or writing board exam answers',
         example: c.real_life_example || '',
       }));
@@ -699,21 +727,21 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const scientificstory = (theorems && theorems.length) ? {
     title: 'Scientific Story',
     problem: chapter.summary || `A problem in ${chapter.name} needed solving.`,
-    discovery: theorems[0].statement || '',
+    discovery: theorems[0].statement || conceptText(concepts[0]) || chapter.summary || '',
     experiment: scienceExperiments[0]?.objective || '',
-    result: theorems[0].historical_context || theorems[0].why_proposed || '',
+    result: theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || '',
     impact: theorems[0].real_world_utility || concepts[0]?.real_life_example || '',
-    story: theorems[0].historical_context || theorems[0].why_proposed || '',
+    story: theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[0]) || '',
     scientist: theorems[0].proposed_by?.name || 'Historical Scholar',
     era: theorems[0].proposed_by?.era || '',
   } : {
     title: 'Scientific Story & Historical Arc',
     problem: chapter.summary || `The progressive development of ${chapter.name}.`,
-    discovery: '',
+    discovery: conceptText(concepts[0]) || chapter.summary || '',
     experiment: scienceExperiments[0]?.objective || '',
-    result: chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
-    impact: concepts[0]?.real_life_example || '',
-    story: chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
+    result: conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
+    impact: concepts[0]?.real_life_example || concepts[0]?.real_life_application || '',
+    story: conceptText(concepts[0]) || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`,
     scientist: 'Core Educational Tradition',
     era: 'Curriculum Foundations',
   };
@@ -721,7 +749,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Break It Down ----
   const breakitdown = concepts.slice(0, 6).map((c, i) => ({
     part: c.name || c.title || 'Part',
-    detail: c.key_points ? c.key_points.join('; ') : c.explanation || '',
+    detail: (Array.isArray(c.key_points) && c.key_points.length ? c.key_points.join('; ') : '') || conceptText(c),
     depth: i + 1,
     dependsOn: i > 0 ? [concepts[i - 1].name || concepts[i - 1].title || ''] : [],
   }));
@@ -779,18 +807,18 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const internalEdges = conceptMaps ? (conceptMaps.edges || []) : (graph?.edges || []);
   const externalConnections = [];
   {
-    const order = sharedContext.curriculumStructure.order;
-    const keywords = new Set(concepts.flatMap((c) => String(c.name || c.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 4)));
+    const keywords = new Set(concepts.flatMap((c) => String(c.name || c.title || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 5)));
     for (const other of subjects) {
-      if (other.id === subjectId || !order) continue;
-      const sibling = other.chapters[order - 1];
-      if (!sibling) continue;
-      const siblingLesson = getLesson(other.id, sibling.id);
-      for (const sc of (siblingLesson?.concepts || []).slice(0, 6)) {
-        const words = String(sc.name || sc.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 4);
-        if (words.some((w) => keywords.has(w))) {
-          externalConnections.push({ subjectId: other.id, subjectName: other.name, chapterId: sibling.id, chapterName: sibling.name, concept: sc.name || sc.title, relation: 'applies' });
-          break;
+      if (other.id === subjectId) continue;
+      for (const sibling of other.chapters) {
+        const siblingLesson = getLesson(other.id, sibling.id);
+        let matched = null;
+        for (const sc of (siblingLesson?.concepts || []).slice(0, 8)) {
+          const words = String(sc.name || sc.title || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 5);
+          if (words.some((w) => keywords.has(w))) { matched = sc; break; }
+        }
+        if (matched) {
+          externalConnections.push({ subjectId: other.id, subjectName: other.name, chapterId: sibling.id, chapterName: sibling.name, concept: matched.name || matched.title, relation: 'applies' });
         }
       }
     }
@@ -826,16 +854,24 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
 
   // ---- Quiz Me (modes: mcq / true-false / fill-blank / scenario) ----
   const flashcardsData = buildFlashcards({ concepts, quizzes });
-  const quizScenario = examQuestions.map((q, index) => ({
-    id: q.id || `exam-q-${index + 1}`,
-    type: 'scenario',
-    question: q.question,
-    marks: q.marks,
-    steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
-    answer: q.final_answer || '',
-    explanation: (Array.isArray(q.answer_steps) ? q.answer_steps.join(' ') : '') || q.final_answer || '',
-    memoryHook: q.memory_hook || '',
-  }));
+  const examStepText = (step) => (typeof step === 'string'
+    ? step
+    : String(step?.text ?? step?.step ?? step?.detail ?? '').trim());
+  const quizScenario = examQuestions.map((q, index) => {
+    const stepTexts = (Array.isArray(q.answer_steps) ? q.answer_steps : [])
+      .map(examStepText)
+      .filter(Boolean);
+    return {
+      id: q.id || `exam-q-${index + 1}`,
+      type: 'scenario',
+      question: q.question,
+      marks: q.marks,
+      steps: stepTexts,
+      answer: q.final_answer || '',
+      explanation: stepTexts.join(' ') || q.final_answer || '',
+      memoryHook: q.memory_hook || '',
+    };
+  });
   const quizme = {
     chapterId: effectiveChapterId,
     subjectId,
@@ -854,7 +890,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
             question: q.question,
             options: q.options || [],
             correctIndex: q.correct != null ? q.correct : 0,
-            explanation: q.explanation?.correct || 'Refer to NCERT textbook.',
+            explanation: (typeof q.explanation === 'string' ? q.explanation : q.explanation?.correct) || 'Refer to NCERT textbook.',
           }))
         : concepts.slice(0, 3).map((c, i) => ({
             id: `quiz-${i + 1}`,
@@ -895,7 +931,10 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         ? (mindMaps.branches || [])
         : concepts.slice(0, 5).map((c) => ({
             name: c.name || c.title,
-            subtopics: (c.key_points || ['Core definition', 'Practical application', 'Exam pattern']).slice(0, 3),
+            subtopics: (Array.isArray(c.key_points) && c.key_points.length
+              ? c.key_points
+              : [c.purpose, c.real_life_application, c.day_to_day_usage, firstSentence(c.explanation || '')].filter(Boolean)
+            ).slice(0, 3),
           }));
       const title = mindMaps?.title || `${chapter.name} Mind Map`;
       return { title, root: chapter.name, branches, mermaid: mindmapSource(title, branches) };

@@ -1,32 +1,57 @@
 // ELI agent: deterministic age-adapted explanations. Levels adjust sentence
 // length, vocabulary (jargon replaced or glossed) and example concreteness.
 
-const REPLACEMENTS = [
-  [/photosynthesis/gi, 'plants making food from sunlight'],
-  [/respiration/gi, 'breathing to get energy'],
-  [/democracy/gi, 'everyone voting and choosing together'],
-  [/constitution/gi, 'the main rulebook of a country'],
-  [/fraction/gi, 'a piece of a whole'],
-  [/theorem/gi, 'a math rule that is always true'],
-  [/equation/gi, 'a math sentence with an equals sign'],
-  [/variable/gi, 'a mystery number we need to find'],
-  [/polynomial/gi, 'a math expression with x'],
-  [/trigonometry/gi, 'measuring triangles'],
-  [/circumference/gi, 'distance around a circle'],
-  [/hypotenuse/gi, 'the longest side of a right triangle'],
-  [/coefficient/gi, 'the number multiplying a letter'],
-  [/denominator/gi, 'the bottom number of a fraction'],
-  [/numerator/gi, 'the top number of a fraction'],
-  [/exponent/gi, 'a small raised number meaning repeated multiplication'],
-  [/similar triangles/gi, 'shapes with the same angles'],
-  [/probability/gi, 'how likely something is'],
-  [/gravity/gi, 'the pull that brings things down'],
-  [/evaporation/gi, 'water turning into steam'],
-  [/condensation/gi, 'steam turning back into water'],
-  [/resources/gi, 'useful things from nature'],
-  [/revolution/gi, 'a big sudden change'],
-  [/alliance/gi, 'a promise to help each other'],
+// [base, singular gloss, plural gloss]. A single word-boundary pass keeps
+// plurals grammatical and stops one gloss from being re-matched by the next.
+const GLOSSARY = [
+  ['photosynthesis', 'plants making food from sunlight', 'plants making food from sunlight'],
+  ['respiration', 'breathing to get energy', 'breathing to get energy'],
+  ['democracy', 'everyone voting and choosing together', 'everyone voting and choosing together'],
+  ['constitution', 'the main rulebook of a country', 'the main rulebooks of a country'],
+  ['fraction', 'a piece of a whole', 'pieces of a whole'],
+  ['theorem', 'a math rule that is always true', 'math rules that are always true'],
+  ['equation', 'a math sentence with an equals sign', 'math sentences with equals signs'],
+  ['variable', 'a mystery number we need to find', 'mystery numbers we need to find'],
+  ['polynomial', 'a math expression with x', 'math expressions with x'],
+  ['trigonometry', 'measuring triangles', 'measuring triangles'],
+  ['circumference', 'distance around a circle', 'distances around circles'],
+  ['hypotenuse', 'the longest side of a right triangle', 'the longest sides of right triangles'],
+  ['coefficient', 'the number multiplying a letter', 'the numbers multiplying letters'],
+  ['denominator', 'the bottom number of a fraction', 'the bottom numbers of fractions'],
+  ['numerator', 'the top number of a fraction', 'the top numbers of fractions'],
+  ['exponent', 'a small raised number meaning repeated multiplication', 'small raised numbers meaning repeated multiplication'],
+  ['similar triangles', 'shapes with the same angles', 'shapes with the same angles'],
+  ['probability', 'how likely something is', 'how likely outcomes are'],
+  ['gravity', 'the pull that brings things down', 'the pull that brings things down'],
+  ['evaporation', 'water turning into steam', 'water turning into steam'],
+  ['condensation', 'steam turning back into water', 'steam turning back into water'],
+  ['resource', 'a useful thing from nature', 'useful things from nature'],
+  ['revolution', 'a big sudden change', 'big sudden changes'],
+  ['alliance', 'a promise to help each other', 'promises to help each other'],
 ];
+
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const GLOSS_BY_BASE = new Map(GLOSSARY.map(([base, one, many]) => [base.toLowerCase(), { one, many }]));
+const GLOSS_RE = new RegExp(`\\b(${GLOSSARY.map(([base]) => escapeRegex(base)).join('|')})s?\\b`, 'gi');
+
+export function replaceJargon(text, mode = 'replace', replaced) {
+  if (!text) return '';
+  if (mode === 'keep') return String(text);
+  return String(text).replace(GLOSS_RE, (match, base) => {
+    const entry = GLOSS_BY_BASE.get(String(base).toLowerCase());
+    if (!entry) return match;
+    const plural = match.length > base.length;
+    const gloss = plural ? entry.many : entry.one;
+    if (replaced) replaced.add(gloss);
+    if (mode === 'gloss') return `${gloss} (${match})`;
+    if (mode === 'keep-gloss') return `${match} (${gloss})`;
+    return gloss;
+  });
+}
+
+export function simplifyEli5(text) {
+  return replaceJargon(text, 'replace');
+}
 
 const LEVELS = [
   { level: 5, id: 'eli5', label: 'ELI5', maxWords: 8, jargon: 'replace' },
@@ -50,15 +75,7 @@ function capSentence(sentence, maxWords) {
 }
 
 function adaptText(text, config, replaced) {
-  let t = String(text || '');
-  for (const [re, repl] of REPLACEMENTS) {
-    if (!re.test(t)) continue;
-    replaced.add(repl);
-    re.lastIndex = 0;
-    if (config.jargon === 'replace') t = t.replace(re, repl);
-    else if (config.jargon === 'gloss') t = t.replace(re, (m) => `${repl} (${m})`);
-    else if (config.jargon === 'keep-gloss') t = t.replace(re, (m) => `${m} (${repl})`);
-  }
+  const t = replaceJargon(text, config.jargon, replaced);
   const sentences = splitSentences(t).map((s) => capSentence(s, config.maxWords));
   return sentences.join(' ');
 }

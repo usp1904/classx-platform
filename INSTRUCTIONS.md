@@ -308,6 +308,35 @@ Owner-reported defects on the live/local app. Registered before fixing (no rewor
 - [x] `[COMPLETED]` **D4 — Tutor ask-guidance (2026-12-09).** Prompts were static per-subject defaults. Now chapter-aware (derived from active chapter topics + lesson outcomes) with an explicit textbook context line (NCERT Class X · Subject · Chapter · Unit) above the prompts. Gate: defect-fixes D4.
 - [x] `[COMPLETED]` **D5 — Simple user guide (2026-12-09).** In-app "How to use ClassX" card on Dashboard (numbered best-use order with links) + §16 below. Gate: defect-fixes D5.
 
+## 7m. Session Update — 2026-12-13 (Learning-Aid grounding, Maths audit, LF/CRLF guard)
+
+Owner-directed: ground and eval every Learning Aid response against the core syllabus, lesson concepts, and textbook references; fix discrepancies; complete one subject before the next (Maths first). No declarations without proof.
+
+**Fixed**
+- [x] **QuizMe scenario/exam steps rendered `[object Object]`.** `answer_steps` are `{text, marks}` objects; `.join(' ')` produced `[object Object]` and the UI rendered objects as React children. Now mapped to display strings; `tests/learning-aids-grounding.test.js` asserts no `[object Object]`/`NaN` and string steps.
+- [x] **Mislabelled solved-exercise formulas.** `extractFormulaUsed` tested one concatenated blob, so `.*` matched across steps (linear-equations steps containing "denominator … 2 … 5" were labelled "Denominator Prime Factor Rule"; quadratic word problems were labelled "Pythagoras"). Now per-step matching with strong signatures; quadratic factorization steps win over Pythagoras setup.
+- [x] **Generic relation label `influences`.** `conceptRelations` now derives `applies-to / supports-proof / solved-by / computed-by / used-in / builds-on` from authored node `group`, not a placeholder.
+- [x] **Garbled ELI text.** Two divergent gloss tables (local `eli5`, agent `adaptText`) replaced a word inside plurals and re-matched replacement text ("a math sentence with = signs", "a single a"). Now one shared single-pass, word-boundary, plural-aware glossary (`server/lib/agents/eli.js`) used by both.
+- [x] **Mid-word truncation.** Memory hooks and Mermaid `cleanLabel` used raw `.slice()`; now word-boundary `truncateWords` / safe `cleanLabel` (also replaces `()` with spaces, fixing `P(not E)` → `pnot`).
+- [x] **Grounded step commentary.** `buildSolvedExercise` `why`/`comment` no longer say "follow the logic carefully"; they carry the actual step or governing method.
+
+**Added (permanent, in repo — not temp)**
+- `server/lib/agents/aid-eval.js` — per-skill purpose checks for all 32 aids.
+- `tests/learning-aids-grounding.test.js` — 67×32 grounding gate, rendering-defect scan, QuizMe string types, formula-label correctness, ELI grammar.
+- `scripts/grounding-audit.mjs` — per-subject audit mapping every aid to syllabus topics, lesson concepts, textbook `topics_covered`; flags render defects, low corpus, unattended anchors, and suspicious tokens (not in any authored lesson). Usage: `node scripts/grounding-audit.mjs mathematics --write`.
+- `scripts/learning-aids-harness.mjs` — 2,144-outcome run (67×32). Usage: `node scripts/learning-aids-harness.mjs`.
+- `.gitattributes` — permanent LF/CRLF guard (`* text=auto eol=lf`, Windows launchers CRLF, binaries marked). Prevents future diff/deploy churn.
+
+**Maths result (validated)**
+- Audit: rendering 0, skill eval 0, low-corpus 0, unattended syllabus 0, unattended concepts 0, unattended textbook 0, suspicious/fabricated 0 across 15 chapters × 32 skills.
+- Tests: `learning-aids-grounding` + `learning-aids-agents` + `learning-aids-value` → 21/21 pass.
+- Harness: 2,144/2,144 checks pass.
+
+**Pending**
+- Science, Social Science, English audits (sequential, not parallel).
+- Full `npm test`, `npm run check`, `npm run typecheck`, `npm run verify:sync:docker` after all subjects.
+- One-time `git add --renormalize .` if existing files still show CRLF churn before commit.
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)

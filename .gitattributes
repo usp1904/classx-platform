@@ -1,0 +1,21 @@
+# Permanent line-ending guard: store text as LF, check it out as LF on every OS.
+# This stops CRLF/LF churn in diffs and avoids deploy/sync drift.
+* text=auto eol=lf
+
+# Windows-only launchers stay CRLF so they run natively.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets are never normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
