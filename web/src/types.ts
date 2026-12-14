@@ -705,6 +705,13 @@ export interface LearningAid {
   group: string;
   hasContent: boolean;
   data: any;
+  whyItHelps?: string;
+  personaView?: any;
+  grounding?: {
+    syllabusTopics: string[];
+    conceptIds: string[];
+    sources: Array<{ book: string; pages?: string | number; topics?: string[]; url?: string }>;
+  };
 }
 export interface LearningAidsData {
   subjectId: string;
@@ -713,6 +720,10 @@ export interface LearningAidsData {
   subjectName: string | null;
   hasLesson: boolean;
   stats: any;
+  persona?: string;
+  personaLabel?: string;
+  topic?: { id: string; name: string; all: boolean; auto: boolean; basedOn: string };
+  topics?: Array<{ id: string; name: string; type: string; conceptIds?: string[] }>;
   aids: LearningAid[];
   aidsWithContent: LearningAid[];
   scienceExperiments: any[];

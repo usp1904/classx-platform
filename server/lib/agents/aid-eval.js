@@ -13,7 +13,11 @@ const branches = (d) => (Array.isArray(d?.branches) ? d.branches : []);
 export const AID_CHECKS = {
   tldr: (d) => len(d?.summary) >= 20 && nonEmpty(d?.points) && len(d?.takeaway) >= 10,
   keyideas: (d) => each(d, (i) => nonEmpty(i.title) && len(i.explanation) >= 20 && len(i.realLife) >= 20),
-  bigpicture: (d) => len(d?.problem) >= 15 && nonEmpty(d?.interactions),
+  bigpicture: (d) => len(d?.problem) >= 15 && nonEmpty(d?.interactions)
+    && len(d?.hook) >= 20 && d.hook.split(/\s+/).filter(Boolean).length <= 34
+    && len(d?.summary) >= 40
+    && each(d?.conceptArc, (c) => nonEmpty(c.concept))
+    && Array.isArray(d?.prerequisites),
   chapteroverview: (d) => len(d?.summary) >= 15 && each(d?.sections, (s) => nonEmpty(s.title) && nonEmpty(s.objective)),
   whyitmatters: (d) => each(d, (i) => len(i.reason) >= 20),
   cheatsheet: (d) => each(d, (i) => nonEmpty(i.name) && len(i.statement) >= 10),
@@ -47,7 +51,9 @@ export const AID_CHECKS = {
   learningpath: (d) => each(d?.levels, (l) => nonEmpty(l.label || l.name || l.level)) && nonEmpty(d?.steps),
   quizme: (d) => each(d?.questions, (q) => nonEmpty(q.question) && nonEmpty(q.explanation))
     && (d?.questions || []).filter((q) => q.type === 'mcq').every((q) => Array.isArray(q.options) && q.options.length >= 2),
-  eli: (d) => each(d?.levels, (l) => each(l.concepts, (c) => len(c.text) > 10)),
+  eli: (d) => each(d?.levels, (l) => each(l.concepts, (c) => len(c.text) > 10
+    && /[.!?]$/.test(c.text)
+    && !/\b(and|or|but|the|of|to|when|where|which|you|with|from|in|on|is|are|was|were)\.$/i.test(c.text))),
   flashcards: (d) => each(d?.cards, (c) => nonEmpty(c.front) && nonEmpty(c.back)),
 };
 

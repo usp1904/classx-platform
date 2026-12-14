@@ -11,7 +11,7 @@ import { FlashcardDeck } from '../components/learning-aids/FlashcardDeck';
 import { QuizMeRunner } from '../components/learning-aids/QuizMeRunner';
 import { EliViewer } from '../components/learning-aids/EliViewer';
 import { ChapterSwitcher } from '../components/ChapterSwitcher';
-import { api } from '../api';
+import { api, isMockMode } from '../api';
 import { useApp } from '../lib/store';
 import type { LearningAidsData } from '../types';
 
@@ -308,6 +308,31 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
   return <p className="text-xs text-[#18181B] leading-relaxed">{String(data)}</p>;
 }
 
+const PERSONA_OPTIONS = [
+  { id: 'student', label: 'Student' },
+  { id: 'teacher', label: 'Teacher' },
+  { id: 'parent', label: 'Parent' },
+];
+
+function humanizeKey(key: string) {
+  return key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+}
+
+function PersonaViewBlock({ view }: { view: any }) {
+  if (!view || typeof view !== 'object') return null;
+  const entries = Object.entries(view).filter(([key]) => key !== 'persona');
+  return (
+    <div className="space-y-1">
+      {entries.map(([key, value]) => {
+        if (value == null || value === '') return null;
+        const text = Array.isArray(value) ? value.filter(Boolean).join(' · ') : String(value);
+        if (!text) return null;
+        return <p key={key}><strong>{humanizeKey(key)}:</strong> {text}</p>;
+      })}
+    </div>
+  );
+}
+
 export default function LearningAids() {
   const { subjectId: sId, chapterId: cId } = useParams<{ subjectId?: string; chapterId?: string }>();
   const navigate = useNavigate();
@@ -322,11 +347,18 @@ export default function LearningAids() {
   const [expandedAid, setExpandedAid] = useState<string | null>(null);
   const [searchFilter, setSearchFilter] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
+  const [persona, setPersona] = useState('student');
+  const [topicFocus, setTopicFocus] = useState('all');
 
   const loadData = () => {
     setLoading(true);
     setFetchError(false);
-    api.learningAids(subjectId, chapterId, progress?.userId).then((payload) => {
+    api.learningAids(subjectId, chapterId, {
+      userId: progress?.userId,
+      persona,
+      topic: topicFocus,
+      mode: topicFocus === 'weak' ? 'weak' : undefined,
+    }).then((payload) => {
       if (payload && payload.aids && payload.aids.length > 0) {
         setData(payload);
         setFetchError(false);
@@ -344,6 +376,10 @@ export default function LearningAids() {
 
   useEffect(() => {
     loadData();
+  }, [subjectId, chapterId, persona, topicFocus]);
+
+  useEffect(() => {
+    setTopicFocus('all');
   }, [subjectId, chapterId]);
 
   const currentSubject = curriculum?.subjects?.find((s) => s.id === subjectId);
@@ -414,6 +450,47 @@ export default function LearningAids() {
           />
         </div>
       </Card>
+
+      {/* Persona & Topic Focus */}
+      {!isMockMode() && (
+      <Card className="p-4 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-[#52525B]">View as</span>
+          {PERSONA_OPTIONS.map((option) => (
+            <button
+              key={option.id}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors border ${persona === option.id ? 'bg-[#1B4332] text-[#FAF9F6] border-[#1B4332]' : 'bg-[#F3F1EC] border-[#E4E2DD] text-[#52525B] hover:bg-[#EAE7E0]'}`}
+              onClick={() => setPersona(option.id)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+
+        {data.topics && data.topics.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-[#52525B]">Focus</span>
+            {[{ id: 'all', name: 'Whole chapter' }, { id: 'weak', name: 'My weak topics' }, ...data.topics.filter((t) => t.id !== 'all' && t.id !== 'weak')].map((topic) => (
+              <button
+                key={topic.id}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors border ${topicFocus === topic.id ? 'bg-[#1B4332] text-[#FAF9F6] border-[#1B4332]' : 'bg-[#F3F1EC] border-[#E4E2DD] text-[#52525B] hover:bg-[#EAE7E0]'}`}
+                onClick={() => setTopicFocus(topic.id)}
+              >
+                {topic.name}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {data.topic && (
+          <p className="text-[11px] text-[#71717A]">
+            Showing <strong className="text-[#1B4332]">{data.topic.name}</strong>
+            {data.topic.basedOn ? ` · ${data.topic.basedOn}` : ''}
+            {data.personaLabel ? ` · ${data.personaLabel} lens` : ''}
+          </p>
+        )}
+      </Card>
+      )}
 
       {/* Group Switcher Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -528,6 +605,22 @@ export default function LearningAids() {
                     <span className="font-semibold text-[#1B4332]">Detailed Cognitive Aid Content:</span>
                     <span className="text-[11px]">Click title to collapse</span>
                   </div>
+                  {(aid.whyItHelps || aid.personaView || aid.grounding) && (
+                    <div className="p-3 rounded-xl bg-[#F3F1EC] border border-[#E4E2DD] space-y-2 text-xs text-[#3F3F46]">
+                      {aid.whyItHelps && <p className="text-[#1B4332] font-medium">{aid.whyItHelps}</p>}
+                      {aid.personaView && <PersonaViewBlock view={aid.personaView} />}
+                      {aid.grounding && (
+                        <div className="space-y-1 border-t border-[#E4E2DD] pt-2">
+                          {aid.grounding.syllabusTopics?.length > 0 && (
+                            <p><strong>Syllabus:</strong> {aid.grounding.syllabusTopics.join(' · ')}</p>
+                          )}
+                          {aid.grounding.sources?.length > 0 && (
+                            <p><strong>Sources:</strong> {aid.grounding.sources.map((s) => `${s.book}${s.pages ? ` p.${s.pages}` : ''}`).join(' · ')}</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD] overflow-hidden">
                     {renderAidData(aid.data, aid.id)}
                   </div>

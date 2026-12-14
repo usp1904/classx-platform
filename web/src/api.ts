@@ -126,8 +126,15 @@ export const api = {
     json<{ ok: boolean; query: string; results: OkfSearchResult[]; diagnostics: any }>(
       `/api/search/multimodel?q=${encodeURIComponent(q)}&limit=${opts?.limit || 10}${opts?.subjectId ? `&subjectId=${encodeURIComponent(opts.subjectId)}` : ''}${opts?.chapterId ? `&chapterId=${encodeURIComponent(opts.chapterId)}` : ''}${opts?.difficulty ? `&difficulty=${encodeURIComponent(opts.difficulty)}` : ''}${opts?.tags ? `&tags=${encodeURIComponent(opts.tags)}` : ''}`,
     ),
-  learningAids: (subjectId: string, chapterId: string, userId?: string) =>
-    json<{ ok: boolean } & LearningAidsData>(`/api/learning-aids/${subjectId}/${chapterId}${userId ? `?userId=${encodeURIComponent(userId)}` : ''}`),
+  learningAids: (subjectId: string, chapterId: string, opts?: { userId?: string; persona?: string; topic?: string; mode?: string }) => {
+    const params = new URLSearchParams();
+    if (opts?.userId) params.set('userId', opts.userId);
+    if (opts?.persona) params.set('persona', opts.persona);
+    if (opts?.topic) params.set('topic', opts.topic);
+    if (opts?.mode) params.set('mode', opts.mode);
+    const qs = params.toString();
+    return json<{ ok: boolean } & LearningAidsData>(`/api/learning-aids/${subjectId}/${chapterId}${qs ? `?${qs}` : ''}`);
+  },
   learningAidsIds: () => json<{ ok: boolean } & LearningAidsIds>('/api/learning-aids/ids'),
   learningAidsGroup: (group: string) => json<{ ok: boolean; group: string; aids: string[] }>(`/api/learning-aids/group/${group}`),
   youtubeConfig: () => json<YouTubePlayerConfig>('/api/youtube/player-config'),

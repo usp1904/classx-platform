@@ -333,9 +333,25 @@ Owner-directed: ground and eval every Learning Aid response against the core syl
 - Harness: 2,144/2,144 checks pass.
 
 **Pending**
-- Science, Social Science, English audits (sequential, not parallel).
-- Full `npm test`, `npm run check`, `npm run typecheck`, `npm run verify:sync:docker` after all subjects.
+- Full `npm run verify:sync:docker` after all subjects (Docker host availability required).
 - One-time `git add --renormalize .` if existing files still show CRLF churn before commit.
+
+**Resolved 2026-12-14**
+- Science, Social Science, English audits now pass (0 suspicious/fabricated, exit 0). Root causes were generated tokens, not content: default flowchart title emitted `Logical Workflow` → now `Logical Flowchart` (`server/lib/learning-aids.js`); the ELI gloss of `constitution` emitted `rulebook` → now authored-vocabulary wording (`server/lib/agents/eli.js`). All 4 subjects: 0/0/0/0/0/0.
+
+## 7n. Session Update — 2026-12-14 (Learning-Aid persona/topic lens + grounding)
+
+Owner-directed: finish the half-baked, backend-only persona/topic layer left uncommitted at `d6a329e`, then review skill value.
+
+**Fixed / completed**
+- `sharedContext` return dropped `allConcepts`/`focusConcepts` (RED test caught it); now included.
+- Wired the lens end to end: `web/src/api.ts` forwards `persona`/`topic`/`mode`; `web/src/screens/LearningAids.tsx` adds Student/Teacher/Parent + topic-focus selectors, refetches on change, and renders `whyItHelps`, `personaView` and `grounding` per aid. Selectors are hidden in static mock mode (mock ignores the query).
+- `web/src/types.ts` declares the optional persona/topic/grounding fields.
+- New gate `tests/learning-aids-persona-topic.test.js` (8 cases): persona resolution, teacher/parent/student view shapes, whole/syllabus/weak topic scoping (no invented concepts), grounding block, and a UI source contract.
+
+**Gates (2026-12-14)**
+- `node --test tests/learning-aids-persona-topic.test.js` 8/8; full suite 482/482; `typecheck` 0; `check` ok (4/67/3079); `build` clean; grounding audit 4 subjects 0 suspicious each.
+- `verify:sync` correctly reports tree dirty + `d6a329e` ahead 1; stale `artifacts/sync-status.json` regenerated.
 
 ## 16. Simple user guide — how to use ClassX at its best
 

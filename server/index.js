@@ -866,12 +866,18 @@ app.get('/api/learning-aids/:subjectId/:chapterId', async (req, res) => {
   const { subjectId, chapterId } = req.params;
   // Shared context: proficiency + history personalize ELI default level,
   // QuizMe adaptive target and LearningPath completion. Guests get defaults.
+  // persona/topic/mode select the learning-aid lens and focus.
   let progress = null;
   try {
     const userId = resolveUserId(req, String(req.query.userId || '')) || 'guest';
     progress = await getProgress(userId);
   } catch { progress = null; }
-  const aids = getLearningAids(subjectId, chapterId, { progress });
+  const aids = getLearningAids(subjectId, chapterId, {
+    progress,
+    persona: String(req.query.persona || ''),
+    topic: String(req.query.topic || ''),
+    mode: String(req.query.mode || ''),
+  });
   res.json({ ok: true, ...aids });
 });
 

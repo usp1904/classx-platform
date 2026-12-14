@@ -79,3 +79,53 @@ export function diagramSource(title, props = {}) {
   });
   return lines.join('\n');
 }
+
+// Concept map with labelled edges: every connector carries the authored
+// relation verb, so the graph is readable without hovering.
+export function conceptMapSource(title, nodes = [], relations = []) {
+  const lines = ['flowchart LR'];
+  const declared = new Set();
+  const nodeId = (id, label) => {
+    const safe = String(id || label || 'node').replace(/[^A-Za-z0-9_]/g, '_');
+    if (!declared.has(safe)) {
+      declared.add(safe);
+      lines.push(`  ${safe}["${cleanLabel(label, 'Concept')}"]`);
+    }
+    return safe;
+  };
+  for (const relation of relations) {
+    const from = nodeId(relation.from, relation.fromLabel);
+    const to = nodeId(relation.to, relation.toLabel);
+    const label = relation.label ? `|${cleanLabel(relation.label, 'relates-to')}|` : '';
+    lines.push(`  ${from} -->${label} ${to}`);
+  }
+  if (relations.length === 0 && nodes.length) {
+    const ids = nodes.map((n, i) => nodeId(n.id || `n-${i}`, n.label || n.name || `Concept ${i + 1}`));
+    ids.forEach((id, i) => { if (i > 0) lines.push(`  ${ids[i - 1]} --> ${id}`); });
+  }
+  return lines.join('\n');
+}
+
+// Structured flowchart: decision nodes are diamonds, process nodes are
+// rectangles, and every branch carries a Yes/No or next label.
+export function structuredFlowchartSource(title, nodes = []) {
+  const lines = ['flowchart TD'];
+  const idOf = (order) => `F${order}`;
+  for (const node of nodes) {
+    const label = cleanLabel(node.label || node.action || `Step ${node.order}`, 'Step');
+    if (node.kind === 'decision') lines.push(`  ${idOf(node.order)}{"${label}"}`);
+    else if (node.kind === 'end') lines.push(`  ${idOf(node.order)}(["${label}"])`);
+    else lines.push(`  ${idOf(node.order)}["${label}"]`);
+  }
+  for (const node of nodes) {
+    if (node.kind === 'decision') {
+      if (node.yes) lines.push(`  ${idOf(node.order)} -->|Yes| ${idOf(node.yes)}`);
+      if (node.no) lines.push(`  ${idOf(node.order)} -->|No| ${idOf(node.no)}`);
+    } else if (node.next) {
+      lines.push(`  ${idOf(node.order)} --> ${idOf(node.next)}`);
+    }
+  }
+  if (nodes.length === 0) lines.push('  S0["Start"] --> S1["Result"]');
+  return lines.join('\n');
+}
+

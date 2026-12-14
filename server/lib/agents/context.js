@@ -1,8 +1,9 @@
 import { getChapter, subjects } from '../data.js';
+import { resolvePersona, PERSONAS } from './personas.js';
 
 // Foundation layer shared by every learning-aid agent: topic, subject,
-// curriculum structure, learning history and proficiency derived from the
-// progress store. Anonymous/guest callers get Class-X defaults.
+// curriculum structure, learning history, proficiency and the active persona
+// derived from the request. Anonymous/guest callers get Class-X defaults.
 export function deriveProficiency(progress) {
   const practice = progress?.practice || {};
   const answered = Number(practice.answered) || 0;
@@ -25,15 +26,20 @@ export function deriveProficiency(progress) {
   return { level, accuracy, xp, answered, correct, completedCount, targetDifficulty, eliDefaultLevel };
 }
 
-export function buildSharedContext({ subjectId, chapterId, progress } = {}) {
+export function buildSharedContext({ subjectId, chapterId, progress, persona, topic } = {}) {
   const chapter = subjectId && chapterId ? getChapter(subjectId, chapterId) : null;
   const subject = subjects.find((s) => s.id === subjectId) || null;
   const subjectChapters = subject ? subject.chapters.map((c) => c.id) : [];
   const index = subjectChapters.indexOf(chapterId);
   const proficiency = deriveProficiency(progress);
+  const activePersona = resolvePersona(persona);
 
   return {
-    topic: chapter?.name || chapterId || 'Chapter',
+    topic: topic?.name || chapter?.name || chapterId || 'Chapter',
+    topicId: topic?.id || 'all',
+    topicAuto: Boolean(topic?.auto),
+    persona: activePersona,
+    personaLabel: PERSONAS[activePersona]?.label || 'Student',
     subjectId: subjectId || null,
     chapterId: chapterId || null,
     subjectName: subject?.name || subjectId || null,

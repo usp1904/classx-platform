@@ -4,8 +4,10 @@ import { AGENT_SPECS, getAgentSpec, getAgentSpecs } from './agents/registry.js';
 import { buildSharedContext } from './agents/context.js';
 import { buildEli, simplifyEli5 } from './agents/eli.js';
 import { buildFlashcards, normalizeDifficulty, firstSentence } from './agents/flashcards.js';
-import { mindmapSource, flowchartSource, conceptRelations, diagramSource } from './agents/mermaid.js';
+import { mindmapSource, flowchartSource, conceptRelations, diagramSource, conceptMapSource, structuredFlowchartSource } from './agents/mermaid.js';
 import { buildTrueFalse, buildFillBlank } from './agents/quizmodes.js';
+import { resolvePersona, applyPersonaToAids, PERSONAS } from './agents/personas.js';
+import { resolveTopic, conceptName, conceptSummary } from './agents/topics.js';
 
 export { getAgentSpec, getAgentSpecs };
 
@@ -82,6 +84,78 @@ function truncateWords(value, max) {
   const head = space > max * 0.5 ? cut.slice(0, space) : cut;
   return `${head.replace(/[.,;:!?\-–—]+$/, '')}…`;
 }
+
+function slugify(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64);
+}
+
+// Turn authored prerequisite ids such as MATH_CLASS9_NUMBER_SYSTEMS into a
+// readable prerequisite without inventing a new dependency.
+function humanizePrerequisite(value) {
+  const raw = safeStr(value).trim();
+  if (!raw) return '';
+  const stripped = raw.replace(/^[A-Z]+_[A-Z0-9]+_/, '').replace(/_/g, ' ').toLowerCase().trim();
+  if (!stripped) return raw;
+  return stripped.replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function conceptRole(concept) {
+  return conceptSummary(concept) || conceptText(concept) || '';
+}
+
+function groundingFor({ chapter, lesson, usedConcepts = [] }) {
+  const topics = (chapter?.topics || [])
+    .map((t) => (typeof t === 'string' ? t : t?.name || t?.topic || ''))
+    .filter(Boolean)
+    .slice(0, 8);
+  const sources = [];
+  const refs = lesson?.source_references || {};
+  for (const [book, meta] of Object.entries(refs)) {
+    if (meta && typeof meta === 'object') {
+      sources.push({
+        book,
+        pages: meta.pages || meta.page || meta.chapter_page || '',
+        topics: Array.isArray(meta.topics_covered) ? meta.topics_covered.slice(0, 4) : [],
+      });
+    }
+  }
+  for (const web of (lesson?.web_references || []).slice(0, 3)) {
+    if (web?.url) sources.push({ book: web.title || web.source || 'Web reference', url: web.url });
+  }
+  return {
+    syllabusTopics: topics,
+    conceptIds: usedConcepts.map((c) => c.id || slugify(conceptName(c))).filter(Boolean),
+    sources,
+  };
+}
+
+function sentenceList(values = []) {
+  const out = [];
+  for (const value of values) {
+    const text = safeStr(value).replace(/\s+/g, ' ').trim();
+    if (text) out.push(/[.!?]$/.test(text) ? text : `${text}.`);
+  }
+  return out;
+}
+
+// Bounded lead sentence: keeps a complete sentence when one exists, otherwise
+// trims authored run-on text to a readable length instead of emitting the whole
+// blob. Used for the Big Picture hook/overview where a wall of text defeats the
+// purpose of the aid.
+function leadSentence(text, maxWords = 26) {
+  const t = safeStr(text).replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  const match = t.match(/^.{12,200}?[.!?](\s|$)/);
+  if (match) return match[0].trim();
+  const words = t.split(' ');
+  if (words.length <= maxWords) return /[.!?]$/.test(t) ? t : `${t}.`;
+  return `${words.slice(0, maxWords).join(' ').replace(/[,;:—–-]+$/, '')}.`;
+}
+
 
 /**
  * ELI5-style explanation: simplifies complex text into 5-year-old language.
@@ -395,7 +469,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         ]
     );
 
-  const concepts = rawConcepts;
+  const allConcepts = rawConcepts;
   const theorems = (lesson && lesson.theorems) || [];
   const examples = (lesson && lesson.worked_examples) || [];
   const exercises = lesson && lesson.exercises ? Object.values(lesson.exercises).flatMap((g) => g.problems || []) : [];
@@ -410,9 +484,26 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const chapterStats = chapter ? chapter.stats : {};
 
   // Foundation layer: shared context (curriculum structure + proficiency
-  // from learning history). Agents below read it for personalization;
+  // from learning history) plus the active persona and selected topic.
   // opts.progress is optional (guest/static builds pass none).
-  const sharedContext = buildSharedContext({ subjectId, chapterId: effectiveChapterId, progress: opts?.progress || null });
+  const activePersona = resolvePersona(opts?.persona);
+  const topicScope = resolveTopic({
+    chapter,
+    lesson,
+    topic: opts?.topic,
+    mode: opts?.mode,
+    progress: opts?.progress || null,
+  });
+  const concepts = topicScope.all ? allConcepts : (topicScope.concepts.length ? topicScope.concepts : allConcepts);
+  const sharedContext = buildSharedContext({
+    subjectId,
+    chapterId: effectiveChapterId,
+    progress: opts?.progress || null,
+    persona: activePersona,
+    topic: topicScope,
+  });
+  sharedContext.allConcepts = allConcepts;
+  sharedContext.focusConcepts = concepts;
 
   // ---- Source References ----
   const source_references = lesson?.source_references || {};
@@ -442,26 +533,46 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   }));
 
   // ---- Big Picture ----
-  const bigpictureOutcomes = lesson && lesson.outcomes ? lesson.outcomes.slice(0, 5) : [
+  const bigpictureOutcomes = lesson && lesson.outcomes ? lesson.outcomes.slice(0, 8) : [
     `Understand the core concepts of ${chapter.name}`,
     `Apply knowledge to solve problems`,
     `Connect learning to real-life situations`,
   ];
+  const prerequisiteLabels = (lesson?.prerequisite_nodes || []).map(humanizePrerequisite).filter(Boolean);
+  const conceptArc = allConcepts.map((c, i) => ({
+    step: i + 1,
+    concept: conceptName(c) || `Concept ${i + 1}`,
+    role: conceptRole(c),
+    buildsOn: i > 0 ? (conceptName(allConcepts[i - 1]) || `Concept ${i}`) : '',
+  }));
+  const bigpictureSummary = sentenceList([
+    ...bigpictureOutcomes.slice(0, 3),
+    prerequisiteLabels.length ? `It builds on ${prerequisiteLabels.slice(0, 3).join(', ')}` : '',
+  ]).join(' ');
   const bigpicture = {
     title: 'Big Picture',
-    problem: concepts[0]?.purpose || chapter?.summary || `What ${chapter.name} enables you to understand and solve.`,
-    fit: `${chapter.unitName || chapter.unitId || subjectId} · chapter ${sharedContext.curriculumStructure.order || ''} of ${sharedContext.curriculumStructure.totalChapters || ''}`.trim(),
+    hook: `Why ${chapter.name} matters now: ${leadSentence(bigpictureOutcomes[0] || chapter?.summary, 22)}`,
+    problem: firstNonEmpty(allConcepts[0]?.purpose, chapter?.summary, `What ${chapter.name} lets you explain and solve`) || '',
+    prerequisites: prerequisiteLabels,
+    conceptArc,
     interactions: bigpictureOutcomes,
-    summary: bigpictureOutcomes[0] || '',
+    examConnection: chapter?.marks
+      ? `Board weightage: ${chapter.marks}-mark section. ${examQuestions.length} authored exam question${examQuestions.length === 1 ? '' : 's'} are included in Exam Notes.`
+      : (chapter?.examWeightage || `Exam link: outcomes above map directly to board questions.`),
+    masteryOutcome: bigpictureOutcomes.slice(-1)[0] || `Explain and apply ${chapter.name} independently.`,
+    focus: topicScope.name,
+    summary: bigpictureSummary || `${chapter.name} is taught as a connected arc from ${conceptArc[0]?.concept || 'foundations'} to ${conceptArc.slice(-1)[0]?.concept || 'mastery'}.`,
   };
 
   // ---- Chapter Overview ----
   const chapteroverview = {
     title: 'Chapter Overview',
-    summary: chapter && chapter.summary ? chapter.summary : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
-    sections: concepts.slice(0, 8).map((c) => ({
-      title: c.name || c.title || 'Section',
-      objective: c.purpose || c.explanation || c.key_points?.[0] || '',
+    summary: chapter && chapter.summary ? leadSentence(chapter.summary, 18) : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
+    focus: topicScope.name,
+    sections: allConcepts.slice(0, 12).map((c) => ({
+      title: conceptName(c) || 'Section',
+      objective: conceptRole(c) || conceptText(c) || '',
+      inFocus: !topicScope.all && concepts.includes(c),
     })),
   };
 
@@ -480,10 +591,50 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   });
 
   // ---- Cheat Sheet ----
+  const misconceptionText = (m) => (typeof m === 'string' ? m : m?.misconception || m?.correction || '');
+  const trapFor = (name) => {
+    const words = String(name || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4);
+    const hit = misconceptions.find((m) => {
+      const text = misconceptionText(m).toLowerCase();
+      return words.some((w) => text.includes(w));
+    });
+    return hit ? firstSentence(misconceptionText(hit)) : '';
+  };
   const cheatsheet = [
-    ...theorems.slice(0, 3).map((t) => ({ name: t.name, statement: t.statement || '', type: 'theorem', kind: 'formula', formula: t.statement || '' })),
-    ...concepts.slice(0, 3).map((c) => ({ name: c.name || c.title, statement: conceptText(c), type: 'concept', kind: 'definition' })),
-  ];
+    ...theorems.slice(0, 8).map((t) => ({
+      name: t.name || 'Theorem',
+      kind: 'theorem',
+      type: 'theorem',
+      statement: t.statement || '',
+      formula: t.statement || '',
+      purpose: firstNonEmpty(t.real_world_utility, t.why_proposed, t.historical_context, chapter?.summary) || '',
+      whenToUse: firstNonEmpty(t.when_to_use, t.condition, `Use when the question asks about ${t.name || 'this theorem'}.`) || '',
+      trap: trapFor(t.name),
+      source: 'Authored lesson theorem',
+    })),
+    ...shortcuts.slice(0, 4).map((s) => ({
+      name: s.name || s.title || 'Shortcut',
+      kind: 'shortcut',
+      type: 'shortcut',
+      statement: firstNonEmpty(s.concept, s.description, s.method) || '',
+      formula: firstNonEmpty(s.method, s.concept) || '',
+      purpose: firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept, 'Faster board-exam calculation with the same reasoning.') || '',
+      whenToUse: firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept) || '',
+      trap: trapFor(s.name || s.title),
+      source: 'Authored shortcut method',
+    })),
+    ...concepts.slice(0, 8).map((c) => ({
+      name: conceptName(c) || 'Concept',
+      kind: 'concept',
+      type: 'concept',
+      statement: conceptText(c),
+      formula: firstNonEmpty(c.purpose, conceptSummary(c)) || '',
+      purpose: firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c)) || '',
+      whenToUse: `When a question tests ${conceptName(c) || 'this concept'}.`,
+      trap: trapFor(conceptName(c)),
+      source: 'Authored lesson concept',
+    })),
+  ].filter((row) => row.name && row.statement);
 
   // ---- Recap ----
   const recap = {
@@ -927,37 +1078,131 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     recap,
     examnotes,
     mindmap: (() => {
-      const branches = mindMaps
-        ? (mindMaps.branches || [])
-        : concepts.slice(0, 5).map((c) => ({
-            name: c.name || c.title,
-            subtopics: (Array.isArray(c.key_points) && c.key_points.length
+      const rawBranches = Array.isArray(mindMaps?.branches) && mindMaps.branches.length
+        ? mindMaps.branches
+        : concepts.slice(0, 8).map((c) => ({
+            concept: conceptName(c),
+            sub_nodes: (Array.isArray(c.key_points) && c.key_points.length
               ? c.key_points
-              : [c.purpose, c.real_life_application, c.day_to_day_usage, firstSentence(c.explanation || '')].filter(Boolean)
-            ).slice(0, 3),
+              : [c.purpose, c.real_life_application, c.real_life_example, conceptText(c)]
+            ).filter(Boolean).slice(0, 4),
+            connections: '',
           }));
+      let branches = rawBranches
+        .map((b) => {
+          const name = safeStr(b.concept || b.name || b.title).trim();
+          const leaves = (b.sub_nodes || b.subtopics || b.children || [])
+            .map((s) => (typeof s === 'string' ? s : s?.name || s?.title || s?.label || ''))
+            .map((s) => safeStr(s).trim())
+            .filter(Boolean)
+            .slice(0, 6);
+          return { name, concept: name, leaves, subtopics: leaves, connections: safeStr(b.connections).trim() };
+        })
+        .filter((b) => b.name);
+      if (!topicScope.all) {
+        const focusWords = new Set(concepts.map(conceptName).join(' ').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+        const filtered = branches.filter((b) => b.name.toLowerCase().split(/[^a-z0-9]+/).some((w) => focusWords.has(w)));
+        if (filtered.length) branches = filtered;
+      }
+      branches = branches.map((b) => ({
+        ...b,
+        leaves: b.leaves.length ? b.leaves : [b.connections || conceptRole(allConcepts.find((c) => conceptName(c) === b.name) || {}) || b.name],
+        subtopics: b.leaves.length ? b.leaves : [b.connections || conceptRole(allConcepts.find((c) => conceptName(c) === b.name) || {}) || b.name],
+      }));
       const title = mindMaps?.title || `${chapter.name} Mind Map`;
-      return { title, root: chapter.name, branches, mermaid: mindmapSource(title, branches) };
+      return {
+        title,
+        root: chapter.name,
+        focus: topicScope.name,
+        branches,
+        textOutline: [chapter.name, ...branches.flatMap((b) => [`- ${b.name}`, ...b.leaves.map((leaf) => `  - ${leaf}`)])],
+        mermaid: mindmapSource(title, branches),
+      };
     })(),
     conceptmap: (() => {
-      const base = conceptMaps
-        ? { title: conceptMaps.title || 'Concept Map', nodes: conceptMaps.nodes || [], edges: conceptMaps.edges || [] }
-        : (graph && graph.nodes && graph.nodes.length
-          ? { title: graph.title || 'Concept Map', nodes: graph.nodes, edges: graph.edges || [] }
-          : {
-              title: `${chapter.name} Concept Map`,
-              nodes: concepts.slice(0, 6).map((c, idx) => ({ id: `n-${idx}`, label: c.name || c.title, group: idx === 0 ? 'foundation' : 'concept' })),
-              edges: concepts.slice(1, 6).map((_, idx) => [`n-0`, `n-${idx + 1}`]),
-            });
-      const relations = conceptRelations(base.nodes, base.edges);
-      return { ...base, relations, mermaid: flowchartSource(base.title, relations.map((r) => `${r.fromLabel} ${r.label} ${r.toLabel}`)) };
+      const baseNodes = conceptMaps?.nodes?.length
+        ? conceptMaps.nodes
+        : (graph?.nodes?.length
+          ? graph.nodes
+          : concepts.map((c, idx) => ({ id: `n-${idx}`, label: conceptName(c), group: idx === 0 ? 'foundation' : 'concept' })));
+      const baseEdges = conceptMaps?.edges?.length
+        ? conceptMaps.edges
+        : (graph?.edges?.length
+          ? graph.edges
+          : concepts.slice(1).map((_, idx) => ['n-0', `n-${idx + 1}`]));
+      const roleById = new Map(concepts.map((c) => [c.id || slugify(conceptName(c)), conceptRole(c)]));
+      const nodes = baseNodes.map((n) => {
+        const id = n.id || slugify(n.label || n.name);
+        return {
+          ...n,
+          id,
+          label: n.label || n.name || id,
+          role: roleById.get(id) || n.role || '',
+          focus: !topicScope.all && concepts.some((c) => conceptName(c) === (n.label || n.name)),
+        };
+      });
+      const relations = conceptRelations(nodes, baseEdges).map((r) => {
+        const targetRole = nodes.find((n) => n.id === r.to)?.role || '';
+        return { ...r, explanation: `${r.fromLabel} ${r.label} ${r.toLabel}.${targetRole ? ` ${targetRole}` : ''}` };
+      });
+      const title = conceptMaps?.title || graph?.title || `${chapter.name} Concept Map`;
+      return {
+        title,
+        focus: topicScope.name,
+        nodes,
+        edges: baseEdges,
+        relations,
+        textTable: relations.map((r) => ({ from: r.fromLabel, relation: r.label, to: r.toLabel, explanation: r.explanation })),
+        mermaid: conceptMapSource(title, nodes, relations),
+      };
     })(),
     flowchart: (() => {
-      const steps = flowcharts.length
-        ? (flowcharts[0].steps || [])
-        : concepts.slice(0, 5).map((c, idx) => `Step ${idx + 1}: Master ${c.name || c.title}`);
-      const title = flowcharts[0]?.title || `${chapter.name} Logical Workflow`;
-      return { title, steps, start: 'Start', result: `Master ${chapter.name}`, mermaid: flowchartSource(title, steps) };
+      const authored = flowcharts[0]?.steps || [];
+      const title = flowcharts[0]?.title || `${chapter.name} Logical Flowchart`;
+      let nodes;
+      if (authored.length) {
+        nodes = authored.map((s, idx) => {
+          const order = Number(s.order) || idx + 1;
+          const action = s.action || s.text || s.step || s.label || `Step ${order}`;
+          const kind = s.decision ? 'decision' : (/^(end|stop|result|finish|done)/i.test(String(action)) ? 'end' : 'process');
+          const nextRaw = s.next;
+          return {
+            order,
+            label: action,
+            action,
+            kind,
+            yes: s.if_yes ? Number(s.if_yes) : null,
+            no: s.if_no ? Number(s.if_no) : null,
+            next: nextRaw && nextRaw !== 'END' ? Number(nextRaw) : null,
+          };
+        });
+      } else {
+        const focus = concepts.slice(0, 6);
+        nodes = focus.map((c, idx) => ({
+          order: idx + 1,
+          label: conceptName(c) || `Step ${idx + 1}`,
+          action: conceptName(c) || `Step ${idx + 1}`,
+          kind: idx === focus.length - 1 ? 'end' : 'process',
+          yes: null,
+          no: null,
+          next: idx < focus.length - 1 ? idx + 2 : null,
+        }));
+      }
+      nodes = nodes.map((n, idx) => (n.kind !== 'decision' && !n.next && idx < nodes.length - 1
+        ? { ...n, next: nodes[idx + 1].order }
+        : n));
+      return {
+        title,
+        focus: topicScope.name,
+        steps: nodes.map((n) => n.label),
+        nodes,
+        start: nodes[0]?.label || 'Start',
+        result: nodes.filter((n) => n.kind === 'end').slice(-1)[0]?.label || nodes.slice(-1)[0]?.label || `Master ${chapter.name}`,
+        textSteps: nodes.map((n) => `Step ${n.order}: ${n.label}${n.kind === 'decision'
+          ? ` — Yes → ${n.yes ? `Step ${n.yes}` : 'end'}; No → ${n.no ? `Step ${n.no}` : 'end'}`
+          : ''}`),
+        mermaid: structuredFlowchartSource(title, nodes),
+      };
     })(),
     diagram: (() => {
       const kindBySubject = { mathematics: 'scientific', science: 'scientific', 'social-science': 'systems', english: 'systems' };
@@ -981,23 +1226,32 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         caption: `Visual architecture of ${chapter.name}`,
       };
     })(),
-    visualsummary: visualizations.length > 1
-      ? {
-          title: 'Visual Summary',
-          count: visualizations.length,
-          items: visualizations.map((v) => v.visualizationProperties?.title || 'Visual'),
-          blocks: visualizations.map((v) => ({
+    visualsummary: (() => {
+      const blocks = visualizations.length
+        ? visualizations.map((v, idx) => {
+            const props = v.visualizationProperties || {};
+            const rawItems = props.markers || props.points || props.labels || props.nodes || [];
+            const items = rawItems
+              .map((m) => (typeof m === 'string' ? m : m?.label || m?.name || m?.title || (m?.position != null ? `${m.position}` : '')))
+              .filter(Boolean)
+              .slice(0, 6);
+            return {
+              kind: 'block',
+              heading: props.title || `Visual ${idx + 1}`,
+              type: props.type || 'diagram',
+              items: items.length ? items : [props.description || props.title || 'Diagram'],
+              description: props.description || '',
+            };
+          })
+        : [{
             kind: 'block',
-            heading: v.visualizationProperties?.title || 'Visual',
-            items: [v.visualizationProperties?.type || 'diagram'].filter(Boolean),
-          })),
-        }
-      : {
-          title: 'Visual Summary',
-          count: 1,
-          items: [`${chapter.name} Overview Diagram`],
-          blocks: [{ kind: 'block', heading: `${chapter.name} Overview`, items: concepts.slice(0, 4).map((c) => c.name || c.title || '') }],
-        },
+            heading: `${chapter.name} Overview`,
+            type: 'concept',
+            items: allConcepts.slice(0, 5).map((c) => conceptName(c)).filter(Boolean),
+            description: chapter.summary || '',
+          }];
+      return { title: 'Visual Summary', count: blocks.length, items: blocks.map((b) => b.heading), blocks };
+    })(),
     formulasheet,
     solveliketeacher,
     shortcutmethods,
@@ -1043,8 +1297,22 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
       group: getAidGroup(aidId),
       hasContent,
       data,
+      grounding: groundingFor({ chapter, lesson, usedConcepts: concepts }),
     });
   }
+
+  const framedAids = applyPersonaToAids(aids, activePersona, {
+    chapter,
+    topic: topicScope,
+    outcomes: lesson?.outcomes || [],
+    concepts: allConcepts,
+    misconceptions,
+  });
+  const topics = [
+    topicScope.index.whole,
+    ...topicScope.index.official,
+    ...topicScope.index.concepts,
+  ];
 
   return {
     subjectId,
@@ -1053,15 +1321,24 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     subjectName: chapter ? chapter.subjectName : null,
     hasLesson: Boolean(lesson),
     stats: chapterStats,
-    aids,
-    aidsWithContent: aids.filter((a) => a.hasContent),
+    persona: activePersona,
+    personaLabel: PERSONAS[activePersona]?.label || 'Student',
+    topic: { id: topicScope.id, name: topicScope.name, all: topicScope.all, auto: topicScope.auto, basedOn: topicScope.basedOn },
+    topics,
+    aids: framedAids,
+    aidsWithContent: framedAids.filter((a) => a.hasContent),
     sharedContext: {
       topic: sharedContext.topic,
+      topicId: sharedContext.topicId,
+      persona: sharedContext.persona,
+      personaLabel: sharedContext.personaLabel,
       audienceLevel: sharedContext.audienceLevel,
       learningGoal: sharedContext.learningGoal,
       proficiency: sharedContext.proficiency,
       completedChapterIds: sharedContext.completedChapterIds,
       curriculumStructure: sharedContext.curriculumStructure,
+      allConcepts: sharedContext.allConcepts,
+      focusConcepts: sharedContext.focusConcepts,
     },
     scienceExperiments,
     mcqAnswers,

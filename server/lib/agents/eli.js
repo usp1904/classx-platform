@@ -7,7 +7,7 @@ const GLOSSARY = [
   ['photosynthesis', 'plants making food from sunlight', 'plants making food from sunlight'],
   ['respiration', 'breathing to get energy', 'breathing to get energy'],
   ['democracy', 'everyone voting and choosing together', 'everyone voting and choosing together'],
-  ['constitution', 'the main rulebook of a country', 'the main rulebooks of a country'],
+  ['constitution', 'the rules for how a country is run', 'the rules for how countries are run'],
   ['fraction', 'a piece of a whole', 'pieces of a whole'],
   ['theorem', 'a math rule that is always true', 'math rules that are always true'],
   ['equation', 'a math sentence with an equals sign', 'math sentences with equals signs'],
@@ -64,14 +64,29 @@ function splitSentences(text) {
   return String(text || '').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
 }
 
+const TRAILING_STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'at', 'for',
+  'with', 'by', 'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been',
+  'this', 'that', 'these', 'those', 'it', 'its', 'they', 'them', 'their',
+  'we', 'you', 'your', 'when', 'where', 'which', 'who', 'how', 'why',
+  'because', 'while', 'if', 'then', 'so', 'than', 'into', 'about', '—', '–', '-',
+]);
+
 function capSentence(sentence, maxWords) {
   const words = sentence.split(/\s+/).filter(Boolean);
-  if (words.length <= maxWords) return sentence;
+  if (words.length <= maxWords) {
+    return /[.!?]$/.test(sentence) ? sentence : `${sentence.replace(/[.,;:—–-]+$/, '')}.`;
+  }
   const clause = sentence.split(/,?\s+(?:and|because|which|so)\s+/i)[0];
   const clauseWords = clause.split(/\s+/).filter(Boolean);
   const trimmed = clauseWords.length > 3 && clauseWords.length < words.length ? clauseWords : words.slice(0, maxWords);
+  const picked = trimmed.slice(0, maxWords);
+  // Drop trailing fragments (dangling em dashes, conjunctions, prepositions) so a
+  // capped sentence ends on a real word instead of "... when you.".
+  while (picked.length && TRAILING_STOPWORDS.has(picked[picked.length - 1].toLowerCase())) picked.pop();
+  const body = (picked.length ? picked : trimmed.slice(0, maxWords)).join(' ').replace(/[.,;:—–-]+$/, '');
   // End with '.' (not an ellipsis) so downstream sentence splitting stays sane.
-  return `${trimmed.slice(0, maxWords).join(' ').replace(/[.…]+$/, '')}.`;
+  return `${body || sentence.trim().replace(/[.…]+$/, '')}.`;
 }
 
 function adaptText(text, config, replaced) {
