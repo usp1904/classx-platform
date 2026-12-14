@@ -353,6 +353,32 @@ Owner-directed: finish the half-baked, backend-only persona/topic layer left unc
 - `node --test tests/learning-aids-persona-topic.test.js` 8/8; full suite 482/482; `typecheck` 0; `check` ok (4/67/3079); `build` clean; grounding audit 4 subjects 0 suspicious each.
 - `verify:sync` correctly reports tree dirty + `d6a329e` ahead 1; stale `artifacts/sync-status.json` regenerated.
 
+## 7o. Session Update — 2026-12-14 (32-skill value pass, Docker/Git parity)
+
+Owner-directed: evaluate all 32 learning-aid skills grounded to context, analyse evals, optimise the weakest output, commit to Git, and keep local == Git == Docker with Docker carrying only runtime content.
+
+**Skill value / grounding**
+- Evaluated all 32 skills across 32 × 67 = 2,144 checks with the stricter per-skill evals; harness `2144/2144`, 0 skills failing, every aid carries `grounding` + `whyItHelps` on 67/67 chapters.
+- Fixed quality defects at source in `server/lib/learning-aids.js`: added `leadSentence()` so Big Picture hook/summary and Chapter Overview stop emitting concatenated-outcome run-ons; Big Picture summary de-dupes outcomes and always keeps the concept arc. Quantified across 67 chapters: max hook 24 words, 0 hooks over 34, 0 duplicate-sentence summaries, 0 empty arcs, 0 missing prerequisites.
+- Fixed ELI truncation in `server/lib/agents/eli.js`: `capSentence()` drops dangling connectors/em-dashes and always terminates a sentence (ends on a real word, not `... when you.`); 0 dangling/incomplete endings across 4 levels × 67 chapters.
+- Tightened (not weakened) `server/lib/agents/aid-eval.js`: bigpicture now requires a bounded hook, real summary, non-empty concept arc and a prerequisites array; eli requires terminal punctuation and no dangling connector. Code was fixed until it passed, not the other way round.
+- New RED-first gate `tests/learning-aids-quality.test.js` (4 cases) locks the run-on and dangling-ending classes across Mathematics/Science/Social/English samples.
+
+**Docker**
+- Root cause of the stalled image build: `npm ci` inside the builder failed with `ECONNRESET` on this registry link. `Dockerfile` now sets npm fetch retries/backoff, caps parallel sockets and disables audit/fund during `npm ci`; the build then completed.
+- Second stall was host capacity, not code: Docker Desktop Kubernetes (kind control-plane) saturated the 2GB Docker VM (load avg 11–31, `vite build` stuck at `transforming` for 30+ min). K8s containers were stopped for the build and re-enabled afterwards; Kubernetes is `running` again.
+- `COPY . .` only feeds the builder; the runner copies just `server/`, `package*.json` and prod `node_modules`. `.dockerignore` now additionally excludes git-ignored non-runtime content (`server/data/learning-aids`, `graphify-out`, `logs`, `**/__pycache__`, pytest caches, tunnel logs), closing the local-generated-aid leak into the image.
+
+**Sync / commits**
+- `930072d` — bound Big Picture/overview leads, clean ELI, tighten evals + quality test.
+- `f7b724e` — harden Docker `npm ci` against flaky registry.
+- `8d09b1b` — exclude git-ignored generated/runtime caches from the image context.
+- `main` and `Siri_ClassX-Platform` both at `8d09b1b`; `verify:sync` PASS (clean tree, HEAD == origin/main).
+- `verify:sync:docker` PASS: image `classx-platform:verify-8d09b1b655d6` healthy, `/api/health.commit = 8d09b1b655d6` == HEAD, v1.0.0.
+
+**Gates (2026-12-14, after optimisation)**
+- Harness 2144/2144; grounding audits 4 subjects exit 0 / 0 suspicious; aid tests 30/30; full suite 486/486; `typecheck` 0; `check` ok (4/67/3079); `build` clean.
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)
