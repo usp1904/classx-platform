@@ -6,6 +6,14 @@ ARG GIT_SHA=dev
 # Builder needs more heap than the runtime: Rollup now parses the lazy
 # mermaid chunk graph (512MB OOM-aborts with exit 134 during vite build).
 ENV NODE_OPTIONS=--max-old-space-size=1024
+# Flaky-registry hardening: bulk `npm ci` resets sockets on constrained links.
+# Retry with backoff and cap parallel sockets instead of failing the whole build.
+ENV NPM_CONFIG_FETCH_RETRIES=6 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000 \
+    NPM_CONFIG_MAXSOCKETS=4 \
+    NPM_CONFIG_AUDIT=false \
+    NPM_CONFIG_FUND=false
 COPY package.json package-lock.json ./
 RUN npm ci
 ENV VITE_API_BASE_URL=/api
