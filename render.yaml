@@ -24,5 +24,7 @@ services:
         value: local
       - key: RAG_RERANK_PROVIDER
         value: none
+      - key: YOUTUBE_ORIGIN
+        value: https://classx-platform.onrender.com
       - key: OPENROUTER_API_KEY
         sync: false
