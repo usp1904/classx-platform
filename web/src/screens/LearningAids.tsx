@@ -10,6 +10,7 @@ import { MermaidBlock } from '../components/learning-aids/MermaidBlock';
 import { FlashcardDeck } from '../components/learning-aids/FlashcardDeck';
 import { QuizMeRunner } from '../components/learning-aids/QuizMeRunner';
 import { EliViewer } from '../components/learning-aids/EliViewer';
+import YouTubePlayer from '../components/YouTubePlayer';
 import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { api, isMockMode } from '../api';
 import { useApp } from '../lib/store';
@@ -105,29 +106,147 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
   if (aidId === 'scienceExperiments' || (data.objective && data.materialsRequired)) {
     const exps = Array.isArray(data) ? data : [data];
     return (
-      <div className="space-y-3">
-        {exps.map((exp: any, i: number) => (
-          <div key={exp.id || i} className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD]">
-            <div className="flex justify-between items-start mb-2">
-              <span className="text-sm font-semibold text-[#18181B]">{exp.title}</span>
-              <Badge tone="forest" className="text-xs">NCERT Activity</Badge>
-            </div>
-            <div className="text-xs text-[#52525B] mb-2 leading-relaxed">{exp.objective}</div>
-            <div className="mb-2">
-              <div className="text-xs font-semibold text-[#1B4332] mb-1.5">Experimental Procedure:</div>
-              <ol className="list-decimal pl-5 space-y-1 text-xs text-[#18181B]">
-                {(exp.steps || []).map((s: string, j: number) => (
-                  <li key={j} className="leading-relaxed">{s}</li>
-                ))}
-              </ol>
-            </div>
-            {exp.conclusion && (
-              <div className="p-2.5 bg-[#DCFCE7] border border-[#1B4332] rounded-lg text-xs text-[#18181B] mt-2">
-                <span className="font-semibold text-[#1B4332]">Scientific Conclusion: </span>{exp.conclusion}
+      <div className="space-y-4">
+        {exps.map((exp: any, i: number) => {
+          if (!exp) return null;
+          const steps = (exp.steps || []).map((s: any) => (typeof s === 'string' ? { action: s, watch: '' } : s));
+          const table = exp.observationTable;
+          const teacher = exp.teacherSolution;
+          const materials = exp.materialsRequired || exp.materials || [];
+          return (
+            <div key={exp.id || i} className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD] space-y-3">
+              <div className="flex flex-wrap justify-between items-start gap-2">
+                <span className="text-sm font-semibold text-[#18181B] leading-snug">{exp.title}</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.branch && <Badge tone="forest" className="text-xs capitalize">{exp.branch}</Badge>}
+                  {exp.difficulty && <Badge tone="neutral" className="text-xs capitalize">{exp.difficulty}</Badge>}
+                </div>
               </div>
-            )}
-          </div>
-        ))}
+
+              {exp.objective && (
+                <div className="text-xs text-[#3F3F46] leading-relaxed">
+                  <span className="font-semibold text-[#1B4332]">Aim: </span>{exp.objective}
+                </div>
+              )}
+
+              {materials.length > 0 && (
+                <div>
+                  <div className="text-xs font-semibold text-[#1B4332] mb-1.5">Materials Required</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {materials.map((m: string, j: number) => (
+                      <span key={j} className="text-[11px] px-2 py-1 rounded-lg bg-[#F3F1EC] border border-[#E4E2DD] text-[#3F3F46]">{m}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <div className="text-xs font-semibold text-[#1B4332] mb-1.5">What to Do and What to Watch</div>
+                <ol className="list-none space-y-2 pl-1">
+                  {steps.map((s: any, j: number) => (
+                    <li key={j} className="flex gap-2.5 items-start">
+                      <span className="w-5 h-5 rounded-full bg-[#DCFCE7] border border-[#1B4332] text-[#1B4332] text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">{j + 1}</span>
+                      <span className="text-xs leading-relaxed text-[#18181B]">
+                        {s.action}
+                        {s.watch && <span className="block text-[11px] text-[#71717A] mt-0.5">Watch for: {s.watch}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {table && Array.isArray(table.columns) && (
+                <div className="overflow-x-auto">
+                  <div className="text-xs font-semibold text-[#1B4332] mb-1.5">Observation Table</div>
+                  <table className="w-full text-[11px] border-collapse">
+                    <thead>
+                      <tr>
+                        {table.columns.map((c: string, j: number) => (
+                          <th key={j} className="text-left font-semibold text-[#18181B] px-2 py-1.5 border border-[#E4E2DD] bg-[#F3F1EC]">{c}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(table.rows || []).map((row: any[], j: number) => (
+                        <tr key={j}>
+                          {row.map((cell: any, k: number) => (
+                            <td key={k} className="px-2 py-1.5 border border-[#E4E2DD] text-[#3F3F46]">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {exp.expectedResult && (
+                <div className="p-2.5 bg-[#F3F1EC] border border-[#E4E2DD] rounded-lg text-xs text-[#18181B]">
+                  <span className="font-semibold text-[#B45309]">Expected Result: </span>{exp.expectedResult}
+                </div>
+              )}
+
+              {exp.explanationLikeIm10 && (
+                <div className="p-2.5 bg-[#FEF08A]/40 border border-[#E4E2DD] rounded-lg text-xs text-[#18181B]">
+                  <span className="font-semibold text-[#92400E]">Explain Like I'm 10: </span>{exp.explanationLikeIm10}
+                </div>
+              )}
+
+              {teacher && (
+                <div className="p-3 bg-[#FAF9F6] border border-[#1B4332]/30 rounded-lg space-y-2">
+                  <div className="text-xs font-semibold text-[#1B4332]">Teacher's Worked Answer</div>
+                  {teacher.whyItWorks && <p className="text-xs text-[#3F3F46] leading-relaxed">{teacher.whyItWorks}</p>}
+                  {Array.isArray(teacher.modelAnswer) && teacher.modelAnswer.length > 0 && (
+                    <ul className="list-disc pl-5 space-y-1 text-xs text-[#18181B]">
+                      {teacher.modelAnswer.map((line: string, j: number) => <li key={j} className="leading-relaxed">{line}</li>)}
+                    </ul>
+                  )}
+                  {Array.isArray(teacher.markingScheme) && teacher.markingScheme.length > 0 && (
+                    <div className="text-[11px] text-[#52525B]">
+                      <span className="font-semibold text-[#1B4332]">Marking scheme: </span>
+                      {teacher.markingScheme.map((m: any, j: number) => `${m.marks} mark${m.marks === 1 ? '' : 's'} — ${m.point}`).join('; ')}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {exp.conclusion && (
+                <div className="p-2.5 bg-[#DCFCE7] border border-[#1B4332] rounded-lg text-xs text-[#18181B]">
+                  <span className="font-semibold text-[#1B4332]">Conclusion: </span>{exp.conclusion}
+                </div>
+              )}
+
+              {exp.realLifeConnection && (
+                <div className="text-xs text-[#3F3F46] leading-relaxed">
+                  <span className="font-semibold text-[#1B4332]">Real life: </span>{exp.realLifeConnection}
+                </div>
+              )}
+
+              {exp.safetyNote && (
+                <div className="p-2.5 bg-[#FEF08A]/40 border border-[#B45309]/40 rounded-lg text-xs text-[#18181B] flex gap-2">
+                  <AlertTriangle size={14} className="text-[#B45309] shrink-0 mt-0.5" />
+                  <span><span className="font-semibold text-[#92400E]">Safety: </span>{exp.safetyNote}</span>
+                </div>
+              )}
+
+              {exp.video?.videoId && (
+                <div className="pt-1">
+                  <div className="text-xs font-semibold text-[#1B4332] mb-1.5">Watch the Concept</div>
+                  <YouTubePlayer
+                    videoId={exp.video.videoId}
+                    title={exp.video.title || exp.title}
+                    start={exp.video.clip?.startSec}
+                  />
+                  <p className="text-[11px] text-[#71717A] mt-1.5">
+                    Plays in your browser through the privacy-enhanced youtube-nocookie player; no app is needed.
+                    Short verified recap chosen to save time.
+                    {exp.video.channel ? ` Source: ${exp.video.channel}.` : ''}
+                    {exp.video.match === 'concept-match' ? ' Matched to this practical.' : ' Chapter walkthrough.'}
+                  </p>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     );
   }

@@ -379,6 +379,26 @@ Owner-directed: evaluate all 32 learning-aid skills grounded to context, analyse
 **Gates (2026-12-14, after optimisation)**
 - Harness 2144/2144; grounding audits 4 subjects exit 0 / 0 suspicious; aid tests 30/30; full suite 486/486; `typecheck` 0; `check` ok (4/67/3079); `build` clean.
 
+## 7p. Session Update — 2026-12-15 (Science Experiments upgraded to authored investigations)
+
+Owner-directed: the Science Experiments learning aid was textbook filler ("Read the concept", "Perform the activity described in the textbook", generic materials, tautological conclusion). Replaced with real, safe, school-lab-style enquiries.
+
+**What changed**
+- `server/lib/agents/science-experiment-recipes.js` (new): 33 authored Class X practicals across all 15 Science chapters (chemistry 5, physics 4, biology 6), chapter- and concept-grounded. Each recipe has a concrete aim, real materials, 6 numbered do/watch steps, an observation table, expected result, ELI10 explanation, teacher worked answer with marking scheme, specific conclusion, real-life link and safety note.
+- `server/lib/agents/science-experiments.js` (new): engine with a chapter→branch map, keyword selection, pick ranking (relevance, duration, recap tier), clip-window validation against the video's duration, and safe `fallbackExperiments` for unscripted chapters. Video ids come only from the verified local catalog; none are invented and no clip runs past a video's duration.
+- `server/lib/learning-aids.js`: removed the old inline builder and delegates to the engine with `effectiveChapterId`.
+- `web/src/screens/LearningAids.tsx`: renders branch/difficulty badges, material chips, numbered action + "watch for" cues, observation table, expected result, ELI10, teacher worked answer with marking scheme, conclusion, real life, safety, and a privacy-enhanced click-to-play `YouTubePlayer`.
+
+**Gates (2026-12-15)**
+- `tests/science-experiments.test.js` 7/7 (branch coverage, no copy-paste filler, depth/table/marking completeness, unique ids, catalog-only video with valid clip, chapter-specific practicals, renderer contract).
+- Learning-aid suites 40/40; harness 2144/2144; science grounding audit 0 suspicious / exit 0.
+- Full suite 492/493 — the one failure is `nav-la-video-regressions` "server did not start" under parallel load; it passes 9/9 alone (unrelated to this change).
+- `typecheck` 0, `check` ok (4/67/3079), `build` clean.
+
+**Pending**: commit/push and `verify:sync:docker` (tree dirty, ahead 0/behind 0). Existing CRLF-in-index churn (`git add --renormalize`) still pending repo-wide; this session left `learning-aids.js` at its prior line endings to keep the diff minimal.
+
+**Owner-blocked items (cannot be enabled from this repo)**: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are account/GitHub-side secrets, and the YouTube Studio embed allowlist is a per-video channel setting. Repo-side progress this pass: `render.yaml` now sets `YOUTUBE_ORIGIN=https://classx-platform.onrender.com` for the production player. The Cloudflare deploy workflow is already wired; it skips until the two repository secrets exist. Exact owner steps: create a Cloudflare API token (Pages edit) plus account id, add both under GitHub repo → Settings → Secrets and variables → Actions, then re-run `deploy.yml`; in YouTube Studio open each catalog video that returns error 150/153 → Details → More options → allow embedding for the site origins.
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)

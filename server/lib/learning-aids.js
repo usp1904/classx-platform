@@ -8,6 +8,7 @@ import { mindmapSource, flowchartSource, conceptRelations, diagramSource, concep
 import { buildTrueFalse, buildFillBlank } from './agents/quizmodes.js';
 import { resolvePersona, applyPersonaToAids, PERSONAS } from './agents/personas.js';
 import { resolveTopic, conceptName, conceptSummary } from './agents/topics.js';
+import { buildScienceExperiments } from './agents/science-experiments.js';
 
 export { getAgentSpec, getAgentSpecs };
 
@@ -230,43 +231,6 @@ function extractFormulaUsed(text, subjectId) {
 function extractWhyThisMethod(shortcut) {
   if (!shortcut) return 'This method uses step-by-step logical reasoning as taught in NCERT.';
   return shortcut;
-}
-
-/**
- * Build science experiments with detailed steps.
- */
-function buildScienceExperiments(lesson, chapterName) {
-  const concepts = lesson.concepts || [];
-  const experiments = [];
-
-  concepts.forEach((c, i) => {
-    const name = c.name || c.title || `Concept ${i + 1}`;
-    const explanation = c.explanation || c.key_points?.[0] || '';
-    const realLife = c.real_life_example || c.real_life_application || '';
-    const dayToDay = c.day_to_day_usage || [];
-
-    experiments.push({
-      id: `exp-${i + 1}`,
-      title: `Experiment: ${name}`,
-      chapter: chapterName,
-      objective: `To understand and verify: ${name}`,
-      materialsRequired: ['NCERT Textbook', 'Notebook', 'Pen/Pencil', 'Related lab equipment (as per school lab)'],
-      steps: [
-        `Step 1: Read the concept "${name}" carefully from your NCERT textbook.`,
-        `Step 2: Write down the definition: ${truncateWords(explanation, 120)}`,
-        `Step 3: Perform the activity described in the textbook for this concept under teacher supervision.`,
-        `Step 4: Record your observations in a table with columns: What I did, What I saw, What it means.`,
-        `Step 5: Write the conclusion connecting to real life: ${truncateWords(realLife, 120)}`,
-      ],
-      observations: 'Record observations as per your school science lab manual. Note down measurements, colors, changes, and results.',
-      conclusion: `The experiment confirms: ${name} works exactly as explained in the textbook.`,
-      realLifeConnection: realLife || 'See textbook for real-life applications.',
-      dayToDayUsage: dayToDay,
-      safetyNote: 'Perform all experiments under teacher supervision. Wear safety goggles for chemistry experiments. Never taste chemicals.',
-    });
-  });
-
-  return experiments;
 }
 
 /**
@@ -824,7 +788,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   let bibliographyAndEquations = { equations: [], bibliography: [] };
 
   if (subjectId === 'science') {
-    scienceExperiments = buildScienceExperiments(lesson, chapter.name);
+    scienceExperiments = buildScienceExperiments(effectiveChapterId, chapter.name);
     mcqAnswers = buildMcqAnswers(quizzes);
     bibliographyAndEquations = buildBibliographyAndEquations(lesson, subjectId);
   }
