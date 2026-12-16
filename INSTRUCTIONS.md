@@ -413,12 +413,12 @@ Owner-directed: the Science Experiments learning aid was textbook filler ("Read 
 ### Gates (all green)
 - `npm test` 499/499 (Python 29/29 unchanged), `npm run typecheck` 0, `npm run check` ok (4/67/3079, 1655 MCQs, 4 sources, 14 supplement packs), `npm run build` + `npm run build:static` clean (no chunk >500 kB), `npm run e2e` PASS Chrome 56 / Edge 34 / Firefox 34.
 
-### [PENDING / LEFT TO UPDATE]
-- `verify:sync:docker` parity: Docker daemon available and `docker compose config` valid, but the full image build was not run (local builds take >1h under host contention and `docker run -d` can hang at container start on this host). Record `SKIP` per §2 until a clean `verify:sync:docker` passes; Dockerfile already carries the builder heap fix (512→1024) for the lazy mermaid chunk graph and `docker-compose.yml` binds the API to `127.0.0.1` with Redis internal-only.
-- Social answer composition: "why launch Non-Cooperation" still discusses withdrawal (Chauri Chaura) rather than launch causes/effects; tests pass but content-selection gap remains.
-- CaO board answer retains a tangential thermal-decomposition sentence (not wrong, extra).
-- Commit/push: working tree dirty (12 modified, 2 new) — not yet committed or pushed.
-- Account-side (owner-blocked): Cloudflare `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, YouTube Studio embed allowlist + `YOUTUBE_ORIGIN`.
+### [INCOMPLETE] Left unattended — do not mark complete until resolved
+
+- [ ] `verify:sync:docker` parity — Docker daemon available and `docker compose config` valid, but the full image build was not run (local builds take >1h under host contention and `docker run -d` can hang at container start on this host). Record `SKIP` per §2 until a clean `verify:sync:docker` passes; Dockerfile already carries the builder heap fix (512→1024) for the lazy mermaid chunk graph and `docker-compose.yml` binds the API to `127.0.0.1` with Redis internal-only.
+- [ ] Social answer composition — "why launch Non-Cooperation" still discusses withdrawal (Chauri Chaura) rather than launch causes/effects; tests pass but content-selection gap remains.
+- [ ] CaO board answer — retains a tangential thermal-decomposition sentence (not wrong, extra).
+- [ ] Account-side (owner-blocked) — Cloudflare `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` secrets in GitHub repo Settings → Secrets → Actions, then re-run `deploy.yml`; YouTube Studio embed allowlist for any 150/153 videos + set `YOUTUBE_ORIGIN` to the public origin. Both need account access, not repo code.
 
 ## 16. Simple user guide — how to use ClassX at its best
 
