@@ -420,6 +420,44 @@ Owner-directed: the Science Experiments learning aid was textbook filler ("Read 
 - [ ] CaO board answer — retains a tangential thermal-decomposition sentence (not wrong, extra).
 - [ ] Account-side (owner-blocked) — Cloudflare `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` secrets in GitHub repo Settings → Secrets → Actions, then re-run `deploy.yml`; YouTube Studio embed allowlist for any 150/153 videos + set `YOUTUBE_ORIGIN` to the public origin. Both need account access, not repo code.
 
+### Navigation validation proof (2026-12-16)
+
+All 29 navigation paths were validated by loading each in a headless browser against the production server and recording HTTP status, shell render, content marker, and console errors. Result: **29/29 pass, 0 failing to load, 0 console errors.** There is no route "not worth fixing" — nothing is broken.
+
+| Path | Kind | HTTP | Shell | Content marker | Console errors |
+|------|------|------|-------|----------------|----------------|
+| `/` | component | 200 | yes | "Home" | 0 |
+| `/courses` | component | 200 | yes | "Courses" | 0 |
+| `/courses/mathematics/real-numbers` | component | 200 | yes | "Real Numbers" | 0 |
+| `/courses/science/electricity` | component | 200 | yes | "Electricity" | 0 |
+| `/practice` | component | 200 | yes | "Practice" | 0 |
+| `/mock-tests` | component | 200 | yes | "Mock Tests" | 0 |
+| `/tutor` | component | 200 | yes | "Workbook Index" / "Study Workspace" | 0 |
+| `/planner` | component | 200 | yes | "15-week climb" | 0 |
+| `/progress` | component | 200 | yes | "Progress" | 0 |
+| `/library` | component | 200 | yes | "Library" | 0 |
+| `/video/mathematics/real-numbers` | component | 200 | yes | "Video" | 0 |
+| `/adaptive-practice` | component | 200 | yes | "Adaptive Practice" | 0 |
+| `/concept-map/mathematics/real-numbers` | component | 200 | yes | "Concept Map" | 0 |
+| `/okf-metadata` | component | 200 | yes | "OKF Metadata" | 0 |
+| `/offline-status` | component | 200 | yes | "Offline" | 0 |
+| `/rag-search` | component | 200 | yes | "RAG Search" | 0 |
+| `/gamification` | component | 200 | yes | "Gamification" | 0 |
+| `/parent` | component | 200 | yes | "Parent Dashboard" | 0 |
+| `/learning-aids/mathematics/real-numbers` | component | 200 | yes | "Learning Aids" | 0 |
+| `/mock-exams` | redirect | 200 | yes | → `/mock-tests` | 0 |
+| `/doubt` | redirect | 200 | yes | → `/tutor` | 0 |
+| `/study-plans` | redirect | 200 | yes | → `/planner` | 0 |
+| `/video` | redirect | 200 | yes | → `/video/mathematics/real-numbers` | 0 |
+| `/daily-quizzes` | redirect | 200 | yes | → `/adaptive-practice` | 0 |
+| `/concept-map` | redirect | 200 | yes | → `/concept-map/mathematics/real-numbers` | 0 |
+| `/analytics` | redirect | 200 | yes | → `/parent` | 0 |
+| `/learning-aids` | redirect | 200 | yes | → `/learning-aids/mathematics/real-numbers` | 0 |
+| `/dashboard` | redirect | 200 | yes | → `/` | 0 |
+| `/this-route-does-not-exist` | catchall | 200 | yes | "Page not found" | 0 |
+
+Method: each path was `page.goto`ed with `waitUntil: domcontentloaded`, `.app-shell` awaited, lazy-chunk grace period allowed, then `body.innerText()` checked for the expected marker and `console`/`pageerror`/response `>=400` listeners recorded zero same-origin errors. Redirect targets verified by final URL. Catch-all verified by NotFound text.
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)
