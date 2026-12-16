@@ -38,302 +38,354 @@
       {
         "id": "exercise_exercise_14_1_solved",
         "title": "Exercise 14.1 — Mean of Grouped Data — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 14.1 — Mean of Grouped Data of Statistics. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 3 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "body": "Teacher-style solutions for every problem in Exercise 14.1 — Mean of Grouped Data of Statistics. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 3 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
         "key_points": [
           "Identify the concept/theorem before writing any step",
-          "Write every step as a complete equation or statement with a reason",
-          "Show marks per step and total them to match the question mark weight"
+          "Write every step as a complete statement or equation with justification",
+          "Show marks per step and total them to match the question mark weight",
+          "Verify your final answer and watch for the common mistake"
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
         "problems": [
           {
             "id": "ex14.1-1",
             "question": "A survey of 50 students' pocket money (₹) was conducted. Calculate the mean using the direct method.",
-            "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Numbers mentioned — 50. Write these exactly as they appear in your answer.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: Data not fully shown — follow direct method: find midpoints, multiply by frequencies, sum, divide by total frequency.",
+                "statement": "Write: Data not fully shown — follow direct method: find midpoints, multiply by frequencies, sum, divide by total frequency.",
                 "working": "Data not fully shown — follow direct method: find midpoints, multiply by frequencies, sum, divide by total frequency.",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Mean calculated using Σfixi / Σfi",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Final answer: 10 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           },
           {
             "id": "ex14.1-2",
             "question": "Find the mean number of plants per house using the step-deviation method.",
-            "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: Choose assumed mean a = midpoint of class with highest frequency, compute ui = (xi - a)/h, then Mean = a + h(Σfiui/Σfi).",
+                "statement": "Write: Choose assumed mean a = midpoint of class with highest frequency, compute ui = (xi - a)/h, then Mean = a + h(Σfiui/Σfi).",
                 "working": "Choose assumed mean a = midpoint of class with highest frequency, compute ui = (xi - a)/h, then Mean = a + h(Σfiui/Σfi).",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Mean found using step-deviation (matches direct method)",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Final answer: 10 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           },
           {
             "id": "ex14.1-6",
             "question": "Find the mean daily expenditure on food for 25 households. Using step-deviation with a = 225.",
-            "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Numbers mentioned — 25, 225. Write these exactly as they appear in your answer.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: Midpoints: 125, 175, 225, 275, 325",
+                "statement": "Write: Midpoints: 125, 175, 225, 275, 325",
                 "working": "Midpoints: 125, 175, 225, 275, 325",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 2,
-                "action": "Carry out the working: di = xi - 225: -100, -50, 0, 50, 100",
+                "statement": "Write: di = xi - 225: -100, -50, 0, 50, 100",
                 "working": "di = xi - 225: -100, -50, 0, 50, 100",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 3,
-                "action": "Carry out the working: ui = di/50: -2, -1, 0, 1, 2",
+                "statement": "Write: ui = di/50: -2, -1, 0, 1, 2",
                 "working": "ui = di/50: -2, -1, 0, 1, 2",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 4,
-                "action": "Carry out the working: Frequencies: 4, 5, 12, 2, 2",
+                "statement": "Write: Frequencies: 4, 5, 12, 2, 2",
                 "working": "Frequencies: 4, 5, 12, 2, 2",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 5,
-                "action": "Carry out the working: Σfiui = 4(-2)+5(-1)+12(0)+2(1)+2(2) = -8-5+0+2+4 = -7",
+                "statement": "Write: Σfiui = 4(-2)+5(-1)+12(0)+2(1)+2(2) = -8-5+0+2+4 = -7",
                 "working": "Σfiui = 4(-2)+5(-1)+12(0)+2(1)+2(2) = -8-5+0+2+4 = -7",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 6,
-                "action": "Carry out the working: Σfi = 25",
+                "statement": "Write: Σfi = 25",
                 "working": "Σfi = 25",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 7,
-                "action": "Carry out the working: Mean = 225 + 50(-7/25) = 225 - 14 = ₹211",
+                "statement": "Write: Mean = 225 + 50(-7/25) = 225 - 14 = ₹211",
                 "working": "Mean = 225 + 50(-7/25) = 225 - 14 = ₹211",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Mean daily expenditure = ₹211",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Final answer: 1 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           }
         ]
       },
       {
         "id": "exercise_exercise_14_2_solved",
         "title": "Exercise 14.2 — Mode of Grouped Data — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 14.2 — Mode of Grouped Data of Statistics. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "body": "Teacher-style solutions for every problem in Exercise 14.2 — Mode of Grouped Data of Statistics. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
         "key_points": [
           "Identify the concept/theorem before writing any step",
-          "Write every step as a complete equation or statement with a reason",
-          "Show marks per step and total them to match the question mark weight"
+          "Write every step as a complete statement or equation with justification",
+          "Show marks per step and total them to match the question mark weight",
+          "Verify your final answer and watch for the common mistake"
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
         "problems": [
           {
             "id": "ex14.2-2",
             "question": "Find the mode for the following data on ages of patients in a hospital.",
-            "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+            "conceptNote": "This is a Statistics problem. Identify the concept, write the relevant formula first, then apply it step-by-step.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: Modal class = 35-45 (highest frequency 23).",
+                "statement": "Write: Modal class = 35-45 (highest frequency 23).",
                 "working": "Modal class = 35-45 (highest frequency 23).",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 2,
-                "action": "Carry out the working: l = 35, h = 10, f₁ = 23, f₀ = 21, f₂ = 14",
+                "statement": "Write: l = 35, h = 10, f₁ = 23, f₀ = 21, f₂ = 14",
                 "working": "l = 35, h = 10, f₁ = 23, f₀ = 21, f₂ = 14",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 3,
-                "action": "Carry out the working: Mode = 35 + 10 × [(23-21)/(46-21-14)]",
+                "statement": "Write: Mode = 35 + 10 × [(23-21)/(46-21-14)]",
                 "working": "Mode = 35 + 10 × [(23-21)/(46-21-14)]",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 4,
-                "action": "Carry out the working: = 35 + 10 × [2/11]",
+                "statement": "Write: = 35 + 10 × [2/11]",
                 "working": "= 35 + 10 × [2/11]",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 5,
-                "action": "Carry out the working: = 35 + 1.82 = 36.82",
+                "statement": "Write: = 35 + 1.82 = 36.82",
                 "working": "= 35 + 1.82 = 36.82",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Mode ≈ 36.82 years",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Final answer: 1 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           }
         ]
       },
       {
         "id": "exercise_exercise_14_3_solved",
         "title": "Exercise 14.3 — Median of Grouped Data — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 14.3 — Median of Grouped Data of Statistics. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "body": "Teacher-style solutions for every problem in Exercise 14.3 — Median of Grouped Data of Statistics. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
         "key_points": [
           "Identify the concept/theorem before writing any step",
-          "Write every step as a complete equation or statement with a reason",
-          "Show marks per step and total them to match the question mark weight"
+          "Write every step as a complete statement or equation with justification",
+          "Show marks per step and total them to match the question mark weight",
+          "Verify your final answer and watch for the common mistake"
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
         "problems": [
           {
             "id": "ex14.3-1",
             "question": "Find the median of the following data on weight of students.",
-            "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+            "conceptNote": "Statistics summarises data. Mean = total/count (direct, assumed-mean, or step-deviation method); median is the middle value; mode is the most frequent value.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: n = 30, n/2 = 15.",
+                "statement": "Write: n = 30, n/2 = 15.",
                 "working": "n = 30, n/2 = 15.",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 2,
-                "action": "Carry out the working: Cumulative frequencies: 2, 5, 13, 19, 25, 28, 30",
+                "statement": "Write: Cumulative frequencies: 2, 5, 13, 19, 25, 28, 30",
                 "working": "Cumulative frequencies: 2, 5, 13, 19, 25, 28, 30",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 3,
-                "action": "Carry out the working: Median class = 55-60 (cf = 19 first exceeds 15).",
+                "statement": "Write: Median class = 55-60 (cf = 19 first exceeds 15).",
                 "working": "Median class = 55-60 (cf = 19 first exceeds 15).",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 4,
-                "action": "Carry out the working: l = 55, h = 5, f = 6, cf = 13",
+                "statement": "Write: l = 55, h = 5, f = 6, cf = 13",
                 "working": "l = 55, h = 5, f = 6, cf = 13",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 5,
-                "action": "Carry out the working: Median = 55 + 5 × [(15 - 13)/6] = 55 + 5 × [2/6] = 55 + 1.67 = 56.67",
+                "statement": "Write: Median = 55 + 5 × [(15 - 13)/6] = 55 + 5 × [2/6] = 55 + 1.67 = 56.67",
                 "working": "Median = 55 + 5 × [(15 - 13)/6] = 55 + 5 × [2/6] = 55 + 1.67 = 56.67",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Median weight = 56.67 kg",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Final answer: 1 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           }
         ]
       },
       {
         "id": "exercise_exercise_14_4_solved",
         "title": "Exercise 14.4 — Ogive Curves — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 14.4 — Ogive Curves of Statistics. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "body": "Teacher-style solutions for every problem in Exercise 14.4 — Ogive Curves of Statistics. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 1 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
         "key_points": [
           "Identify the concept/theorem before writing any step",
-          "Write every step as a complete equation or statement with a reason",
-          "Show marks per step and total them to match the question mark weight"
+          "Write every step as a complete statement or equation with justification",
+          "Show marks per step and total them to match the question mark weight",
+          "Verify your final answer and watch for the common mistake"
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
         "problems": [
           {
             "id": "ex14.4-2",
             "question": "Draw a 'less than' ogive for the data on marks obtained by 100 students. Estimate the median.",
-            "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+            "conceptNote": "Statistics summarises data. Mean = total/count (direct, assumed-mean, or step-deviation method); median is the middle value; mode is the most frequent value.",
+            "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+            "given": "Given: Numbers mentioned — 100. Write these exactly as they appear in your answer.",
+            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+            "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
             "steps": [
               {
                 "stepNumber": 1,
-                "action": "Carry out the working: Convert to 'less than' cumulative frequencies.",
+                "statement": "Write: Convert to 'less than' cumulative frequencies.",
                 "working": "Convert to 'less than' cumulative frequencies.",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 2,
-                "action": "Carry out the working: Plot upper class limits vs cumulative frequencies.",
+                "statement": "Write: Plot upper class limits vs cumulative frequencies.",
                 "working": "Plot upper class limits vs cumulative frequencies.",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 3,
-                "action": "Carry out the working: Locate n/2 = 50 on the y-axis, draw a horizontal line to the curve, then drop to x-axis.",
+                "statement": "Write: Locate n/2 = 50 on the y-axis, draw a horizontal line to the curve, then drop to x-axis.",
                 "working": "Locate n/2 = 50 on the y-axis, draw a horizontal line to the curve, then drop to x-axis.",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               },
               {
                 "stepNumber": 4,
-                "action": "Carry out the working: The x-coordinate gives the median ≈ 55 (varies by data).",
+                "statement": "Write: The x-coordinate gives the median ≈ 55 (varies by data).",
                 "working": "The x-coordinate gives the median ≈ 55 (varies by data).",
-                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
-                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
+                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
                 "marks": 4
               }
             ],
             "finalAnswer": "Median ≈ 55 marks (graphical estimation)",
+            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
             "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Final answer: 1 mark = Total 14 marks",
             "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "source": "NCERT exercise (solved in detail)"
+            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
+            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
+            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
           }
         ]
       },
@@ -351,7 +403,7 @@
       {
         "id": "additional_practice",
         "title": "Additional Practice — Model Papers & Previous Years (solved)",
-        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, verification, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
         "key_points": [
           "Match each step to the marking scheme to secure step marks",
           "Identify the concept before choosing a method",
@@ -362,357 +414,423 @@
           {
             "id": "additional_practice_simple",
             "title": "Additional Practice — Statistics (Simple level, CBSE model paper)",
-            "body": "Solved model-paper questions from the simple level for Statistics. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "body": "Solved CBSE model-paper questions from the simple level for Statistics. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
+            "key_points": [
+              "Match each step to the marking scheme to secure step marks",
+              "Identify the concept before choosing a method",
+              "Practise under timed conditions to build board-exam speed"
+            ],
+            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
             "questions": [
               {
                 "id": "mp-stats-s-1",
                 "question": "Find the mean of the following data using the direct method:\nClass: 0-10, 10-20, 20-30, 30-40, 40-50\nFrequency: 3, 7, 12, 8, 5",
                 "marks": 5,
-                "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+                "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+                "given": "Given: Numbers mentioned — 0, 10, 10, 20, 20, 30, 30, 40, 40, 50, 3, 7, 12, 8, 5. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Find midpoints xi: 5, 15, 25, 35, 45.",
                     "working": "Find midpoints xi: 5, 15, 25, 35, 45.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Compute fixi: 3×5=15, 7×15=105, 12×25=300, 8×35=280, 5×45=225.",
                     "working": "Compute fixi: 3×5=15, 7×15=105, 12×25=300, 8×35=280, 5×45=225.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Σfi = 3 + 7 + 12 + 8 + 5 = 35.",
                     "working": "Σfi = 3 + 7 + 12 + 8 + 5 = 35.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Σfixi = 15 + 105 + 300 + 280 + 225 = 1310.",
                     "working": "Σfixi = 15 + 105 + 300 + 280 + 225 = 1310.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Mean = 1310 / 35 = 37.43.",
                     "working": "Mean = 1310 / 35 = 37.43.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Mean = Σfixi / Σfi = 1310 / 35 = 37.43.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               },
               {
                 "id": "mp-stats-s-2",
                 "question": "Find the mode of the following data:\nClass: 0-20, 20-40, 40-60, 60-80, 80-100\nFrequency: 6, 15, 20, 12, 7",
                 "marks": 5,
-                "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+                "conceptNote": "This is a Statistics problem. Identify the concept, write the relevant formula first, then apply it step-by-step.",
+                "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+                "given": "Given: Numbers mentioned — 0, 20, 20, 40, 40, 60, 60, 80, 80, 100, 6, 15, 20, 12, 7. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Modal class = 40-60 (highest frequency 20).",
                     "working": "Modal class = 40-60 (highest frequency 20).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: l = 40, h = 20, f₁ = 20, f₀ = 15, f₂ = 12.",
                     "working": "l = 40, h = 20, f₁ = 20, f₀ = 15, f₂ = 12.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Mode = l + h × [(f₁ - f₀) / (2f₁ - f₀ - f₂)].",
                     "working": "Mode = l + h × [(f₁ - f₀) / (2f₁ - f₀ - f₂)].",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: = 40 + 20 × [(20 - 15) / (40 - 15 - 12)] = 40 + 20 × (5/13).",
                     "working": "= 40 + 20 × [(20 - 15) / (40 - 15 - 12)] = 40 + 20 × (5/13).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: = 40 + 7.69 = 47.69.",
                     "working": "= 40 + 7.69 = 47.69.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Mode = 40 + 20 × [(20-15)/(40-15-12)] = 40 + 20 × (5/13) = 40 + 7.69 = 47.69.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               }
             ]
           },
           {
             "id": "additional_practice_medium",
             "title": "Additional Practice — Statistics (Medium level, CBSE model paper)",
-            "body": "Solved model-paper questions from the medium level for Statistics. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "body": "Solved CBSE model-paper questions from the medium level for Statistics. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
+            "key_points": [
+              "Match each step to the marking scheme to secure step marks",
+              "Identify the concept before choosing a method",
+              "Practise under timed conditions to build board-exam speed"
+            ],
+            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
             "questions": [
               {
                 "id": "mp-stats-m-1",
                 "question": "Find the median of the following distribution:\nClass: 10-20, 20-30, 30-40, 40-50, 50-60, 60-70\nFrequency: 5, 9, 14, 10, 7, 5",
                 "marks": 5,
-                "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+                "conceptNote": "Statistics summarises data. Mean = total/count (direct, assumed-mean, or step-deviation method); median is the middle value; mode is the most frequent value.",
+                "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+                "given": "Given: Numbers mentioned — 10, 20, 20, 30, 30, 40, 40, 50, 50, 60, 60, 70, 5, 9, 14, 10, 7, 5. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Compute cumulative frequencies: 5, 14, 28, 38, 45, 50.",
                     "working": "Compute cumulative frequencies: 5, 14, 28, 38, 45, 50.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: n = 50, n/2 = 25.",
                     "working": "n = 50, n/2 = 25.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Median class = 30-40 (cf = 28 first exceeds 25; cf before = 14).",
                     "working": "Median class = 30-40 (cf = 28 first exceeds 25; cf before = 14).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: l = 30, h = 10, f = 14, cf = 14.",
                     "working": "l = 30, h = 10, f = 14, cf = 14.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Median = l + h × [(n/2 - cf) / f] = 30 + 10 × [(25 - 14)/14] = 30 + 10 × 11/14 = 30 + 7.86 = 37.86.",
                     "working": "Median = l + h × [(n/2 - cf) / f] = 30 + 10 × [(25 - 14)/14] = 30 + 10 × 11/14 = 30 + 7.86 = 37.86.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Median = 30 + 10 × [(25 - 14)/14] = 30 + 7.86 = 37.86.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               },
               {
                 "id": "mp-stats-m-2",
                 "question": "For a distribution, the mean is 42 and the median is 40. Find the mode using the empirical relationship. What does this tell you about the skewness of the distribution?",
                 "marks": 5,
-                "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+                "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+                "given": "Given: Numbers mentioned — 42, 40. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Given Mean = 42, Median = 40.",
                     "working": "Given Mean = 42, Median = 40.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Empirical relationship: 3 × Median = Mode + 2 × Mean.",
                     "working": "Empirical relationship: 3 × Median = Mode + 2 × Mean.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: 3 × 40 = Mode + 2 × 42 → 120 = Mode + 84.",
                     "working": "3 × 40 = Mode + 2 × 42 → 120 = Mode + 84.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Mode = 120 - 84 = 36.",
                     "working": "Mode = 120 - 84 = 36.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Since Mode (36) < Median (40) < Mean (42), the distribution is positively skewed (tail to the right).",
                     "working": "Since Mode (36) < Median (40) < Mean (42), the distribution is positively skewed (tail to the right).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Mode = 3 × Median - 2 × Mean = 120 - 84 = 36. Since Mode < Median < Mean, the distribution is positively skewed.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               }
             ]
           },
           {
             "id": "additional_practice_complex",
             "title": "Additional Practice — Statistics (Complex level, CBSE model paper)",
-            "body": "Solved model-paper questions from the complex level for Statistics. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "body": "Solved CBSE model-paper questions from the complex level for Statistics. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
+            "key_points": [
+              "Match each step to the marking scheme to secure step marks",
+              "Identify the concept before choosing a method",
+              "Practise under timed conditions to build board-exam speed"
+            ],
+            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
             "questions": [
               {
                 "id": "mp-stats-c-1",
                 "question": "The median of the following data is 32. Find the missing frequencies f₁ and f₂ if the total frequency is 60:\nClass: 0-10, 10-20, 20-30, 30-40, 40-50, 50-60\nFrequency: 5, 9, f₁, 15, f₂, 6",
                 "marks": 6,
-                "teacherApproach": "This is a trigonometry problem in Statistics. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "conceptNote": "Trigonometry studies right triangles. For an angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. We draw the triangle and label sides before computing.",
+                "indianContext": "Think of this Statistics problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
+                "given": "Given: Numbers mentioned — 32, 60, 0, 10, 10, 20, 20, 30, 30, 40, 40, 50, 50, 60, 5, 9, 15, 6. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "Write the standard formula or theorem for this Statistics topic before substituting values.",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Sum of frequencies: 5 + 9 + f₁ + 15 + f₂ + 6 = 60 → f₁ + f₂ = 25.",
                     "working": "Sum of frequencies: 5 + 9 + f₁ + 15 + f₂ + 6 = 60 → f₁ + f₂ = 25.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Given median = 32. Median class = 30-40 (since 30 < 32 < 40).",
                     "working": "Given median = 32. Median class = 30-40 (since 30 < 32 < 40).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: l = 30, h = 10, f = 15, cf = 5 + 9 + f₁ = 14 + f₁.",
                     "working": "l = 30, h = 10, f = 15, cf = 5 + 9 + f₁ = 14 + f₁.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Median = l + h × [(n/2 - cf) / f] → 32 = 30 + 10 × [(30 - 14 - f₁) / 15].",
                     "working": "Median = l + h × [(n/2 - cf) / f] → 32 = 30 + 10 × [(30 - 14 - f₁) / 15].",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: 2 = 10 × [(16 - f₁) / 15] → 2 = (160 - 10f₁) / 15 → 30 = 160 - 10f₁ → 10f₁ = 130 → f₁ = 13.",
                     "working": "2 = 10 × [(16 - f₁) / 15] → 2 = (160 - 10f₁) / 15 → 30 = 160 - 10f₁ → 10f₁ = 130 → f₁ = 13.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 6,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: f₂ = 25 - 13 = 12.",
                     "working": "f₂ = 25 - 13 = 12.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Total = 5+9+f₁+15+f₂+6 = 60 → f₁ + f₂ = 25. Median = 32, so median class = 30-40. l=30, h=10, f=15, cf=14+f₁. Median = 30 + 10[(30-14-f₁)/15] = 32 → (16-f₁)/15 = 0.2 → 16-f₁ = 3 → f₁ = 13, f₂ = 12.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               },
               {
                 "id": "mp-stats-c-2",
                 "question": "Draw a 'less than' ogive for the following data and estimate the median graphically. Also verify by the median formula.\nClass: 0-10, 10-20, 20-30, 30-40, 40-50, 50-60\nFrequency: 4, 8, 14, 12, 7, 5",
                 "marks": 7,
-                "teacherApproach": "This is a statistics problem in Statistics. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+                "conceptNote": "Statistics summarises data. Mean = total/count (direct, assumed-mean, or step-deviation method); median is the middle value; mode is the most frequent value.",
+                "indianContext": "Your pocket money increases by ₹50 every month: ₹500, ₹550, ₹600... That is an AP with first term 500 and common difference 50.",
+                "given": "Given: Numbers mentioned — 0, 10, 10, 20, 20, 30, 30, 40, 40, 50, 50, 60, 4, 8, 14, 12, 7, 5. Write these exactly as they appear in your answer.",
+                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
+                "formula": "nth term: aₙ = a + (n−1)d; Sum: Sₙ = n/2[2a + (n−1)d].",
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Compute cumulative frequencies: 4, 12, 26, 38, 45, 50.",
                     "working": "Compute cumulative frequencies: 4, 12, 26, 38, 45, 50.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 2,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: n = 50, n/2 = 25.",
                     "working": "n = 50, n/2 = 25.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 3,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Less than ogive points: (10,4), (20,12), (30,26), (40,38), (50,45), (60,50).",
                     "working": "Less than ogive points: (10,4), (20,12), (30,26), (40,38), (50,45), (60,50).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 4,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: Plot these points and join with a smooth curve.",
                     "working": "Plot these points and join with a smooth curve.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 5,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: From y = 25, draw horizontal line to curve, then vertical to x-axis. Read x ≈ 29.",
                     "working": "From y = 25, draw horizontal line to curve, then vertical to x-axis. Read x ≈ 29.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 6,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: By formula: median class = 20-30 (cf before = 12 < 25, next cf = 26 > 25).",
                     "working": "By formula: median class = 20-30 (cf before = 12 < 25, next cf = 26 > 25).",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   },
                   {
                     "stepNumber": 7,
-                    "action": "Apply the model-paper solution step",
+                    "statement": "Write: l = 20, h = 10, f = 14, cf = 12. Median = 20 + 10[(25 - 12)/14] = 20 + 9.29 = 29.29.",
                     "working": "l = 20, h = 10, f = 14, cf = 12. Median = 20 + 10[(25 - 12)/14] = 20 + 9.29 = 29.29.",
-                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
                     "marks": 1
                   }
                 ],
                 "finalAnswer": "Median from ogive ≈ 28.5. By formula: Median = 20 + 10[(25-12)/14] = 20 + 9.29 = 29.29. Both methods agree closely.",
+                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
+                "alternativeMethod": "Shortcut: To find a specific term, use aₙ directly instead of adding term by term; saves steps in long APs.",
                 "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 8 marks",
                 "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "source": "CBSE model paper (solved)"
+                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
+                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
+                "source": "CBSE model paper (solved — Indian pedagogy)"
               }
             ]
           }

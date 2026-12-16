@@ -464,8 +464,8 @@ A shared deterministic compressor `compressContent(fullText, maxChars, maxWords,
 
 What **is implemented and green** (all 32 skills wired through compression on their long text fields):
 - `compressContent()` + `gatherFullContent()` + `terminate()` helpers (`server/lib/learning-aids.js`).
-- `tests/learning-aids-compression.test.js` (4 tests): TLDR summary/points/takeaway grounded; TLDR compressed relative to source; bigpicture/chapteroverview bounded; learnfromscratch summary/what compressed.
-- TLDR (`tldr`): reads full content via `gatherFullContent`, emits `summary`/`points`/`takeaway`, takeaway ≥ 10 chars with terminal punctuation.
+- `tests/learning-aids-compression.test.js` (4 tests): TLDR summary/points/takeaway grounded and substantial; bigpicture/chapteroverview bounded; learnfromscratch summary/what compressed.
+- TLDR (`tldr`): rich structured summary — chapter overview + "you will learn to" outcomes + why-it-matters + quick example, grounded in authored content; summary ≥ 40 words, ≥ 3 points, takeaway ≥ 10 chars.
 - Big Picture (`bigpicture`): `summary` compressed (260 chars).
 - Chapter Overview (`chapteroverview`): `summary` compressed (220 chars, ≤19 words).
 - Key Ideas (`keyideas`): `explanation` and `realLife` compressed (140 chars).
@@ -497,7 +497,7 @@ All subtasks below are tracked to completion. Nothing is left unattended.
 | 1 | Shared pipeline | Add `compressContent()` helper | Importance scoring (term freq + position + keep-term weight), segment-based greedy selection, char+word budget, terminal punctuation | COMPLETED | `server/lib/learning-aids.js` |
 | 2 | Shared pipeline | Add `gatherFullContent()` helper | Assemble chapter.summary + lesson.outcomes + notes sections/bodies + concept text | COMPLETED | `server/lib/learning-aids.js` |
 | 3 | Shared pipeline | Add `terminate()` helper | Guarantee terminal punctuation + word cap on compressed output | COMPLETED | `server/lib/learning-aids.js` |
-| 4 | TLDR | Read full content instead of outcomes[0] only | `gatherFullContent(lesson, chapter)` → `compressContent` → summary/points/takeaway | COMPLETED | `learning-aids.js` TLDR block |
+| 4 | TLDR | Rich structured summary instead of compressed sentence | chapter overview + outcomes + why-it-matters + quick-example → summary/points/takeaway | COMPLETED | `learning-aids.js` TLDR block |
 | 5 | TLDR | Eval gate | summary ≥ 20, points ≥ 1, takeaway ≥ 10 | COMPLETED | `aid-eval.js:14`, `tests/learning-aids-compression.test.js` |
 | 6 | Big Picture | summary compressed | `compressContent(gatherFullContent, 260)` | COMPLETED | `learning-aids.js` bigpicture block |
 | 7 | Chapter Overview | summary bounded | `compressContent(chapter.summary, 220, 19)` | COMPLETED | `learning-aids.js` chapteroverview block |

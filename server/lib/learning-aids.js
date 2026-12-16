@@ -241,6 +241,10 @@ function gatherFullContent(lesson, chapter) {
   if (lesson?.outcomes?.length) parts.push(lesson.outcomes.join(' '));
   if (lesson?.notes?.sections) {
     for (const section of lesson.notes.sections) {
+      // Skip exercise-solution and additional-practice sections: they contain
+      // solved-problem write-ups, not concept content. Compressing them would
+      // make TLDR/ChapterOverview emit solution text instead of chapter concepts.
+      if (section.id.startsWith('exercise_') || section.id === 'additional_practice') continue;
       if (section.title) parts.push(String(section.title));
       if (section.body) parts.push(String(section.body));
     }
@@ -571,25 +575,31 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const educational_disclaimer = lesson?.educational_disclaimer || 'This content is for educational purposes only.';
 
   // ---- TL;DR ----
-  const tldrSource = gatherFullContent(lesson, chapter);
-  const tldrKeep = (lesson?.outcomes || []).slice(0, 6);
-  const tldrCompressed = compressContent(tldrSource, 300, 40, tldrKeep);
-  const tldrSummary = tldrCompressed || firstNonEmpty(
-    lesson && lesson.outcomes && lesson.outcomes[0],
-    chapter && chapter.summary
-  ) || `This chapter covers ${chapter.name}. Study the concepts, solve the exercises, and revise using the learning aids below.`;
-  // Real sentences only: drop fragments, guarantee terminal punctuation.
-  const tldrSentenceList = sentenceList(tldrCompressed
-    ? tldrCompressed.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean)
-    : (lesson?.outcomes || []));
-  const tldrPoints = tldrSentenceList
-    .filter((p) => p.length >= 15)
-    .slice(0, 5);
-  if (!tldrPoints.length) tldrPoints.push(...(lesson?.outcomes || []).slice(0, 5).map((o) => `${o}.`));
-  const lastSentence = tldrSentenceList.slice(-1)[0];
-  const tldrTakeaway = (lastSentence && lastSentence.length >= 10)
-    ? lastSentence
-    : ((lesson?.outcomes || []).slice(-1)[0] || tldrSummary);
+  // Built as a rich, student-facing summary (what-the-chapter-is-about,
+  // key-concepts, why-it-matters, quick-example) so it serves its purpose
+  // instead of a one-line compressed sentence.
+  const tldrChapterSummary = safeStr(chapter?.summary || '');
+  const tldrOutcomes = lesson?.outcomes || [];
+  const tldrConcepts = lesson?.concepts || [];
+  const firstConceptExample = (tldrConcepts[0]?.real_life_example || tldrConcepts[0]?.real_life_application || '').trim();
+  const tldrKeyConcepts = tldrConcepts.slice(0, 5).map((c) => c.name || c.title || 'Concept').filter(Boolean);
+  const tldrWhyItMatters = (tldrConcepts[0]?.purpose || tldrConcepts[0]?.explanation || chapter?.summary || '').slice(0, 200);
+  const tldrQuickExample = firstConceptExample ? `Example: ${firstConceptExample.slice(0, 160)}` : '';
+
+  const tldrSummaryParts = [];
+  if (tldrChapterSummary) tldrSummaryParts.push(tldrChapterSummary);
+  if (tldrOutcomes.length) tldrSummaryParts.push(`You will learn to: ${tldrOutcomes.slice(0, 4).join('; ')}.`);
+  if (tldrWhyItMatters) tldrSummaryParts.push(`Why it matters: ${tldrWhyItMatters}.`);
+  if (tldrQuickExample) tldrSummaryParts.push(tldrQuickExample);
+  const tldrSummary = tldrSummaryParts.length
+    ? tldrSummaryParts.join(' ')
+    : `This chapter covers ${chapter.name}. Study the concepts, solve the exercises, and revise using the learning aids below.`;
+
+  const tldrPoints = tldrKeyConcepts.length
+    ? tldrKeyConcepts
+    : tldrOutcomes.slice(0, 5).map((o) => o.split('.')[0].trim()).filter(Boolean);
+  const tldrTakeaway = (tldrOutcomes.slice(-1)[0] || tldrChapterSummary || 'Master the concepts and practise the exercises.').trim();
+
   const tldr = {
     title: 'TL;DR',
     summary: tldrSummary,
