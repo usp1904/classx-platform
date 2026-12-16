@@ -12,7 +12,8 @@ import { QuizMeRunner } from '../components/learning-aids/QuizMeRunner';
 import { EliViewer } from '../components/learning-aids/EliViewer';
 import YouTubePlayer from '../components/YouTubePlayer';
 import { ChapterSwitcher } from '../components/ChapterSwitcher';
-import { api, isMockMode } from '../api';
+import { RichText } from '../components/RichText';
+import { api } from '../api';
 import { useApp } from '../lib/store';
 import type { LearningAidsData } from '../types';
 
@@ -291,7 +292,8 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
     const external = data?.external || [];
     return (
       <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD]">
-        <div className="text-xs font-semibold text-[#1B4332] mb-3 flex items-center justify-between">
+        {typeof data?.mermaid === 'string' && data.mermaid && <MermaidBlock source={data.mermaid} />}
+        <div className="text-xs font-semibold text-[#1B4332] mb-3 mt-3 flex items-center justify-between">
           <span>Conceptual Nodes & Logical Bridges</span>
           <Badge tone="forest" className="text-[10px]">{nodes.length} Concepts</Badge>
         </div>
@@ -452,6 +454,77 @@ function PersonaViewBlock({ view }: { view: any }) {
   );
 }
 
+function AidAskBox({
+  aidLabel,
+  subjectId,
+  chapterId,
+  persona,
+}: {
+  aidLabel: string;
+  subjectId: string;
+  chapterId: string;
+  persona: string;
+}) {
+  const [question, setQuestion] = useState('');
+  const [asking, setAsking] = useState(false);
+  const [answer, setAnswer] = useState<{ text: string; example?: string } | null>(null);
+  const [error, setError] = useState('');
+
+  const ask = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = question.trim();
+    if (!q || asking) return;
+    setAsking(true);
+    setError('');
+    try {
+      const res = await api.tutor({
+        question: q,
+        mode: 'board',
+        subjectId,
+        chapterId,
+        intentMode: 'BOARD_EXAM',
+        persona: { role: persona },
+      });
+      setAnswer({
+        text: res.answerLayers?.boardAnswer || res.answerLayers?.coreIntuition || res.answer || 'No answer returned.',
+        example: res.answerLayers?.coreIntuition || undefined,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to ask this skill right now.');
+    } finally {
+      setAsking(false);
+    }
+  };
+
+  return (
+    <div className="p-3 rounded-xl bg-[#F3F1EC] border border-[#E4E2DD] space-y-2">
+      <form onSubmit={ask} className="flex flex-wrap gap-2">
+        <label className="sr-only" htmlFor={`ask-${aidLabel.replace(/\s+/g, '-').toLowerCase()}`}>
+          Ask {aidLabel} about a topic
+        </label>
+        <input
+          id={`ask-${aidLabel.replace(/\s+/g, '-').toLowerCase()}`}
+          type="text"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder={`Ask ${aidLabel} about any topic in this chapter…`}
+          className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-[#E4E2DD] bg-[#FAF9F6] text-xs text-[#18181B]"
+        />
+        <Button type="submit" variant="secondary" size="sm" disabled={asking || !question.trim()}>
+          {asking ? 'Asking…' : 'Ask this skill'}
+        </Button>
+      </form>
+      {error && <p className="text-xs text-[#B91C1C]">{error}</p>}
+      {answer && (
+        <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E4E2DD] space-y-1">
+          {answer.example && <p className="text-xs text-[#1B4332]">{answer.example}</p>}
+          <div className="text-xs text-[#18181B]"><RichText text={answer.text} /></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function LearningAids() {
   const { subjectId: sId, chapterId: cId } = useParams<{ subjectId?: string; chapterId?: string }>();
   const navigate = useNavigate();
@@ -571,7 +644,6 @@ export default function LearningAids() {
       </Card>
 
       {/* Persona & Topic Focus */}
-      {!isMockMode() && (
       <Card className="p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-[#52525B]">View as</span>
@@ -609,7 +681,6 @@ export default function LearningAids() {
           </p>
         )}
       </Card>
-      )}
 
       {/* Group Switcher Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -743,6 +814,12 @@ export default function LearningAids() {
                   <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD] overflow-hidden">
                     {renderAidData(aid.data, aid.id)}
                   </div>
+                  <AidAskBox
+                    aidLabel={aid.label}
+                    subjectId={subjectId}
+                    chapterId={chapterId}
+                    persona={persona}
+                  />
                 </div>
               )}
             </Card>

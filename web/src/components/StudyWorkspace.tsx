@@ -131,6 +131,7 @@ export function StudyWorkspace({
   const [intentMode, setIntentMode] = useState<IntentMode>('BOARD_EXAM');
   const [learnerRole, setLearnerRole] = useState<'student' | 'parent' | 'teacher'>('student');
   const [activeTab, setActiveTab] = useState<AnswerLayerTabId>('coreIntuition');
+  const [showAllLayers, setShowAllLayers] = useState(false);
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState<TutorResponse | null>(null);
   const [pipelineStages, setPipelineStages] = useState<PipelineStage[]>([]);
@@ -543,6 +544,18 @@ export function StudyWorkspace({
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  aria-pressed={showAllLayers}
+                  className={`ml-auto px-2.5 py-1.5 rounded text-xs font-semibold border transition-colors ${
+                    showAllLayers
+                      ? 'bg-[#1B4332] text-[#FAF9F6] border-[#1B4332]'
+                      : 'bg-[#FAF9F6] text-[#52525B] border-[#E4E2DD] hover:bg-[#EAE7E0]'
+                  }`}
+                  onClick={() => setShowAllLayers((value) => !value)}
+                >
+                  {showAllLayers ? 'Single layer' : 'Show all 4 layers'}
+                </button>
               </div>
 
               {/* Active Answer Layer Content (preserving .chat-bubble for E2E contract) */}
@@ -551,6 +564,20 @@ export function StudyWorkspace({
                   model.mainPane.activeTab === 'examinersTrap' ? 'bg-[#FEE2E2]' : 'bg-[#FAF9F6]'
                 }`}
               >
+                {showAllLayers ? (
+                  <div className="space-y-4">
+                    {model.mainPane.tabs.filter((tab) => tab.content).map((tab) => (
+                      <section key={tab.id}>
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1B4332] mb-1">
+                          {tab.id === 'examinersTrap' && <ShieldAlert size={13} className="inline mr-1 text-[#B91C1C]" />}
+                          {tab.label}
+                        </div>
+                        <RichText text={tab.content || ''} />
+                      </section>
+                    ))}
+                  </div>
+                ) : (
+                  <>
                 <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-[#E4E2DD]">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1B4332] flex items-center gap-1.5">
                     {model.mainPane.activeTab === 'examinersTrap' ? (
@@ -574,6 +601,8 @@ export function StudyWorkspace({
                     'No explanation available for this layer.'
                   }
                 />
+                  </>
+                )}
 
                 {response.visualAid && (
                   <div className="mt-3">

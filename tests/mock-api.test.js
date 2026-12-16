@@ -365,6 +365,19 @@ test('Tier 1: Client-Side Mock Endpoint Contract Coverage (29 endpoints)', {
     assert.equal(res.ok, true);
     assert.ok(Array.isArray(res.aids));
     assert.ok(Array.isArray(res.aidsWithContent));
+    assert.ok(Array.isArray(res.topics));
+  });
+
+  await t.test('27b. GET /api/learning-aids applies persona and topic lens in mock mode', async () => {
+    const base = await handleMockRequest('/api/learning-aids/mathematics/real-numbers');
+    const concept = base.topics.find((topic) => topic.type === 'concept');
+    assert.ok(concept, 'mock learning aids expose authored concept topics');
+    const res = await handleMockRequest(`/api/learning-aids/mathematics/real-numbers?persona=teacher&topic=${encodeURIComponent(concept.id)}`);
+    assert.equal(res.persona, 'teacher');
+    assert.equal(res.personaLabel, 'Teacher');
+    assert.equal(res.topic.id, concept.id);
+    assert.ok(res.sharedContext.focusConcepts.length > 0);
+    assert.ok(res.aids.some((aid) => aid.personaView?.persona === 'teacher'));
   });
 
   await t.test('28. GET /api/learning-aids/ids returns id catalog and label maps', async () => {

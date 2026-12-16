@@ -264,7 +264,7 @@ export function analyzeQuery(input) {
   if (explicitChapterSlug) {
     for (const rule of TOPIC_RULES) {
       if (resolveChapterSlug(rule.chapterId) === explicitChapterSlug && rule.re.test(trimmed)) {
-        if (!(typeof input === 'object' && input?.subjectId)) subject = rule.subject;
+        subject = rule.subject;
         topic_tag = rule.topicTag;
         matched = true;
         break;
@@ -275,8 +275,10 @@ export function analyzeQuery(input) {
   if (!matched) {
     for (const rule of TOPIC_RULES) {
       if (rule.re.test(trimmed)) {
-        if (!(typeof input === 'object' && input?.subjectId)) subject = rule.subject;
-        if (!(typeof input === 'object' && input?.chapterId)) chapter_id = rule.chapterId;
+        const explicitSubject = typeof input === 'object' && input?.subjectId ? input.subjectId : null;
+        const explicitChapter = typeof input === 'object' && input?.chapterId ? input.chapterId : null;
+        subject = rule.subject;
+        if (!explicitChapter || (explicitSubject && explicitSubject !== rule.subject)) chapter_id = rule.chapterId;
         topic_tag = rule.topicTag;
         break;
       }
@@ -868,6 +870,49 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     }
   }
   const termWeights = computeTermWeights(corpusTexts, queryTerms);
+  const contentWords = (text) => new Set(String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  const askedContentWords = contentWords(question);
+  const EXAM_FRAME_WORDS = new Set([
+    'explain', 'write', 'state', 'type', 'types', 'balanced', 'balance', 'chemical', 'equation', 'equations',
+    'reaction', 'reactions', 'example', 'examples', 'following', 'define', 'derive', 'find', 'calculate',
+    'describe', 'distinguish', 'difference', 'between', 'what', 'which', 'mention', 'list', 'short', 'note',
+    'with', 'from', 'that', 'this', 'give', 'also', 'only', 'each', 'your', 'answer', 'question', 'marks',
+  ]);
+  const askedTopicWords = new Set([...askedContentWords].filter((w) => !EXAM_FRAME_WORDS.has(w)));
+  const sharedContentWords = (candidate) => {
+    const words = contentWords(candidate);
+    for (const w of [...words]) if (w.includes('-')) words.add(w);
+    let shared = 0;
+    for (const w of words) {
+      if (askedContentWords.has(w)) shared++;
+      else if (w.split('-').filter((p) => askedContentWords.has(p)).length) shared++;
+    }
+    return shared;
+  };
+  const sharesTopicWord = (candidate) => {
+    if (askedTopicWords.size === 0) return true;
+    const words = contentWords(candidate);
+    for (const w of [...words]) if (w.includes('-')) words.add(w);
+    for (const w of askedTopicWords) {
+      if (words.has(w)) return true;
+      if (w.length >= 6) {
+        for (const cw of words) {
+          if (cw.startsWith(w.slice(0, Math.min(7, w.length))) || w.startsWith(cw.slice(0, Math.min(7, cw.length)))) return true;
+        }
+      }
+    }
+    return false;
+  };
+  const CONFLICTING_ACTION_PAIRS = [
+    ['launch', 'withdraw'], ['start', 'stop'], ['increase', 'decrease'],
+    ['advantages', 'disadvantages'], ['prove', 'disprove'],
+  ];
+  const hasConflictingAction = (asked, candidate) => {
+    const a = String(asked || '').toLowerCase();
+    const c = String(candidate || '').toLowerCase();
+    return CONFLICTING_ACTION_PAIRS.some(([x, y]) =>
+      (a.includes(x) && c.includes(y)) || (a.includes(y) && c.includes(x)));
+  };
 
   const matchedConceptRes = pickBestByOverlap(
     lesson?.concepts || [],
@@ -875,20 +920,52 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     (c) => `${c?.name || ''} ${c?.title || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''} ${c?.real_life_example || ''}`,
     termWeights,
   );
+  const topicConceptRes = askedTopicWords.size
+    ? pickBestByOverlap(
+      lesson?.concepts || [],
+      askedTopicWords,
+      (c) => `${c?.name || ''} ${c?.title || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''} ${c?.real_life_example || ''}`,
+      termWeights,
+    )
+    : { item: null, score: 0 };
+  const topicMatchedConcept = topicConceptRes.item && topicConceptRes.score >= 2 ? topicConceptRes.item : null;
   // Title match beats body overlap: a concept whose very name the question
   // asks about (e.g. "Non-Cooperation Movement") is the right concept even
   // when a neighbouring concept's body text overlaps more terms.
   const expandedQueryTerms = new Set(queryTerms);
   for (const t of queryTerms) for (const part of t.split('-')) if (part) expandedQueryTerms.add(part);
+  const GENERIC_TITLE_WORDS = new Set([
+    'chemical', 'reaction', 'reactions', 'equation', 'equations', 'balanced', 'balancing',
+    'chapter', 'concept', 'concepts', 'explain', 'explanation', 'overview', 'lesson',
+    'example', 'examples', 'science', 'mathematics', 'english', 'social', 'studies', 'board', 'exam', 'question', 'questions',
+  ]);
   const titleBoosted = (lesson?.concepts || [])
     .map((c) => {
-      const titleWords = `${c?.name || ''} ${c?.title || ''}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
+      const titleWords = `${c?.name || ''} ${c?.title || ''}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !GENERIC_TITLE_WORDS.has(w));
       const hits = new Set(titleWords.filter((w) => expandedQueryTerms.has(w))).size;
       return { c, hits };
     })
     .filter((x) => x.hits >= 2)
     .sort((a, b) => b.hits - a.hits)[0]?.c;
-  const matchedConcept = titleBoosted || matchedConceptRes.item;
+  const matchedConcept = titleBoosted || topicMatchedConcept || matchedConceptRes.item;
+
+  const formulaRows = Array.isArray(lesson?.notes?.formula_sheet) ? lesson.notes.formula_sheet : [];
+  const conceptTitleWords = new Set(
+    [matchedConcept?.title, matchedConcept?.name, matchedConcept?.id]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 3),
+  );
+  const matchedFormula = formulaRows.find((row) => {
+    if (!row?.formula || !/→|->/.test(String(row.formula))) return false;
+    const rowWords = `${row.name || ''} ${row.note || ''}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 3);
+    return rowWords.some((w) => conceptTitleWords.has(w));
+  }) || null;
 
   const matchedWorkedRes = pickBestByOverlap(
     lesson?.worked_examples || [],
@@ -929,21 +1006,9 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
     termWeights,
   );
-  const contentWords = (text) => new Set(String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
-  const askedContentWords = contentWords(question);
-  const sharedContentWords = (candidate) => {
-    const words = contentWords(candidate);
-    for (const w of [...words]) if (w.includes('-')) words.add(w);
-    let shared = 0;
-    for (const w of words) {
-      if (askedContentWords.has(w)) shared++;
-      else if (w.split('-').filter((p) => askedContentWords.has(p)).length) shared++;
-    }
-    return shared;
-  };
   const matchedExam = exactExam
-    || (matchedExamRes.item && matchedExamRes.score >= 2 && sharedContentWords(matchedExamRes.item.question) >= 3 ? matchedExamRes.item : null)
-    || (anyMarksExamRes.item && anyMarksExamRes.score >= 4 && sharedContentWords(anyMarksExamRes.item.question) >= 3 ? anyMarksExamRes.item : null);
+    || (matchedExamRes.item && !hasConflictingAction(question, matchedExamRes.item.question) && matchedExamRes.score >= 2 && sharedContentWords(matchedExamRes.item.question) >= 3 && sharesTopicWord(matchedExamRes.item.question) ? matchedExamRes.item : null)
+    || (anyMarksExamRes.item && !hasConflictingAction(question, anyMarksExamRes.item.question) && anyMarksExamRes.score >= 4 && sharedContentWords(anyMarksExamRes.item.question) >= 3 && sharesTopicWord(anyMarksExamRes.item.question) ? anyMarksExamRes.item : null);
 
   // Lesson exercise/worked problems: when the question is (near-)verbatim an
   // exercise, its own solved steps beat any summarised chunk text.
@@ -980,10 +1045,10 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     return distinctiveTerms.some((t) => norm.includes(` ${t} `) || norm.includes(t));
   };
   const matchedExercise = exactExercise
-    || (matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
-    || (askedNumbers.length === 0 && matchedExerciseRes.item && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
+    || (matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
+    || (askedNumbers.length === 0 && matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
   const strongExercise = Boolean(exactExercise)
-    || Boolean(matchedExerciseRes.item && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2);
+    || Boolean(matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2);
 
   const tbChunk = pickBestChunk(chunks, 'NCERT_TEXTBOOK', queryTerms, termWeights) || chunks[0] || null;
   const sqpChunk = pickBestChunk(chunks, 'CBSE_SQP', queryTerms, termWeights);
@@ -991,6 +1056,22 @@ function synthesizePedagogicalAnswerWithMeta(input) {
 
   const keywords = extractGroundedKeywords(chunks, bm25Keywords, chapterId, termWeights);
   const [kw1, kw2, kw3] = keywords;
+  const boardBoldCandidates = [...askedTopicWords].filter((w) => w.length > 3);
+  const boardKeywordList = [kw1, kw2, kw3].filter(Boolean);
+  const pickBoldWord = (text) => {
+    const raw = String(text || '');
+    const tokens = raw.match(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/g) || [];
+    const find = (w) => tokens.find((t) => t.toLowerCase().includes(w));
+    for (const w of boardBoldCandidates) {
+      const token = find(w);
+      if (token) return token;
+    }
+    for (const w of boardKeywordList) {
+      const token = find(String(w).toLowerCase());
+      if (token) return token;
+    }
+    return null;
+  };
   const chapterLabel = chapterId.replace(/-/g, ' ');
 
   const persona = (input && typeof input.persona === 'object' && input.persona) ? input.persona : {};
@@ -1041,14 +1122,14 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   // draw five distinct, grounded steps instead of repeating three one-liners.
   const conceptPoints = Array.isArray(matchedConcept?.key_points) ? matchedConcept.key_points : [];
   const workedSteps = Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : (Array.isArray(matchedWorked?.board_mode) ? matchedWorked.board_mode : []);
-  const seen = new Set();
+  const seen = new Map();
   const stepPool = [];
   const tagged = (texts, bonus) => texts.map((text) => ({ text, bonus }));
   const candidates = [
-    ...tagged(sentencesOf(tbText), 0),
-    ...tagged(conceptPoints, 3),
-    ...tagged(sentencesOf(sqpText), 0),
     ...tagged(sentencesOf(matchedConcept?.explanation), 3),
+    ...tagged(conceptPoints, 3),
+    ...tagged(sentencesOf(tbText), 0),
+    ...tagged(sentencesOf(sqpText), 0),
     ...(matchedConcept?.real_life_example ? [{ text: matchedConcept.real_life_example, bonus: 0 }] : []),
     ...tagged(workedSteps, 1),
     { text: finalStep, bonus: 0 },
@@ -1057,8 +1138,12 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     const clean = stripMarkTags(raw);
     if (!clean || clean.endsWith('?')) continue;
     const dedupeKey = clean.toLowerCase().replace(/\s+/g, ' ');
-    if (seen.has(dedupeKey)) continue;
-    seen.add(dedupeKey);
+    if (seen.has(dedupeKey)) {
+      const existing = stepPool[seen.get(dedupeKey)];
+      if (existing && bonus > existing.bonus) existing.bonus = bonus;
+      continue;
+    }
+    seen.set(dedupeKey, stepPool.length);
     stepPool.push({ text: clean, bonus });
   }
 
@@ -1086,7 +1171,8 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     }
     const fin = stripMarkTags(matchedExercise.final || '');
     if (fin && !boardAnswer.includes(fin.slice(0, 40))) boardAnswer += `\nHence, ${fin}`;
-    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && kw1) boardAnswer = `**${kw1}**: ${boardAnswer}`;
+    const exerciseBold = pickBoldWord(boardAnswer);
+    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && exerciseBold) boardAnswer = `**${exerciseBold}**: ${boardAnswer}`;
     boardAnswer += rubricNote;
   } else if (matchedExam && Array.isArray(matchedExam.answer_steps) && matchedExam.answer_steps.length > 0) {
     // Use the authored, mark-matched model answer verbatim (minus embedded tags,
@@ -1096,7 +1182,8 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       const text = stripMarkTags(step?.text) || finalStep;
       return `${index + 1}. ${text} [${stepMarks} Mark].`;
     }).join('\n');
-    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && kw1) boardAnswer = `**${kw1}**: ${boardAnswer}`;
+    const examBold = pickBoldWord(boardAnswer);
+    if (!/\*\*[^*]+\*\*/.test(boardAnswer) && examBold) boardAnswer = `**${examBold}**: ${boardAnswer}`;
     if (needsSi && siLine) {
       const siCore = siLine.replace(/\s*\[\d+(?:\.\d+)?\s*Marks?\]\.?\s*$/i, '').trim();
       if (siCore && !boardAnswer.includes(siCore.slice(0, 40))) {
@@ -1109,11 +1196,12 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     }
     boardAnswer += rubricNote;
   } else {
-    const kwCycle = [kw1, kw2, kw3].filter(Boolean);
+    const kwCycle = boardKeywordList;
     // Rank pool sentences by query-term overlap (conditions/value points the
     // examiner pays for first), keep original order among the selected.
+    const rankTerms = askedTopicWords.size ? askedTopicWords : queryTerms;
     const rankedIdx = stepPool
-      .map((s, i) => ({ i, bonus: s.bonus, score: [...queryTerms].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus }))
+      .map((s, i) => ({ i, bonus: s.bonus, score: [...rankTerms].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus }))
       .sort((a, b) => b.score - a.score || b.bonus - a.bonus || a.i - b.i)
       .slice(0, targetMarks)
       .map((x) => x.i)
@@ -1125,15 +1213,24 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       // there are, so the last step always carries the unit statement.
       const useSiConclusion = isNumericalQuestion && needsSi && siLine && i === targetMarks - 1;
       let text = stripMarkTags(useSiConclusion ? siLine : (rankedPool[i] || stepPool[i]?.text || finalStep));
-      const kw = kwCycle[i % Math.max(1, kwCycle.length)] || kw1;
-      let bolded = boldFirstOccurrence(text, [kw]).text;
-      if (!/\*\*[^*]+\*\*/.test(bolded) && kw) bolded = `**${kw}**: ${bolded}`;
+      const kw = pickBoldWord(text) || kwCycle[i % Math.max(1, kwCycle.length)] || null;
+      let bolded = text;
+      if (kw && text.toLowerCase().includes(String(kw).toLowerCase())) {
+        bolded = boldFirstOccurrence(text, [kw]).text;
+      }
       boardSteps.push(`${i + 1}. ${bolded} [1 Mark].`);
     }
     boardAnswer = `${boardSteps.join('\n')}${rubricNote}`;
-    if ((boardAnswer.match(/\*\*([^*]+)\*\*/g) || []).length < 2) {
-      boardAnswer = `**${kw1}** (${kw2}) — ${boardAnswer}`;
-    }
+  }
+
+  if (boardAnswer && !/\*\*[^*]+\*\*/.test(boardAnswer)) {
+    const STOP = new Set(['this', 'that', 'with', 'from', 'when', 'then', 'also', 'such', 'have', 'will', 'been', 'their', 'there', 'which', 'where', 'while', 'about', 'after', 'before', 'because', 'these', 'those', 'into', 'over', 'under', 'more', 'most', 'some', 'only', 'each', 'your', 'they', 'them', 'than', 'used', 'using']);
+    const token = (boardAnswer.match(/[A-Za-z][A-Za-z0-9-]{3,}/g) || []).find((t) => !STOP.has(t.toLowerCase()));
+    if (token) boardAnswer = boardAnswer.replace(token, `**${token}**`);
+  }
+
+  if (matchedFormula?.formula && !boardAnswer.includes(matchedFormula.formula)) {
+    boardAnswer += `\n**Balanced equation:** ${matchedFormula.formula}`;
   }
 
   let competitiveBridge;
@@ -1807,8 +1904,8 @@ async function runAgenticRagCore({
   const cleanQuestion = sanitization.sanitized.trim();
   const analysis = analyzeQuery({ question: cleanQuestion, subjectId, chapterId, intentMode });
 
-  const resolvedSubject = subjectId || analysis.okf_filters.subject;
-  const resolvedChapter = resolveChapterSlug(chapterId || analysis.okf_filters.chapter_id);
+  const resolvedSubject = analysis.okf_filters.subject || subjectId;
+  const resolvedChapter = resolveChapterSlug(analysis.okf_filters.chapter_id || chapterId);
   const chapter = resolvedSubject && resolvedChapter ? getChapter(resolvedSubject, resolvedChapter) : null;
   const cleanHistory = (Array.isArray(history) ? history.slice(-2) : [])
     .map((m) => (m && typeof m.content === 'string' ? sanitizePromptInput(m.content).sanitized : ''))
@@ -1824,14 +1921,14 @@ async function runAgenticRagCore({
       : null;
   const useGraphScope = Boolean(graphChapters && graphChapters.length > 1);
   let { results, diagnostics } = await multimodelRag.search(searchQuery, {
-    subjectId: subjectId || undefined,
+    subjectId: resolvedSubject || undefined,
     chapterId: useGraphScope ? undefined : chapter ? resolvedChapter : undefined,
     chapters: useGraphScope ? graphChapters : undefined,
     limit: 8,
     hydePassage: analysis.hyde_passage,
   });
 
-  if (!results.length && (subjectId || chapterId)) {
+  if (!results.length && (resolvedSubject || resolvedChapter)) {
     const broad = await multimodelRag.search(cleanQuestion, { limit: 8, hydePassage: analysis.hyde_passage });
     results = broad.results;
     diagnostics = broad.diagnostics;
@@ -1863,8 +1960,8 @@ async function runAgenticRagCore({
     try {
       const pyResult = await queryPythonWorker({
         query: cleanQuestion,
-        subject_id: subjectId || analysis.okf_filters.subject,
-        chapter_id: chapterId || analysis.okf_filters.chapter_id,
+        subject_id: resolvedSubject,
+        chapter_id: resolvedChapter,
         intent_mode: intentMode || analysis.intent_mode,
         persona: resolvePersona({ persona }),
       });

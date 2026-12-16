@@ -726,6 +726,7 @@ export interface LearningAidsData {
   topics?: Array<{ id: string; name: string; type: string; conceptIds?: string[] }>;
   aids: LearningAid[];
   aidsWithContent: LearningAid[];
+  sharedContext?: any;
   scienceExperiments: any[];
   mcqAnswers: any[];
   bibliographyAndEquations: any;

@@ -3,7 +3,7 @@
 
 export function cleanLabel(value, fallback = 'Step') {
   let cleaned = String(value ?? '')
-    .replace(/[\[\]{}()";]/g, ' ')
+    .replace(/[\[\]{}()";|]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   if (cleaned.length > 60) {
@@ -69,9 +69,30 @@ export function conceptRelations(nodes = [], edges = []) {
 }
 
 export function diagramSource(title, props = {}) {
-  const rawNodes = props?.nodes || props?.points || props?.steps || [];
-  const labels = rawNodes.map((n) => (typeof n === 'string' ? n : n?.label || n?.name || n?.title)).filter(Boolean);
-  const nodes = labels.length > 1 ? labels.slice(0, 6) : [title || 'Diagram', ...labels];
+  const rawNodes = props?.nodes || props?.points || props?.steps || props?.labels || [];
+  let labels = rawNodes
+    .map((n) => (typeof n === 'string' ? n : n?.label || n?.name || n?.title || n?.text || n?.description))
+    .filter(Boolean);
+  if (!labels.length && Array.isArray(props?.markers)) {
+    labels = props.markers
+      .slice()
+      .sort((a, b) => Number(a?.position) - Number(b?.position))
+      .map((m) => (typeof m === 'string' ? m : m?.label || m?.name || (m?.position != null ? String(m.position) : '')))
+      .filter(Boolean);
+  }
+  if (!labels.length) {
+    const measures = [];
+    if (Array.isArray(props?.points)) {
+      labels.push(...props.points.map((point, i) => (Array.isArray(point) ? `Point ${i + 1} (${point.join(', ')})` : String(point))));
+    }
+    if (Array.isArray(props?.angles)) labels.push(...props.angles.map((a) => `Angle ${a}°`));
+    if (Array.isArray(props?.sides)) labels.push(...props.sides.map((s, i) => `Side ${i + 1} = ${s}`));
+    if (props?.objectHeight != null) measures.push(`Object height: ${props.objectHeight} ${props.unit || ''}`.trim());
+    if (props?.observerDistance != null) measures.push(`Observer distance: ${props.observerDistance} ${props.unit || ''}`.trim());
+    if (props?.angle != null) measures.push(`Angle of elevation: ${props.angle}°`);
+    labels.push(...measures);
+  }
+  const nodes = [title || 'Diagram', ...labels.filter((label) => label !== title).slice(0, 6)];
   const lines = ['flowchart LR'];
   nodes.forEach((label, i) => {
     lines.push(`  D${i}["${cleanLabel(label)}"]`);

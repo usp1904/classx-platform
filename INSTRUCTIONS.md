@@ -37,7 +37,7 @@ npm start                      # http://localhost:8787/api/health
 ```
 
 Expected: 4 subjects, 67 chapters, 3079 questions, 14 supplement packs, full test suite green
-(447 JS + 29 Python tests as of 2026-12-09), and clean production/static builds. If `npm test` hangs: it is a synchronous
+(499 JS + 29 Python tests as of 2026-12-16), and clean production/static builds. If `npm test` hangs: it is a synchronous
 loop, not a slow test. The last known one was `splitIntoChunks()` in `server/lib/rag.js`
 (fixed). Re-introducing a tail-overlap loop will hang the tutor tests again.
 
@@ -399,6 +399,27 @@ Owner-directed: the Science Experiments learning aid was textbook filler ("Read 
 
 **Owner-blocked items (cannot be enabled from this repo)**: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are account/GitHub-side secrets, and the YouTube Studio embed allowlist is a per-video channel setting. Repo-side progress this pass: `render.yaml` now sets `YOUTUBE_ORIGIN=https://classx-platform.onrender.com` for the production player. The Cloudflare deploy workflow is already wired; it skips until the two repository secrets exist. Exact owner steps: create a Cloudflare API token (Pages edit) plus account id, add both under GitHub repo → Settings → Secrets and variables → Actions, then re-run `deploy.yml`; in YouTube Studio open each catalog video that returns error 150/153 → Details → More options → allow embedding for the site origins.
 
+## 7q. Session Update — 2026-12-16 (cross-chapter routing, answer bolding, Mermaid/visuals, Adaptive Practice, 499-test suite)
+
+### [COMPLETED]
+- Cross-chapter tutor routing fixed end-to-end (`server/lib/agentic-rag.js`): `resolvedSubject`/`resolvedChapter` resolved from `analysis.okf_filters` first, then input; `multimodelRag.search`, fallback re-search, and Python worker args all use the resolved subject/chapter. A question in one chapter no longer gets answered from a different UI-selected chapter.
+- Board answer bolding cleaned: `EXAM_FRAME_WORDS`, `askedTopicWords`, `pickBoldWord(text)` picks whole hyphenated topic tokens present in the text; per-step bolding only when the token appears; synthetic `**kw**:` prefixes removed; final fallback bolds the first meaningful stop-listed token so every board answer carries at least one bold term (Synthesizer T3-01).
+- Conflict guard added: `CONFLICTING_ACTION_PAIRS` (`launch/withdraw`, `start/stop`, `increase/decrease`, `advantages/disadvantages`, `prove/disprove`) + `hasConflictingAction()`, applied to matched exam/exercise/strong-exercise selection to prevent opposite-action hijack.
+- Mermaid visuals: `MermaidBlock.tsx` uses `flowchart: { htmlLabels:false }`, DOM-safe `sanitizeSvg` preserving `foreignObject` labels; `server/lib/agents/mermaid.js` `cleanLabel` strips `|`, `diagramSource` handles markers/points/angles/sides/objectHeight/observerDistance/elevation. All 335 generated map sources browser-render with zero blank labels (`tests/learning-aids-visuals.test.js` 3/3).
+- Adaptive Practice: auto-selects first chapter when no URL param; rewritten comparison card, result review, "Next adaptive set" sends `sessionDifficulty` + `accuracy`. Browser-verified end-to-end.
+- StudyWorkspace: `showAllLayers` toggle ("Show all 4 layers"/"Single layer") renders every non-empty tab as headed stacked sections inside `.chat-bubble`.
+- Learning Aids persona/topic lens end-to-end: `applyMockAidLens`, persona/topic/mode parsing, `AidAskBox` per expanded card, `sharedContext` returns `allConcepts`/`focusConcepts`; selectors hidden in static mock.
+
+### Gates (all green)
+- `npm test` 499/499 (Python 29/29 unchanged), `npm run typecheck` 0, `npm run check` ok (4/67/3079, 1655 MCQs, 4 sources, 14 supplement packs), `npm run build` + `npm run build:static` clean (no chunk >500 kB), `npm run e2e` PASS Chrome 56 / Edge 34 / Firefox 34.
+
+### [PENDING / LEFT TO UPDATE]
+- `verify:sync:docker` parity: previous run killed; Docker daemon availability unconfirmed — record `SKIP` until it passes.
+- Social answer composition: "why launch Non-Cooperation" still discusses withdrawal (Chauri Chaura) rather than launch causes/effects; tests pass but content-selection gap remains.
+- CaO board answer retains a tangential thermal-decomposition sentence (not wrong, extra).
+- Commit/push: working tree dirty (12 modified, 2 new) — not yet committed or pushed.
+- Account-side (owner-blocked): Cloudflare `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, YouTube Studio embed allowlist + `YOUTUBE_ORIGIN`.
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)
@@ -418,7 +439,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 
 ### 8.1 Core Platform, Curriculum & Offline Data
 - [x] `[COMPLETED]` **Curriculum Integrity**: 4 subjects (Mathematics, Science, Social Science, English), 67 chapters, 76 official topics, 67 full authored lessons, 0 syllabus maps, 3079 questions (1655 MCQs incl. 60 Assertion-Reason, 1424 subjective).
-- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 447/447 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
+- [x] `[COMPLETED]` **Baseline Unit & Contract Tests**: 499/499 JS tests passing (`node --test tests/*.test.js tests/*.test.mjs`) + 29/29 Python tests across data, tutor, coverage, practice, sync, session-store, security, YouTube, textbook RAG, provenance contract, citation alignment, embeddings/rerank providers, retrieval relax, persona eval, inline visuals, corpus expansion, query planner, notes schema, mark weighting, authored exam questions, learning-aid value, workflow, and docs contracts.
 - [x] `[COMPLETED]` **TypeScript Compilation**: `npm run typecheck` (`tsc --noEmit -p web/tsconfig.json`) clean with 0 compilation errors across 177 source files.
 - [x] `[COMPLETED]` **Production Bundling**: `npm run build` and `npm run build:static` compile clean; initial JS is ~319 kB raw / ~97 kB gzip with lazy routes, and the knowledge hub loads only on the video lesson route, as two subject halves (`knowledge-hub-a` 478.63 kB for mathematics + social-science, `knowledge-hub-b` 302.88 kB for science + english; no chunk over the 500 kB warning line — see §7i).
 - [x] `[COMPLETED]` **Docker Parity & Sync Gate**: `npm run verify:sync:docker` passes on `main` @ `ce23fd431bcc`: image `classx-platform:verify-ce23fd431bcc` is healthy, `/api/health.commit` matches HEAD, and secret/tree/branch/port checks pass. The Render deploy reports the same commit.

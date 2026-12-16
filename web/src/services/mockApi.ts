@@ -191,6 +191,8 @@ function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | 
 // tests/nav-la-video-regressions.test.js). Static/mock mode first tries the
 // generated per-chapter payloads (scripts/build-static.mjs writes
 // server/data/learning-aids/**) and falls back to a lesson-derived build.
+import { applyPersonaToAids, resolvePersona, PERSONAS } from '../../../server/lib/agents/personas.js';
+import { resolveTopic } from '../../../server/lib/agents/topics.js';
 const MOCK_AID_IDS = [
   'tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters',
   'cheatsheet', 'recap', 'examnotes', 'mindmap', 'conceptmap',
@@ -359,6 +361,84 @@ async function loadMockLearningAids(subjectId: string, chapterId: string): Promi
     class: 'X',
     academicYear: '2026-27',
   } as LearningAidsData;
+}
+
+async function applyMockAidLens(
+  base: LearningAidsData,
+  subjectId: string,
+  chapterId: string,
+  opts: { persona?: string; topic?: string; mode?: string } = {},
+): Promise<LearningAidsData> {
+  const [lesson, curriculum] = await Promise.all([
+    loadMockLesson(subjectId, chapterId),
+    loadRealCurriculum(),
+  ]);
+  const chapterMeta = curriculum?.subjects
+    ?.find((s) => s.id === subjectId)
+    ?.chapters?.find((c) => c.id === chapterId);
+  const chapter = chapterMeta || {
+    id: chapterId,
+    subjectId,
+    name: base.chapterName || chapterId,
+    summary: '',
+    topics: [],
+  };
+  const lessonData = (lesson || {}) as any;
+  const topicScope = resolveTopic({
+    chapter,
+    lesson: lessonData,
+    topic: opts.topic || 'all',
+    mode: opts.mode || '',
+    progress: null,
+  });
+  const activePersona = resolvePersona(opts.persona || 'student');
+  const topics = [
+    topicScope.index.whole,
+    ...topicScope.index.official,
+    ...topicScope.index.concepts,
+  ];
+  const aids = applyPersonaToAids(base.aids, activePersona, {
+    chapter,
+    topic: topicScope,
+    outcomes: lessonData.outcomes || [],
+    concepts: lessonData.concepts || [],
+    misconceptions: lessonData.common_misconceptions || [],
+  });
+  const allConcepts = Array.isArray(base.sharedContext?.allConcepts)
+    ? base.sharedContext.allConcepts
+    : (lessonData.concepts || []).map((c: any, index: number) => ({
+        id: c.id || `concept-${index + 1}`,
+        name: c.name || c.title || `Concept ${index + 1}`,
+        summary: c.purpose || c.explanation || '',
+      }));
+  const scopedNames = new Set((topicScope.concepts || []).map((c: any) => c.name || c.title || '').filter(Boolean));
+  const focusConcepts = topicScope.all
+    ? allConcepts
+    : allConcepts.filter((c: any) => !scopedNames.size || scopedNames.has(c.name || c.title || ''));
+  return {
+    ...base,
+    persona: activePersona,
+    personaLabel: PERSONAS[activePersona]?.label || 'Student',
+    topic: {
+      id: topicScope.id,
+      name: topicScope.name,
+      all: topicScope.all,
+      auto: topicScope.auto,
+      basedOn: topicScope.basedOn,
+    },
+    topics,
+    aids,
+    aidsWithContent: aids.filter((a) => a.hasContent),
+    sharedContext: {
+      ...(base.sharedContext || {}),
+      topic: topicScope.name,
+      topicId: topicScope.id,
+      persona: activePersona,
+      personaLabel: PERSONAS[activePersona]?.label || 'Student',
+      allConcepts,
+      focusConcepts: focusConcepts.length ? focusConcepts : allConcepts,
+    },
+  };
 }
 
 async function getMockVideoPayload(subjectId: string, chapterId: string): Promise<VideoCatalog | null> {
@@ -2845,7 +2925,12 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
     const parts = pathname.replace('/api/learning-aids/', '').split('/');
     const subjectId = parts[0] || 'mathematics';
     const chapterId = parts[1] || 'real-numbers';
-    const aidsData = await loadMockLearningAids(subjectId, chapterId);
+    const baseAids = await loadMockLearningAids(subjectId, chapterId);
+    const aidsData = await applyMockAidLens(baseAids, subjectId, chapterId, {
+      persona: searchParams.get('persona') || undefined,
+      topic: searchParams.get('topic') || undefined,
+      mode: searchParams.get('mode') || undefined,
+    });
     return { ok: true, ...aidsData } as unknown as T;
   }
 

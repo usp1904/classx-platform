@@ -812,7 +812,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     if (list) {
       return list.map((s, i) => (typeof s === 'string'
         ? { step: i + 1, name: s, description: '' }
-        : { step: s.step || i + 1, name: s.name || s.label || s.title || `Step ${i + 1}`, description: s.description || s.detail || '' }));
+        : { step: s.step || i + 1, name: s.name || s.label || s.title || s.action || s.text || `Step ${i + 1}`, description: s.description || s.detail || '' }));
     }
     return fallbackConcepts.slice(0, 5).map((c, i) => ({ step: i + 1, name: c.name || c.title, description: c.explanation || '' }));
   };

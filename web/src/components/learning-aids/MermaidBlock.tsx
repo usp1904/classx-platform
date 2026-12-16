@@ -10,6 +10,7 @@ function loadMermaid() {
       securityLevel: 'strict',
       suppressErrorRendering: true,
       theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, curve: 'basis' },
       themeVariables: {
         primaryColor: '#DCE9E2',
         primaryBorderColor: '#1B4332',
@@ -24,10 +25,21 @@ function loadMermaid() {
 }
 
 function sanitizeSvg(svg: string): string {
-  return svg
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-    .replace(/\son\w+="[^"]*"/gi, '');
+  if (typeof DOMParser === 'undefined') {
+    return svg
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/\son\w+="[^"]*"/gi, '')
+      .replace(/(href|src)\s*=\s*"(?:javascript:|data:text\/html)[^"]*"/gi, '');
+  }
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  doc.querySelectorAll('script, iframe, object, embed, link, meta, base, form, input, textarea, button').forEach((node) => node.remove());
+  doc.querySelectorAll('*').forEach((node) => {
+    for (const attr of Array.from(node.attributes)) {
+      if (/^on/i.test(attr.name)) node.removeAttribute(attr.name);
+      else if (/^(href|src|xlink:href)$/i.test(attr.name) && /^\s*(javascript:|data:text\/html)/i.test(attr.value)) node.removeAttribute(attr.name);
+    }
+  });
+  return new XMLSerializer().serializeToString(doc.documentElement);
 }
 
 export function MermaidBlock({ source, fallback }: { source?: string; fallback?: React.ReactNode }) {
@@ -45,7 +57,7 @@ export function MermaidBlock({ source, fallback }: { source?: string; fallback?:
         if (!active) return;
         setSvg(sanitizeSvg(result.svg || ''));
       })
-      .catch(() => { if (active) setFailed(true); });
+      .catch((err) => { if (active) { console.error('Mermaid render failed', err); setFailed(true); } });
     return () => { active = false; };
   }, [source, rawId]);
 

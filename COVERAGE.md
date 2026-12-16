@@ -1,6 +1,6 @@
 # ClassX Coverage Audit
 
-Generated 2026-12-10T02:02:29.620Z from `server/data`.
+Generated 2026-12-16T00:57:31.410Z from `server/data`.
 
 Legend: `[x]` authored and verified by structure, `[~]` starter notes, `[ ]` syllabus map only. A tick is structural coverage, not a claim of pedagogical completeness.
 
@@ -8,27 +8,27 @@ Legend: `[x]` authored and verified by structure, `[~]` starter notes, `[ ]` syl
 
 | Subject | Authored | Starter | Map | Total | Questions | Visuals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mathematics | 15 | 0 | 0 | 15 | 769 | 39 |
-| Science | 15 | 0 | 0 | 15 | 744 | 30 |
-| Social Science | 22 | 0 | 0 | 22 | 1056 | 44 |
+| Mathematics | 15 | 0 | 0 | 15 | 830 | 39 |
+| Science | 15 | 0 | 0 | 15 | 855 | 30 |
+| Social Science | 22 | 0 | 0 | 22 | 1199 | 44 |
 | English Language & Literature | 15 | 0 | 0 | 15 | 195 | 30 |
 
-Total: 2764 questions, 1595 MCQs, 4 source PDFs.
+Total: 3079 questions, 1655 MCQs, 4 source PDFs.
 
 ## Chapter checklist
 
 ### Mathematics
 
-- [x] **Real Numbers** (Number Systems, 6 marks, 5 official topics) — concepts 6, examples 4, exercises 18, MCQs 30, visuals 3
+- [x] **Real Numbers** (Number Systems, 6 marks, 5 official topics) — concepts 6, examples 4, exercises 19, MCQs 30, visuals 3
 - [x] **Polynomials** (Algebra, 20 marks, 1 official topics) — concepts 5, examples 4, exercises 17, MCQs 30, visuals 2
 - [x] **Pair of Linear Equations in Two Variables** (Algebra, 20 marks, 1 official topics) — concepts 6, examples 4, exercises 20, MCQs 30, visuals 2
 - [x] **Quadratic Equations** (Algebra, 20 marks, 1 official topics) — concepts 5, examples 4, exercises 20, MCQs 30, visuals 2
 - [x] **Arithmetic Progressions** (Algebra, 20 marks, 1 official topics) — concepts 4, examples 4, exercises 20, MCQs 30, visuals 2
 - [x] **Coordinate Geometry** (Coordinate Geometry, 6 marks, 4 official topics) — concepts 4, examples 3, exercises 25, MCQs 30, visuals 4
-- [x] **Triangles** (Coordinate Geometry, 6 marks, 1 official topics) — concepts 5, examples 4, exercises 48, MCQs 30, visuals 4
-- [x] **Circles** (Coordinate Geometry, 6 marks, 1 official topics) — concepts 5, examples 4, exercises 9, MCQs 12, visuals 2
+- [x] **Triangles** (Geometry, 15 marks, 1 official topics) — concepts 5, examples 4, exercises 48, MCQs 30, visuals 4
+- [x] **Circles** (Geometry, 15 marks, 1 official topics) — concepts 5, examples 4, exercises 9, MCQs 12, visuals 2
 - [x] **Introduction to Trigonometry** (Trigonometry, 12 marks, 2 official topics) — concepts 4, examples 4, exercises 25, MCQs 30, visuals 4
-- [x] **Constructions** (Coordinate Geometry, — marks, 1 official topics) — concepts 3, examples 3, exercises 12, MCQs 30, visuals 2
+- [x] **Constructions** (Geometry, 15 marks, 1 official topics) — concepts 3, examples 3, exercises 12, MCQs 30, visuals 2
 - [x] **Some Applications of Trigonometry** (Trigonometry, 12 marks, 2 official topics) — concepts 3, examples 4, exercises 16, MCQs 30, visuals 4
 - [x] **Areas Related to Circles** (Mensuration, 10 marks, 1 official topics) — concepts 4, examples 4, exercises 17, MCQs 30, visuals 2
 - [x] **Surface Areas and Volumes** (Mensuration, 10 marks, 1 official topics) — concepts 4, examples 4, exercises 19, MCQs 30, visuals 2
