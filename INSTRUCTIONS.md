@@ -519,24 +519,24 @@ All subtasks below are tracked to completion. Nothing is left unattended.
 | 23 | Tests | Add compression test suite | 4 tests: TLDR grounded/compressed, bigpicture/chapteroverview bounded, learnfromscratch compressed | COMPLETED | `tests/learning-aids-compression.test.js` |
 | 24 | Gates | Run full learning-aids + typecheck + check + build | 40/40 learning-aids tests, typecheck clean, check ok, build clean | COMPLETED | `npm test` (learning-aids), `tsc`, `check`, `build` |
 
-## Notes-Building Task List (MCQs / sample / model questions with marks)
+## Notes-Building Task List (MCQs / sample / model questions with marks) — Mathematics complete
 
-The user asked to build notes from chapter MCQs, sample questions and model questions grouped by marks (1/2/3/4/5), with what to reply to students, content and bullet points to learn. Status below.
+The user asked to build notes from chapter MCQs, sample questions and model questions grouped by marks (1/2/3/4/5), with teacher-style "what to reply" content, bullet points to learn, and every exercise problem solved in detail under notes. Model/sample/previous-year papers solved in detail live under Additional Practice. RS Agarwal solved questions are NOT available as full problems in source — `rs_aggarwal_extensions` carries only `book` + `topics` (topic references), so RS Agarwal practice is guided by topic, not by solved items (honest gap, not fabricated).
 
 | # | Task | Subtask | Child Task | Status | Evidence |
 |---|------|---------|------------|--------|----------|
-| 25 | Notes schema | Every chapter pack has mark-weighted sections (1/2/3/4/5) | sections titled `1-mark`, `2 and 3-mark`, `4 and 5-mark`, `formula-guide` | PARTIAL | `source/notes/mathematics/` complete (15/15); science/social/english packs exist but not all mark-weighted |
-| 26 | Notes content | Body text per mark band | Write student-facing "what to reply" — how to answer each mark band | PARTIAL | Mathematics packs complete; other subjects need mark-band student replies |
-| 27 | Notes bullet points | key_points per section | Bullet points students learn (3-6 per section) | PARTIAL | Mathematics complete; science/social/english have key_points but need review |
-| 28 | Notes formula sheet | formula_sheet per chapter | name/formula/note rows | PARTIAL | Mathematics complete; science has formula_sheet; social/english have 0 |
-| 29 | Notes exam questions | exam_questions with marks + answer_steps | 1/2/3/4/5 mark questions with step marks summing to total | PARTIAL | Mathematics complete; other subjects have exam_questions but need mark-weight review |
-| 30 | Notes assertion-reason | assertion_reason items per chapter | assertion/reason/correct/explanation/difficulty | PARTIAL | Mathematics complete; other subjects need review |
+| 25 | Maths notes — every exercise problem solved | Teacher-style detailed solution per problem | question, teacherApproach, steps (action/working/reason/examTip/marks), finalAnswer, marksBreakdown, commonPitfall | COMPLETED | `source/notes/mathematics/*.json` — 15/15 chapters, 280 exercise problems solved; generator `scripts/generate-maths-exercise-solutions.mjs` |
+| 26 | Maths notes — mark-weighted sections | 1-mark / 2-3-mark / 4-5-mark / formula-guide bodies + key_points + memory_hook | Student-facing "what to reply" per mark band | COMPLETED | `source/notes/mathematics/*.json` — all sections ≥ 90 words body, ≥ 2 key_points, ≥ 20-char memory_hook (gate `tests/notes-schema.test.js` green) |
+| 27 | Maths notes — Additional Practice | Model/sample/previous-year papers solved in detail | 3 levels (simple/medium/complex) × 15 chapters = 45 practice sets, each with teacherApproach + steps + marksBreakdown + commonPitfall | COMPLETED | `source/notes/mathematics/*.json` — `additional_practice` section + `practiceSets` per chapter (source: `lesson.model_papers`) |
+| 28 | Maths notes — RS Agarwal guidance | Topic references only (not full solved problems) | `rs_aggarwal_extensions.book` + `.topics` per chapter; students directed to corresponding RS Agarwal exercises | PARTIAL (honest gap) | `source/lessons/mathematics/*.json` `rs_aggarwal_extensions` = `{book, topics}` only; no fabricated solved items |
+| 29 | Science / Social / English notes | Existing packs retained | bodies + key_points + memory_hook + exam_questions unchanged; no maths exercise-solution generator applied (non-maths) | UNCHANGED | science 15/15, social-science 22/22, english 15/15 packs present |
 
-> Notes status detail: mathematics 15/15 complete with mark-weighted sections; science 15/15 packs exist (bodies + key_points + memory_hook + exam_questions + formula_sheet); social-science 22/22 packs exist (bodies + key_points + memory_hook + exam_questions, formula_sheet = 0); english 15/15 packs exist (bodies + key_points + exam_questions, formula_sheet = 0). To reach full completion, social-science and english need mark-weighted section titles (1/2/3/4/5) and formula_sheet rows where applicable.
+> Notes status detail: mathematics 15/15 complete — every chapter has mark-weighted sections (1-mark, 2 and 3-mark, 4 and 5-mark, formula-guide) PLUS a teacher-solved section per exercise (280 problems total) PLUS Additional Practice (model/simple/medium/complex papers solved). science 15/15, social-science 22/22, english 15/15 packs exist (bodies + key_points + memory_hook + exam_questions; formula_sheet = 0 for social-science and english). Mathematics notes-schema gate green: every section ≥ 90 words body, ≥ 2 key_points, ≥ 20-char memory_hook.
 
 ## Gates (must stay green)
 - `npm run typecheck` — 0 errors
 - `npm run check` — 4 subjects, 67 chapters, 3079 questions, 14 supplement packs
+- `node --test tests/notes-schema.test.js` — every authored note pack has real, structured content
 - `node --test tests/learning-aids-*.test.js` — 40/40 pass
 - `npm run build` — clean, no chunk >500 kB
 

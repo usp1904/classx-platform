@@ -36,6 +36,1672 @@
         "memory_hook": "Three distances, one comparison, named verdict."
       },
       {
+        "id": "exercise_exercise_7_1_solved",
+        "title": "Exercise 7.1 — Distance Formula — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 7.1 — Distance Formula of Coordinate. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 10 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex7.1-1",
+            "question": "Find the distance between the following pairs of points: (i) (2,3), (4,1) (ii) (-5,7), (-1,3) (iii) (a,b), (-a,-b).",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Part (i): (2,3) and (4,1)",
+                "working": "Part (i): (2,3) and (4,1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: d = √[(4-2)² + (1-3)²] = √[4 + 4] = √8 = 2√2 units",
+                "working": "d = √[(4-2)² + (1-3)²] = √[4 + 4] = √8 = 2√2 units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Part (ii): (-5,7) and (-1,3)",
+                "working": "Part (ii): (-5,7) and (-1,3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: d = √[(-1+5)² + (3-7)²] = √[16 + 16] = √32 = 4√2 units",
+                "working": "d = √[(-1+5)² + (3-7)²] = √[16 + 16] = √32 = 4√2 units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Part (iii): (a,b) and (-a,-b)",
+                "working": "Part (iii): (a,b) and (-a,-b)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: d = √[(-a-a)² + (-b-b)²] = √[(-2a)² + (-2b)²] = √[4a² + 4b²] = 2√(a²+b²) units",
+                "working": "d = √[(-a-a)² + (-b-b)²] = √[(-2a)² + (-2b)²] = √[4a² + 4b²] = 2√(a²+b²) units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "(i) 2√2 (ii) 4√2 (iii) 2√(a²+b²)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-2",
+            "question": "Find the distance between (0,0) and (36,15). Can you find the distance between two towns A and B located at these coordinates where each unit = 1 km?",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: d = √[(36-0)² + (15-0)²] = √[1296 + 225] = √1521",
+                "working": "d = √[(36-0)² + (15-0)²] = √[1296 + 225] = √1521",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: √1521 = 39 (since 39² = 1521)",
+                "working": "√1521 = 39 (since 39² = 1521)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Distance = 39 km",
+                "working": "Distance = 39 km",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Note: This is a 36-15-39 right triangle (12×3, 5×3, 13×3 triplet).",
+                "working": "Note: This is a 36-15-39 right triangle (12×3, 5×3, 13×3 triplet).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "39 km",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-3",
+            "question": "Determine if the points (1,5), (2,3), and (-2,-11) are collinear.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let A(1,5), B(2,3), C(-2,-11)",
+                "working": "Let A(1,5), B(2,3), C(-2,-11)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: AB = √[(2-1)² + (3-5)²] = √[1 + 4] = √5",
+                "working": "AB = √[(2-1)² + (3-5)²] = √[1 + 4] = √5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: BC = √[(-2-2)² + (-11-3)²] = √[16 + 196] = √212 = 2√53",
+                "working": "BC = √[(-2-2)² + (-11-3)²] = √[16 + 196] = √212 = 2√53",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: CA = √[(-2-1)² + (-11-5)²] = √[9 + 256] = √265",
+                "working": "CA = √[(-2-1)² + (-11-5)²] = √[9 + 256] = √265",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Check if sum of two smaller distances = largest: √5 + 2√53 ≈ 2.236 + 14.56 = 16.80, and √265 ≈ 16.28",
+                "working": "Check if sum of two smaller distances = largest: √5 + 2√53 ≈ 2.236 + 14.56 = 16.80, and √265 ≈ 16.28",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Not equal, so points are NOT collinear.",
+                "working": "Not equal, so points are NOT collinear.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Alternative: Area = (1/2)|1(3-(-11)) + 2((-11)-5) + (-2)(5-3)| = (1/2)|1(14) + 2(-16) + (-2)(2)| = (1/2)|14-32-4| = (1/2)|-22| = 11 ≠ 0. So NOT collinear.",
+                "working": "Alternative: Area = (1/2)|1(3-(-11)) + 2((-11)-5) + (-2)(5-3)| = (1/2)|1(14) + 2(-16) + (-2)(2)| = (1/2)|14-32-4| = (1/2)|-22| = 11 ≠ 0. So NOT collinear.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Not collinear.",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-4",
+            "question": "Check whether (5,-2), (6,4), and (7,-2) are the vertices of an isosceles triangle.",
+            "teacherApproach": "This is a triangle problem in Coordinate. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let A(5,-2), B(6,4), C(7,-2)",
+                "working": "Let A(5,-2), B(6,4), C(7,-2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: AB = √[(6-5)² + (4+2)²] = √[1 + 36] = √37",
+                "working": "AB = √[(6-5)² + (4+2)²] = √[1 + 36] = √37",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: BC = √[(7-6)² + (-2-4)²] = √[1 + 36] = √37",
+                "working": "BC = √[(7-6)² + (-2-4)²] = √[1 + 36] = √37",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: CA = √[(7-5)² + (-2+2)²] = √[4 + 0] = 2",
+                "working": "CA = √[(7-5)² + (-2+2)²] = √[4 + 0] = 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: AB = BC = √37, so triangle is isosceles with equal sides AB and BC.",
+                "working": "AB = BC = √37, so triangle is isosceles with equal sides AB and BC.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Yes, it is isosceles (AB = BC = √37).",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-5",
+            "question": "In a classroom, 4 friends are seated at points A, B, C, and D. Using the coordinate system, A(3,4), B(6,7), C(9,4), D(6,1). Show that ABCD is a square.",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: AB = √[(6-3)² + (7-4)²] = √[9+9] = √18 = 3√2",
+                "working": "AB = √[(6-3)² + (7-4)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: BC = √[(9-6)² + (4-7)²] = √[9+9] = √18 = 3√2",
+                "working": "BC = √[(9-6)² + (4-7)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: CD = √[(6-9)² + (1-4)²] = √[9+9] = √18 = 3√2",
+                "working": "CD = √[(6-9)² + (1-4)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: DA = √[(3-6)² + (4-1)²] = √[9+9] = √18 = 3√2",
+                "working": "DA = √[(3-6)² + (4-1)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: All sides equal. Check diagonals:",
+                "working": "All sides equal. Check diagonals:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: AC = √[(9-3)² + (4-4)²] = √[36+0] = 6",
+                "working": "AC = √[(9-3)² + (4-4)²] = √[36+0] = 6",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: BD = √[(6-6)² + (1-7)²] = √[0+36] = 6",
+                "working": "BD = √[(6-6)² + (1-7)²] = √[0+36] = 6",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Diagonals are equal and all sides equal → ABCD is a square.",
+                "working": "Diagonals are equal and all sides equal → ABCD is a square.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "ABCD is a square (all sides = 3√2, diagonals = 6).",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-6",
+            "question": "Name the type of quadrilateral formed by points (4,5), (7,6), (4,3), (1,2).",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A(4,5), B(7,6), C(4,3), D(1,2)",
+                "working": "A(4,5), B(7,6), C(4,3), D(1,2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: AB = √[(7-4)² + (6-5)²] = √[9+1] = √10",
+                "working": "AB = √[(7-4)² + (6-5)²] = √[9+1] = √10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: BC = √[(4-7)² + (3-6)²] = √[9+9] = √18 = 3√2",
+                "working": "BC = √[(4-7)² + (3-6)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: CD = √[(1-4)² + (2-3)²] = √[9+1] = √10",
+                "working": "CD = √[(1-4)² + (2-3)²] = √[9+1] = √10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: DA = √[(4-1)² + (5-2)²] = √[9+9] = √18 = 3√2",
+                "working": "DA = √[(4-1)² + (5-2)²] = √[9+9] = √18 = 3√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: AB = CD = √10, BC = DA = 3√2 (opposite sides equal).",
+                "working": "AB = CD = √10, BC = DA = 3√2 (opposite sides equal).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Check diagonals:",
+                "working": "Check diagonals:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: AC = √[(4-4)² + (5-3)²] = √[0+4] = 2",
+                "working": "AC = √[(4-4)² + (5-3)²] = √[0+4] = 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: BD = √[(7-1)² + (6-2)²] = √[36+16] = √52 = 2√13",
+                "working": "BD = √[(7-1)² + (6-2)²] = √[36+16] = √52 = 2√13",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Diagonals not equal. So it's a PARALLELOGRAM.",
+                "working": "Diagonals not equal. So it's a PARALLELOGRAM.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Parallelogram.",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Step 9: 2 mark, Step 10: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-7",
+            "question": "Find the point on the x-axis which is equidistant from (2,-5) and (-2,9).",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Point on x-axis: P(x, 0).",
+                "working": "Point on x-axis: P(x, 0).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Distance from P to (2,-5) = √[(x-2)² + (0+5)²] = √[(x-2)² + 25]",
+                "working": "Distance from P to (2,-5) = √[(x-2)² + (0+5)²] = √[(x-2)² + 25]",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Distance from P to (-2,9) = √[(x+2)² + (0-9)²] = √[(x+2)² + 81]",
+                "working": "Distance from P to (-2,9) = √[(x+2)² + (0-9)²] = √[(x+2)² + 81]",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Equating: (x-2)² + 25 = (x+2)² + 81",
+                "working": "Equating: (x-2)² + 25 = (x+2)² + 81",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: x² - 4x + 4 + 25 = x² + 4x + 4 + 81",
+                "working": "x² - 4x + 4 + 25 = x² + 4x + 4 + 81",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: -4x + 29 = 4x + 85 → -8x = 56 → x = -7",
+                "working": "-4x + 29 = 4x + 85 → -8x = 56 → x = -7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: P(-7, 0)",
+                "working": "P(-7, 0)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "(-7, 0)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-8",
+            "question": "Find the values of y for which the distance between P(2,-3) and Q(10,y) is 10 units.",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Distance PQ = √[(10-2)² + (y+3)²] = 10",
+                "working": "Distance PQ = √[(10-2)² + (y+3)²] = 10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 64 + (y+3)² = 100",
+                "working": "64 + (y+3)² = 100",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (y+3)² = 36",
+                "working": "(y+3)² = 36",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: y+3 = ±6",
+                "working": "y+3 = ±6",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: y = 3 or y = -9",
+                "working": "y = 3 or y = -9",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: So Q can be (10,3) or (10,-9).",
+                "working": "So Q can be (10,3) or (10,-9).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "y = 3 or y = -9",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-9",
+            "question": "If Q(0,1) is equidistant from P(5,-3) and R(x,6), find x.",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: QP = QR",
+                "working": "QP = QR",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: QP = √[(5-0)² + (-3-1)²] = √[25 + 16] = √41",
+                "working": "QP = √[(5-0)² + (-3-1)²] = √[25 + 16] = √41",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: QR = √[(x-0)² + (6-1)²] = √[x² + 25]",
+                "working": "QR = √[(x-0)² + (6-1)²] = √[x² + 25]",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: √(x² + 25) = √41 → x² + 25 = 41 → x² = 16 → x = ±4",
+                "working": "√(x² + 25) = √41 → x² + 25 = 41 → x² = 16 → x = ±4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "x = ±4",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.1-10",
+            "question": "Find a relation between x and y such that the point P(x,y) is equidistant from A(7,1) and B(3,5).",
+            "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: PA = PB",
+                "working": "PA = PB",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: √[(x-7)² + (y-1)²] = √[(x-3)² + (y-5)²]",
+                "working": "√[(x-7)² + (y-1)²] = √[(x-3)² + (y-5)²]",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (x-7)² + (y-1)² = (x-3)² + (y-5)²",
+                "working": "(x-7)² + (y-1)² = (x-3)² + (y-5)²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: x² - 14x + 49 + y² - 2y + 1 = x² - 6x + 9 + y² - 10y + 25",
+                "working": "x² - 14x + 49 + y² - 2y + 1 = x² - 6x + 9 + y² - 10y + 25",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: -14x - 2y + 50 = -6x - 10y + 34",
+                "working": "-14x - 2y + 50 = -6x - 10y + 34",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: -14x + 6x - 2y + 10y = 34 - 50",
+                "working": "-14x + 6x - 2y + 10y = 34 - 50",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: -8x + 8y = -16",
+                "working": "-8x + 8y = -16",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Divide by -8: x - y = 2, or y = x - 2",
+                "working": "Divide by -8: x - y = 2, or y = x - 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "x - y = 2",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_7_2_solved",
+        "title": "Exercise 7.2 — Section Formula — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 7.2 — Section Formula of Coordinate. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 10 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex7.2-1",
+            "question": "Find the coordinates of the point which divides the join of (-1,7) and (4,-3) in the ratio 2:3.",
+            "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A(-1,7), B(4,-3), m:n = 2:3",
+                "working": "A(-1,7), B(4,-3), m:n = 2:3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: x = (2×4 + 3×(-1))/(2+3) = (8-3)/5 = 1",
+                "working": "x = (2×4 + 3×(-1))/(2+3) = (8-3)/5 = 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: y = (2×(-3) + 3×7)/(5) = (-6+21)/5 = 3",
+                "working": "y = (2×(-3) + 3×7)/(5) = (-6+21)/5 = 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: P(1,3)",
+                "working": "P(1,3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "(1, 3)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-2",
+            "question": "Find the coordinates of the points of trisection of the line segment joining (4,-1) and (-2,-3).",
+            "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Trisection means dividing in ratio 1:2 and 2:1.",
+                "working": "Trisection means dividing in ratio 1:2 and 2:1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: A(4,-1), B(-2,-3)",
+                "working": "A(4,-1), B(-2,-3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Point P (dividing 1:2 from A):",
+                "working": "Point P (dividing 1:2 from A):",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: x = (1×(-2) + 2×4)/(1+2) = (-2+8)/3 = 2",
+                "working": "x = (1×(-2) + 2×4)/(1+2) = (-2+8)/3 = 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: y = (1×(-3) + 2×(-1))/(3) = (-3-2)/3 = -5/3",
+                "working": "y = (1×(-3) + 2×(-1))/(3) = (-3-2)/3 = -5/3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: P(2, -5/3)",
+                "working": "P(2, -5/3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Point Q (dividing 2:1 from A):",
+                "working": "Point Q (dividing 2:1 from A):",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: x = (2×(-2) + 1×4)/(3) = (-4+4)/3 = 0",
+                "working": "x = (2×(-2) + 1×4)/(3) = (-4+4)/3 = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: y = (2×(-3) + 1×(-1))/(3) = (-6-1)/3 = -7/3",
+                "working": "y = (2×(-3) + 1×(-1))/(3) = (-6-1)/3 = -7/3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Q(0, -7/3)",
+                "working": "Q(0, -7/3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "P(2, -5/3), Q(0, -7/3)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Step 9: 2 mark, Step 10: 2 mark, Step 11: 2 mark, Step 12: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-3",
+            "question": "Find the ratio in which the line segment joining A(3,-3) and B(-2,7) is divided by the x-axis.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: On x-axis, y = 0. Let the point be P(x, 0).",
+                "working": "On x-axis, y = 0. Let the point be P(x, 0).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Let ratio be k:1 from A to B.",
+                "working": "Let ratio be k:1 from A to B.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Using section formula for y: 0 = (k×7 + 1×(-3))/(k+1)",
+                "working": "Using section formula for y: 0 = (k×7 + 1×(-3))/(k+1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 0 = (7k - 3)/(k+1) → 7k - 3 = 0 → k = 3/7",
+                "working": "0 = (7k - 3)/(k+1) → 7k - 3 = 0 → k = 3/7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Ratio = 3:7.",
+                "working": "Ratio = 3:7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "3:7",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-4",
+            "question": "Find the ratio in which the line segment joining points (-3,10) and (6,-8) is divided by (-1,6).",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let A(-3,10), B(6,-8), P(-1,6). Let ratio be k:1.",
+                "working": "Let A(-3,10), B(6,-8), P(-1,6). Let ratio be k:1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Using x-coordinate: -1 = (k×6 + 1×(-3))/(k+1)",
+                "working": "Using x-coordinate: -1 = (k×6 + 1×(-3))/(k+1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: -1(k+1) = 6k - 3",
+                "working": "-1(k+1) = 6k - 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: -k - 1 = 6k - 3 → -7k = -2 → k = 2/7",
+                "working": "-k - 1 = 6k - 3 → -7k = -2 → k = 2/7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Check with y: (k×(-8) + 1×10)/(k+1) = ((-16/7) + 10)/(2/7+1) = ((-16+70)/7)/(9/7) = (54/7)/(9/7) = 6 ✓",
+                "working": "Check with y: (k×(-8) + 1×10)/(k+1) = ((-16/7) + 10)/(2/7+1) = ((-16+70)/7)/(9/7) = (54/7)/(9/7) = 6 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Ratio = 2:7.",
+                "working": "Ratio = 2:7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "2:7",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-5",
+            "question": "Find the ratio in which the line segment joining A(1,-5) and B(-4,5) is divided by the x-axis. Also find the coordinates of the point of division.",
+            "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: On x-axis, y=0. Let P(x,0) divide AB in ratio k:1.",
+                "working": "On x-axis, y=0. Let P(x,0) divide AB in ratio k:1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Using y: 0 = (k×5 + 1×(-5))/(k+1) → 5k - 5 = 0 → k = 1",
+                "working": "Using y: 0 = (k×5 + 1×(-5))/(k+1) → 5k - 5 = 0 → k = 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Ratio = 1:1 (P is the midpoint).",
+                "working": "Ratio = 1:1 (P is the midpoint).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: x-coordinate of midpoint = (1 + (-4))/2 = -3/2",
+                "working": "x-coordinate of midpoint = (1 + (-4))/2 = -3/2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: P(-3/2, 0)",
+                "working": "P(-3/2, 0)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Ratio 1:1, point = (-3/2, 0)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-6",
+            "question": "If (1,2), (4,y), (x,6), and (3,5) are vertices of a parallelogram taken in order, find x and y.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let A(1,2), B(4,y), C(x,6), D(3,5).",
+                "working": "Let A(1,2), B(4,y), C(x,6), D(3,5).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: In a parallelogram, diagonals bisect each other.",
+                "working": "In a parallelogram, diagonals bisect each other.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Midpoint of AC = ((1+x)/2, (2+6)/2) = ((1+x)/2, 4)",
+                "working": "Midpoint of AC = ((1+x)/2, (2+6)/2) = ((1+x)/2, 4)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Midpoint of BD = ((4+3)/2, (y+5)/2) = (7/2, (y+5)/2)",
+                "working": "Midpoint of BD = ((4+3)/2, (y+5)/2) = (7/2, (y+5)/2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Equating: (1+x)/2 = 7/2 → 1+x = 7 → x = 6",
+                "working": "Equating: (1+x)/2 = 7/2 → 1+x = 7 → x = 6",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: And 4 = (y+5)/2 → y+5 = 8 → y = 3",
+                "working": "And 4 = (y+5)/2 → y+5 = 8 → y = 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: A(1,2), B(4,3), C(6,6), D(3,5). Verify: AB = CD = √10, BC = DA = √10.",
+                "working": "A(1,2), B(4,3), C(6,6), D(3,5). Verify: AB = CD = √10, BC = DA = √10.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "x = 6, y = 3",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-7",
+            "question": "Find the coordinates of point A where AB is the diameter of a circle with center O(2,-3) and B(1,4).",
+            "teacherApproach": "This is a circle problem in Coordinate. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Center O is the midpoint of AB.",
+                "working": "Center O is the midpoint of AB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Let A(x,y). Then O = ((x+1)/2, (y+4)/2) = (2,-3).",
+                "working": "Let A(x,y). Then O = ((x+1)/2, (y+4)/2) = (2,-3).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (x+1)/2 = 2 → x+1 = 4 → x = 3",
+                "working": "(x+1)/2 = 2 → x+1 = 4 → x = 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: (y+4)/2 = -3 → y+4 = -6 → y = -10",
+                "working": "(y+4)/2 = -3 → y+4 = -6 → y = -10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: A(3, -10)",
+                "working": "A(3, -10)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "A(3, -10)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-8",
+            "question": "If A and B are (-2,-2) and (2,-4) respectively. Find P on AB such that AP = 3AB/7.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: AP = 3AB/7 means AP:PB = 3:4 (since AP = 3/7 of AB, remaining PB = 4/7).",
+                "working": "AP = 3AB/7 means AP:PB = 3:4 (since AP = 3/7 of AB, remaining PB = 4/7).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: A(-2,-2), B(2,-4), ratio m:n = 3:4.",
+                "working": "A(-2,-2), B(2,-4), ratio m:n = 3:4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: x = (3×2 + 4×(-2))/(3+4) = (6-8)/7 = -2/7",
+                "working": "x = (3×2 + 4×(-2))/(3+4) = (6-8)/7 = -2/7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: y = (3×(-4) + 4×(-2))/(7) = (-12-8)/7 = -20/7",
+                "working": "y = (3×(-4) + 4×(-2))/(7) = (-12-8)/7 = -20/7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: P(-2/7, -20/7)",
+                "working": "P(-2/7, -20/7)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "P(-2/7, -20/7)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-9",
+            "question": "Find the coordinates of the points which divide the line segment joining A(-2,2) and B(2,8) into four equal parts.",
+            "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Need three points dividing in ratios 1:3, 2:2 (midpoint), 3:1.",
+                "working": "Need three points dividing in ratios 1:3, 2:2 (midpoint), 3:1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: P₁ (1:3 from A): x = (1×2 + 3×(-2))/4 = (2-6)/4 = -1; y = (1×8 + 3×2)/4 = (8+6)/4 = 7/2 = 3.5. P₁(-1, 3.5)",
+                "working": "P₁ (1:3 from A): x = (1×2 + 3×(-2))/4 = (2-6)/4 = -1; y = (1×8 + 3×2)/4 = (8+6)/4 = 7/2 = 3.5. P₁(-1, 3.5)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: P₂ (midpoint, 1:1): x = (-2+2)/2 = 0; y = (2+8)/2 = 5. P₂(0,5)",
+                "working": "P₂ (midpoint, 1:1): x = (-2+2)/2 = 0; y = (2+8)/2 = 5. P₂(0,5)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: P₃ (3:1 from A): x = (3×2 + 1×(-2))/4 = (6-2)/4 = 1; y = (3×8 + 1×2)/4 = (24+2)/4 = 26/4 = 6.5. P₃(1, 6.5)",
+                "working": "P₃ (3:1 from A): x = (3×2 + 1×(-2))/4 = (6-2)/4 = 1; y = (3×8 + 1×2)/4 = (24+2)/4 = 26/4 = 6.5. P₃(1, 6.5)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "(-1, 3.5), (0, 5), (1, 6.5)",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.2-10",
+            "question": "Find the area of a rhombus if its vertices are (3,0), (4,5), (-1,4), and (-2,-1) taken in order.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A(3,0), B(4,5), C(-1,4), D(-2,-1)",
+                "working": "A(3,0), B(4,5), C(-1,4), D(-2,-1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Find diagonals: AC = distance between (3,0) and (-1,4)",
+                "working": "Find diagonals: AC = distance between (3,0) and (-1,4)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: AC = √[(-1-3)² + (4-0)²] = √[16+16] = √32 = 4√2",
+                "working": "AC = √[(-1-3)² + (4-0)²] = √[16+16] = √32 = 4√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: BD = distance between (4,5) and (-2,-1)",
+                "working": "BD = distance between (4,5) and (-2,-1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: BD = √[(-2-4)² + (-1-5)²] = √[36+36] = √72 = 6√2",
+                "working": "BD = √[(-2-4)² + (-1-5)²] = √[36+36] = √72 = 6√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of rhombus = (1/2) × d₁ × d₂ = (1/2) × 4√2 × 6√2 = (1/2) × 24 × 2 = 24",
+                "working": "Area of rhombus = (1/2) × d₁ × d₂ = (1/2) × 4√2 × 6√2 = (1/2) × 24 × 2 = 24",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area = 24 square units.",
+                "working": "Area = 24 square units.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "24 square units",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_7_3_solved",
+        "title": "Exercise 7.3 — Area of a Triangle using Coordinates — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 7.3 — Area of a Triangle using Coordinates of Coordinate. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex7.3-1",
+            "question": "Find the area of the triangle whose vertices are: (i) (2,3), (-1,0), (2,-4) (ii) (-5,-1), (3,-5), (5,2).",
+            "teacherApproach": "This is a triangle problem in Coordinate. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Part (i): A(2,3), B(-1,0), C(2,-4)",
+                "working": "Part (i): A(2,3), B(-1,0), C(2,-4)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Area = (1/2)|2(0-(-4)) + (-1)(-4-3) + 2(3-0)|",
+                "working": "Area = (1/2)|2(0-(-4)) + (-1)(-4-3) + 2(3-0)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = (1/2)|2(4) + (-1)(-7) + 2(3)|",
+                "working": "= (1/2)|2(4) + (-1)(-7) + 2(3)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/2)|8 + 7 + 6| = (1/2)|21| = 10.5 sq units",
+                "working": "= (1/2)|8 + 7 + 6| = (1/2)|21| = 10.5 sq units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Part (ii): P(-5,-1), Q(3,-5), R(5,2)",
+                "working": "Part (ii): P(-5,-1), Q(3,-5), R(5,2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area = (1/2)|(-5)(-5-2) + 3(2-(-1)) + 5((-1)-(-5))|",
+                "working": "Area = (1/2)|(-5)(-5-2) + 3(2-(-1)) + 5((-1)-(-5))|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = (1/2)|(-5)(-7) + 3(3) + 5(4)|",
+                "working": "= (1/2)|(-5)(-7) + 3(3) + 5(4)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = (1/2)|35 + 9 + 20| = (1/2)|64| = 32 sq units",
+                "working": "= (1/2)|35 + 9 + 20| = (1/2)|64| = 32 sq units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "(i) 10.5 sq units, (ii) 32 sq units",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Step 9: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.3-2",
+            "question": "Show that points A(a,b+c), B(b,c+a), C(c,a+b) are collinear.",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Area = (1/2)|a(c+a-(a+b)) + b(a+b-(b+c)) + c(b+c-(c+a))|",
+                "working": "Area = (1/2)|a(c+a-(a+b)) + b(a+b-(b+c)) + c(b+c-(c+a))|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: = (1/2)|a(c-b) + b(a-c) + c(b-a)|",
+                "working": "= (1/2)|a(c-b) + b(a-c) + c(b-a)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = (1/2)|ac - ab + ab - bc + bc - ac|",
+                "working": "= (1/2)|ac - ab + ab - bc + bc - ac|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/2)|0| = 0",
+                "working": "= (1/2)|0| = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Area = 0, therefore points are collinear.",
+                "working": "Area = 0, therefore points are collinear.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Collinear (area = 0).",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.3-3",
+            "question": "Find the area of the triangle formed by joining the mid-points of the sides of the triangle whose vertices are (0,-1), (2,1), and (0,3). Find the ratio of this area to the area of the given triangle.",
+            "teacherApproach": "This is a triangle problem in Coordinate. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A(0,-1), B(2,1), C(0,3)",
+                "working": "A(0,-1), B(2,1), C(0,3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Midpoints: D of AB = ((0+2)/2, (-1+1)/2) = (1,0)",
+                "working": "Midpoints: D of AB = ((0+2)/2, (-1+1)/2) = (1,0)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: E of BC = ((2+0)/2, (1+3)/2) = (1,2)",
+                "working": "E of BC = ((2+0)/2, (1+3)/2) = (1,2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: F of AC = ((0+0)/2, (-1+3)/2) = (0,1)",
+                "working": "F of AC = ((0+0)/2, (-1+3)/2) = (0,1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of ∆ABC: = (1/2)|0(1-3) + 2(3-(-1)) + 0((-1)-1)|",
+                "working": "Area of ∆ABC: = (1/2)|0(1-3) + 2(3-(-1)) + 0((-1)-1)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (1/2)|0 + 2(4) + 0| = (1/2)|8| = 4 sq units",
+                "working": "= (1/2)|0 + 2(4) + 0| = (1/2)|8| = 4 sq units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Area of ∆DEF: = (1/2)|1(2-1) + 1(1-0) + 0(0-2)|",
+                "working": "Area of ∆DEF: = (1/2)|1(2-1) + 1(1-0) + 0(0-2)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: = (1/2)|1(1) + 1(1) + 0| = (1/2)|2| = 1 sq unit",
+                "working": "= (1/2)|1(1) + 1(1) + 0| = (1/2)|2| = 1 sq unit",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 11,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Ratio = 1:4",
+                "working": "Ratio = 1:4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Area of mid-point triangle = 1 sq unit. Ratio of areas = 1:4.",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Step 9: 2 mark, Step 10: 2 mark, Step 11: 2 mark, Step 12: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.3-4",
+            "question": "Find the area of the quadrilateral whose vertices taken in order are (-4,-2), (-3,-5), (3,-2), and (2,3).",
+            "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Divide into triangles: A(-4,-2), B(-3,-5), C(3,-2), D(2,3)",
+                "working": "Divide into triangles: A(-4,-2), B(-3,-5), C(3,-2), D(2,3)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Area of ∆ABC: = (1/2)|(-4)(-5-(-2)) + (-3)(-2-(-2)) + 3((-2)-(-5))|",
+                "working": "Area of ∆ABC: = (1/2)|(-4)(-5-(-2)) + (-3)(-2-(-2)) + 3((-2)-(-5))|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = (1/2)|(-4)(-3) + (-3)(0) + 3(3)|",
+                "working": "= (1/2)|(-4)(-3) + (-3)(0) + 3(3)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/2)|12 + 0 + 9| = 21/2 = 10.5",
+                "working": "= (1/2)|12 + 0 + 9| = 21/2 = 10.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of ∆ACD: = (1/2)|(-4)(-2-3) + 3(3-(-2)) + 2((-2)-(-2))|",
+                "working": "Area of ∆ACD: = (1/2)|(-4)(-2-3) + 3(3-(-2)) + 2((-2)-(-2))|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (1/2)|(-4)(-5) + 3(5) + 2(0)|",
+                "working": "= (1/2)|(-4)(-5) + 3(5) + 2(0)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = (1/2)|20 + 15 + 0| = 35/2 = 17.5",
+                "working": "= (1/2)|20 + 15 + 0| = 35/2 = 17.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Total area = 10.5 + 17.5 = 28 sq units",
+                "working": "Total area = 10.5 + 17.5 = 28 sq units",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "28 sq units",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Step 5: 2 mark, Step 6: 2 mark, Step 7: 2 mark, Step 8: 2 mark, Step 9: 2 mark, Step 10: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex7.3-5",
+            "question": "Find the area of the triangle formed by the points P(-1.5, 3), Q(6, -2), and R(-3, 4). Are P, Q, R collinear?",
+            "teacherApproach": "This is a triangle problem in Coordinate. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Area = (1/2)|(-1.5)(-2-4) + 6(4-3) + (-3)(3-(-2))|",
+                "working": "Area = (1/2)|(-1.5)(-2-4) + 6(4-3) + (-3)(3-(-2))|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: = (1/2)|(-1.5)(-6) + 6(1) + (-3)(5)|",
+                "working": "= (1/2)|(-1.5)(-6) + 6(1) + (-3)(5)|",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = (1/2)|9 + 6 - 15| = (1/2)|0| = 0",
+                "working": "= (1/2)|9 + 6 - 15| = (1/2)|0| = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Area = 0, so points P, Q, R are collinear.",
+                "working": "Area = 0, so points P, Q, R are collinear.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 2
+              }
+            ],
+            "finalAnswer": "Area = 0. Yes, P, Q, R are collinear.",
+            "marksBreakdown": "Step 1: 2 mark, Step 2: 2 mark, Step 3: 2 mark, Step 4: 2 mark, Final answer: 1 mark = Total 7 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Signal reading: \"distance between\" calls the distance formula; \"divides in the ratio\" calls section formula with opposite weights; \"area\" or \"collinear\" calls the determinant formula and the zero-area test; \"midpoint\" is the m = n shortcut. Traps recorded for this chapter: The distance formula is always √[(x₂-x₁)² + (y₂-y₁)²] — THE ORDER DOES NOT MATTER because of squaring. (x₁-x₂)² = (x₂-x₁)². The section formula P = ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)) — STUDENTS OFTEN CONFUSE which weight goes with which coordinate. Tip: the weight m is associated with the 'other' point B(x₂,y₂), not the first point A(x₁,y₁). Midpoint is NOT the same as centroid — Midpoint is for 2 points (a segment), centroid is for 3 points (a triangle). Midpoint = average of two points, centroid = average of three points. The absolute-value bars in area exist because vertex order can negativity the sum; an area reported negative loses the mark. In section formula, external division changes one sign in the denominator (m − n); board questions at this level stay internal, but the m + n denominator must still be written, not assumed.",
@@ -45,6 +1711,380 @@
           "Denominator (m + n) written, never assumed"
         ],
         "memory_hook": "Between → distance, divides → section, area → determinant."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Coordinate (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Coordinate. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-simple-1",
+                "question": "Find the distance between the points A(3, 2) and B(7, 5).",
+                "marks": 3,
+                "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "d = √[(7-3)² + (5-2)²]",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "d = √[4² + 3²] = √[16 + 9]",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "d = √25 = 5 units",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "AB = 5 units",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-simple-2",
+                "question": "Find the coordinates of the point which divides the line segment joining P(2, -3) and Q(6, 5) internally in the ratio 3:1.",
+                "marks": 3,
+                "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Using section formula: x = (3×6 + 1×2)/(3+1) = (18+2)/4 = 5",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "y = (3×5 + 1×(-3))/(3+1) = (15-3)/4 = 3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Point = (5, 3)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(5, 3)",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Coordinate (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Coordinate. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-medium-1",
+                "question": "Find the point on the y-axis which is equidistant from A(3, 4) and B(-1, 2).",
+                "marks": 6,
+                "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Point on y-axis: P(0, y)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "PA = PB → √[(0-3)² + (y-4)²] = √[(0+1)² + (y-2)²]",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(0-3)² + (y-4)² = (0+1)² + (y-2)²",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "9 + y² - 8y + 16 = 1 + y² - 4y + 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "25 - 8y = 5 - 4y → 20 = 4y → y = 5",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "P(0, 5)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(0, 5)",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-medium-2",
+                "question": "Check whether the points A(2, 3), B(4, 0), and C(6, -3) are collinear using the area formula.",
+                "marks": 5,
+                "teacherApproach": "This is a trigonometry problem in Coordinate. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = ½ |x₁(y₂-y₃) + x₂(y₃-y₁) + x₃(y₁-y₂)|",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = ½ |2(0-(-3)) + 4((-3)-3) + 6(3-0)|",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = ½ |2(3) + 4(-6) + 6(3)|",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = ½ |6 - 24 + 18| = ½ |0| = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = 0, hence points are collinear",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Yes, they are collinear",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-medium-3",
+                "question": "Three vertices of a parallelogram ABCD are A(1, 2), B(4, 5), and C(7, 2). Find the coordinates of the fourth vertex D.",
+                "marks": 6,
+                "teacherApproach": "This is a coordinate-geometry problem in Coordinate. Use the distance formula, section formula, or area formula; plot points mentally before computing.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "In a parallelogram, diagonals bisect each other",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Midpoint of AC = ((1+7)/2, (2+2)/2) = (4, 2)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Midpoint of BD = ((4+x)/2, (5+y)/2) = (4, 2)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(4+x)/2 = 4 → x = 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(5+y)/2 = 2 → y = -1",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "D(4, -1)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "D(4, -1)",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Coordinate (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Coordinate. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-complex-1",
+                "question": "Find the area of the quadrilateral formed by the points P(0, 0), Q(4, 3), R(6, 7), and S(2, 5) taken in order.",
+                "marks": 4,
+                "teacherApproach": "This is a Coordinate problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Split into ∆PQR and ∆PRS (diagonal PR)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area ∆PQR = ½ |0(3-7) + 4(7-0) + 6(0-3)| = ½ |0 + 28 - 18| = 5",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area ∆PRS = ½ |0(7-5) + 6(5-0) + 2(0-7)| = ½ |0 + 30 - 14| = 8",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Total area = 5 + 8 = 13 sq units",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Area = 13 sq units",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-complex-2",
+                "question": "If the centroid of a triangle with vertices A(a, b), B(b, c), and C(c, a) is at the origin, prove that a + b + c = 0.",
+                "marks": 5,
+                "teacherApproach": "This is a proof-by-contradiction problem in Coordinate. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Centroid G = ((a+b+c)/3, (b+c+a)/3)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "G is at origin (0, 0)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "So (a+b+c)/3 = 0 and (b+c+a)/3 = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Both give a + b + c = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Hence proved",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "a + b + c = 0 (proved)",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

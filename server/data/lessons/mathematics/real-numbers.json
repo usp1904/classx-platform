@@ -1760,6 +1760,1347 @@
         "memory_hook": "Assume it is rational, squeeze a common factor out, contradiction ends it."
       },
       {
+        "id": "exercise_exercise_1_1_solved",
+        "title": "Exercise 1.1 — Euclid's Division Algorithm — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 1.1 — Euclid's Division Algorithm of Real. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 6 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex1.1-1",
+            "question": "Use Euclid's division algorithm to find the HCF of 135 and 225.",
+            "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 225 = 135 × 1 + 90",
+                "working": "225 = 135 × 1 + 90",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 135 = 90 × 1 + 45",
+                "working": "135 = 90 × 1 + 45",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 90 = 45 × 2 + 0",
+                "working": "90 = 45 × 2 + 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: HCF = 45",
+                "working": "HCF = 45",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "HCF(135, 225) = 45",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.1-2",
+            "question": "Use Euclid's division algorithm to find the HCF of 196 and 38220.",
+            "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 38220 = 196 × 195 + 0 (since 196 × 195 = 38220 exactly)",
+                "working": "38220 = 196 × 195 + 0 (since 196 × 195 = 38220 exactly)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: HCF = 196",
+                "working": "HCF = 196",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "HCF(196, 38220) = 196",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.1-3",
+            "question": "Use Euclid's division algorithm to find the HCF of 867 and 255.",
+            "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 867 = 255 × 3 + 102 (255 × 3 = 765, remainder = 102)",
+                "working": "867 = 255 × 3 + 102 (255 × 3 = 765, remainder = 102)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 255 = 102 × 2 + 51 (102 × 2 = 204, remainder = 51)",
+                "working": "255 = 102 × 2 + 51 (102 × 2 = 204, remainder = 51)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 102 = 51 × 2 + 0",
+                "working": "102 = 51 × 2 + 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: HCF = 51",
+                "working": "HCF = 51",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "HCF(867, 255) = 51",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.1-4",
+            "question": "Show that any positive odd integer is of the form 6q + 1, 6q + 3, or 6q + 5, where q is some integer.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Use Euclid's Lemma with a = any positive integer, b = 6.",
+                "working": "Use Euclid's Lemma with a = any positive integer, b = 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Then a = 6q + r, where 0 ≤ r < 6.",
+                "working": "Then a = 6q + r, where 0 ≤ r < 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Possible remainders: r = 0, 1, 2, 3, 4, 5.",
+                "working": "Possible remainders: r = 0, 1, 2, 3, 4, 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: So a = 6q, 6q+1, 6q+2, 6q+3, 6q+4, or 6q+5.",
+                "working": "So a = 6q, 6q+1, 6q+2, 6q+3, 6q+4, or 6q+5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Check which are odd:",
+                "working": "Check which are odd:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: 6q is even (divisible by 2),",
+                "working": "6q is even (divisible by 2),",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: 6q+1 is odd (even + 1),",
+                "working": "6q+1 is odd (even + 1),",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: 6q+2 is even (even + 2),",
+                "working": "6q+2 is even (even + 2),",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: 6q+3 is odd (even + 3),",
+                "working": "6q+3 is odd (even + 3),",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: 6q+4 is even (even + 4),",
+                "working": "6q+4 is even (even + 4),",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: 6q+5 is odd (even + 5).",
+                "working": "6q+5 is odd (even + 5).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Therefore, any odd integer = 6q+1, 6q+3, or 6q+5.",
+                "working": "Therefore, any odd integer = 6q+1, 6q+3, or 6q+5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Any odd integer is of the form 6q+1, 6q+3, or 6q+5.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.1-5",
+            "question": "Use Euclid's division lemma to show that the cube of any positive integer is of the form 9m, 9m+1, or 9m+8.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let a be any positive integer. By Euclid's Lemma, a = 3q + r, r = 0, 1, 2.",
+                "working": "Let a be any positive integer. By Euclid's Lemma, a = 3q + r, r = 0, 1, 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Case 1: a = 3q",
+                "working": "Case 1: a = 3q",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: a³ = 27q³ = 9(3q³) = 9m, where m = 3q³",
+                "working": "a³ = 27q³ = 9(3q³) = 9m, where m = 3q³",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Case 2: a = 3q + 1",
+                "working": "Case 2: a = 3q + 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: a³ = (3q+1)³ = 27q³ + 27q² + 9q + 1",
+                "working": "a³ = (3q+1)³ = 27q³ + 27q² + 9q + 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = 9(3q³ + 3q² + q) + 1 = 9m + 1, where m = 3q³ + 3q² + q",
+                "working": "= 9(3q³ + 3q² + q) + 1 = 9m + 1, where m = 3q³ + 3q² + q",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Case 3: a = 3q + 2",
+                "working": "Case 3: a = 3q + 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: a³ = (3q+2)³ = 27q³ + 54q² + 36q + 8",
+                "working": "a³ = (3q+2)³ = 27q³ + 54q² + 36q + 8",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = 9(3q³ + 6q² + 4q) + 8 = 9m + 8, where m = 3q³ + 6q² + 4q",
+                "working": "= 9(3q³ + 6q² + 4q) + 8 = 9m + 8, where m = 3q³ + 6q² + 4q",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Therefore, a³ is always of the form 9m, 9m+1, or 9m+8.",
+                "working": "Therefore, a³ is always of the form 9m, 9m+1, or 9m+8.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Any positive integer's cube = 9m, 9m+1, or 9m+8.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.1-6",
+            "question": "Use Euclid’s division lemma to show that the square of any positive integer is either of the form 3m or 3m + 1 for some integer m.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let x be any positive integer. By Euclid's Division Lemma with divisor 3, x = 3q + r where r = 0, 1 or 2.",
+                "working": "Let x be any positive integer. By Euclid's Division Lemma with divisor 3, x = 3q + r where r = 0, 1 or 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Case r = 0: x = 3q, so x² = 9q² = 3(3q²). Putting m = 3q² gives x² = 3m.",
+                "working": "Case r = 0: x = 3q, so x² = 9q² = 3(3q²). Putting m = 3q² gives x² = 3m.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Case r = 1: x = 3q + 1, so x² = 9q² + 6q + 1 = 3(3q² + 2q) + 1 = 3m + 1, where m = 3q² + 2q.",
+                "working": "Case r = 1: x = 3q + 1, so x² = 9q² + 6q + 1 = 3(3q² + 2q) + 1 = 3m + 1, where m = 3q² + 2q.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Case r = 2: x = 3q + 2, so x² = 9q² + 12q + 4 = 3(3q² + 4q + 1) + 1 = 3m + 1, where m = 3q² + 4q + 1.",
+                "working": "Case r = 2: x = 3q + 2, so x² = 9q² + 12q + 4 = 3(3q² + 4q + 1) + 1 = 3m + 1, where m = 3q² + 4q + 1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: In every case x² is either 3m or 3m + 1 for some integer m.",
+                "working": "In every case x² is either 3m or 3m + 1 for some integer m.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "The square of any positive integer is either of the form 3m or 3m + 1.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "title": "Exercise 1.2 — Fundamental Theorem of Arithmetic — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 1.2 — Fundamental Theorem of Arithmetic of Real. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 7 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex1.2-1",
+            "question": "Express 140 as a product of its prime factors.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 140 is even, divide by 2: 140 ÷ 2 = 70",
+                "working": "140 is even, divide by 2: 140 ÷ 2 = 70",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 70 is even, divide by 2: 70 ÷ 2 = 35",
+                "working": "70 is even, divide by 2: 70 ÷ 2 = 35",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 35 = 5 × 7",
+                "working": "35 = 5 × 7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Therefore, 140 = 2 × 2 × 5 × 7 = 2² × 5 × 7",
+                "working": "Therefore, 140 = 2 × 2 × 5 × 7 = 2² × 5 × 7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "140 = 2² × 5 × 7",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-2",
+            "question": "Express 156 as a product of its prime factors.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 156 ÷ 2 = 78",
+                "working": "156 ÷ 2 = 78",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 78 ÷ 2 = 39",
+                "working": "78 ÷ 2 = 39",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 39 ÷ 3 = 13",
+                "working": "39 ÷ 3 = 13",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 13 is prime.",
+                "working": "13 is prime.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Therefore, 156 = 2² × 3 × 13",
+                "working": "Therefore, 156 = 2² × 3 × 13",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "156 = 2² × 3 × 13",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-3",
+            "question": "Find the LCM and HCF of 12, 15, and 21 by prime factorization.",
+            "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Prime factorization:",
+                "working": "Prime factorization:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 12 = 2² × 3",
+                "working": "12 = 2² × 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 15 = 3 × 5",
+                "working": "15 = 3 × 5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 21 = 3 × 7",
+                "working": "21 = 3 × 7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: HCF = lowest power of common primes: only 3 is common. HCF = 3",
+                "working": "HCF = lowest power of common primes: only 3 is common. HCF = 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: LCM = highest power of ALL primes: 2² × 3 × 5 × 7 = 4 × 3 × 5 × 7 = 420",
+                "working": "LCM = highest power of ALL primes: 2² × 3 × 5 × 7 = 4 × 3 × 5 × 7 = 420",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Verification: LCM × HCF = 420 × 3 = 1260; 12 × 15 × 21 = 3780. Note: a×b×c = LCM×HCF only for two numbers, not three.",
+                "working": "Verification: LCM × HCF = 420 × 3 = 1260; 12 × 15 × 21 = 3780. Note: a×b×c = LCM×HCF only for two numbers, not three.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "HCF = 3, LCM = 420",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-4",
+            "question": "Find the LCM and HCF of 17, 23, and 29.",
+            "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 17, 23, 29 are all prime numbers.",
+                "working": "17, 23, 29 are all prime numbers.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: HCF = 1 (no common prime factor)",
+                "working": "HCF = 1 (no common prime factor)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: LCM = 17 × 23 × 29 (product of all primes)",
+                "working": "LCM = 17 × 23 × 29 (product of all primes)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 17 × 23 = 391",
+                "working": "17 × 23 = 391",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: 391 × 29 = 11339",
+                "working": "391 × 29 = 11339",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: LCM = 11339",
+                "working": "LCM = 11339",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "HCF = 1, LCM = 11339",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-5",
+            "question": "Check whether 4ⁿ can end with digit 0 for any natural number n.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A number ending with 0 must have 2 and 5 as factors (since 10 = 2 × 5).",
+                "working": "A number ending with 0 must have 2 and 5 as factors (since 10 = 2 × 5).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 4ⁿ = (2²)ⁿ = 2²ⁿ",
+                "working": "4ⁿ = (2²)ⁿ = 2²ⁿ",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: The prime factorization of 4ⁿ contains only 2s — no factor 5.",
+                "working": "The prime factorization of 4ⁿ contains only 2s — no factor 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Therefore, 4ⁿ can NEVER end with digit 0 for any natural number n.",
+                "working": "Therefore, 4ⁿ can NEVER end with digit 0 for any natural number n.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "No, 4ⁿ cannot end with 0 because its prime factors are only 2.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-6",
+            "question": "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Part 1: 7 × 11 × 13 + 13",
+                "working": "Part 1: 7 × 11 × 13 + 13",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Step 1: Take 13 common: 13(7 × 11 + 1) = 13(77 + 1) = 13 × 78",
+                "working": "Step 1: Take 13 common: 13(7 × 11 + 1) = 13(77 + 1) = 13 × 78",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Step 2: 78 = 2 × 3 × 13, so expression = 13 × 2 × 3 × 13 = 2 × 3 × 13²",
+                "working": "Step 2: 78 = 2 × 3 × 13, so expression = 13 × 2 × 3 × 13 = 2 × 3 × 13²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Step 3: Since it has factors other than 1 and itself (2, 3, 13), it is COMPOSITE.",
+                "working": "Step 3: Since it has factors other than 1 and itself (2, 3, 13), it is COMPOSITE.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Part 2: 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5",
+                "working": "Part 2: 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Step 1: Take 5 common: 5(7 × 6 × 4 × 3 × 2 × 1 + 1)",
+                "working": "Step 1: Take 5 common: 5(7 × 6 × 4 × 3 × 2 × 1 + 1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = 5(7 × 6 × 4 × 3 × 2 + 1)",
+                "working": "= 5(7 × 6 × 4 × 3 × 2 + 1)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = 5(1008 + 1) = 5 × 1009",
+                "working": "= 5(1008 + 1) = 5 × 1009",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Step 2: 1009 is prime (check: not divisible by 2,3,5,7,11,13,17,19,23,29,31).",
+                "working": "Step 2: 1009 is prime (check: not divisible by 2,3,5,7,11,13,17,19,23,29,31).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Step 3: Since it has factors 5 and 1009 (other than 1 and itself), it is COMPOSITE.",
+                "working": "Step 3: Since it has factors 5 and 1009 (other than 1 and itself), it is COMPOSITE.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Both numbers are composite — expressed as products of two integers > 1.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.2-7",
+            "question": "There is a circular path around a sports field. Sonia takes 18 minutes to drive one round, while Ravi takes 12 minutes. Suppose they both start at the same point and at the same time and go in the same direction. After how many minutes will they meet again at the starting point?",
+            "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: We need LCM(18, 12) — the time when both are back simultaneously.",
+                "working": "We need LCM(18, 12) — the time when both are back simultaneously.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Prime factorization: 18 = 2 × 3², 12 = 2² × 3",
+                "working": "Prime factorization: 18 = 2 × 3², 12 = 2² × 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: LCM = 2² × 3² = 4 × 9 = 36",
+                "working": "LCM = 2² × 3² = 4 × 9 = 36",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: They will meet again after 36 minutes at the starting point.",
+                "working": "They will meet again after 36 minutes at the starting point.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Check: Sonia completes 36 ÷ 18 = 2 rounds, Ravi completes 36 ÷ 12 = 3 rounds.",
+                "working": "Check: Sonia completes 36 ÷ 18 = 2 rounds, Ravi completes 36 ÷ 12 = 3 rounds.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "They meet again after 36 minutes.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_3_solved",
+        "title": "Exercise 1.3 — Irrational Numbers — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 1.3 — Irrational Numbers of Real. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 3 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex1.3-1",
+            "question": "Prove that √5 is irrational.",
+            "teacherApproach": "This is a proof-by-contradiction problem in Real. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Assume √5 is rational. Then √5 = p/q where p, q are coprime integers, q ≠ 0.",
+                "working": "Assume √5 is rational. Then √5 = p/q where p, q are coprime integers, q ≠ 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Squaring: 5 = p²/q² → p² = 5q²",
+                "working": "Squaring: 5 = p²/q² → p² = 5q²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: So 5 divides p². Since 5 is prime, 5 divides p. Let p = 5k.",
+                "working": "So 5 divides p². Since 5 is prime, 5 divides p. Let p = 5k.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Substitute: (5k)² = 5q² → 25k² = 5q² → 5k² = q²",
+                "working": "Substitute: (5k)² = 5q² → 25k² = 5q² → 5k² = q²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: So 5 divides q², hence 5 divides q.",
+                "working": "So 5 divides q², hence 5 divides q.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: But we said p and q are coprime — they can't both be divisible by 5! Contradiction.",
+                "working": "But we said p and q are coprime — they can't both be divisible by 5! Contradiction.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Therefore, √5 is irrational.",
+                "working": "Therefore, √5 is irrational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "√5 is irrational.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.3-2",
+            "question": "Prove that 3 + 2√5 is irrational.",
+            "teacherApproach": "This is a proof-by-contradiction problem in Real. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Assume 3 + 2√5 is rational. Let 3 + 2√5 = a/b, where a, b are coprime integers, b ≠ 0.",
+                "working": "Assume 3 + 2√5 is rational. Let 3 + 2√5 = a/b, where a, b are coprime integers, b ≠ 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Rearrange: 2√5 = a/b - 3 = (a - 3b)/b",
+                "working": "Rearrange: 2√5 = a/b - 3 = (a - 3b)/b",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: So √5 = (a - 3b)/(2b)",
+                "working": "So √5 = (a - 3b)/(2b)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Since a, b are integers, (a - 3b)/(2b) is rational (ratio of two integers).",
+                "working": "Since a, b are integers, (a - 3b)/(2b) is rational (ratio of two integers).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: But we proved √5 is irrational in the previous problem!",
+                "working": "But we proved √5 is irrational in the previous problem!",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: A rational number cannot equal an irrational number. Contradiction.",
+                "working": "A rational number cannot equal an irrational number. Contradiction.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Therefore, 3 + 2√5 is irrational.",
+                "working": "Therefore, 3 + 2√5 is irrational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "3 + 2√5 is irrational.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.3-3",
+            "question": "Prove that the following are irrationals: (i) 1/√2 (ii) 7√5 (iii) 6 + √2",
+            "teacherApproach": "This is a proof-by-contradiction problem in Real. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Part (i): 1/√2",
+                "working": "Part (i): 1/√2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Step 1: Assume 1/√2 is rational. Then 1/√2 = p/q → √2 = q/p",
+                "working": "Step 1: Assume 1/√2 is rational. Then 1/√2 = p/q → √2 = q/p",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Step 2: So √2 would be rational (ratio of two integers).",
+                "working": "Step 2: So √2 would be rational (ratio of two integers).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Step 3: But we know √2 is irrational (proved earlier). Contradiction.",
+                "working": "Step 3: But we know √2 is irrational (proved earlier). Contradiction.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Step 4: Therefore, 1/√2 is irrational.",
+                "working": "Step 4: Therefore, 1/√2 is irrational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Part (ii): 7√5",
+                "working": "Part (ii): 7√5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Step 1: Assume 7√5 is rational. Let 7√5 = p/q → √5 = p/(7q)",
+                "working": "Step 1: Assume 7√5 is rational. Let 7√5 = p/q → √5 = p/(7q)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Step 2: So √5 would be rational (ratio of two integers).",
+                "working": "Step 2: So √5 would be rational (ratio of two integers).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Step 3: But √5 is irrational. Contradiction.",
+                "working": "Step 3: But √5 is irrational. Contradiction.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Step 4: Therefore, 7√5 is irrational.",
+                "working": "Step 4: Therefore, 7√5 is irrational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Part (iii): 6 + √2",
+                "working": "Part (iii): 6 + √2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: Step 1: Assume 6 + √2 is rational. Let 6 + √2 = p/q",
+                "working": "Step 1: Assume 6 + √2 is rational. Let 6 + √2 = p/q",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: Step 2: Then √2 = p/q - 6 = (p - 6q)/q, which is rational.",
+                "working": "Step 2: Then √2 = p/q - 6 = (p - 6q)/q, which is rational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 16,
+                "action": "Carry out the working: Step 3: But √2 is irrational. Contradiction.",
+                "working": "Step 3: But √2 is irrational. Contradiction.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 17,
+                "action": "Carry out the working: Step 4: Therefore, 6 + √2 is irrational.",
+                "working": "Step 4: Therefore, 6 + √2 is irrational.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "All three (1/√2, 7√5, 6+√2) are irrational.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Step 14: 1 mark, Step 15: 1 mark, Step 16: 1 mark, Step 17: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_4_solved",
+        "title": "Exercise 1.4 — Decimal Expansions — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 1.4 — Decimal Expansions of Real. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 3 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex1.4-1",
+            "question": "Without actual division, classify the decimal expansion of 13/3125 as terminating or non-terminating recurring.",
+            "teacherApproach": "This is a decimal-expansion problem in Real. Reduce the fraction to lowest terms, then inspect the denominator: if its only prime factors are 2 and 5, the decimal terminates; otherwise it is non-terminating recurring.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: The fraction 13/3125 is already in simplest form (check: 13 is prime, doesn't divide 3125).",
+                "working": "The fraction 13/3125 is already in simplest form (check: 13 is prime, doesn't divide 3125).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Factorize denominator: 3125 = 5⁵ (since 5⁵ = 3125)",
+                "working": "Factorize denominator: 3125 = 5⁵ (since 5⁵ = 3125)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: The denominator is of the form 2^m × 5^n = 2⁰ × 5⁵",
+                "working": "The denominator is of the form 2^m × 5^n = 2⁰ × 5⁵",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Since the denominator has ONLY 2 and/or 5 as prime factors, the decimal expansion is TERMINATING.",
+                "working": "Since the denominator has ONLY 2 and/or 5 as prime factors, the decimal expansion is TERMINATING.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: 13/3125 = 13/5⁵ = 13 × 2⁵ / 10⁵ = 416/100000 = 0.00416",
+                "working": "13/3125 = 13/5⁵ = 13 × 2⁵ / 10⁵ = 416/100000 = 0.00416",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "13/3125 has a terminating decimal expansion: 0.00416",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.4-2",
+            "question": "Classify the decimal expansion of 17/8 as terminating or non-terminating recurring.",
+            "teacherApproach": "This is a decimal-expansion problem in Real. Reduce the fraction to lowest terms, then inspect the denominator: if its only prime factors are 2 and 5, the decimal terminates; otherwise it is non-terminating recurring.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: 17/8 is already in simplest form (17 and 8 are coprime).",
+                "working": "17/8 is already in simplest form (17 and 8 are coprime).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Denominator: 8 = 2³",
+                "working": "Denominator: 8 = 2³",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Denominator has only 2 as prime factor. So TERMINATING.",
+                "working": "Denominator has only 2 as prime factor. So TERMINATING.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 17/8 = 17 × 125/1000 = 2125/1000 = 2.125",
+                "working": "17/8 = 17 × 125/1000 = 2125/1000 = 2.125",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "17/8 has a terminating decimal expansion: 2.125",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex1.4-3",
+            "question": "The following real numbers have decimal expansions as given below. In each case, decide whether they are rational or not. If rational, state the prime factors of q. (i) 43.123456789 (ii) 0.120120012000120000... (iii) 43.123456789 (bar over 123456789)",
+            "teacherApproach": "This is a decimal-expansion problem in Real. Reduce the fraction to lowest terms, then inspect the denominator: if its only prime factors are 2 and 5, the decimal terminates; otherwise it is non-terminating recurring.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Part (i): 43.123456789",
+                "working": "Part (i): 43.123456789",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: This is a terminating decimal (finite digits).",
+                "working": "This is a terminating decimal (finite digits).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: It is RATIONAL.",
+                "working": "It is RATIONAL.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 43.123456789 = 43123456789/1000000000",
+                "working": "43.123456789 = 43123456789/1000000000",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: q = 1000000000 = 10⁹ = 2⁹ × 5⁹",
+                "working": "q = 1000000000 = 10⁹ = 2⁹ × 5⁹",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Prime factors of q: 2 and 5 only.",
+                "working": "Prime factors of q: 2 and 5 only.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Part (ii): 0.120120012000120000...",
+                "working": "Part (ii): 0.120120012000120000...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Pattern: digits increase in groups (1 zero, 2 zeros, 3 zeros, ...).",
+                "working": "Pattern: digits increase in groups (1 zero, 2 zeros, 3 zeros, ...).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: This is NON-TERMINATING and NON-RECURRING (no repeating block).",
+                "working": "This is NON-TERMINATING and NON-RECURRING (no repeating block).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Therefore, it is IRRATIONAL.",
+                "working": "Therefore, it is IRRATIONAL.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Part (iii): 43.​123456789 (with bar over 123456789)",
+                "working": "Part (iii): 43.​123456789 (with bar over 123456789)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: The bar indicates 123456789 repeats infinitely.",
+                "working": "The bar indicates 123456789 repeats infinitely.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: This is a non-terminating recurring decimal, hence RATIONAL.",
+                "working": "This is a non-terminating recurring decimal, hence RATIONAL.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 16,
+                "action": "Carry out the working: To find q: For a recurring decimal, q has prime factors other than 2 and 5.",
+                "working": "To find q: For a recurring decimal, q has prime factors other than 2 and 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "(i) Rational, q = 2⁹ × 5⁹; (ii) Irrational; (iii) Rational, q has factors other than 2 and 5.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Step 14: 1 mark, Step 15: 1 mark, Step 16: 1 mark, Final answer: 1 mark = Total 1 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Choose the tool by the question signal, not by habit. \"Find HCF\" with large numbers signals Euclid's algorithm; \"express as product of primes\" or HCF/LCM for three numbers signals factorisation; \"prove irrational\" signals contradiction using a prime divisor; \"will the decimal terminate\" signals reducing the fraction and inspecting the denominator. HCF × LCM = a × b is a two-number shortcut only and examiners plant three-number versions to trap it. Two classic traps from this chapter's misconceptions: Every number with a decimal point is rational — FALSE: π = 3.1415... is irrational because it's non-terminating non-recurring. √4 is irrational — FALSE: √4 = 2, which is rational. Only square roots of non-perfect squares are irrational. HCF is always smaller than LCM — FALSE: For equal numbers, HCF = LCM (e.g., HCF(5,5) = LCM(5,5) = 5). Keep remainders smaller than the divisor at every step; a remainder larger than the divisor means the quotient was too small and the step earns nothing.",
@@ -1769,6 +3110,344 @@
           "Remainder must be smaller than the divisor, every step"
         ],
         "memory_hook": "Signal picks the tool: HCF-large means Euclid, prove-irrationals means contradiction."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Real (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Real. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-rn-s-1",
+                "question": "Find the HCF of 96 and 404 by prime factorization method. Hence find their LCM.",
+                "marks": 5,
+                "teacherApproach": "This is an HCF problem in Real. Use Euclid's Division Algorithm: divide the larger number by the smaller, then divide the previous divisor by the remainder, repeating until the remainder is 0. The last non-zero divisor is the HCF.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Prime factorize 96 = 2⁵ × 3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Prime factorize 404 = 2² × 101",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "HCF = product of lowest powers of common primes = 2² = 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "LCM = product of highest powers of all primes = 2⁵ × 3 × 101 = 32 × 303 = 9696",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Verification: HCF × LCM = 4 × 9696 = 38784 = 96 × 404 ✓",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "HCF = 4, LCM = 9696",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-rn-s-2",
+                "question": "Check whether 15ⁿ can end with digit 0 for any natural number n.",
+                "marks": 4,
+                "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "A number ending with 0 must be divisible by 10 = 2 × 5",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "15ⁿ = (3 × 5)ⁿ = 3ⁿ × 5ⁿ",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "The prime factorization has only 3 and 5 — no factor 2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Since a factor 2 is missing, 15ⁿ can never end with 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "No, 15ⁿ cannot end with 0.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Real (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Real. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-rn-m-1",
+                "question": "Prove that 3 + 2√5 is irrational.",
+                "marks": 5,
+                "teacherApproach": "This is a proof-by-contradiction problem in Real. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Assume 3 + 2√5 = p/q where p, q are coprime integers, q ≠ 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Rearrange: 2√5 = p/q - 3 = (p - 3q)/q",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "So √5 = (p - 3q)/(2q), which is rational as it is a ratio of integers",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "But √5 is known to be irrational — contradiction",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Hence our assumption is false, so 3 + 2√5 is irrational",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "3 + 2√5 is irrational",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-rn-m-2",
+                "question": "Without actual division, determine whether 987/10500 has a terminating or non-terminating decimal expansion.",
+                "marks": 4,
+                "teacherApproach": "This is a decimal-expansion problem in Real. Reduce the fraction to lowest terms, then inspect the denominator: if its only prime factors are 2 and 5, the decimal terminates; otherwise it is non-terminating recurring.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Simplify the fraction: HCF(987, 10500) = 21, so 987/10500 = 47/500",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Factorize denominator: 500 = 5³ × 2²",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Denominator has only 2 and 5 as prime factors",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Hence the decimal expansion is TERMINATING",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Terminating decimal expansion: 47/500 = 0.094",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Real (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Real. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-rn-c-1",
+                "question": "Prove that √p + √q is irrational, where p and q are distinct primes.",
+                "marks": 6,
+                "teacherApproach": "This is a proof-by-contradiction problem in Real. Assume the number is rational (write it as p/q in lowest terms), square both sides, force a prime to divide both numerator and denominator, contradicting coprimality; conclude the assumption is false.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Assume √p + √q = r, where r is rational",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Square both sides: p + q + 2√(pq) = r²",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Rearrange: 2√(pq) = r² - p - q, so √(pq) = (r² - p - q)/2, which is rational",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Since p and q are distinct primes, pq is not a perfect square, so √(pq) is irrational",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "A rational cannot equal an irrational — contradiction",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Therefore √p + √q is irrational",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "√p + √q is irrational",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-rn-c-2",
+                "question": "Find the largest number which divides 245 and 1029 leaving remainder 5 in each case.",
+                "marks": 5,
+                "teacherApproach": "This is a Real problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Required number divides (245 - 5) = 240 and (1029 - 5) = 1024 exactly",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "We need HCF(240, 1024)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Prime factors: 240 = 2⁴ × 3 × 5, 1024 = 2¹⁰",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "HCF = 2⁴ = 16",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Verification: 245 ÷ 16 gives quotient 15, remainder 5 ✓; 1029 ÷ 16 gives quotient 64, remainder 5 ✓",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "16",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

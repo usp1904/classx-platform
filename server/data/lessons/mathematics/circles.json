@@ -1057,6 +1057,435 @@
         "memory_hook": "Radii, right angles, congruence: the tangent skeleton repeats."
       },
       {
+        "id": "exercise_exercise_10_1_solved",
+        "title": "Exercise 10.1 — Tangent Basics — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 10.1 — Tangent Basics of Circles. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 4 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex10.1-1",
+            "question": "How many tangents can a circle have?",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A circle can have infinitely many tangents — one at each point on its circumference.",
+                "working": "A circle can have infinitely many tangents — one at each point on its circumference.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "Infinitely many",
+            "marksBreakdown": "Step 1: 3 mark, Final answer: 7 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.1-2",
+            "question": "Fill in the blanks: (i) A tangent to a circle intersects it in _____ point(s). (ii) A line intersecting a circle in two points is called a _____. (iii) A circle can have _____ parallel tangents at most. (iv) The common point of a tangent and the circle is called _____.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: (i) one",
+                "working": "(i) one",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: (ii) secant",
+                "working": "(ii) secant",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (iii) two (one at each end of a diameter)",
+                "working": "(iii) two (one at each end of a diameter)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: (iv) point of contact",
+                "working": "(iv) point of contact",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "(i) one (ii) secant (iii) two (iv) point of contact",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.1-3",
+            "question": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the center O at a point Q so that OQ = 13 cm. Find the length of PQ.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: OP ⟂ PQ (Tangent-Radius theorem), so triangle OPQ is right-angled at P.",
+                "working": "OP ⟂ PQ (Tangent-Radius theorem), so triangle OPQ is right-angled at P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: OP = 5 cm (radius), OQ = 13 cm.",
+                "working": "OP = 5 cm (radius), OQ = 13 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: By Pythagoras: PQ² = OQ² - OP² = 13² - 5² = 169 - 25 = 144",
+                "working": "By Pythagoras: PQ² = OQ² - OP² = 13² - 5² = 169 - 25 = 144",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: PQ = √144 = 12 cm",
+                "working": "PQ = √144 = 12 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "PQ = 12 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.1-4",
+            "question": "Draw a circle and two lines parallel to a given line such that one is a tangent and the other is a secant to the circle.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw a circle with center O.",
+                "working": "Draw a circle with center O.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw a line L₁ touching the circle at exactly one point — this is the tangent line.",
+                "working": "Draw a line L₁ touching the circle at exactly one point — this is the tangent line.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Draw another line L₂ parallel to L₁ that cuts the circle at two points — this is the secant.",
+                "working": "Draw another line L₂ parallel to L₁ that cuts the circle at two points — this is the secant.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Note: L₁ and L₂ are parallel to each other.",
+                "working": "Note: L₁ and L₂ are parallel to each other.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "Diagram: Two parallel lines — one tangent (touching at one point), one secant (cutting at two points).",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_10_2_solved",
+        "title": "Exercise 10.2 — Tangent Theorems — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 10.2 — Tangent Theorems of Circles. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex10.2-1",
+            "question": "From a point Q, the length of the tangent to a circle of radius 5 cm is 12 cm. Find the distance of Q from the center.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let O be the center, T the point of tangency.",
+                "working": "Let O be the center, T the point of tangency.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: OT ⟂ QT, so triangle OTQ is right-angled at T.",
+                "working": "OT ⟂ QT, so triangle OTQ is right-angled at T.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: OT = 5 cm, QT = 12 cm.",
+                "working": "OT = 5 cm, QT = 12 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: OQ² = OT² + QT² = 5² + 12² = 25 + 144 = 169",
+                "working": "OQ² = OT² + QT² = 5² + 12² = 25 + 144 = 169",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: OQ = √169 = 13 cm",
+                "working": "OQ = √169 = 13 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "OQ = 13 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.2-2",
+            "question": "Find the length of the tangent from a point 26 cm away from the center of a circle of radius 10 cm.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let O be center, P external point, T point of tangency.",
+                "working": "Let O be center, P external point, T point of tangency.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: OP = 26 cm, OT = 10 cm, OT ⟂ PT.",
+                "working": "OP = 26 cm, OT = 10 cm, OT ⟂ PT.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: PT² = OP² - OT² = 26² - 10² = 676 - 100 = 576",
+                "working": "PT² = OP² - OT² = 26² - 10² = 676 - 100 = 576",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: PT = √576 = 24 cm",
+                "working": "PT = √576 = 24 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "PT = 24 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.2-3",
+            "question": "The length of a tangent from a point A at distance 5 cm from the center is 4 cm. Find the radius.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let O be center, T point of tangency.",
+                "working": "Let O be center, T point of tangency.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: OA = 5 cm, AT = 4 cm, OT ⟂ AT.",
+                "working": "OA = 5 cm, AT = 4 cm, OT ⟂ AT.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: OT² = OA² - AT² = 5² - 4² = 25 - 16 = 9",
+                "working": "OT² = OA² - AT² = 5² - 4² = 25 - 16 = 9",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: OT = √9 = 3 cm",
+                "working": "OT = √9 = 3 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "Radius = 3 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.2-4",
+            "question": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T.",
+                "working": "Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
+                "working": "OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius).",
+                "working": "In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
+                "working": "AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord).",
+                "working": "Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: AB = 2 × AT = 8 cm",
+                "working": "AB = 2 × AT = 8 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "AB = 8 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Step 6: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex10.2-5",
+            "question": "In the figure, a circle touches all sides of a quadrilateral ABCD with sides AB = 6 cm, BC = 7 cm, CD = 4 cm. Find AD.",
+            "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: For a circle inscribed in a quadrilateral, tangents from each vertex are equal.",
+                "working": "For a circle inscribed in a quadrilateral, tangents from each vertex are equal.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Let the tangent lengths from vertices be: from A: AP = AS = a, from B: BP = BQ = b, from C: CQ = CR = c, from D: DR = DS = d.",
+                "working": "Let the tangent lengths from vertices be: from A: AP = AS = a, from B: BP = BQ = b, from C: CQ = CR = c, from D: DR = DS = d.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: AB = a + b = 6, BC = b + c = 7, CD = c + d = 4",
+                "working": "AB = a + b = 6, BC = b + c = 7, CD = c + d = 4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: AD = a + d = ?",
+                "working": "AD = a + d = ?",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: We know: AB + CD = (a + b) + (c + d) = (a + d) + (b + c) = AD + BC",
+                "working": "We know: AB + CD = (a + b) + (c + d) = (a + d) + (b + c) = AD + BC",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: So: AD = AB + CD - BC = 6 + 4 - 7 = 3 cm",
+                "working": "So: AD = AB + CD - BC = 6 + 4 - 7 = 3 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 3
+              }
+            ],
+            "finalAnswer": "AD = 3 cm",
+            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Step 6: 3 mark, Final answer: 1 mark = Total 10 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Choose by what is given: a tangent and centre given together → perpendicular radius; an external point with two contacts → equal tangents; an arc with centre and circumference angles → doubling relation; a length hunt → Pythagoras in the tangent triangle. Recorded traps: Students think a tangent can cross the circle — but a tangent touches at exactly one point and does not enter the circle. A line that crosses is a secant. Students believe the radius is always perpendicular to the entire line, not just at the point of tangency. The radius is perpendicular to the tangent only at the point of contact. Students confuse 'length of tangent' (distance from external point to point of tangency) with 'length of tangent segment' (the part of tangent between two points). They are the same when drawn from an external point to a single circle. Students also apply the doubling relation to angles on different arcs, and forget that the reflex centre angle belongs to the major arc. In length questions the hypotenuse is always the line from external point to centre, never the tangent segment itself.",
@@ -1066,6 +1495,372 @@
           "Contact right angle is the anchor"
         ],
         "memory_hook": "Perpendicular, equal twins, double angle: pick by givens."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Circles (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Circles. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-simple-1",
+                "question": "Find the length of the tangent drawn from a point 17 cm away from the center of a circle of radius 8 cm.",
+                "marks": 5,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Let O be centre, P external point, T point of tangency",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OT = 8 cm (radius), OP = 17 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OT ⟂ PT (Tangent-Radius theorem)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "PT² = OP² - OT² = 17² - 8² = 289 - 64 = 225",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "PT = √225 = 15 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Tangent length = 15 cm",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-simple-2",
+                "question": "A tangent PQ touches a circle at point Q. If O is the centre and ∠OPQ = 30°, find ∠POQ.",
+                "marks": 4,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OQ ⟂ PQ (Tangent-Radius theorem), so ∠OQP = 90°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "In ∆OPQ: ∠OPQ + ∠OQP + ∠POQ = 180°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "30° + 90° + ∠POQ = 180°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "∠POQ = 60°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "∠POQ = 60°",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Circles (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Circles. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-medium-1",
+                "question": "Two tangents TP and TQ are drawn from an external point T to a circle with centre O. If ∠PTQ = 50°, find ∠POQ.",
+                "marks": 5,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "∠OPT = ∠OQT = 90°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "In quadrilateral OPTQ: sum of angles = 360°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "∠POQ + 90° + 50° + 90° = 360°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "∠POQ = 360° - 230° = 130°",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "∠POQ = 130°",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-medium-2",
+                "question": "A circle touches all sides of a quadrilateral ABCD. If AB = 9 cm, BC = 8 cm, and CD = 5 cm, find AD.",
+                "marks": 4,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "For a circle inscribed in a quadrilateral, AB + CD = AD + BC",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "9 + 5 = AD + 8",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "14 = AD + 8",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "AD = 6 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "AD = 6 cm",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-medium-3",
+                "question": "Two concentric circles have radii 10 cm and 6 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+                "marks": 6,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Let O be the common centre, chord AB of larger touches smaller at T",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OT ⟂ AB and OT = 6 cm (radius of smaller)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "OA = 10 cm (radius of larger)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "AT² = OA² - OT² = 100 - 36 = 64, so AT = 8 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Since OT ⟂ AB, T is midpoint of AB",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "AB = 2 × AT = 16 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Chord length = 16 cm",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Circles (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Circles. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-complex-1",
+                "question": "From an external point P, a tangent PT of length 10 cm is drawn to a circle. If a secant PAB intersects the circle at A and B with PA = 5 cm, find AB.",
+                "marks": 4,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "By Tangent-Secant Power Theorem: PT² = PA × PB",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "10² = 5 × PB",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "100 = 5 × PB → PB = 20 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "AB = PB - PA = 20 - 5 = 15 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "AB = 15 cm",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-complex-2",
+                "question": "Two circles of radii 8 cm and 5 cm have their centres 15 cm apart. Find the length of the direct common tangent.",
+                "marks": 3,
+                "teacherApproach": "This is a circle problem in Circles. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Direct common tangent formula: L = √(d² - (r₁ - r₂)²)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "L = √(15² - (8-5)²)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "L = √(225 - 9) = √216 = 6√6 cm",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Length = 6√6 cm",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

@@ -1554,6 +1554,941 @@
         "memory_hook": "Identity first, division second, verification last."
       },
       {
+        "id": "exercise_exercise_2_1_solved",
+        "title": "Exercise 2.1 — Polynomial Basics and Zeroes — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 2.1 — Polynomial Basics and Zeroes of Polynomials. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex2.1-1",
+            "question": "Which of the following are polynomials? (i) x² + 3x + 2 (ii) x + 1/x (iii) √x + 2 (iv) 3x³ - 2x² + 5",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: (i) x² + 3x + 2: All exponents are whole numbers → POLYNOMIAL.",
+                "working": "(i) x² + 3x + 2: All exponents are whole numbers → POLYNOMIAL.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: (ii) x + 1/x: Contains x^(-1) → NOT a polynomial.",
+                "working": "(ii) x + 1/x: Contains x^(-1) → NOT a polynomial.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (iii) √x + 2: Contains x^(1/2) → NOT a polynomial.",
+                "working": "(iii) √x + 2: Contains x^(1/2) → NOT a polynomial.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: (iv) 3x³ - 2x² + 5: All exponents are whole numbers → POLYNOMIAL.",
+                "working": "(iv) 3x³ - 2x² + 5: All exponents are whole numbers → POLYNOMIAL.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "(i) and (iv) are polynomials.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.1-2",
+            "question": "Find the degree of the polynomial p(x) = 5x⁴ - 3x² + 7x - 9.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Identify the highest power of x in the expression.",
+                "working": "Identify the highest power of x in the expression.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Terms: 5x⁴ (degree 4), -3x² (degree 2), 7x (degree 1), -9 (degree 0).",
+                "working": "Terms: 5x⁴ (degree 4), -3x² (degree 2), 7x (degree 1), -9 (degree 0).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: The highest exponent is 4.",
+                "working": "The highest exponent is 4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Degree of p(x) = 4.",
+                "working": "Degree of p(x) = 4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Degree = 4 (quartic polynomial)",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.1-3",
+            "question": "The graph of y = p(x) is given below (the graph crosses x-axis at -2, 1, and 3.5). Find the number of zeroes of p(x).",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Zeroes of a polynomial are the x-coordinates where the graph intersects the x-axis.",
+                "working": "Zeroes of a polynomial are the x-coordinates where the graph intersects the x-axis.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: The graph crosses at three points: x = -2, x = 1, and x = 3.5.",
+                "working": "The graph crosses at three points: x = -2, x = 1, and x = 3.5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Therefore, p(x) has 3 zeroes.",
+                "working": "Therefore, p(x) has 3 zeroes.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Since a polynomial of degree n can have at most n zeroes, the degree of p(x) ≥ 3.",
+                "working": "Since a polynomial of degree n can have at most n zeroes, the degree of p(x) ≥ 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "3 zeroes (at x = -2, x = 1, x = 3.5)",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.1-4",
+            "question": "For a quadratic polynomial ax² + bx + c, what is the maximum number of zeroes it can have?",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: A quadratic polynomial has degree 2.",
+                "working": "A quadratic polynomial has degree 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: A polynomial of degree n can have at most n real zeroes.",
+                "working": "A polynomial of degree n can have at most n real zeroes.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Therefore, a quadratic can have at most 2 zeroes.",
+                "working": "Therefore, a quadratic can have at most 2 zeroes.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: It could also have 1 zero (when discriminant = 0) or 0 real zeroes (when discriminant < 0).",
+                "working": "It could also have 1 zero (when discriminant = 0) or 0 real zeroes (when discriminant < 0).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Maximum 2 zeroes.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.1-5",
+            "question": "Verify that 2 and -3 are zeroes of p(x) = x² + x - 6.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: p(2) = 2² + 2 - 6 = 4 + 2 - 6 = 0. Since p(2) = 0, x = 2 is a zero.",
+                "working": "p(2) = 2² + 2 - 6 = 4 + 2 - 6 = 0. Since p(2) = 0, x = 2 is a zero.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: p(-3) = (-3)² + (-3) - 6 = 9 - 3 - 6 = 0. Since p(-3) = 0, x = -3 is a zero.",
+                "working": "p(-3) = (-3)² + (-3) - 6 = 9 - 3 - 6 = 0. Since p(-3) = 0, x = -3 is a zero.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Both values satisfy p(x) = 0, so both are zeroes of the polynomial.",
+                "working": "Both values satisfy p(x) = 0, so both are zeroes of the polynomial.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Both 2 and -3 are zeroes of p(x) = x² + x - 6.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_2_solved",
+        "title": "Exercise 2.2 — Remainder Theorem and Factor Theorem — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 2.2 — Remainder Theorem and Factor Theorem of Polynomials. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex2.2-1",
+            "question": "Find the remainder when x³ + 3x² + 3x + 1 is divided by x + 1.",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Divisor = x + 1 = x - (-1), so a = -1.",
+                "working": "Divisor = x + 1 = x - (-1), so a = -1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: By Remainder Theorem, remainder = p(-1).",
+                "working": "By Remainder Theorem, remainder = p(-1).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: p(-1) = (-1)³ + 3(-1)² + 3(-1) + 1",
+                "working": "p(-1) = (-1)³ + 3(-1)² + 3(-1) + 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = -1 + 3 - 3 + 1 = 0.",
+                "working": "= -1 + 3 - 3 + 1 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Remainder = 0.",
+                "working": "Remainder = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Remainder = 0",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.2-2",
+            "question": "Find the remainder when x³ - ax² + 6x - a is divided by (x - a).",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Divisor = (x - a), so by Remainder Theorem, remainder = p(a).",
+                "working": "Divisor = (x - a), so by Remainder Theorem, remainder = p(a).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: p(a) = a³ - a(a)² + 6a - a",
+                "working": "p(a) = a³ - a(a)² + 6a - a",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = a³ - a³ + 6a - a",
+                "working": "= a³ - a³ + 6a - a",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = 5a",
+                "working": "= 5a",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Remainder = 5a.",
+                "working": "Remainder = 5a.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Remainder = 5a",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.2-3",
+            "question": "Check whether (x - 1) is a factor of p(x) = x³ - 3x² + 4x - 2.",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: By Factor Theorem, (x - 1) is a factor if p(1) = 0.",
+                "working": "By Factor Theorem, (x - 1) is a factor if p(1) = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: p(1) = 1³ - 3(1)² + 4(1) - 2",
+                "working": "p(1) = 1³ - 3(1)² + 4(1) - 2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = 1 - 3 + 4 - 2 = 0.",
+                "working": "= 1 - 3 + 4 - 2 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Since p(1) = 0, (x - 1) IS a factor.",
+                "working": "Since p(1) = 0, (x - 1) IS a factor.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: x³ - 3x² + 4x - 2 = (x - 1)(x² - 2x + 2)",
+                "working": "Verification: x³ - 3x² + 4x - 2 = (x - 1)(x² - 2x + 2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Yes, (x - 1) is a factor.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.2-4",
+            "question": "Find the value of k if (x - 2) is a factor of p(x) = x³ + kx² - 3x + 10.",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: If (x - 2) is a factor, then p(2) = 0.",
+                "working": "If (x - 2) is a factor, then p(2) = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: p(2) = 2³ + k(2)² - 3(2) + 10",
+                "working": "p(2) = 2³ + k(2)² - 3(2) + 10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = 8 + 4k - 6 + 10",
+                "working": "= 8 + 4k - 6 + 10",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = 12 + 4k",
+                "working": "= 12 + 4k",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Set p(2) = 0: 12 + 4k = 0",
+                "working": "Set p(2) = 0: 12 + 4k = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: 4k = -12, k = -3.",
+                "working": "4k = -12, k = -3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Verification: With k = -3, p(2) = 8 + 4(-3) - 6 + 10 = 8 - 12 - 6 + 10 = 0 ✓",
+                "working": "Verification: With k = -3, p(2) = 8 + 4(-3) - 6 + 10 = 8 - 12 - 6 + 10 = 0 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "k = -3",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.2-5",
+            "question": "Factorize x³ - 2x² - x + 2 using the Factor Theorem.",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Constant term = 2. Possible factors to try: ±1, ±2.",
+                "working": "Constant term = 2. Possible factors to try: ±1, ±2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Try p(1) = 1 - 2 - 1 + 2 = 0. So (x - 1) is a factor.",
+                "working": "Try p(1) = 1 - 2 - 1 + 2 = 0. So (x - 1) is a factor.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Divide: (x³ - 2x² - x + 2) ÷ (x - 1) = x² - x - 2.",
+                "working": "Divide: (x³ - 2x² - x + 2) ÷ (x - 1) = x² - x - 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Factorize x² - x - 2: find numbers with sum -1, product -2 → -2 and +1.",
+                "working": "Factorize x² - x - 2: find numbers with sum -1, product -2 → -2 and +1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: x² - x - 2 = (x - 2)(x + 1).",
+                "working": "x² - x - 2 = (x - 2)(x + 1).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Therefore, x³ - 2x² - x + 2 = (x - 1)(x - 2)(x + 1).",
+                "working": "Therefore, x³ - 2x² - x + 2 = (x - 1)(x - 2)(x + 1).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "(x - 1)(x - 2)(x + 1)",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_3_solved",
+        "title": "Exercise 2.3 — Relationship Between Zeroes and Coefficients — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 2.3 — Relationship Between Zeroes and Coefficients of Polynomials. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex2.3-1",
+            "question": "Find the sum and product of the zeroes of p(x) = x² - 5x + 6.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: For quadratic ax² + bx + c, sum = -b/a, product = c/a.",
+                "working": "For quadratic ax² + bx + c, sum = -b/a, product = c/a.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Here a = 1, b = -5, c = 6.",
+                "working": "Here a = 1, b = -5, c = 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Sum of zeroes = -(-5)/1 = 5.",
+                "working": "Sum of zeroes = -(-5)/1 = 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Product of zeroes = 6/1 = 6.",
+                "working": "Product of zeroes = 6/1 = 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: The zeroes are 2 and 3. Sum = 2 + 3 = 5 ✓, Product = 2 × 3 = 6 ✓",
+                "working": "Verification: The zeroes are 2 and 3. Sum = 2 + 3 = 5 ✓, Product = 2 × 3 = 6 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Sum = 5, Product = 6",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.3-2",
+            "question": "Find a quadratic polynomial whose sum of zeroes is -7 and product is 12.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Standard form: k[x² - (sum)x + (product)].",
+                "working": "Standard form: k[x² - (sum)x + (product)].",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: With sum = -7, product = 12: p(x) = k[x² - (-7)x + 12].",
+                "working": "With sum = -7, product = 12: p(x) = k[x² - (-7)x + 12].",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: p(x) = k[x² + 7x + 12].",
+                "working": "p(x) = k[x² + 7x + 12].",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Taking k = 1: p(x) = x² + 7x + 12.",
+                "working": "Taking k = 1: p(x) = x² + 7x + 12.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: Zeroes are -3 and -4. Sum = -7 ✓, Product = 12 ✓",
+                "working": "Verification: Zeroes are -3 and -4. Sum = -7 ✓, Product = 12 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "x² + 7x + 12 (or any non-zero multiple)",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.3-3",
+            "question": "If α and β are zeroes of x² - 3x + 2, find the value of 1/α + 1/β.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: From the polynomial: sum = α + β = 3, product = αβ = 2.",
+                "working": "From the polynomial: sum = α + β = 3, product = αβ = 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 1/α + 1/β = (β + α)/(αβ) = (α + β)/(αβ).",
+                "working": "1/α + 1/β = (β + α)/(αβ) = (α + β)/(αβ).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = 3/2.",
+                "working": "= 3/2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Alternative: The zeroes are 1 and 2. 1/1 + 1/2 = 1 + 0.5 = 1.5 = 3/2. ✓",
+                "working": "Alternative: The zeroes are 1 and 2. 1/1 + 1/2 = 1 + 0.5 = 1.5 = 3/2. ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "3/2",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.3-4",
+            "question": "If α and β are zeroes of x² + 5x + 6, find α²β + αβ².",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: α + β = -5, αβ = 6.",
+                "working": "α + β = -5, αβ = 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: α²β + αβ² = αβ(α + β).",
+                "working": "α²β + αβ² = αβ(α + β).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = 6 × (-5) = -30.",
+                "working": "= 6 × (-5) = -30.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Verification: Zeroes are -2 and -3. α²β + αβ² = 4(-3) + (-2)(9) = -12 - 18 = -30 ✓",
+                "working": "Verification: Zeroes are -2 and -3. α²β + αβ² = 4(-3) + (-2)(9) = -12 - 18 = -30 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "-30",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.3-5",
+            "question": "Find a quadratic polynomial whose zeroes are 2 + √3 and 2 - √3.",
+            "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Sum of zeroes = (2 + √3) + (2 - √3) = 4.",
+                "working": "Sum of zeroes = (2 + √3) + (2 - √3) = 4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Product of zeroes = (2 + √3)(2 - √3) = 4 - 3 = 1.",
+                "working": "Product of zeroes = (2 + √3)(2 - √3) = 4 - 3 = 1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Using formula: x² - (sum)x + (product) = x² - 4x + 1.",
+                "working": "Using formula: x² - (sum)x + (product) = x² - 4x + 1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Verification: Zeroes are 2 ± √3. Sum = 4 ✓, Product = 1 ✓",
+                "working": "Verification: Zeroes are 2 ± √3. Sum = 4 ✓, Product = 1 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "x² - 4x + 1",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_4_solved",
+        "title": "Exercise 2.4 — Polynomial Long Division — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 2.4 — Polynomial Long Division of Polynomials. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 2 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex2.4-1",
+            "question": "Divide x³ - 3x² + 5x - 3 by x² - 2.",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Divide leading terms: x³ ÷ x² = x.",
+                "working": "Divide leading terms: x³ ÷ x² = x.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: x(x² - 2) = x³ - 2x.",
+                "working": "x(x² - 2) = x³ - 2x.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Subtract: (x³ - 3x² + 5x - 3) - (x³ - 2x) = -3x² + 7x - 3.",
+                "working": "Subtract: (x³ - 3x² + 5x - 3) - (x³ - 2x) = -3x² + 7x - 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: -3x² ÷ x² = -3.",
+                "working": "-3x² ÷ x² = -3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: -3(x² - 2) = -3x² + 6.",
+                "working": "-3(x² - 2) = -3x² + 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Subtract: (-3x² + 7x - 3) - (-3x² + 6) = 7x - 9.",
+                "working": "Subtract: (-3x² + 7x - 3) - (-3x² + 6) = 7x - 9.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Degree of remainder (1) < degree of divisor (2). Stop.",
+                "working": "Degree of remainder (1) < degree of divisor (2). Stop.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Quotient = x - 3, Remainder = 7x - 9.",
+                "working": "Quotient = x - 3, Remainder = 7x - 9.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Quotient = x - 3, Remainder = 7x - 9",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex2.4-2",
+            "question": "Divide 3x² - x³ - 3x + 5 by x - 1 - x².",
+            "teacherApproach": "This is a quadratic-equation problem in Polynomials. Solve by factorisation, completing the square, or the quadratic formula; check the discriminant to decide the nature of roots.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: First arrange in standard form (descending powers).",
+                "working": "First arrange in standard form (descending powers).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Dividend: -x³ + 3x² - 3x + 5 (rearranged).",
+                "working": "Dividend: -x³ + 3x² - 3x + 5 (rearranged).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Divisor: -x² + x - 1 (rearranged).",
+                "working": "Divisor: -x² + x - 1 (rearranged).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Divide leading terms: -x³ ÷ (-x²) = x.",
+                "working": "Divide leading terms: -x³ ÷ (-x²) = x.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: x(-x² + x - 1) = -x³ + x² - x.",
+                "working": "x(-x² + x - 1) = -x³ + x² - x.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Subtract: (-x³ + 3x² - 3x + 5) - (-x³ + x² - x) = 2x² - 2x + 5.",
+                "working": "Subtract: (-x³ + 3x² - 3x + 5) - (-x³ + x² - x) = 2x² - 2x + 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: 2x² ÷ (-x²) = -2.",
+                "working": "2x² ÷ (-x²) = -2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: -2(-x² + x - 1) = 2x² - 2x + 2.",
+                "working": "-2(-x² + x - 1) = 2x² - 2x + 2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Subtract: (2x² - 2x + 5) - (2x² - 2x + 2) = 3.",
+                "working": "Subtract: (2x² - 2x + 5) - (2x² - 2x + 2) = 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Quotient = x - 2, Remainder = 3.",
+                "working": "Quotient = x - 2, Remainder = 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Quotient = x - 2, Remainder = 3",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Final answer: 1 mark = Total 2 marks",
+            "commonPitfall": "Students often give only the final value without the required statement; write the answer as a complete sentence.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Match the signal to the theorem: \"remainder\" signals substitution p(a); \"factor\" or \"is (x − a) a factor\" signals the p(a) = 0 test; \"sum/product of zeroes\" signals Vieta after standard form; \"divide\" signals long division with the identity stated. The commonest traps: using a as the divisor constant instead of its root when the divisor is (ax + b); sign errors in −b/a; and applying quadratic Vieta relations to a cubic. Two further traps recorded for this chapter: Any expression with x is a polynomial — FALSE: x + 1/x has x⁻¹ (negative exponent), √x has x^(1/2) (fractional exponent). Only whole number exponents allowed. The degree of a polynomial is the number of terms — FALSE: Degree is the highest exponent, not the count of terms. x² + 1 has degree 2 but only 2 terms. If p(a) = 0, then (x + a) is a factor — FALSE: If p(a) = 0, then (x - a) is a factor. So p(5)=0 means (x-5) is a factor, not (x+5). In cubic Vieta relations the signs alternate from negative to positive to negative, and writing them in that order prevents the standard c/a sign slip.",
@@ -1563,6 +2498,328 @@
           "Cubic signs alternate: −, +, −"
         ],
         "memory_hook": "Words decide: remainder substitutes, factor tests zero, zeroes use Vieta."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Polynomials (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Polynomials. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-poly-s-1",
+                "question": "Find the zeroes of the quadratic polynomial x² - 3.",
+                "marks": 4,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Set x² - 3 = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "x² = 3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "x = ±√3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Thus zeroes are √3 and -√3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "x = √3 and x = -√3",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-poly-s-2",
+                "question": "Find a quadratic polynomial whose sum and product of zeroes are -3 and 2 respectively.",
+                "marks": 4,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Standard form: x² - (sum of zeroes)x + (product of zeroes)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sum = -3, Product = 2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Polynomial = x² - (-3)x + 2 = x² + 3x + 2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Verification: zeroes are -1 and -2; sum = -3 ✓, product = 2 ✓",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "x² + 3x + 2",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Polynomials (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Polynomials. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-poly-m-1",
+                "question": "If α and β are zeroes of x² - 4x + 1, find the value of α²β + αβ².",
+                "marks": 3,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "From the polynomial: α + β = 4, αβ = 1",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "α²β + αβ² = αβ(α + β)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "= 1 × 4 = 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "4",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-poly-m-2",
+                "question": "Find all zeroes of x³ - 3x² - x + 3.",
+                "marks": 5,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Constant term = 3. Try factors: ±1, ±3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "p(1) = 1 - 3 - 1 + 3 = 0, so (x - 1) is a factor",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Divide: (x³ - 3x² - x + 3) ÷ (x - 1) = x² - 2x - 3",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Factor: x² - 2x - 3 = (x - 3)(x + 1)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Zeroes: x = 1, x = 3, x = -1",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "1, -1, 3",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Polynomials (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Polynomials. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-poly-c-1",
+                "question": "If α and β are zeroes of x² - 6x + k such that 3α + 2β = 20, find the value of k.",
+                "marks": 6,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Given α + β = 6 and αβ = k",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Also 3α + 2β = 20",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "From α + β = 6, we have β = 6 - α",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Substitute: 3α + 2(6 - α) = 20 → 3α + 12 - 2α = 20 → α = 8",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Then β = 6 - 8 = -2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "k = αβ = 8 × (-2) = -16",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "k = -16",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-poly-c-2",
+                "question": "Find all zeroes of x⁴ - 5x² + 4.",
+                "marks": 5,
+                "teacherApproach": "This is a polynomial problem in Polynomials. Use the relationship between zeroes and coefficients: sum of zeroes = -b/a, product = c/a (quadratic), and verify by substitution.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Let y = x². Then equation becomes y² - 5y + 4 = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Factor: (y - 1)(y - 4) = 0 → y = 1 or y = 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "x² = 1 → x = ±1",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "x² = 4 → x = ±2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "All zeroes: 1, -1, 2, -2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "1, -1, 2, -2",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

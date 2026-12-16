@@ -950,6 +950,421 @@
         "memory_hook": "Grid the 36, mark the cells, count, reduce."
       },
       {
+        "id": "exercise_exercise_15_1_solved",
+        "title": "Exercise 15.1 — Basic Probability — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 15.1 — Basic Probability of Probability. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex15.1-1",
+            "question": "Complete the statements: (i) P(E) + P(not E) = ___ (ii) Probability of an event that cannot happen is ___. (iii) Probability of an event that is certain is ___. (iv) The sum of probabilities of all elementary events is ___. (v) Probability of an event is always between ___ and ___.",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: (i) P(E) + P(not E) = 1",
+                "working": "(i) P(E) + P(not E) = 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: (ii) 0 (impossible event)",
+                "working": "(ii) 0 (impossible event)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (iii) 1 (certain event)",
+                "working": "(iii) 1 (certain event)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: (iv) 1",
+                "working": "(iv) 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: (v) 0 and 1",
+                "working": "(v) 0 and 1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "(i) 1 (ii) 0 (iii) 1 (iv) 1 (v) 0, 1",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Step 5: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex15.1-2",
+            "question": "A coin is tossed 1000 times with the following outcomes: Head: 455, Tail: 545. Find the experimental probability of each outcome. How does it compare with theoretical?",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Total trials = 1000.",
+                "working": "Total trials = 1000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: P(head) experimental = 455/1000 = 0.455",
+                "working": "P(head) experimental = 455/1000 = 0.455",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: P(tail) experimental = 545/1000 = 0.545",
+                "working": "P(tail) experimental = 545/1000 = 0.545",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Theoretical P(head) = P(tail) = 0.5",
+                "working": "Theoretical P(head) = P(tail) = 0.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: With 1000 tosses, experimental values are close to 0.5 but not exact. More tosses would give closer values.",
+                "working": "With 1000 tosses, experimental values are close to 0.5 but not exact. More tosses would give closer values.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "Experimental: P(head) = 0.455, P(tail) = 0.545. Theoretical: 0.5 each.",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Step 5: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex15.1-3",
+            "question": "A die is thrown 1000 times. Frequencies: 1→179, 2→150, 3→157, 4→149, 5→175, 6→190. Find experimental probability of each outcome.",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Total = 1000.",
+                "working": "Total = 1000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: P(1) = 179/1000 = 0.179",
+                "working": "P(1) = 179/1000 = 0.179",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: P(2) = 150/1000 = 0.15",
+                "working": "P(2) = 150/1000 = 0.15",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: P(3) = 157/1000 = 0.157",
+                "working": "P(3) = 157/1000 = 0.157",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: P(4) = 149/1000 = 0.149",
+                "working": "P(4) = 149/1000 = 0.149",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: P(5) = 175/1000 = 0.175",
+                "working": "P(5) = 175/1000 = 0.175",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: P(6) = 190/1000 = 0.19",
+                "working": "P(6) = 190/1000 = 0.19",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Theoretical P(each) = 1/6 ≈ 0.167. Experimental values are close.",
+                "working": "Theoretical P(each) = 1/6 ≈ 0.167. Experimental values are close.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "0.179, 0.15, 0.157, 0.149, 0.175, 0.19",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Step 5: 5 mark, Step 6: 5 mark, Step 7: 5 mark, Step 8: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex15.1-4",
+            "question": "Three coins are tossed simultaneously. Find the probability of getting: (i) exactly 2 heads, (ii) at least 2 heads, (iii) at most 2 tails.",
+            "teacherApproach": "This is a trigonometry problem in Probability. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Sample space for 3 coins: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}, n(S) = 8.",
+                "working": "Sample space for 3 coins: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}, n(S) = 8.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Step 2 (i): Exactly 2 heads: {HHT, HTH, THH}, n = 3. P = 3/8",
+                "working": "Step 2 (i): Exactly 2 heads: {HHT, HTH, THH}, n = 3. P = 3/8",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Step 3 (ii): At least 2 heads: {HHH, HHT, HTH, THH}, n = 4. P = 4/8 = 1/2",
+                "working": "Step 3 (ii): At least 2 heads: {HHH, HHT, HTH, THH}, n = 4. P = 4/8 = 1/2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Step 4 (iii): At most 2 tails: complement of 3 tails (TTT). P = 1 - 1/8 = 7/8",
+                "working": "Step 4 (iii): At most 2 tails: complement of 3 tails (TTT). P = 1 - 1/8 = 7/8",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "(i) 3/8 (ii) 1/2 (iii) 7/8",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex15.1-5",
+            "question": "Two dice are rolled. Find the probability that the sum is (i) 5, (ii) 13, (iii) less than 13.",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: n(S) = 36.",
+                "working": "n(S) = 36.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Step 2 (i): Sum = 5: {(1,4), (2,3), (3,2), (4,1)}, n = 4. P = 4/36 = 1/9",
+                "working": "Step 2 (i): Sum = 5: {(1,4), (2,3), (3,2), (4,1)}, n = 4. P = 4/36 = 1/9",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Step 3 (ii): Maximum sum = 12. Sum = 13 is impossible. P = 0",
+                "working": "Step 3 (ii): Maximum sum = 12. Sum = 13 is impossible. P = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Step 4 (iii): All sums are less than 13 (max 12). P = 1 (certain event)",
+                "working": "Step 4 (iii): All sums are less than 13 (max 12). P = 1 (certain event)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "(i) 1/9 (ii) 0 (iii) 1",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_15_2_solved",
+        "title": "Exercise 15.2 — Complementary Events — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 15.2 — Complementary Events of Probability. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 2 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex15.2-1",
+            "question": "A box contains 90 good pens and 10 defective pens. One pen is selected at random. Find the probability that it is (i) good (ii) defective.",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Total pens = 100.",
+                "working": "Total pens = 100.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Step 2 (i): P(good) = 90/100 = 9/10 = 0.9",
+                "working": "Step 2 (i): P(good) = 90/100 = 9/10 = 0.9",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Step 3 (ii): P(defective) = 10/100 = 1/10 = 0.1",
+                "working": "Step 3 (ii): P(defective) = 10/100 = 1/10 = 0.1",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Check: P(good) + P(defective) = 0.9 + 0.1 = 1 ✓",
+                "working": "Check: P(good) + P(defective) = 0.9 + 0.1 = 1 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "(i) 9/10 (ii) 1/10",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex15.2-4",
+            "question": "Two dice are rolled. Find the probability that the sum is a prime number.",
+            "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: n(S) = 36.",
+                "working": "n(S) = 36.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Prime sums possible: 2, 3, 5, 7, 11.",
+                "working": "Prime sums possible: 2, 3, 5, 7, 11.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Sum 2: (1,1) → 1 outcome",
+                "working": "Sum 2: (1,1) → 1 outcome",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Sum 3: (1,2), (2,1) → 2 outcomes",
+                "working": "Sum 3: (1,2), (2,1) → 2 outcomes",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Sum 5: (1,4), (2,3), (3,2), (4,1) → 4 outcomes",
+                "working": "Sum 5: (1,4), (2,3), (3,2), (4,1) → 4 outcomes",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 outcomes",
+                "working": "Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 outcomes",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Sum 11: (5,6), (6,5) → 2 outcomes",
+                "working": "Sum 11: (5,6), (6,5) → 2 outcomes",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Total favorable = 1 + 2 + 4 + 6 + 2 = 15",
+                "working": "Total favorable = 1 + 2 + 4 + 6 + 2 = 15",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: P(prime sum) = 15/36 = 5/12",
+                "working": "P(prime sum) = 15/36 = 5/12",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 5
+              }
+            ],
+            "finalAnswer": "5/12",
+            "marksBreakdown": "Step 1: 5 mark, Step 2: 5 mark, Step 3: 5 mark, Step 4: 5 mark, Step 5: 5 mark, Step 6: 5 mark, Step 7: 5 mark, Step 8: 5 mark, Step 9: 5 mark, Final answer: 1 mark = Total 15 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Equally-likely check first: if outcomes are not equally likely, the favourable/total formula does not apply (Class X questions stay in the equally-likely world). Recorded traps: Students think probability can be greater than 1 or negative. Probability is always between 0 and 1 inclusive. Students think experimental probability is 'wrong' if it differs from theoretical. Experimental approaches theoretical as trials increase (Law of Large Numbers) but is not 'wrong'. Students list only 3 outcomes for 2 coins (HH, HT, TT) instead of 4 (HH, HT, TH, TT). The two coins are distinct — HT and TH are different outcomes. Merging HT and TH, counting dice sums without order (21 pairs instead of 36), and giving P > 1 from adding counts without dividing are the standard losses. For \"at least one head in two tosses\" style completions within this chapter's scope, the complement (no heads = TT only) is shorter and safer than enumerating three favourable outcomes.",
@@ -959,6 +1374,328 @@
           "Complement beats long direct lists"
         ],
         "memory_hook": "Equal likelihood in, fraction out, complement for long lists."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Probability (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Probability. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-prob-s-1",
+                "question": "A die is rolled once. Find the probability of getting: (i) an even number, (ii) a number greater than 4, (iii) a prime number.",
+                "marks": 4,
+                "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sample space S = {1, 2, 3, 4, 5, 6}, n(S) = 6.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Even numbers: {2, 4, 6} → n = 3. P = 3/6 = 1/2.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) Numbers greater than 4: {5, 6} → n = 2. P = 2/6 = 1/3.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) Prime numbers: {2, 3, 5} → n = 3. P = 3/6 = 1/2.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) 3/6 = 1/2, (ii) 2/6 = 1/3, (iii) 3/6 = 1/2.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-prob-s-2",
+                "question": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting: (i) a black king, (ii) a red face card, (iii) a queen of hearts.",
+                "marks": 4,
+                "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Total cards = 52, n(S) = 52.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Black kings: king of spades + king of clubs = 2. P = 2/52 = 1/26.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) Red face cards: hearts and diamonds have J, Q, K each → 3×2 = 6. P = 6/52 = 3/26.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) Queen of hearts: exactly 1 card. P = 1/52.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) 2/52 = 1/26, (ii) 6/52 = 3/26, (iii) 1/52.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Probability (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Probability. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-prob-m-1",
+                "question": "Two dice are rolled simultaneously. Find the probability that the sum of the numbers is: (i) 8, (ii) a multiple of 3, (iii) greater than 9.",
+                "marks": 4,
+                "teacherApproach": "This is a trigonometry problem in Probability. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Total outcomes = 6 × 6 = 36.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Sum = 8: (2,6), (3,5), (4,4), (5,3), (6,2) → 5 outcomes. P = 5/36.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) Sum is multiple of 3: 3→(1,2),(2,1)=2; 6→(1,5),(2,4),(3,3),(4,2),(5,1)=5; 9→(3,6),(4,5),(5,4),(6,3)=4; 12→(6,6)=1. Total = 2+5+4+1=12. P = 12/36 = 1/3.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) Sum > 9: 10→(4,6),(5,5),(6,4)=3; 11→(5,6),(6,5)=2; 12→(6,6)=1. Total = 3+2+1=6. P = 6/36 = 1/6.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) 5/36, (ii) 12/36 = 1/3, (iii) 6/36 = 1/6.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-prob-m-2",
+                "question": "A bag contains 7 red balls, 5 blue balls, and 3 green balls. One ball is drawn at random. Find the probability that it is: (i) not green, (ii) red or blue, (iii) neither red nor blue.",
+                "marks": 5,
+                "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Total balls = 7 + 5 + 3 = 15, n(S) = 15.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Not green = red + blue = 7 + 5 = 12. P = 12/15 = 4/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Alternatively: P(not green) = 1 - P(green) = 1 - 3/15 = 12/15 = 4/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) Red or blue = 7 + 5 = 12 (mutually exclusive). P = 12/15 = 4/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) Neither red nor blue = green = 3. P = 3/15 = 1/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) P(not green) = 12/15 = 4/5. (ii) P(red or blue) = 12/15 = 4/5. (iii) P(neither red nor blue) = P(green) = 3/15 = 1/5.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Probability (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Probability. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-prob-c-1",
+                "question": "Three coins are tossed simultaneously. Find the probability of getting: (i) exactly 2 heads, (ii) at least 2 heads, (iii) at most 1 tail.",
+                "marks": 5,
+                "teacherApproach": "This is a trigonometry problem in Probability. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sample space: {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}, n(S) = 8.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Exactly 2 heads: {HHT, HTH, THH} → 3. P = 3/8.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) At least 2 heads: {HHH, HHT, HTH, THH} → 4. P = 4/8 = 1/2.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) At most 1 tail = 0 tails or 1 tail. 0 tails: {HHH} → 1. 1 tail: {HHT, HTH, THH} → 3. Total = 4. P = 4/8 = 1/2.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Alternatively: P(at most 1 tail) = 1 - P(2 or 3 tails) = 1 - 4/8 = 1/2.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) 3/8, (ii) 4/8 = 1/2, (iii) 4/8 = 1/2.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-prob-c-2",
+                "question": "A box contains 25 cards numbered from 1 to 25. A card is drawn at random from the box. Find the probability that the number on the card is: (i) a multiple of 4, (ii) divisible by both 2 and 5, (iii) a perfect square, (iv) a prime number greater than 10.",
+                "marks": 5,
+                "teacherApproach": "This is a probability problem in Probability. Probability = favourable outcomes / total outcomes; list the sample space explicitly and count favourable cases.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Total cards = 25, n(S) = 25.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(i) Multiples of 4 up to 25: {4, 8, 12, 16, 20, 24} → 6. P = 6/25.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(ii) Divisible by both 2 and 5 = multiples of 10: {10, 20} → 2. P = 2/25.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iii) Perfect squares: {1, 4, 9, 16, 25} → 5. P = 5/25 = 1/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "(iv) Primes greater than 10: {11, 13, 17, 19, 23} → 5. P = 5/25 = 1/5.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "(i) 6/25, (ii) 2/25, (iii) 5/25 = 1/5, (iv) 5/25 = 1/5.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

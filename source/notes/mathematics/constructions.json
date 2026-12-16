@@ -36,6 +36,1244 @@
         "memory_hook": "Data, steps, parallel, proof: four parts, five marks."
       },
       {
+        "id": "exercise_exercise_1_solved",
+        "title": "Exercise — Division of a Line Segment and Similar Triangles — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise — Division of a Line Segment and Similar Triangles of Constructions. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 7 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "cons-ex1",
+            "question": "Draw a line segment of length 7.6 cm and divide it in the ratio 5:8. Measure the two parts.",
+            "teacherApproach": "This is a Constructions problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw AB = 7.6 cm.",
+                "working": "Draw AB = 7.6 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw ray AX making an acute angle with AB.",
+                "working": "Draw ray AX making an acute angle with AB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Mark 13 equal arcs (5+8) on AX: A₁, A₂, ..., A₁₃.",
+                "working": "Mark 13 equal arcs (5+8) on AX: A₁, A₂, ..., A₁₃.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Join A₁₃ to B.",
+                "working": "Join A₁₃ to B.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Through A₅, draw a line parallel to A₁₃B meeting AB at P.",
+                "working": "Through A₅, draw a line parallel to A₁₃B meeting AB at P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: AP:PB = 5:8.",
+                "working": "AP:PB = 5:8.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Measure: AP = (5/13) × 7.6 = 2.92 cm, PB = (8/13) × 7.6 = 4.68 cm.",
+                "working": "Measure: AP = (5/13) × 7.6 = 2.92 cm, PB = (8/13) × 7.6 = 4.68 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "AP = 2.92 cm, PB = 4.68 cm.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex2",
+            "question": "Draw a line segment of length 7.6 cm and divide it internally in the ratio 5:7. Also give the justification of the construction.",
+            "teacherApproach": "This is a construction problem in Constructions. Write the steps of construction clearly with a labelled diagram; each step carries marks.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Construction:",
+                "working": "Construction:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw AB = 7.6 cm.",
+                "working": "Draw AB = 7.6 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Draw ray AX making acute angle with AB.",
+                "working": "Draw ray AX making acute angle with AB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: On AX, mark 12 equal arcs: A₁, A₂, ..., A₁₂.",
+                "working": "On AX, mark 12 equal arcs: A₁, A₂, ..., A₁₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Join A₁₂B.",
+                "working": "Join A₁₂B.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Through A₅, draw A₅P ∥ A₁₂B (by making ∠AA₅P = ∠AA₁₂B) meeting AB at P.",
+                "working": "Through A₅, draw A₅P ∥ A₁₂B (by making ∠AA₅P = ∠AA₁₂B) meeting AB at P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: P divides AB in ratio 5:7, i.e., AP:PB = 5:7.",
+                "working": "P divides AB in ratio 5:7, i.e., AP:PB = 5:7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Justification:",
+                "working": "Justification:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: In ΔAA₁₂B, we have drawn A₅P ∥ A₁₂B.",
+                "working": "In ΔAA₁₂B, we have drawn A₅P ∥ A₁₂B.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: By BPT (Thales Theorem): AA₅/A₅A₁₂ = AP/PB.",
+                "working": "By BPT (Thales Theorem): AA₅/A₅A₁₂ = AP/PB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Since AA₅ = 5 equal arcs and A₅A₁₂ = 7 equal arcs: AA₅/A₅A₁₂ = 5/7.",
+                "working": "Since AA₅ = 5 equal arcs and A₅A₁₂ = 7 equal arcs: AA₅/A₅A₁₂ = 5/7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Therefore, AP/PB = 5/7. Hence, AP:PB = 5:7.",
+                "working": "Therefore, AP/PB = 5/7. Hence, AP:PB = 5:7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "P divides AB such that AP:PB = 5:7.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex3",
+            "question": "Draw a line segment AB of length 8 cm. Taking A as center, draw a circle of radius 4 cm and taking B as center, draw another circle of radius 3 cm. Construct tangents to each circle from the center of the other circle.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw AB = 8 cm.",
+                "working": "Draw AB = 8 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw circle with center A, radius 4 cm.",
+                "working": "Draw circle with center A, radius 4 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Draw circle with center B, radius 3 cm.",
+                "working": "Draw circle with center B, radius 3 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Tangents from B to circle centered at A:",
+                "working": "Tangents from B to circle centered at A:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Find midpoint M₁ of AB.",
+                "working": "Find midpoint M₁ of AB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Draw circle with center M₁, radius M₁A = M₁B, intersecting circle A at T₁ and T₂.",
+                "working": "Draw circle with center M₁, radius M₁A = M₁B, intersecting circle A at T₁ and T₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Join BT₁ and BT₂. These are tangents from B to circle A.",
+                "working": "Join BT₁ and BT₂. These are tangents from B to circle A.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Tangents from A to circle centered at B:",
+                "working": "Tangents from A to circle centered at B:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Find midpoint M₂ of AB (same as M₁).",
+                "working": "Find midpoint M₂ of AB (same as M₁).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: The same circle with center M₁ intersects circle B at T₃ and T₄.",
+                "working": "The same circle with center M₁ intersects circle B at T₃ and T₄.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Join AT₃ and AT₄. These are tangents from A to circle B.",
+                "working": "Join AT₃ and AT₄. These are tangents from A to circle B.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 14,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: Verification: AT₁ = radius of circle A = 4 cm, but BT₁ = √(8² - 4²) = √48 ≈ 6.93 cm.",
+                "working": "Verification: AT₁ = radius of circle A = 4 cm, but BT₁ = √(8² - 4²) = √48 ≈ 6.93 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 16,
+                "action": "Carry out the working: Similarly, BT₃ = radius of circle B = 3 cm, AT₃ = √(8² - 3²) = √55 ≈ 7.42 cm.",
+                "working": "Similarly, BT₃ = radius of circle B = 3 cm, AT₃ = √(8² - 3²) = √55 ≈ 7.42 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangents constructed from each center to the other circle.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Step 14: 1 mark, Step 15: 1 mark, Step 16: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex4",
+            "question": "Draw two concentric circles of radii 3 cm and 5 cm. Take a point on the outer circle and construct the pair of tangents to the inner circle.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw concentric circles with center O: inner radius 3 cm, outer radius 5 cm.",
+                "working": "Draw concentric circles with center O: inner radius 3 cm, outer radius 5 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Take any point P on the outer circle. OP = 5 cm.",
+                "working": "Take any point P on the outer circle. OP = 5 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Find midpoint M of OP.",
+                "working": "Find midpoint M of OP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Draw circle with center M, radius MO = MP.",
+                "working": "Draw circle with center M, radius MO = MP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: This circle intersects the inner circle at T₁ and T₂.",
+                "working": "This circle intersects the inner circle at T₁ and T₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Join PT₁ and PT₂. These are tangents from P to the inner circle.",
+                "working": "Join PT₁ and PT₂. These are tangents from P to the inner circle.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Verification: Length PT₁ = PT₂ = √(OP² - r²) = √(25 - 9) = √16 = 4 cm.",
+                "working": "Verification: Length PT₁ = PT₂ = √(OP² - r²) = √(25 - 9) = √16 = 4 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangents PT₁ and PT₂ constructed. Length of each tangent = 4 cm.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex5",
+            "question": "Draw a triangle ABC with side BC = 6 cm, AB = 5 cm, and ∠ABC = 60°. Then construct a triangle whose sides are 3/4 of the corresponding sides of ΔABC.",
+            "teacherApproach": "This is a triangle problem in Constructions. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Construct ΔABC: draw BC = 6 cm. At B, construct ∠XBC = 60°. With B as center, radius 5 cm, cut BX at A. Join AC.",
+                "working": "Construct ΔABC: draw BC = 6 cm. At B, construct ∠XBC = 60°. With B as center, radius 5 cm, cut BX at A. Join AC.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw ray BY making acute angle with BC on the side opposite to A.",
+                "working": "Draw ray BY making acute angle with BC on the side opposite to A.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Mark 4 equal arcs on BY: B₁, B₂, B₃, B₄.",
+                "working": "Mark 4 equal arcs on BY: B₁, B₂, B₃, B₄.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Join B₄ to C.",
+                "working": "Join B₄ to C.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Through B₃ (since numerator = 3), draw B₃C' ∥ B₄C, meeting BC at C'.",
+                "working": "Through B₃ (since numerator = 3), draw B₃C' ∥ B₄C, meeting BC at C'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Through C', draw C'A' ∥ CA, meeting BA at A'.",
+                "working": "Through C', draw C'A' ∥ CA, meeting BA at A'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: ΔA'BC' is the required triangle with scale factor 3/4.",
+                "working": "ΔA'BC' is the required triangle with scale factor 3/4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Verification: BC' = (3/4) × 6 = 4.5 cm, A'B = (3/4) × 5 = 3.75 cm.",
+                "working": "Verification: BC' = (3/4) × 6 = 4.5 cm, A'B = (3/4) × 5 = 3.75 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: In ΔABC, by cosine rule: AC² = AB² + BC² - 2(AB)(BC)cos60° = 25 + 36 - 60(0.5) = 31.",
+                "working": "In ΔABC, by cosine rule: AC² = AB² + BC² - 2(AB)(BC)cos60° = 25 + 36 - 60(0.5) = 31.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: AC = √31 ≈ 5.57 cm. A'C' = (3/4) × √31 ≈ 4.18 cm.",
+                "working": "AC = √31 ≈ 5.57 cm. A'C' = (3/4) × √31 ≈ 4.18 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Triangle A'BC' is the required triangle with scale factor 3/4.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex6",
+            "question": "Draw a triangle ABC with side BC = 7 cm, ∠B = 45°, ∠A = 105°. Then construct a triangle whose sides are 4/3 times the corresponding sides of ΔABC.",
+            "teacherApproach": "This is a triangle problem in Constructions. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Construct ΔABC: draw BC = 7 cm. At B, construct ∠B = 45°. At A, we have ∠A = 105°, so ∠C = 180° - (45° + 105°) = 30°.",
+                "working": "Construct ΔABC: draw BC = 7 cm. At B, construct ∠B = 45°. At A, we have ∠A = 105°, so ∠C = 180° - (45° + 105°) = 30°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: At C, construct ∠C = 30°. Rays from B (45°) and C (30°) intersect at A.",
+                "working": "At C, construct ∠C = 30°. Rays from B (45°) and C (30°) intersect at A.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Draw ray BX making acute angle with BC on the side opposite to A.",
+                "working": "Draw ray BX making acute angle with BC on the side opposite to A.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Mark 3 equal arcs on BX: B₁, B₂, B₃ (since denominator = 3).",
+                "working": "Mark 3 equal arcs on BX: B₁, B₂, B₃ (since denominator = 3).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Join B₃ to C.",
+                "working": "Join B₃ to C.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Since scale factor 4/3 > 1, we extend BC beyond C. Through B₄ (4th arc, extend BX to B₄), draw B₄C' ∥ B₃C extending BC beyond C to meet at C'.",
+                "working": "Since scale factor 4/3 > 1, we extend BC beyond C. Through B₄ (4th arc, extend BX to B₄), draw B₄C' ∥ B₃C extending BC beyond C to meet at C'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Through C', draw C'A' ∥ CA extending BA beyond A to meet at A'.",
+                "working": "Through C', draw C'A' ∥ CA extending BA beyond A to meet at A'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: ΔA'BC' is the required triangle with scale factor 4/3.",
+                "working": "ΔA'BC' is the required triangle with scale factor 4/3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Verification: BC' = (4/3) × BC = (4/3) × 7 = 9.33 cm.",
+                "working": "Verification: BC' = (4/3) × BC = (4/3) × 7 = 9.33 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: The new triangle is larger since scale factor > 1.",
+                "working": "The new triangle is larger since scale factor > 1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Triangle A'BC' is the required triangle with scale factor 4/3.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex7",
+            "question": "Draw a right triangle in which the sides (other than hypotenuse) are of lengths 4 cm and 3 cm. Then construct another triangle whose sides are 5/3 times the corresponding sides of the given triangle.",
+            "teacherApproach": "This is a triangle problem in Constructions. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Construct right ΔABC with ∠B = 90°, AB = 4 cm, BC = 3 cm.",
+                "working": "Construct right ΔABC with ∠B = 90°, AB = 4 cm, BC = 3 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: By Pythagoras: AC = √(4² + 3²) = 5 cm (3-4-5 triangle).",
+                "working": "By Pythagoras: AC = √(4² + 3²) = 5 cm (3-4-5 triangle).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Draw ray BX making acute angle with BC on the side opposite to A.",
+                "working": "Draw ray BX making acute angle with BC on the side opposite to A.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Mark 3 equal arcs on BX: B₁, B₂, B₃.",
+                "working": "Mark 3 equal arcs on BX: B₁, B₂, B₃.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Join B₃ to C.",
+                "working": "Join B₃ to C.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Extend BX to B₅. Through B₅, draw B₅C' ∥ B₃C extending BC beyond C to meet at C'.",
+                "working": "Extend BX to B₅. Through B₅, draw B₅C' ∥ B₃C extending BC beyond C to meet at C'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Through C', draw C'A' ∥ CA extending BA beyond A to meet at A'.",
+                "working": "Through C', draw C'A' ∥ CA extending BA beyond A to meet at A'.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: ΔA'BC' is required. Scale factor 5/3:",
+                "working": "ΔA'BC' is required. Scale factor 5/3:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: BC' = (5/3) × 3 = 5 cm, A'B = (5/3) × 4 = 20/3 ≈ 6.67 cm, A'C' = (5/3) × 5 = 25/3 ≈ 8.33 cm.",
+                "working": "BC' = (5/3) × 3 = 5 cm, A'B = (5/3) × 4 = 20/3 ≈ 6.67 cm, A'C' = (5/3) × 5 = 25/3 ≈ 8.33 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Triangle A'BC' constructed with sides 5/3 times ΔABC.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "title": "Exercise — Construction of Tangents to a Circle — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise — Construction of Tangents to a Circle of Constructions. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "cons-ex2-1",
+            "question": "Draw a circle of radius 6 cm. From a point 10 cm away from its center, construct the pair of tangents to the circle and measure their lengths.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw circle with center O, radius 6 cm.",
+                "working": "Draw circle with center O, radius 6 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Mark point P such that OP = 10 cm.",
+                "working": "Mark point P such that OP = 10 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Find midpoint M of OP.",
+                "working": "Find midpoint M of OP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Draw circle with center M, radius MO = MP = 5 cm.",
+                "working": "Draw circle with center M, radius MO = MP = 5 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Mark intersection points of the two circles as T₁ and T₂.",
+                "working": "Mark intersection points of the two circles as T₁ and T₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Join PT₁ and PT₂.",
+                "working": "Join PT₁ and PT₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: By Tangent-Radius theorem, OT₁ ⟂ PT₁ and OT₂ ⟂ PT₂.",
+                "working": "By Tangent-Radius theorem, OT₁ ⟂ PT₁ and OT₂ ⟂ PT₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Length PT = √(OP² - r²) = √(100 - 36) = √64 = 8 cm.",
+                "working": "Length PT = √(OP² - r²) = √(100 - 36) = √64 = 8 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Measure PT₁ and PT₂ — both should be 8 cm.",
+                "working": "Measure PT₁ and PT₂ — both should be 8 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangents constructed. Length of each tangent = 8 cm.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex2-2",
+            "question": "Draw a circle of radius 4 cm. Take a point P on its circumference. Construct the tangent to the circle at P. Give justification.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Construction:",
+                "working": "Construction:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw circle with center O, radius 4 cm. Mark point P on the circle.",
+                "working": "Draw circle with center O, radius 4 cm. Mark point P on the circle.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Join OP.",
+                "working": "Join OP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: At P, construct a line perpendicular to OP using a protractor or by drawing a 90° angle.",
+                "working": "At P, construct a line perpendicular to OP using a protractor or by drawing a 90° angle.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: This line is the required tangent at P.",
+                "working": "This line is the required tangent at P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Justification:",
+                "working": "Justification:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: By the Tangent-Radius theorem, the tangent at any point of a circle is perpendicular to the radius at the point of contact.",
+                "working": "By the Tangent-Radius theorem, the tangent at any point of a circle is perpendicular to the radius at the point of contact.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Since we constructed PT ⟂ OP, PT is the tangent at P.",
+                "working": "Since we constructed PT ⟂ OP, PT is the tangent at P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangent constructed at point P on the circle.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex2-3",
+            "question": "Draw a circle of radius 3 cm. Take two points P and Q on one of its extended diameters on opposite sides of the circle, each at a distance of 7 cm from the center. Draw tangents to the circle from these two points P and Q.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw circle with center O, radius 3 cm.",
+                "working": "Draw circle with center O, radius 3 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw a diameter AB. Extend it on both sides.",
+                "working": "Draw a diameter AB. Extend it on both sides.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Mark P on the left extension and Q on the right extension such that OP = OQ = 7 cm.",
+                "working": "Mark P on the left extension and Q on the right extension such that OP = OQ = 7 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Tangents from P:",
+                "working": "Tangents from P:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Find midpoint M₁ of OP.",
+                "working": "Find midpoint M₁ of OP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Draw circle with center M₁, radius M₁O, intersecting original circle at T₁ and T₂.",
+                "working": "Draw circle with center M₁, radius M₁O, intersecting original circle at T₁ and T₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Join PT₁ and PT₂. These are tangents from P.",
+                "working": "Join PT₁ and PT₂. These are tangents from P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Tangents from Q:",
+                "working": "Tangents from Q:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Find midpoint M₂ of OQ.",
+                "working": "Find midpoint M₂ of OQ.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Draw circle with center M₂, radius M₂O, intersecting original circle at T₃ and T₄.",
+                "working": "Draw circle with center M₂, radius M₂O, intersecting original circle at T₃ and T₄.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Join QT₃ and QT₄. These are tangents from Q.",
+                "working": "Join QT₃ and QT₄. These are tangents from Q.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 14,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: Length of each tangent = √(49 - 9) = √40 = 2√10 ≈ 6.32 cm.",
+                "working": "Length of each tangent = √(49 - 9) = √40 = 2√10 ≈ 6.32 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Two tangents from P and two tangents from Q constructed. Each tangent length ≈ 6.32 cm.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Step 14: 1 mark, Step 15: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex2-4",
+            "question": "Draw a pair of tangents to a circle of radius 5 cm which are inclined to each other at an angle of 60°. Write the steps of construction.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw circle with center O, radius 5 cm.",
+                "working": "Draw circle with center O, radius 5 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Draw radius OA.",
+                "working": "Draw radius OA.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: At O, construct an angle of 120° (since 180° - 60° = 120°) with OA to get ray OB.",
+                "working": "At O, construct an angle of 120° (since 180° - 60° = 120°) with OA to get ray OB.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Draw tangents at A and B (perpendicular to OA and OB respectively).",
+                "working": "Draw tangents at A and B (perpendicular to OA and OB respectively).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Let these tangents intersect at point P.",
+                "working": "Let these tangents intersect at point P.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: PA and PB are the required tangents inclined at 60°.",
+                "working": "PA and PB are the required tangents inclined at 60°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Justification: In quadrilateral OAPB, ∠A = ∠B = 90° (radius ⟂ tangent).",
+                "working": "Justification: In quadrilateral OAPB, ∠A = ∠B = 90° (radius ⟂ tangent).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: ∠AOB = 120° (by construction).",
+                "working": "∠AOB = 120° (by construction).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Sum of angles = 90° + 90° + 120° + ∠APB = 360°",
+                "working": "Sum of angles = 90° + 90° + 120° + ∠APB = 360°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: So ∠APB = 60°. Hence the tangents are inclined at 60°.",
+                "working": "So ∠APB = 60°. Hence the tangents are inclined at 60°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Length of each tangent: In right ΔOAP, OP = OA/sin(60°) = 5/(√3/2) = 10/√3 ≈ 5.77 cm.",
+                "working": "Length of each tangent: In right ΔOAP, OP = OA/sin(60°) = 5/(√3/2) = 10/√3 ≈ 5.77 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: PA = √(OP² - OA²) = √(100/3 - 25) = √(100/3 - 75/3) = √(25/3) = 5/√3 ≈ 2.89 cm.",
+                "working": "PA = √(OP² - OA²) = √(100/3 - 25) = √(100/3 - 75/3) = √(25/3) = 5/√3 ≈ 2.89 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangents PA and PB constructed inclined at 60°.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Step 14: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "cons-ex2-5",
+            "question": "Draw a circle of radius 4 cm with center O. Take a point P outside the circle such that OP = 8 cm. Construct tangents from P to the circle. Verify by measuring the angle between the tangents.",
+            "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Draw circle with center O, radius 4 cm.",
+                "working": "Draw circle with center O, radius 4 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Mark P such that OP = 8 cm.",
+                "working": "Mark P such that OP = 8 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Find midpoint M of OP.",
+                "working": "Find midpoint M of OP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Draw circle with center M, radius MO = MP = 4 cm.",
+                "working": "Draw circle with center M, radius MO = MP = 4 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Mark intersections T₁ and T₂ of the two circles.",
+                "working": "Mark intersections T₁ and T₂ of the two circles.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Join PT₁ and PT₂.",
+                "working": "Join PT₁ and PT₂.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Verification of angle:",
+                "working": "Verification of angle:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: In right ΔOT₁P: sin(∠OPT₁) = OT₁/OP = 4/8 = 1/2, so ∠OPT₁ = 30°.",
+                "working": "In right ΔOT₁P: sin(∠OPT₁) = OT₁/OP = 4/8 = 1/2, so ∠OPT₁ = 30°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: By symmetry, ∠OPT₂ = 30°.",
+                "working": "By symmetry, ∠OPT₂ = 30°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: So ∠T₁PT₂ = 60°.",
+                "working": "So ∠T₁PT₂ = 60°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Length of tangent PT₁ = √(64 - 16) = √48 = 4√3 ≈ 6.93 cm.",
+                "working": "Length of tangent PT₁ = √(64 - 16) = √48 = 4√3 ≈ 6.93 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Tangents constructed. Angle between tangents = 60°. Length of each tangent = 4√3 ≈ 6.93 cm.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Step 10: 1 mark, Step 11: 1 mark, Step 12: 1 mark, Step 13: 1 mark, Final answer: 1 mark = Total 3 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Procedure selection guide and examiner traps",
         "body": "Choose by the ask: \"divide in ratio m:n\" → equal parts on a ray plus BPT joins; \"scale factor\" → division of one side then a parallel; \"tangents from P\" → midpoint auxiliary circle. Recorded traps: Any point on a circle can have multiple tangents — FALSE: Exactly ONE tangent exists at a given point on a circle, and it is perpendicular to the radius at that point. A tangent touches the circle at exactly one point and can cross the circle elsewhere — FALSE: A tangent touches at exactly one point and does NOT intersect the circle anywhere else. While constructing a similar triangle with scale factor m/n, we should mark n arcs on the ray only when m < n — FALSE: We ALWAYS mark n arcs (the denominator), regardless of whether m < n or m > n. When m > n, we extend the ray further. Counting m parts instead of m + n on the ray is the standard division error, and omitting the justification sentence in tangent constructions forfeits the closing mark even with a perfect figure. Where the syllabus examines constructions through steps rather than the drawn figure, the written sequence is the answer; keep it complete.",
@@ -45,6 +1283,464 @@
           "Tangents: midpoint first, contacts second"
         ],
         "memory_hook": "Ratio counts m+n, scale wants a parallel, tangents want midpoint."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Constructions (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Constructions. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-cons-s-1",
+                "question": "Draw a line segment AB of length 10 cm. Divide it internally in the ratio 3:4. Write the steps of construction and measure the two parts.",
+                "marks": 6,
+                "teacherApproach": "This is a construction problem in Constructions. Write the steps of construction clearly with a labelled diagram; each step carries marks.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw AB = 10 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw ray AX making an acute angle with AB.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "On AX, mark 7 equal arcs (3+4): A₁, A₂, ..., A₇ such that AA₁ = A₁A₂ = ... = A₆A₇.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Join A₇ to B.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw a line through A₃ parallel to A₇B meeting AB at P.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "AP:PB = 3:4. AP = (3/7) × 10 = 4.29 cm, PB = (4/7) × 10 = 5.71 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "The segment is divided at point P such that AP:PB = 3:4. AP ≈ 4.29 cm, PB ≈ 5.71 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-cons-s-2",
+                "question": "Draw a circle of radius 3 cm. Take a point P at a distance of 7 cm from its center. Construct a pair of tangents from P to the circle. Measure the length of one tangent.",
+                "marks": 7,
+                "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw circle with center O and radius 3 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark point P such that OP = 7 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Find the midpoint M of OP by drawing perpendicular bisector.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw a circle with center M and radius MO = MP.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark intersection points T₁ and T₂ of the two circles.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Join PT₁ and PT₂. These are the required tangents.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 7,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Length PT₁ = √(OP² - r²) = √(49 - 9) = √40 = 2√10 ≈ 6.32 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Length of each tangent = √(49 - 9) = √40 = 2√10 ≈ 6.32 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 8 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Constructions (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Constructions. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-cons-m-1",
+                "question": "Draw a triangle ABC with BC = 6 cm, AB = 5 cm, and ∠ABC = 60°. Then construct a triangle whose sides are 4/3 times the corresponding sides of ΔABC. Justify the construction.",
+                "marks": 8,
+                "teacherApproach": "This is a triangle problem in Constructions. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Construct ΔABC: draw BC = 6 cm, at B make 60°, cut BA = 5 cm, join AC.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw ray BX making acute angle with BC on side opposite to A.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark 3 equal arcs on BX: B₁, B₂, B₃.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Extend BX to B₄ (since numerator 4 > denominator 3).",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Join B₃ to C.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Through B₄, draw B₄C' ∥ B₃C extending BC beyond C to meet at C'.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 7,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Through C', draw C'A' ∥ CA extending BA beyond A to meet at A'.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 8,
+                    "action": "Apply the model-paper solution step",
+                    "working": "ΔA'BC' is the required triangle. Justification: By BPT, BC'/BC = BB₄/BB₃ = 4/3.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "ΔA'BC' is the required triangle with scale factor 4/3. BC' = 8 cm, A'B = 6.67 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 9 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-cons-m-2",
+                "question": "Draw a pair of tangents to a circle of radius 4 cm which are inclined to each other at an angle of 75°. Write the steps of construction.",
+                "marks": 7,
+                "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw circle with center O and radius 4 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw radius OA.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "At O, construct an angle of 105° (since 180° - 75° = 105°) with OA to get ray OB.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw tangents at A and B perpendicular to OA and OB respectively.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Let the tangents intersect at point P.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "PA and PB are the required tangents inclined at 75°.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 7,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Justification: ∠OAP = ∠OBP = 90°, ∠AOB = 105°, so ∠APB = 360° - 90° - 90° - 105° = 75°.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Tangents PA and PB constructed with ∠APB = 75°. Length of each tangent ≈ 3.06 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 8 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Constructions (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Constructions. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-cons-c-1",
+                "question": "Draw a circle of radius 5 cm. Take two points P and Q at distances 8 cm and 12 cm respectively from the center, on the same side of the center. Construct tangents from both points to the circle. Without measuring by scale, determine mathematically which set of tangents is longer and by how much.",
+                "marks": 8,
+                "teacherApproach": "This is a circle problem in Constructions. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw circle with center O and radius 5 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark P on the same side such that OP = 8 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark Q further out such that OQ = 12 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Construct tangents from P: find midpoint M₁ of OP, draw circle(M₁, M₁O) intersecting original circle at T₁, T₂. Join PT₁, PT₂.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Construct tangents from Q: find midpoint M₂ of OQ, draw circle(M₂, M₂O) intersecting original circle at T₃, T₄. Join QT₃, QT₄.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Length PT = √(OP² - r²) = √(64 - 25) = √39 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 7,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Length QT = √(OQ² - r²) = √(144 - 25) = √119 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 8,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Since √119 > √39, tangents from Q are longer by √119 - √39 cm ≈ 4.67 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "From P: PT = √(64 - 25) = √39 ≈ 6.24 cm. From Q: QT = √(144 - 25) = √119 ≈ 10.91 cm. Tangents from Q are longer by √119 - √39 ≈ 4.67 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 9 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-cons-c-2",
+                "question": "Construct a right triangle with legs 6 cm and 8 cm. Construct a triangle similar to it with scale factor 2/3. Verify using Pythagoras theorem that the new triangle is also right-angled.",
+                "marks": 8,
+                "teacherApproach": "This is a triangle problem in Constructions. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Construct right ΔABC with ∠B = 90°, AB = 6 cm, BC = 8 cm. AC = √(36 + 64) = 10 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Draw ray BX making acute angle with BC on side opposite to A.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Mark 3 equal arcs: B₁, B₂, B₃.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Join B₃ to C.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Through B₂ (since numerator = 2), draw B₂C' ∥ B₃C meeting BC at C'.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Through C', draw C'A' ∥ CA meeting BA at A'.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 7,
+                    "action": "Apply the model-paper solution step",
+                    "working": "ΔA'BC' is the required triangle. Sides: A'B = (2/3) × 6 = 4 cm, BC' = (2/3) × 8 = 16/3 ≈ 5.33 cm, A'C' = (2/3) × 10 = 20/3 ≈ 6.67 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 8,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Verification: 4² + (16/3)² = 16 + 256/9 = (144 + 256)/9 = 400/9 = (20/3)². Hence right-angled at B.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "New triangle sides: 4 cm, 5.33 cm, 6.67 cm. Check: 4² + 5.33² = 16 + 28.44 = 44.44 ≈ 6.67² ✓",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 9 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

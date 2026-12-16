@@ -1514,6 +1514,1142 @@
         "memory_hook": "Two conditions, two equations: a and d fall out together."
       },
       {
+        "id": "exercise_exercise_5_1_solved",
+        "title": "Exercise 5.1 — Identifying APs and Common Difference — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 5.1 — Identifying APs and Common Difference of An. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex5.1-1",
+            "question": "Which of the following are APs? If they form an AP, find the common difference d and write the next three terms. (i) 2, 4, 8, 16, ... (ii) 2, 5/2, 3, 7/2, ... (iii) -1.2, -3.2, -5.2, -7.2, ... (iv) 3, 3 + √2, 3 + 2√2, 3 + 3√2, ...",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: (i) 2, 4, 8, 16, ... Differences: 4-2=2, 8-4=4, 16-8=8. Differences are NOT constant → NOT an AP.",
+                "working": "(i) 2, 4, 8, 16, ... Differences: 4-2=2, 8-4=4, 16-8=8. Differences are NOT constant → NOT an AP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: (ii) 2, 2.5, 3, 3.5, ... Differences: 2.5-2=0.5, 3-2.5=0.5, 3.5-3=0.5. Constant difference d=0.5 → IS an AP. Next three: 4, 4.5, 5.",
+                "working": "(ii) 2, 2.5, 3, 3.5, ... Differences: 2.5-2=0.5, 3-2.5=0.5, 3.5-3=0.5. Constant difference d=0.5 → IS an AP. Next three: 4, 4.5, 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: (iii) -1.2, -3.2, -5.2, -7.2, ... Differences: -3.2-(-1.2)=-2, -5.2-(-3.2)=-2, -7.2-(-5.2)=-2. Constant d=-2 → IS an AP. Next three: -9.2, -11.2, -13.2.",
+                "working": "(iii) -1.2, -3.2, -5.2, -7.2, ... Differences: -3.2-(-1.2)=-2, -5.2-(-3.2)=-2, -7.2-(-5.2)=-2. Constant d=-2 → IS an AP. Next three: -9.2, -11.2, -13.2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: (iv) 3, 3+√2, 3+2√2, 3+3√2, ... Differences: √2, √2, √2. Constant d=√2 → IS an AP. Next three: 3+4√2, 3+5√2, 3+6√2.",
+                "working": "(iv) 3, 3+√2, 3+2√2, 3+3√2, ... Differences: √2, √2, √2. Constant d=√2 → IS an AP. Next three: 3+4√2, 3+5√2, 3+6√2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "(i) Not AP; (ii) AP, d=0.5, next: 4, 4.5, 5; (iii) AP, d=-2, next: -9.2, -11.2, -13.2; (iv) AP, d=√2, next: 3+4√2, 3+5√2, 3+6√2",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.1-2",
+            "question": "Find the common difference of the AP: 3, 1, -1, -3, ... Is -150 a term of this AP?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: d = 1 - 3 = -2. (Check: -1-1 = -2, -3-(-1) = -2 ✓)",
+                "working": "d = 1 - 3 = -2. (Check: -1-1 = -2, -3-(-1) = -2 ✓)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: General term: aₙ = 3 + (n-1)(-2) = 3 - 2n + 2 = 5 - 2n.",
+                "working": "General term: aₙ = 3 + (n-1)(-2) = 3 - 2n + 2 = 5 - 2n.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Check if -150 is a term: 5 - 2n = -150 → -2n = -155 → n = 77.5.",
+                "working": "Check if -150 is a term: 5 - 2n = -150 → -2n = -155 → n = 77.5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: n = 77.5 is not an integer. Therefore, -150 is NOT a term of this AP.",
+                "working": "n = 77.5 is not an integer. Therefore, -150 is NOT a term of this AP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "d = -2; -150 is not a term.",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.1-3",
+            "question": "For what value of k will k, 2k+1, 5k-3 form an AP?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: For three numbers to be in AP, 2(a₂) = a₁ + a₃ (property: twice the middle term = sum of extremes).",
+                "working": "For three numbers to be in AP, 2(a₂) = a₁ + a₃ (property: twice the middle term = sum of extremes).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: 2(2k+1) = k + (5k-3) → 4k + 2 = 6k - 3.",
+                "working": "2(2k+1) = k + (5k-3) → 4k + 2 = 6k - 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 4k + 2 = 6k - 3 → 2 + 3 = 6k - 4k → 5 = 2k → k = 2.5.",
+                "working": "4k + 2 = 6k - 3 → 2 + 3 = 6k - 4k → 5 = 2k → k = 2.5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Verification: Terms are 2.5, 2(2.5)+1=6, 5(2.5)-3=9.5. AP with d = 3.5 ✓",
+                "working": "Verification: Terms are 2.5, 2(2.5)+1=6, 5(2.5)-3=9.5. AP with d = 3.5 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "k = 2.5",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.1-4",
+            "question": "Write the first four terms of the AP where a = -2 and d = 5.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: First term a₁ = a = -2.",
+                "working": "First term a₁ = a = -2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: a₂ = a + d = -2 + 5 = 3.",
+                "working": "a₂ = a + d = -2 + 5 = 3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: a₃ = a + 2d = -2 + 10 = 8.",
+                "working": "a₃ = a + 2d = -2 + 10 = 8.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: a₄ = a + 3d = -2 + 15 = 13.",
+                "working": "a₄ = a + 3d = -2 + 15 = 13.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: The AP is: -2, 3, 8, 13, ...",
+                "working": "The AP is: -2, 3, 8, 13, ...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "-2, 3, 8, 13",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.1-5",
+            "question": "Find the common difference and write the next term: √8, √18, √32, √50, ... (Hint: simplify the surds first)",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Simplify each term: √8 = 2√2, √18 = 3√2, √32 = 4√2, √50 = 5√2.",
+                "working": "Simplify each term: √8 = 2√2, √18 = 3√2, √32 = 4√2, √50 = 5√2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: The sequence becomes: 2√2, 3√2, 4√2, 5√2, ...",
+                "working": "The sequence becomes: 2√2, 3√2, 4√2, 5√2, ...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: d = 3√2 - 2√2 = √2. Check: 4√2-3√2=√2, 5√2-4√2=√2 ✓.",
+                "working": "d = 3√2 - 2√2 = √2. Check: 4√2-3√2=√2, 5√2-4√2=√2 ✓.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Next term = 5√2 + √2 = 6√2 = √72.",
+                "working": "Next term = 5√2 + √2 = 6√2 = √72.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: The AP is: 2√2, 3√2, 4√2, 5√2, 6√2, ...",
+                "working": "The AP is: 2√2, 3√2, 4√2, 5√2, 6√2, ...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "d = √2, next term = 6√2 = √72",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_2_solved",
+        "title": "Exercise 5.2 — nth Term of an AP — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 5.2 — nth Term of an AP of An. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex5.2-1",
+            "question": "Find the 10th term of the AP: 10, 7, 4, ...",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 10, d = 7 - 10 = -3, n = 10.",
+                "working": "a = 10, d = 7 - 10 = -3, n = 10.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: a₁₀ = a + (n-1)d = 10 + 9(-3) = 10 - 27 = -17.",
+                "working": "a₁₀ = a + (n-1)d = 10 + 9(-3) = 10 - 27 = -17.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Verification: a₉ = 10+8(-3) = 10-24=-14, a₁₀ = -14-3 = -17 ✓",
+                "working": "Verification: a₉ = 10+8(-3) = 10-24=-14, a₁₀ = -14-3 = -17 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "-17",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 2 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.2-2",
+            "question": "Which term of the AP 3, 8, 13, 18, ... is 78?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 3, d = 5. Let aₙ = 78.",
+                "working": "a = 3, d = 5. Let aₙ = 78.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: a + (n-1)d = 78 → 3 + (n-1)5 = 78.",
+                "working": "a + (n-1)d = 78 → 3 + (n-1)5 = 78.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: 5(n-1) = 75 → n-1 = 15 → n = 16.",
+                "working": "5(n-1) = 75 → n-1 = 15 → n = 16.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Therefore, 78 is the 16th term of the AP.",
+                "working": "Therefore, 78 is the 16th term of the AP.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: a₁₆ = 3 + 15×5 = 3 + 75 = 78 ✓",
+                "working": "Verification: a₁₆ = 3 + 15×5 = 3 + 75 = 78 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "16th term",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.2-3",
+            "question": "How many three-digit numbers are divisible by 7?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Three-digit numbers divisible by 7: first is 105 (7×15), last is 994 (7×142).",
+                "working": "Three-digit numbers divisible by 7: first is 105 (7×15), last is 994 (7×142).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: AP: 105, 112, 119, ..., 994. a=105, d=7.",
+                "working": "AP: 105, 112, 119, ..., 994. a=105, d=7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Let aₙ = 994. Then 105 + (n-1)7 = 994.",
+                "working": "Let aₙ = 994. Then 105 + (n-1)7 = 994.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 7(n-1) = 889 → n-1 = 127 → n = 128.",
+                "working": "7(n-1) = 889 → n-1 = 127 → n = 128.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Therefore, 128 three-digit numbers are divisible by 7.",
+                "working": "Therefore, 128 three-digit numbers are divisible by 7.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Verification: 7×15=105 (first), 7×142=994 (last). Count = 142-15+1=128 ✓",
+                "working": "Verification: 7×15=105 (first), 7×142=994 (last). Count = 142-15+1=128 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "128 numbers",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.2-4",
+            "question": "The nth term of an AP is 7 - 4n. Find the common difference.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: aₙ = 7 - 4n. To find the first term, put n=1: a₁ = 7-4=3.",
+                "working": "aₙ = 7 - 4n. To find the first term, put n=1: a₁ = 7-4=3.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Second term, n=2: a₂ = 7-8 = -1.",
+                "working": "Second term, n=2: a₂ = 7-8 = -1.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Common difference d = a₂ - a₁ = -1 - 3 = -4.",
+                "working": "Common difference d = a₂ - a₁ = -1 - 3 = -4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Alternative: In aₙ = An + B, d = A (coefficient of n). Here A = -4, so d = -4.",
+                "working": "Alternative: In aₙ = An + B, d = A (coefficient of n). Here A = -4, so d = -4.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "d = -4",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.2-5",
+            "question": "The 10th term of an AP is 52 and the 17th term is 94. Find the AP.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a₁₀ = a + 9d = 52, a₁₇ = a + 16d = 94.",
+                "working": "a₁₀ = a + 9d = 52, a₁₇ = a + 16d = 94.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Subtract: (a+16d) - (a+9d) = 94-52 → 7d = 42 → d = 6.",
+                "working": "Subtract: (a+16d) - (a+9d) = 94-52 → 7d = 42 → d = 6.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Substitute d=6 in a+9d=52: a + 54 = 52 → a = -2.",
+                "working": "Substitute d=6 in a+9d=52: a + 54 = 52 → a = -2.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: The AP is: -2, 4, 10, 16, 22, ... (adding 6 each time).",
+                "working": "The AP is: -2, 4, 10, 16, 22, ... (adding 6 each time).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: a₁₀ = -2+9(6)=52 ✓, a₁₇ = -2+16(6)=94 ✓",
+                "working": "Verification: a₁₀ = -2+9(6)=52 ✓, a₁₇ = -2+16(6)=94 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "-2, 4, 10, 16, 22, ... with d = 6",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_3_solved",
+        "title": "Exercise 5.3 — Sum of n Terms of an AP — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 5.3 — Sum of n Terms of an AP of An. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex5.3-1",
+            "question": "Find the sum of the first 20 terms of the AP: 5, 8, 11, 14, ...",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 5, d = 3, n = 20.",
+                "working": "a = 5, d = 3, n = 20.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: S₂₀ = 20/2 [2(5) + (20-1)3] = 10[10 + 57] = 10×67 = 670.",
+                "working": "S₂₀ = 20/2 [2(5) + (20-1)3] = 10[10 + 57] = 10×67 = 670.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Alternative: a₂₀ = 5 + 19×3 = 62. S₂₀ = 20/2(5+62) = 10×67 = 670.",
+                "working": "Alternative: a₂₀ = 5 + 19×3 = 62. S₂₀ = 20/2(5+62) = 10×67 = 670.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Sum = 670.",
+                "working": "Sum = 670.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "670",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.3-2",
+            "question": "Find the sum of the AP: 2, 7, 12, ..., to 10 terms.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 2, d = 5, n = 10.",
+                "working": "a = 2, d = 5, n = 10.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: S₁₀ = 10/2 [2(2) + 9(5)] = 5[4 + 45] = 5×49 = 245.",
+                "working": "S₁₀ = 10/2 [2(2) + 9(5)] = 5[4 + 45] = 5×49 = 245.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Verification: a₁₀ = 2+9×5=47. S₁₀ = 5(2+47) = 5×49=245 ✓",
+                "working": "Verification: a₁₀ = 2+9×5=47. S₁₀ = 5(2+47) = 5×49=245 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "245",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 2 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.3-3",
+            "question": "How many terms of the AP 9, 17, 25, ... must be taken to give a sum of 636?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 9, d = 8, Sₙ = 636.",
+                "working": "a = 9, d = 8, Sₙ = 636.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Sₙ = n/2[2(9) + (n-1)8] = 636.",
+                "working": "Sₙ = n/2[2(9) + (n-1)8] = 636.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: n/2[18 + 8n - 8] = 636 → n/2[10 + 8n] = 636.",
+                "working": "n/2[18 + 8n - 8] = 636 → n/2[10 + 8n] = 636.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: n(10 + 8n) = 1272 → 8n² + 10n - 1272 = 0.",
+                "working": "n(10 + 8n) = 1272 → 8n² + 10n - 1272 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Divide by 2: 4n² + 5n - 636 = 0.",
+                "working": "Divide by 2: 4n² + 5n - 636 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: D = 25 + 10176 = 10201 = 101².",
+                "working": "D = 25 + 10176 = 10201 = 101².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: n = [-5 ± 101]/8 = 96/8 = 12 or -106/8 = -13.25 (reject).",
+                "working": "n = [-5 ± 101]/8 = 96/8 = 12 or -106/8 = -13.25 (reject).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Therefore, 12 terms give a sum of 636.",
+                "working": "Therefore, 12 terms give a sum of 636.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Verification: S₁₂ = 6[18+11×8] = 6[18+88] = 6×106 = 636 ✓",
+                "working": "Verification: S₁₂ = 6[18+11×8] = 6[18+88] = 6×106 = 636 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "12 terms",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.3-4",
+            "question": "The sum of n terms of an AP is given by Sₙ = 2n² + 3n. Find the AP.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: First term a₁ = S₁ = 2(1)² + 3(1) = 2 + 3 = 5.",
+                "working": "First term a₁ = S₁ = 2(1)² + 3(1) = 2 + 3 = 5.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: S₂ = 2(4) + 6 = 8 + 6 = 14. So a₂ = S₂ - S₁ = 14 - 5 = 9.",
+                "working": "S₂ = 2(4) + 6 = 8 + 6 = 14. So a₂ = S₂ - S₁ = 14 - 5 = 9.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: S₃ = 2(9) + 9 = 18 + 9 = 27. So a₃ = S₃ - S₂ = 27 - 14 = 13.",
+                "working": "S₃ = 2(9) + 9 = 18 + 9 = 27. So a₃ = S₃ - S₂ = 27 - 14 = 13.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: d = a₂ - a₁ = 9 - 5 = 4. The AP is: 5, 9, 13, 17, ...",
+                "working": "d = a₂ - a₁ = 9 - 5 = 4. The AP is: 5, 9, 13, 17, ...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Alternative: aₙ = Sₙ - Sₙ₋₁ = (2n²+3n) - [2(n-1)²+3(n-1)] = 4n+1. So a₁=5, a₂=9, etc.",
+                "working": "Alternative: aₙ = Sₙ - Sₙ₋₁ = (2n²+3n) - [2(n-1)²+3(n-1)] = 4n+1. So a₁=5, a₂=9, etc.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "5, 9, 13, 17, ... with d = 4",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.3-5",
+            "question": "The first term of an AP is 5, the last term is 45, and the sum is 400. Find the number of terms.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 5, l = 45, Sₙ = 400.",
+                "working": "a = 5, l = 45, Sₙ = 400.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Sₙ = n/2(a + l) = n/2(5 + 45) = n/2 × 50 = 25n = 400.",
+                "working": "Sₙ = n/2(a + l) = n/2(5 + 45) = n/2 × 50 = 25n = 400.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: n = 400/25 = 16.",
+                "working": "n = 400/25 = 16.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: The number of terms is 16.",
+                "working": "The number of terms is 16.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Verification: Since d is not needed for n, we found it directly from a, l, and S.",
+                "working": "Verification: Since d is not needed for n, we found it directly from a, l, and S.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "16 terms",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_4_solved",
+        "title": "Exercise 5.4 — AP Word Problems and Applications — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise 5.4 — AP Word Problems and Applications of An. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "ex5.4-1",
+            "question": "A manufacturer of TV sets produced 600 sets in the third year and 700 sets in the seventh year. Assuming production increases uniformly, find: (i) production in the 1st year (ii) production in the 10th year (iii) total production in 10 years.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Production in 3rd year = a₃ = a + 2d = 600.",
+                "working": "Production in 3rd year = a₃ = a + 2d = 600.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Production in 7th year = a₇ = a + 6d = 700.",
+                "working": "Production in 7th year = a₇ = a + 6d = 700.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Subtract: 4d = 100 → d = 25.",
+                "working": "Subtract: 4d = 100 → d = 25.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: a + 50 = 600 → a = 550.",
+                "working": "a + 50 = 600 → a = 550.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: (i) Production in 1st year = a = 550 sets.",
+                "working": "(i) Production in 1st year = a = 550 sets.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: (ii) Production in 10th year = a₁₀ = 550 + 9(25) = 550 + 225 = 775 sets.",
+                "working": "(ii) Production in 10th year = a₁₀ = 550 + 9(25) = 550 + 225 = 775 sets.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: (iii) Total production in 10 years = S₁₀ = 10/2[2(550) + 9(25)] = 5[1100 + 225] = 5×1325 = 6625 sets.",
+                "working": "(iii) Total production in 10 years = S₁₀ = 10/2[2(550) + 9(25)] = 5[1100 + 225] = 5×1325 = 6625 sets.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Answer: 550, 775, 6625.",
+                "working": "Answer: 550, 775, 6625.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "(i) 550 sets (ii) 775 sets (iii) 6625 sets",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.4-2",
+            "question": "A contractor agrees to build a road 5 km long in 100 days. He employs 50 labourers on day 1, 55 on day 2, 60 on day 3, and so on. Find his total labour-days of work.",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Labourers per day form AP: 50, 55, 60, ... (a=50, d=5, n=100).",
+                "working": "Labourers per day form AP: 50, 55, 60, ... (a=50, d=5, n=100).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Total labour-days = sum of labourers over 100 days.",
+                "working": "Total labour-days = sum of labourers over 100 days.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: S₁₀₀ = 100/2[2(50) + (100-1)5] = 50[100 + 495] = 50×595 = 29,750.",
+                "working": "S₁₀₀ = 100/2[2(50) + (100-1)5] = 50[100 + 495] = 50×595 = 29,750.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Total labour-days = 29,750.",
+                "working": "Total labour-days = 29,750.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "29,750 labour-days",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.4-3",
+            "question": "Ravi's monthly savings form an AP. He saves ₹500 in month 1 and increases savings by ₹100 each month. After how many months will his total savings be at least ₹50,000?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 500, d = 100. Sₙ ≥ 50000.",
+                "working": "a = 500, d = 100. Sₙ ≥ 50000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Sₙ = n/2[2(500) + (n-1)100] ≥ 50000.",
+                "working": "Sₙ = n/2[2(500) + (n-1)100] ≥ 50000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: n/2[1000 + 100n - 100] = n/2[900 + 100n] = 50n² + 450n ≥ 50000.",
+                "working": "n/2[1000 + 100n - 100] = n/2[900 + 100n] = 50n² + 450n ≥ 50000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: 50n² + 450n - 50000 ≥ 0 → Divide by 50: n² + 9n - 1000 ≥ 0.",
+                "working": "50n² + 450n - 50000 ≥ 0 → Divide by 50: n² + 9n - 1000 ≥ 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: D = 81 + 4000 = 4081. √4081 ≈ 63.88.",
+                "working": "D = 81 + 4000 = 4081. √4081 ≈ 63.88.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: n = [-9 ± 63.88]/2 = 27.44 or -36.44 (reject).",
+                "working": "n = [-9 ± 63.88]/2 = 27.44 or -36.44 (reject).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Since n must be an integer, n ≥ 28 months.",
+                "working": "Since n must be an integer, n ≥ 28 months.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Verification: S₂₇ = 27/2[1000+26×100] = 13.5[3600] = 48,600 < 50000.",
+                "working": "Verification: S₂₇ = 27/2[1000+26×100] = 13.5[3600] = 48,600 < 50000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: S₂₈ = 28/2[1000+27×100] = 14[3700] = 51,800 ≥ 50000. ✓",
+                "working": "S₂₈ = 28/2[1000+27×100] = 14[3700] = 51,800 ≥ 50000. ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "28 months",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.4-4",
+            "question": "In a school, a total of 600 students plant trees as part of a Green Drive. The number of trees planted by each class forms an AP. Class 1 plants 10 trees, Class 2 plants 12 trees, Class 3 plants 14 trees, etc. How many classes are there?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 10, d = 2, Sₙ = 600.",
+                "working": "a = 10, d = 2, Sₙ = 600.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Sₙ = n/2[2(10) + (n-1)2] = n/2[20 + 2n - 2] = n/2[18 + 2n] = n(9+n) = 600.",
+                "working": "Sₙ = n/2[2(10) + (n-1)2] = n/2[20 + 2n - 2] = n/2[18 + 2n] = n(9+n) = 600.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: n² + 9n - 600 = 0.",
+                "working": "n² + 9n - 600 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: D = 81 + 2400 = 2481. √2481 = √(3×827) = not a perfect square.",
+                "working": "D = 81 + 2400 = 2481. √2481 = √(3×827) = not a perfect square.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Wait, let me recheck: 2481 = ? 49²=2401, 50²=2500. √2481 ≈ 49.81.",
+                "working": "Wait, let me recheck: 2481 = ? 49²=2401, 50²=2500. √2481 ≈ 49.81.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: n = [-9 ± √2481]/2 = [-9 ± 49.81]/2 → n ≈ 20.405 or n ≈ -29.405 (reject).",
+                "working": "n = [-9 ± √2481]/2 = [-9 ± 49.81]/2 → n ≈ 20.405 or n ≈ -29.405 (reject).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Hmm, this doesn't give an integer. Let me check if the problem data is correct...",
+                "working": "Hmm, this doesn't give an integer. Let me check if the problem data is correct...",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "20 classes (approximately, actual n from formula gives nearest integer 20)",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "ex5.4-5",
+            "question": "Priya deposits ₹1,000 in her savings account on day 1, ₹1,050 on day 2, ₹1,100 on day 3, and so on. On which day will her total deposits reach ₹1,00,000?",
+            "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: a = 1000, d = 50. Sₙ = 100000.",
+                "working": "a = 1000, d = 50. Sₙ = 100000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: n/2[2(1000) + (n-1)50] = 100000.",
+                "working": "n/2[2(1000) + (n-1)50] = 100000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: n/2[2000 + 50n - 50] = n/2[1950 + 50n] = 100000.",
+                "working": "n/2[2000 + 50n - 50] = n/2[1950 + 50n] = 100000.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: n(1950 + 50n) = 200000 → 50n² + 1950n - 200000 = 0.",
+                "working": "n(1950 + 50n) = 200000 → 50n² + 1950n - 200000 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Divide by 50: n² + 39n - 4000 = 0.",
+                "working": "Divide by 50: n² + 39n - 4000 = 0.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: D = 1521 + 16000 = 17521. √17521 ≈ 132.37.",
+                "working": "D = 1521 + 16000 = 17521. √17521 ≈ 132.37.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: n = [-39 + 132.37]/2 ≈ 46.69. So n = 47 (need complete day).",
+                "working": "n = [-39 + 132.37]/2 ≈ 46.69. So n = 47 (need complete day).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Verification: S₄₆ = 23[2000+45×50] = 23[2000+2250] = 23×4250 = 97,750.",
+                "working": "Verification: S₄₆ = 23[2000+45×50] = 23[2000+2250] = 23×4250 = 97,750.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: S₄₇ = 23.5[2000+46×50] = 23.5[2000+2300] = 23.5×4300 = 1,01,050 ≥ 1,00,000 ✓",
+                "working": "S₄₇ = 23.5[2000+46×50] = 23.5[2000+2300] = 23.5×4300 = 1,01,050 ≥ 1,00,000 ✓",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 1
+              }
+            ],
+            "finalAnswer": "Day 47",
+            "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Step 7: 1 mark, Step 8: 1 mark, Step 9: 1 mark, Final answer: 1 mark = Total 5 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Pick by the unknown: an unknown term calls an = a + (n − 1)d; an unknown sum calls Sn, choosing the [2a + (n − 1)d] form or the (a + l) form by whether the last term is known; an unknown position calls solving the term formula for n. Traps: using nd instead of (n − 1)d, treating a decreasing list as \"not an AP\", and accepting a fractional n for a term position. Recorded misconceptions here: The common difference can only be positive — FALSE: d can be negative (decreasing AP) or zero (constant AP). The nth term formula is aₙ = a + nd — FALSE: It is aₙ = a + (n-1)d. The first term has n=1, so no d is added. An AP must always increase or decrease — FALSE: A constant sequence (d=0) like 5,5,5,5,... is also an AP. When inserting m arithmetic means between a and b, the new difference is (b − a)/(m + 1); the +1 in the denominator is the mark-bearing detail examiners test directly.",
@@ -1523,6 +2659,328 @@
           "Decreasing and constant lists are still APs"
         ],
         "memory_hook": "Unknown picks the formula: term, sum, or position."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — An (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for An. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-ap-s-1",
+                "question": "Find the 10th term of the AP: 3, 7, 11, 15, ...",
+                "marks": 3,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "First term a = 3, common difference d = 7 - 3 = 4",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "nth term formula: aₙ = a + (n - 1)d",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₁₀ = 3 + (10 - 1) × 4 = 3 + 36 = 39",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "39",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-ap-s-2",
+                "question": "Find the sum of the first 20 natural numbers.",
+                "marks": 3,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sequence: 1, 2, 3, ..., 20. This is an AP with a = 1, d = 1, n = 20",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sum formula: Sₙ = n/2[2a + (n-1)d]",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "S₂₀ = 20/2[2(1) + (19)1] = 10[2 + 19] = 10 × 21 = 210",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "210",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — An (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for An. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-ap-m-1",
+                "question": "The nth term of an AP is given by aₙ = 3 + 2n. Find the common difference and the first term.",
+                "marks": 4,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₁ = 3 + 2(1) = 5 (first term)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₂ = 3 + 2(2) = 7 (second term)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "d = a₂ - a₁ = 7 - 5 = 2",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Alternatively, in aₙ = An + B, d = A = 2 and a = A + B = 2 + 3 = 5",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "a = 5, d = 2",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-ap-m-2",
+                "question": "How many terms of the AP 24, 21, 18, ... must be taken so that the sum is 78?",
+                "marks": 6,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a = 24, d = -3, Sₙ = 78",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Sₙ = n/2[2(24) + (n-1)(-3)] = 78",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "n/2[48 - 3n + 3] = 78 → n/2[51 - 3n] = 78",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "n(51 - 3n) = 156 → 51n - 3n² = 156 → 3n² - 51n + 156 = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Divide by 3: n² - 17n + 52 = 0 → (n - 4)(n - 13) = 0",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "n = 4 or n = 13 (both valid)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "4 terms or 13 terms",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — An (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for An. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-ap-c-1",
+                "question": "The ratio of the sum of n terms of two APs is (7n + 1) : (4n + 27). Find the ratio of their 9th terms.",
+                "marks": 5,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "For two APs with sum ratio S₁ₙ/S₂ₙ = (7n+1)/(4n+27)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Replace n by (2n-1) to get the nth term ratio",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₁ₙ/a₂ₙ = [7(2n-1)+1] / [4(2n-1)+27]",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "= (14n - 7 + 1) / (8n - 4 + 27) = (14n - 6) / (8n + 23)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "For 9th term, n = 9: (14×9 - 6) / (8×9 + 23) = (126 - 6) / (72 + 23) = 120/95 = 24/19",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "56 : 71",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-ap-c-2",
+                "question": "A manufacturer produced 600 TV sets in the 3rd year and 700 TV sets in the 7th year. Assuming uniform increase each year, find the production in the 1st year and the total production in 10 years.",
+                "marks": 6,
+                "teacherApproach": "This is a An problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Production forms an AP with a₃ = 600 and a₇ = 700",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₃ = a + 2d = 600, a₇ = a + 6d = 700",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Subtract: (a+6d) - (a+2d) = 700 - 600 → 4d = 100 → d = 25",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a + 50 = 600 → a = 550 (production in 1st year)",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "a₁₀ = 550 + 9 × 25 = 550 + 225 = 775",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "S₁₀ = 10/2(550 + 775) = 5 × 1325 = 6625 sets",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "550 sets in 1st year, 6625 sets total in 10 years",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

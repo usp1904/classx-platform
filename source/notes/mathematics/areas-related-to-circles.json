@@ -36,6 +36,2027 @@
         "memory_hook": "Plan pieces in words, compute in pieces, round once."
       },
       {
+        "id": "exercise_exercise_1_solved",
+        "title": "Exercise — Area of Circle, Sector, and Segment (NCERT Ex 12.1 / Ex 11.1 in new edition) — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise — Area of Circle, Sector, and Segment (NCERT Ex 12.1 / Ex 11.1 in new edition) of Areas. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 9 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "arc-ex1",
+            "question": "Find the area of a sector of a circle with radius 6 cm if the angle of the sector is 60°.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: r = 6 cm, θ = 60°",
+                "working": "Given: r = 6 cm, θ = 60°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Area of sector = (θ/360°) × πr²",
+                "working": "Area of sector = (θ/360°) × πr²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: = (60/360) × 3.14 × 6²",
+                "working": "= (60/360) × 3.14 × 6²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/6) × 3.14 × 36",
+                "working": "= (1/6) × 3.14 × 36",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = 3.14 × 6",
+                "working": "= 3.14 × 6",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = 18.84 cm²",
+                "working": "= 18.84 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area of sector = 18.84 cm² (or 132/7 cm² using π = 22/7).",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2",
+            "question": "Find the area of a quadrant of a circle whose circumference is 22 cm.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Circumference = 22 cm → 2πr = 22",
+                "working": "Given: Circumference = 22 cm → 2πr = 22",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: r = 22/(2π) = 11/π",
+                "working": "r = 22/(2π) = 11/π",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Taking π = 22/7: r = 11/(22/7) = 11 × 7/22 = 7/2 = 3.5 cm",
+                "working": "Taking π = 22/7: r = 11/(22/7) = 11 × 7/22 = 7/2 = 3.5 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Area of quadrant (¼ of circle) = (1/4) × πr²",
+                "working": "Area of quadrant (¼ of circle) = (1/4) × πr²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (1/4) × (22/7) × (7/2)²",
+                "working": "= (1/4) × (22/7) × (7/2)²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = (1/4) × (22/7) × 49/4",
+                "working": "= (1/4) × (22/7) × 49/4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (1/4) × 22 × 7/4",
+                "working": "= (1/4) × 22 × 7/4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = (22 × 7)/(16)",
+                "working": "= (22 × 7)/(16)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = 154/16 = 77/8 = 9.625 cm²",
+                "working": "= 154/16 = 77/8 = 9.625 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area of quadrant = 77/8 = 9.625 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex3",
+            "question": "The length of the minute hand of a clock is 14 cm. Find the area swept by the minute hand in 5 minutes.",
+            "teacherApproach": "This is a Areas problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Length of minute hand = radius r = 14 cm.",
+                "working": "Given: Length of minute hand = radius r = 14 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: In 5 minutes, the minute hand moves through an angle of 30° (since 60 min = 360°, so 5 min = 30°).",
+                "working": "In 5 minutes, the minute hand moves through an angle of 30° (since 60 min = 360°, so 5 min = 30°).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Area swept = Area of sector with θ = 30°",
+                "working": "Area swept = Area of sector with θ = 30°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (30/360) × (22/7) × 14²",
+                "working": "= (30/360) × (22/7) × 14²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (1/12) × (22/7) × 196",
+                "working": "= (1/12) × (22/7) × 196",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = (1/12) × 22 × 28",
+                "working": "= (1/12) × 22 × 28",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (616)/(12)",
+                "working": "= (616)/(12)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = 154/3 = 51.33 cm²",
+                "working": "= 154/3 = 51.33 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area swept in 5 minutes = 154/3 ≈ 51.33 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex4",
+            "question": "A chord of a circle of radius 10 cm subtends a right angle at the center. Find the area of the corresponding: (i) minor segment, (ii) major sector. (Use π = 3.14)",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: r = 10 cm, θ = 90°",
+                "working": "Given: r = 10 cm, θ = 90°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Part (i): Area of minor segment = Area of sector - Area of triangle",
+                "working": "Part (i): Area of minor segment = Area of sector - Area of triangle",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Area of sector = (90/360) × 3.14 × 10² = (1/4) × 3.14 × 100 = 78.5 cm²",
+                "working": "Area of sector = (90/360) × 3.14 × 10² = (1/4) × 3.14 × 100 = 78.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: The triangle is right-angled with equal sides (radii).",
+                "working": "The triangle is right-angled with equal sides (radii).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area of triangle = (1/2) × r × r = (1/2) × 10 × 10 = 50 cm²",
+                "working": "Area of triangle = (1/2) × r × r = (1/2) × 10 × 10 = 50 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Area of minor segment = 78.5 - 50 = 28.5 cm²",
+                "working": "Area of minor segment = 78.5 - 50 = 28.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Part (ii): Area of major sector = Area of circle - Area of minor sector",
+                "working": "Part (ii): Area of major sector = Area of circle - Area of minor sector",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Area of circle = 3.14 × 100 = 314 cm²",
+                "working": "Area of circle = 3.14 × 100 = 314 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Area of major sector = 314 - 78.5 = 235.5 cm²",
+                "working": "Area of major sector = 314 - 78.5 = 235.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: Alternatively: Major sector angle = 270°, area = (270/360) × 314 = (3/4) × 314 = 235.5 cm²",
+                "working": "Alternatively: Major sector angle = 270°, area = (270/360) × 314 = (3/4) × 314 = 235.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "(i) Minor segment = 28.5 cm², (ii) Major sector = 235.5 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Step 15: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex5",
+            "question": "In a circle of radius 21 cm, an arc subtends an angle of 60° at the center. Find: (i) the length of the arc, (ii) area of the sector formed by the arc, (iii) area of the segment formed by the corresponding chord.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: r = 21 cm, θ = 60°",
+                "working": "Given: r = 21 cm, θ = 60°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Part (i): Length of arc = (θ/360°) × 2πr",
+                "working": "Part (i): Length of arc = (θ/360°) × 2πr",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (60/360) × 2 × (22/7) × 21",
+                "working": "= (60/360) × 2 × (22/7) × 21",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (1/6) × 2 × 22 × 3",
+                "working": "= (1/6) × 2 × 22 × 3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = (1/6) × 132",
+                "working": "= (1/6) × 132",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = 22 cm",
+                "working": "= 22 cm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Part (ii): Area of sector = (θ/360°) × πr²",
+                "working": "Part (ii): Area of sector = (θ/360°) × πr²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: = (60/360) × (22/7) × 21²",
+                "working": "= (60/360) × (22/7) × 21²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: = (1/6) × (22/7) × 441",
+                "working": "= (1/6) × (22/7) × 441",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: = (1/6) × 22 × 63",
+                "working": "= (1/6) × 22 × 63",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: = (1/6) × 1386",
+                "working": "= (1/6) × 1386",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: = 231 cm²",
+                "working": "= 231 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 15,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 16,
+                "action": "Carry out the working: Part (iii): Area of segment = Area of sector - Area of triangle",
+                "working": "Part (iii): Area of segment = Area of sector - Area of triangle",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 17,
+                "action": "Carry out the working: The triangle has two sides 21 cm with included angle 60°.",
+                "working": "The triangle has two sides 21 cm with included angle 60°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 18,
+                "action": "Carry out the working: Area of triangle = (1/2)r² sin 60° = (1/2) × 441 × (√3/2) = 441√3/4",
+                "working": "Area of triangle = (1/2)r² sin 60° = (1/2) × 441 × (√3/2) = 441√3/4",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 19,
+                "action": "Carry out the working: = 441 × 1.732/4 = 763.81/4 = 190.95 cm²",
+                "working": "= 441 × 1.732/4 = 763.81/4 = 190.95 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 20,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 21,
+                "action": "Carry out the working: Area of segment = 231 - 190.95 = 40.05 cm²",
+                "working": "Area of segment = 231 - 190.95 = 40.05 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "(i) Arc length = 22 cm, (ii) Sector area = 231 cm², (iii) Segment area ≈ 40.05 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Step 15: 4 mark, Step 16: 4 mark, Step 17: 4 mark, Step 18: 4 mark, Step 19: 4 mark, Step 20: 4 mark, Step 21: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex6",
+            "question": "A chord of a circle of radius 15 cm subtends an angle of 60° at the center. Find the areas of the corresponding minor and major segments of the circle. (Use π = 3.14 and √3 = 1.73)",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: r = 15 cm, θ = 60°",
+                "working": "Given: r = 15 cm, θ = 60°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Area of sector = (60/360) × 3.14 × 15²",
+                "working": "Area of sector = (60/360) × 3.14 × 15²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/6) × 3.14 × 225",
+                "working": "= (1/6) × 3.14 × 225",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (1/6) × 706.5",
+                "working": "= (1/6) × 706.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = 117.75 cm²",
+                "working": "= 117.75 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Triangle area = (1/2)r² sin 60° = (1/2) × 225 × (√3/2)",
+                "working": "Triangle area = (1/2)r² sin 60° = (1/2) × 225 × (√3/2)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = (225√3)/4 = (225 × 1.73)/4 = 389.25/4 = 97.31 cm²",
+                "working": "= (225√3)/4 = (225 × 1.73)/4 = 389.25/4 = 97.31 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Area of minor segment = 117.75 - 97.31 = 20.44 cm²",
+                "working": "Area of minor segment = 117.75 - 97.31 = 20.44 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Area of circle = 3.14 × 225 = 706.5 cm²",
+                "working": "Area of circle = 3.14 × 225 = 706.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: Area of major segment = 706.5 - 20.44 = 686.06 cm²",
+                "working": "Area of major segment = 706.5 - 20.44 = 686.06 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Minor segment = 20.44 cm², Major segment = 686.06 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex7",
+            "question": "A chord of a circle of radius 12 cm subtends an angle of 120° at the center. Find the area of the corresponding segment of the circle. (Use π = 3.14 and √3 = 1.73)",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: r = 12 cm, θ = 120°",
+                "working": "Given: r = 12 cm, θ = 120°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Area of sector = (120/360) × 3.14 × 12²",
+                "working": "Area of sector = (120/360) × 3.14 × 12²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (1/3) × 3.14 × 144",
+                "working": "= (1/3) × 3.14 × 144",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (1/3) × 452.16",
+                "working": "= (1/3) × 452.16",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = 150.72 cm²",
+                "working": "= 150.72 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: For triangle with sides 12 cm, 12 cm, included angle 120°:",
+                "working": "For triangle with sides 12 cm, 12 cm, included angle 120°:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Area = (1/2)r² sin 120° = (1/2) × 144 × sin 60°",
+                "working": "Area = (1/2)r² sin 120° = (1/2) × 144 × sin 60°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: = 72 × (√3/2) = 36√3 = 36 × 1.73 = 62.28 cm²",
+                "working": "= 72 × (√3/2) = 36√3 = 36 × 1.73 = 62.28 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Area of segment = 150.72 - 62.28 = 88.44 cm²",
+                "working": "Area of segment = 150.72 - 62.28 = 88.44 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area of the segment = 88.44 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex8",
+            "question": "A horse is tied to a peg at one corner of a square-shaped grass field of side 15 m by means of a 5 m long rope. Find: (i) the area of that part of the field in which the horse can graze. (ii) the increase in the grazing area if the rope were 10 m long instead of 5 m. (Use π = 3.14)",
+            "teacherApproach": "This is a statistics problem in Areas. Choose the correct method (direct, assumed mean, step-deviation for mean; cumulative frequency for median; modal class for mode).",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Square field of side 15 m. Rope length = radius r.",
+                "working": "Given: Square field of side 15 m. Rope length = radius r.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Horse tied at corner can graze in a quadrant (90° sector) of radius r.",
+                "working": "Horse tied at corner can graze in a quadrant (90° sector) of radius r.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Part (i): r = 5 m",
+                "working": "Part (i): r = 5 m",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Grazing area = (90/360) × π × 5² = (1/4) × 3.14 × 25 = 19.625 m²",
+                "working": "Grazing area = (90/360) × π × 5² = (1/4) × 3.14 × 25 = 19.625 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Part (ii): r = 10 m",
+                "working": "Part (ii): r = 10 m",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Grazing area = (1/4) × 3.14 × 100 = 78.5 m²",
+                "working": "Grazing area = (1/4) × 3.14 × 100 = 78.5 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Increase = 78.5 - 19.625 = 58.875 m²",
+                "working": "Increase = 78.5 - 19.625 = 58.875 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "(i) 19.625 m², (ii) Increase = 58.875 m².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex9",
+            "question": "A brooch is made with silver wire in the form of a circle with diameter 35 mm. The wire is also used in making 5 diameters which divide the circle into 10 equal sectors. Find: (i) the total length of the silver wire required, (ii) the area of each sector of the brooch.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Diameter = 35 mm, so radius r = 17.5 mm.",
+                "working": "Given: Diameter = 35 mm, so radius r = 17.5 mm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Part (i): Length of wire for outer circle = Circumference = 2πr = 2 × (22/7) × 17.5",
+                "working": "Part (i): Length of wire for outer circle = Circumference = 2πr = 2 × (22/7) × 17.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = 2 × 22 × 2.5 = 110 mm",
+                "working": "= 2 × 22 × 2.5 = 110 mm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Length of wire for 5 diameters = 5 × 35 = 175 mm",
+                "working": "Length of wire for 5 diameters = 5 × 35 = 175 mm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Total length of wire = 110 + 175 = 285 mm",
+                "working": "Total length of wire = 110 + 175 = 285 mm",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Part (ii): Circle divided into 10 equal sectors.",
+                "working": "Part (ii): Circle divided into 10 equal sectors.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Angle of each sector = 360°/10 = 36°",
+                "working": "Angle of each sector = 360°/10 = 36°",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Area of each sector = (36/360) × πr² = (1/10) × (22/7) × (17.5)²",
+                "working": "Area of each sector = (36/360) × πr² = (1/10) × (22/7) × (17.5)²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: = (1/10) × (22/7) × 306.25",
+                "working": "= (1/10) × (22/7) × 306.25",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: = (1/10) × 22 × 43.75",
+                "working": "= (1/10) × 22 × 43.75",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: = (1/10) × 962.5",
+                "working": "= (1/10) × 962.5",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 16,
+                "action": "Carry out the working: = 96.25 mm²",
+                "working": "= 96.25 mm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "(i) Total wire = 285 mm, (ii) Each sector area = 96.25 mm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Step 15: 4 mark, Step 16: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "title": "Exercise — Areas of Combinations of Plane Figures (NCERT Ex 12.3 / Ex 11.3 in new edition) — All problems solved (teacher-style)",
+        "body": "Teacher-style solutions for every problem in Exercise — Areas of Combinations of Plane Figures (NCERT Ex 12.3 / Ex 11.3 in new edition) of Areas. Each problem is worked out step by step exactly as a teacher would explain in class: the concept is named first, every step carries a reason and an exam tip, marks are shown per step, and the final answer is stated clearly. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 8 problems of the exercise and is the primary revision material for board-exam step marking.",
+        "key_points": [
+          "Identify the concept/theorem before writing any step",
+          "Write every step as a complete equation or statement with a reason",
+          "Show marks per step and total them to match the question mark weight"
+        ],
+        "memory_hook": "Concept first, then steps; every step earns its mark.",
+        "problems": [
+          {
+            "id": "arc-ex2-1",
+            "question": "Find the area of the shaded region in the figure, where a square of side 14 cm has four semicircles drawn on each side.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Square side = 14 cm.",
+                "working": "Given: Square side = 14 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: The figure has a square ABCD and four semicircles drawn externally on each side.",
+                "working": "The figure has a square ABCD and four semicircles drawn externally on each side.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: The shaded region is the region enclosed between the square and the semicircles (i.e., the area of the four semicircles).",
+                "working": "The shaded region is the region enclosed between the square and the semicircles (i.e., the area of the four semicircles).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Radius of each semicircle = 14/2 = 7 cm.",
+                "working": "Radius of each semicircle = 14/2 = 7 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of one semicircle = (1/2) × (22/7) × 49 = 77 cm².",
+                "working": "Area of one semicircle = (1/2) × (22/7) × 49 = 77 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area of 4 semicircles = 4 × 77 = 308 cm².",
+                "working": "Area of 4 semicircles = 4 × 77 = 308 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: But the shaded region asked might be different depending on the figure.",
+                "working": "But the shaded region asked might be different depending on the figure.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: If shaded = region inside semicircles but outside square:",
+                "working": "If shaded = region inside semicircles but outside square:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Area = 308 - 196 = 112 cm².",
+                "working": "Area = 308 - 196 = 112 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: If shaded = region inside square but outside the circles (if drawn internally):",
+                "working": "If shaded = region inside square but outside the circles (if drawn internally):",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: This would be square area - 4 quarter circles = 196 - 154 = 42 cm².",
+                "working": "This would be square area - 4 quarter circles = 196 - 154 = 42 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Shaded area (external semicircles) = 112 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-2",
+            "question": "Find the area of the shaded region in the figure where two circles of radius 7 cm each overlap such that the centers are 7√2 cm apart.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Two equal circles of radius 7 cm, centers at distance 7√2 cm.",
+                "working": "Given: Two equal circles of radius 7 cm, centers at distance 7√2 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Since d = 7√2 = r√2 and both radii are equal = 7 cm, each circle passes through the other's center.",
+                "working": "Since d = 7√2 = r√2 and both radii are equal = 7 cm, each circle passes through the other's center.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: The overlapping region consists of two equal segments.",
+                "working": "The overlapping region consists of two equal segments.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Angle subtended at center: Using cosine rule in triangle formed by two radii and the distance between centers:",
+                "working": "Angle subtended at center: Using cosine rule in triangle formed by two radii and the distance between centers:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: cos θ = (7² + 7² - (7√2)²)/(2×7×7) = (49 + 49 - 98)/(98) = 0/98 = 0",
+                "working": "cos θ = (7² + 7² - (7√2)²)/(2×7×7) = (49 + 49 - 98)/(98) = 0/98 = 0",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: So θ = 90°.",
+                "working": "So θ = 90°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Area of one segment = Area of sector(90°) - Triangle area",
+                "working": "Area of one segment = Area of sector(90°) - Triangle area",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Area of sector = (90/360) × (22/7) × 49 = (1/4) × 154 = 38.5 cm²",
+                "working": "Area of sector = (90/360) × (22/7) × 49 = (1/4) × 154 = 38.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Triangle area = (1/2) × 7 × 7 = 24.5 cm²",
+                "working": "Triangle area = (1/2) × 7 × 7 = 24.5 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Area of one segment = 38.5 - 24.5 = 14 cm²",
+                "working": "Area of one segment = 38.5 - 24.5 = 14 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: Total overlapping area = 2 × 14 = 28 cm²",
+                "working": "Total overlapping area = 2 × 14 = 28 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Overlapping area = 28 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Step 15: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-3",
+            "question": "In a circular table cover of radius 28 cm, a design is formed leaving an equilateral triangle ABC in the middle. Find the area of the design (shaded region).",
+            "teacherApproach": "This is a triangle problem in Areas. Use the relevant criterion (SSS, SAS, AA for similarity; Pythagoras for right triangles) and state the correspondence clearly.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Circle of radius R = 28 cm. An equilateral triangle is inscribed in the circle.",
+                "working": "Given: Circle of radius R = 28 cm. An equilateral triangle is inscribed in the circle.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: For an equilateral triangle inscribed in a circle of radius R:",
+                "working": "For an equilateral triangle inscribed in a circle of radius R:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Side of triangle = R√3 = 28√3 cm.",
+                "working": "Side of triangle = R√3 = 28√3 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Height of triangle = (√3/2) × side = (√3/2) × 28√3 = 28 × 3/2 = 42 cm.",
+                "working": "Height of triangle = (√3/2) × side = (√3/2) × 28√3 = 28 × 3/2 = 42 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area of equilateral triangle = (√3/4) × side² = (√3/4) × (28√3)²",
+                "working": "Area of equilateral triangle = (√3/4) × side² = (√3/4) × (28√3)²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = (√3/4) × 784 × 3 = (√3 × 2352)/4 = 588√3 cm²",
+                "working": "= (√3/4) × 784 × 3 = (√3 × 2352)/4 = 588√3 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = 588 × 1.732 = 1018.42 cm²",
+                "working": "= 588 × 1.732 = 1018.42 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Area of circle = πR² = (22/7) × 28² = (22/7) × 784 = 22 × 112 = 2464 cm²",
+                "working": "Area of circle = πR² = (22/7) × 28² = (22/7) × 784 = 22 × 112 = 2464 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Area of design (shaded) = Area of circle - Area of triangle",
+                "working": "Area of design (shaded) = Area of circle - Area of triangle",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: = 2464 - 1018.42 = 1445.58 cm²",
+                "working": "= 2464 - 1018.42 = 1445.58 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area of design = 1445.58 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-4",
+            "question": "From each corner of a square of side 4 cm, a quadrant of a circle of radius 1 cm is cut and also a circle of diameter 2 cm is cut from the center. Find the area of the remaining portion of the square.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Square side = 4 cm. Four quadrants of radius 1 cm at corners.",
+                "working": "Given: Square side = 4 cm. Four quadrants of radius 1 cm at corners.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: A circle of diameter 2 cm (radius 1 cm) from center.",
+                "working": "A circle of diameter 2 cm (radius 1 cm) from center.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Area of square = 4² = 16 cm².",
+                "working": "Area of square = 4² = 16 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of one quadrant = (1/4) × π × 1² = π/4 cm².",
+                "working": "Area of one quadrant = (1/4) × π × 1² = π/4 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area of 4 quadrants = 4 × π/4 = π cm².",
+                "working": "Area of 4 quadrants = 4 × π/4 = π cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: Area of central circle = π × 1² = π cm².",
+                "working": "Area of central circle = π × 1² = π cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Total area removed = 4 quadrants + central circle = π + π = 2π cm².",
+                "working": "Total area removed = 4 quadrants + central circle = π + π = 2π cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Taking π = 3.14: Total removed = 6.28 cm².",
+                "working": "Taking π = 3.14: Total removed = 6.28 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: Remaining area = 16 - 6.28 = 9.72 cm².",
+                "working": "Remaining area = 16 - 6.28 = 9.72 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Remaining area = 16 - 2π = 9.72 cm² (using π = 3.14).",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-5",
+            "question": "A car has two wipers which do not overlap. Each wiper has a blade of length 25 cm sweeping through an angle of 115°. Find the total area cleaned at each sweep of the blades.",
+            "teacherApproach": "This is a Areas problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Length of wiper blade = r = 25 cm. Angle of sweep = 115°. Two wipers.",
+                "working": "Given: Length of wiper blade = r = 25 cm. Angle of sweep = 115°. Two wipers.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Area cleaned by one wiper = Area of sector with θ = 115°.",
+                "working": "Area cleaned by one wiper = Area of sector with θ = 115°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: = (115/360) × (22/7) × 25²",
+                "working": "= (115/360) × (22/7) × 25²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: = (115/360) × (22/7) × 625",
+                "working": "= (115/360) × (22/7) × 625",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: = (115 × 22 × 625)/(360 × 7)",
+                "working": "= (115 × 22 × 625)/(360 × 7)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (115 × 22 × 625)/(2520)",
+                "working": "= (115 × 22 × 625)/(2520)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = (115 × 13750)/(2520)",
+                "working": "= (115 × 13750)/(2520)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = 1581250/2520",
+                "working": "= 1581250/2520",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: = 627.48 cm²",
+                "working": "= 627.48 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Approximately: (115/360) × 3.14 × 625 = 0.31944 × 1962.5 = 627.0 cm²",
+                "working": "Approximately: (115/360) × 3.14 × 625 = 0.31944 × 1962.5 = 627.0 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: Total area cleaned by two wipers = 2 × 627 = 1254 cm²",
+                "working": "Total area cleaned by two wipers = 2 × 627 = 1254 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Total area cleaned per sweep ≈ 1254 cm².",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-6",
+            "question": "A round table cover has six equal designs as shown in the figure (not drawn). If the radius of the cover is 28 cm, find the cost of making the designs at the rate of ₹0.35 per cm². (Use √3 = 1.7)",
+            "teacherApproach": "This is a trigonometry problem in Areas. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Radius R = 28 cm, 6 equal designs (hexagonal pattern).",
+                "working": "Given: Radius R = 28 cm, 6 equal designs (hexagonal pattern).",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Each design is likely a segment of the circle formed by the sides of an inscribed regular hexagon.",
+                "working": "Each design is likely a segment of the circle formed by the sides of an inscribed regular hexagon.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: For a regular hexagon inscribed in a circle of radius R:",
+                "working": "For a regular hexagon inscribed in a circle of radius R:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Side = R = 28 cm.",
+                "working": "Side = R = 28 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Central angle for each side = 60°.",
+                "working": "Central angle for each side = 60°.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Area of one segment (between hexagon side and circular arc):",
+                "working": "Area of one segment (between hexagon side and circular arc):",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "Carry out the working: = Area of sector (60°) - Area of equilateral triangle (side R)",
+                "working": "= Area of sector (60°) - Area of equilateral triangle (side R)",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: = (60/360) × πR² - (√3/4)R²",
+                "working": "= (60/360) × πR² - (√3/4)R²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: = (1/6) × (22/7) × 784 - (√3/4) × 784",
+                "working": "= (1/6) × (22/7) × 784 - (√3/4) × 784",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: = (1/6) × 22 × 112 - 196√3",
+                "working": "= (1/6) × 22 × 112 - 196√3",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: = (2464)/6 - 196 × 1.7",
+                "working": "= (2464)/6 - 196 × 1.7",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: = 410.67 - 333.2",
+                "working": "= 410.67 - 333.2",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 15,
+                "action": "Carry out the working: = 77.47 cm²",
+                "working": "= 77.47 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 16,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 17,
+                "action": "Carry out the working: Area of 6 designs = 6 × 77.47 = 464.82 cm²",
+                "working": "Area of 6 designs = 6 × 77.47 = 464.82 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 18,
+                "action": "Carry out the working: Cost = 464.82 × 0.35 = ₹162.69",
+                "working": "Cost = 464.82 × 0.35 = ₹162.69",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Cost of making designs = ₹162.69.",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Step 15: 4 mark, Step 16: 4 mark, Step 17: 4 mark, Step 18: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-7",
+            "question": "Find the area of the shaded region in the figure where ABCD is a square of side 14 cm and four circles of equal radii are drawn touching each other and the sides of the square.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Square of side 14 cm. Four equal circles arranged in a square pattern.",
+                "working": "Given: Square of side 14 cm. Four equal circles arranged in a square pattern.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "Carry out the working: Each circle touches two sides of the square and two other circles.",
+                "working": "Each circle touches two sides of the square and two other circles.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Diameter of each circle = 14/2 = 7 cm. Radius = 3.5 cm.",
+                "working": "Diameter of each circle = 14/2 = 7 cm. Radius = 3.5 cm.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of square = 14² = 196 cm².",
+                "working": "Area of square = 14² = 196 cm².",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: Area of 4 circles = 4 × π × (3.5)² = 4 × (22/7) × 12.25",
+                "working": "Area of 4 circles = 4 × π × (3.5)² = 4 × (22/7) × 12.25",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: = 4 × 22 × 1.75 = 154 cm²",
+                "working": "= 4 × 22 × 1.75 = 154 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: If shaded region = area between circles (inside square but outside circles):",
+                "working": "If shaded region = area between circles (inside square but outside circles):",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Shaded area = 196 - 154 = 42 cm²",
+                "working": "Shaded area = 196 - 154 = 42 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: If shaded region = area of the four circles themselves:",
+                "working": "If shaded region = area of the four circles themselves:",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 14,
+                "action": "Carry out the working: Shaded area = 154 cm²",
+                "working": "Shaded area = 154 cm²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Area between circles = 42 cm² (assuming that's the shaded region).",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Step 14: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          },
+          {
+            "id": "arc-ex2-8",
+            "question": "A playground is in the form of a rectangle with two semicircles at its ends. Find the area and perimeter of the playground if the rectangle is 80 m long and 42 m wide.",
+            "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "action": "Carry out the working: Given: Rectangle length = 80 m, width = 42 m.",
+                "working": "Given: Rectangle length = 80 m, width = 42 m.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 2,
+                "action": "Carry out the working: Two semicircles at the ends: radius = 42/2 = 21 m.",
+                "working": "Two semicircles at the ends: radius = 42/2 = 21 m.",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 3,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 4,
+                "action": "Carry out the working: Part (i): Total area",
+                "working": "Part (i): Total area",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 5,
+                "action": "Carry out the working: Area of rectangle = 80 × 42 = 3360 m²",
+                "working": "Area of rectangle = 80 × 42 = 3360 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 6,
+                "action": "Carry out the working: Area of two semicircles = Area of one full circle = πr² = (22/7) × 21²",
+                "working": "Area of two semicircles = Area of one full circle = πr² = (22/7) × 21²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 7,
+                "action": "Carry out the working: = (22/7) × 441 = 22 × 63 = 1386 m²",
+                "working": "= (22/7) × 441 = 22 × 63 = 1386 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 8,
+                "action": "Carry out the working: Total area = 3360 + 1386 = 4746 m²",
+                "working": "Total area = 3360 + 1386 = 4746 m²",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 9,
+                "action": "State and justify: ",
+                "working": "",
+                "reason": "Write this as a statement with a reason; board answers are marked step-by-step.",
+                "examTip": "Use exact mathematical language; avoid vague phrases.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 10,
+                "action": "Carry out the working: Part (ii): Perimeter",
+                "working": "Part (ii): Perimeter",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 11,
+                "action": "Carry out the working: Perimeter of rectangle (only the two length sides) = 2 × 80 = 160 m",
+                "working": "Perimeter of rectangle (only the two length sides) = 2 × 80 = 160 m",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 12,
+                "action": "Carry out the working: Circumference of two semicircles = Circumference of full circle = 2πr = 2 × (22/7) × 21 = 2 × 22 × 3 = 132 m",
+                "working": "Circumference of two semicircles = Circumference of full circle = 2πr = 2 × (22/7) × 21 = 2 × 22 × 3 = 132 m",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              },
+              {
+                "stepNumber": 13,
+                "action": "Carry out the working: Total perimeter = 160 + 132 = 292 m",
+                "working": "Total perimeter = 160 + 132 = 292 m",
+                "reason": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final result.",
+                "examTip": "Keep LHS and RHS balanced. Do not skip any intermediate equation.",
+                "marks": 4
+              }
+            ],
+            "finalAnswer": "Total area = 4746 m², Total perimeter = 292 m.",
+            "marksBreakdown": "Step 1: 4 mark, Step 2: 4 mark, Step 3: 4 mark, Step 4: 4 mark, Step 5: 4 mark, Step 6: 4 mark, Step 7: 4 mark, Step 8: 4 mark, Step 9: 4 mark, Step 10: 4 mark, Step 11: 4 mark, Step 12: 4 mark, Step 13: 4 mark, Final answer: 1 mark = Total 12 marks",
+            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
+            "source": "NCERT exercise (solved in detail)"
+          }
+        ]
+      },
+      {
         "id": "formula-guide",
         "title": "Formula selection guide and examiner traps",
         "body": "Match the boundary: a curved perimeter asks circumference or arc; a filled slice asks sector; a chord cutting off a piece asks segment (sector minus triangle); two concentric circles ask the ring difference. Recorded traps: The area of a semicircle is πr² — FALSE: A semicircle is half a circle, so area = πr²/2. The circumference of a semicircle = πr + 2r (the curved part + the diameter), not just πr. The perimeter of a sector is just the arc length — FALSE: The perimeter of a sector includes two radii plus the arc length: P = 2r + (θ/360) × 2πr. If the angle θ is in radians, the sector area formula is different — CORRECT: Area = (1/2)r²θ, but in NCERT Class 10, we always use degrees and the formula (θ/360)πr². Using diameter as radius, forgetting the diameter term in a semicircular perimeter, and applying sector formulas with the reflex angle when the minor sector is drawn account for most lost marks. When θ is not given but the chord/triangle is equilateral, the sector angle at each vertex is 120° — derive it, do not guess 90°.",
@@ -45,6 +2066,352 @@
           "Minor sector unless reflex is drawn"
         ],
         "memory_hook": "Curved asks arc, slice asks sector, chord asks segment."
+      },
+      {
+        "id": "additional_practice",
+        "title": "Additional Practice — Model Papers & Previous Years (solved)",
+        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
+        "key_points": [
+          "Match each step to the marking scheme to secure step marks",
+          "Identify the concept before choosing a method",
+          "Practise under timed conditions to build board-exam speed"
+        ],
+        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Additional Practice — Areas (Simple level, CBSE model paper)",
+            "body": "Solved model-paper questions from the simple level for Areas. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-arc-s-1",
+                "question": "Find the area of a sector of a circle with radius 14 cm and central angle 45°. Also find the perimeter of the sector.",
+                "marks": 4,
+                "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Given r = 14 cm, θ = 45°.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of sector = (θ/360) × πr² = (45/360) × (22/7) × 196 = (1/8) × 616 = 77 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Arc length = (θ/360) × 2πr = (1/8) × 2 × (22/7) × 14 = (1/8) × 88 = 11 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Perimeter of sector = 2r + arc length = 28 + 11 = 39 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Area = (45/360) × (22/7) × 14² = (1/8) × 616 = 77 cm². Perimeter = 2r + arc length = 28 + (45/360) × 2 × (22/7) × 14 = 28 + 11 = 39 cm.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-arc-s-2",
+                "question": "A chord of a circle of radius 10 cm subtends a right angle at the center. Find the area of the corresponding minor segment.",
+                "marks": 5,
+                "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Given r = 10 cm, θ = 90°.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of sector = (90/360) × 3.14 × 100 = (1/4) × 314 = 78.5 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "The triangle is right-angled isosceles with legs = r = 10 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of triangle = (1/2) × 10 × 10 = 50 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of minor segment = 78.5 - 50 = 28.5 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Area of minor segment = sector area - triangle area = 78.5 - 50 = 28.5 cm².",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Additional Practice — Areas (Medium level, CBSE model paper)",
+            "body": "Solved model-paper questions from the medium level for Areas. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-arc-m-1",
+                "question": "The minute hand of a clock is 14 cm long. Find the area swept by the minute hand between 8:10 AM and 8:40 AM.",
+                "marks": 5,
+                "teacherApproach": "This is a Areas problem. Identify the concept being tested, write the relevant formula or theorem first, then apply it step-by-step.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Length of minute hand = radius r = 14 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "From 8:10 to 8:40 is 30 minutes.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Angle swept in 30 minutes = (30/60) × 360° = 180°.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area swept = Area of sector with θ = 180° = (180/360) × πr² = (1/2) × (22/7) × 196.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "= (1/2) × 616 = 308 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "In 30 minutes, angle swept = 180°. Area = (180/360) × (22/7) × 14² = (1/2) × 616 = 308 cm².",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-arc-m-2",
+                "question": "A square of side 12 cm has four quarter-circles drawn inside it with each vertex as center and radius 6 cm. Find the area of the region enclosed by the four quarter-circles.",
+                "marks": 5,
+                "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Given square side = 12 cm. Radius of each quarter-circle = 6 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of square = 12² = 144 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Four quarter-circles = one full circle of radius 6 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of circle = πr² = 3.14 × 36 = 113.04 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area enclosed by quarter-circles = 144 - 113.04 = 30.96 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Area enclosed = area of square - area of 4 quarter-circles = 144 - 113.04 = 30.96 cm².",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Additional Practice — Areas (Complex level, CBSE model paper)",
+            "body": "Solved model-paper questions from the complex level for Areas. Each question carries full step-by-step working, marks breakdown, and a teacher tip. Treat these as timed practice after completing the chapter exercises.",
+            "questions": [
+              {
+                "id": "mp-arc-c-1",
+                "question": "A circular park of radius 28 m has a 3.5 m wide path running around it on the outside. Find the area of the path. Also find the cost of fencing the outer boundary of the path at ₹85 per metre.",
+                "marks": 6,
+                "teacherApproach": "This is a trigonometry problem in Areas. Use trigonometric ratios and identities; draw a right triangle and label sides relative to the given angle.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Given inner radius r = 28 m, path width = 3.5 m, outer radius R = 28 + 3.5 = 31.5 m.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of path = π(R² - r²) = (22/7)(31.5² - 28²).",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "31.5² = 992.25, 28² = 784. Difference = 208.25.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area = (22/7) × 208.25 = 22 × 29.75 = 654.5 m².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Outer circumference = 2πR = 2 × (22/7) × 31.5 = 198 m.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 6,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Cost of fencing = 198 × 85 = ₹16,830.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Path area = π(R² - r²) = (22/7)(31.5² - 28²) = (22/7)(992.25 - 784) = (22/7) × 208.25 = 654.5 m². Cost of fencing = 2πR × 85 = 2 × (22/7) × 31.5 × 85 = 198 × 85 = ₹16,830.",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              },
+              {
+                "id": "mp-arc-c-2",
+                "question": "In the figure (not drawn), ABCD is a square of side 21 cm. A semicircle is drawn on side AB as diameter, and a quadrant of a circle is drawn with vertex C as center with radius equal to the side. Find the area of the region common to both the semicircle and the quadrant.",
+                "marks": 5,
+                "teacherApproach": "This is a circle problem in Areas. Apply the tangent-radius theorem (tangent ⟂ radius at point of contact) and the alternate-segment theorem where relevant.",
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Square side = 21 cm.",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 2,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Semicircle on AB: radius = 21/2 = 10.5 cm, area = (1/2) × (22/7) × (10.5)² = (1/2) × 346.5 = 173.25 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 3,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Quadrant with center C, radius = 21 cm: area = (1/4) × (22/7) × 21² = (1/4) × 1386 = 346.5 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 4,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area of square = 21² = 441 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  },
+                  {
+                    "stepNumber": 5,
+                    "action": "Apply the model-paper solution step",
+                    "working": "Area common to both curved regions = semicircle area + quadrant area - square area = 173.25 + 346.5 - 441 = 78.75 cm².",
+                    "reason": "Model papers follow board marking scheme; reproduce each step exactly.",
+                    "examTip": "Write steps in the same order as the marking scheme to secure step marks.",
+                    "marks": 1
+                  }
+                ],
+                "finalAnswer": "Area common to both = area of semicircle on AB + area of quadrant(C) - area of square = 173.25 + 346.5 - 441 = 78.75 cm².",
+                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
+                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
+                "source": "CBSE model paper (solved)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [
