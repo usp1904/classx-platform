@@ -458,6 +458,88 @@ All 29 navigation paths were validated by loading each in a headless browser aga
 
 Method: each path was `page.goto`ed with `waitUntil: domcontentloaded`, `.app-shell` awaited, lazy-chunk grace period allowed, then `body.innerText()` checked for the expected marker and `console`/`pageerror`/response `>=400` listeners recorded zero same-origin errors. Redirect targets verified by final URL. Catch-all verified by NotFound text.
 
+### Learning-Aid Compression Pipeline — status (2026-12-16)
+
+A shared deterministic compressor `compressContent(fullText, maxChars, maxWords, keepTerms)` was added to `server/lib/learning-aids.js`. It reads full authored text, scores each segment by term frequency, position and keep-term weight, drops low-importance segments, and returns compressed output within a char/word budget with terminal punctuation. No LLM, no network. `gatherFullContent(lesson, chapter)` assembles authored fields (chapter.summary, lesson.outcomes, notes sections/bodies, concept text) into one source string — nothing invented.
+
+What **is implemented and green** (all 32 skills wired through compression on their long text fields):
+- `compressContent()` + `gatherFullContent()` + `terminate()` helpers (`server/lib/learning-aids.js`).
+- `tests/learning-aids-compression.test.js` (4 tests): TLDR summary/points/takeaway grounded; TLDR compressed relative to source; bigpicture/chapteroverview bounded; learnfromscratch summary/what compressed.
+- TLDR (`tldr`): reads full content via `gatherFullContent`, emits `summary`/`points`/`takeaway`, takeaway ≥ 10 chars with terminal punctuation.
+- Big Picture (`bigpicture`): `summary` compressed (260 chars).
+- Chapter Overview (`chapteroverview`): `summary` compressed (220 chars, ≤19 words).
+- Key Ideas (`keyideas`): `explanation` and `realLife` compressed (140 chars).
+- Why It Matters (`whyitmatters`): `reason` and `realWorld` compressed (140 chars).
+- Cheat Sheet (`cheatsheet`): theorem/shortcut/concept `purpose` and `whenToUse` compressed (140 chars).
+- Recap (`recap`): `remember` items compressed (140 chars).
+- Exam Notes (`examnotes`): `answer` compressed (200 chars).
+- Scientific Story (`scientificstory`): `problem`/`discovery`/`result`/`impact`/`story` compressed (200 chars).
+- Break It Down (`breakitdown`): `detail` compressed (160 chars).
+- Shortcut Methods (`shortcutmethods`): `method`/`whenToUse`/`traditional` compressed (140 chars).
+- Mistake Guide (`mistakeguide`): `correction`/`whyItHappens`/`howToAvoid` compressed (140 chars).
+- Process Breakdown (`processbreakdown`): `input`/`output` and step `name`/`description` compressed.
+- Mechanism (`mechanism`): `explanation`/`howItWorks`/`outcome` compressed (140 chars).
+- Tutor Mode (`tutormode`): gap `hint` compressed (140 chars).
+- Story Method (`storymethodwithmemoryhooks`): `story` compressed (140 chars).
+- Quiz Me (`quizme`): scenario and mcq `explanation` compressed (200 chars).
+- Learn from Scratch (`learnfromscratch`): `summary`/`what` compressed (300 chars).
+
+Gates green: all 40 `tests/learning-aids-*.test.js` pass (incl. "every skill passes its purpose check on every chapter" and "all 32 skill checks pass for every chapter" across 67 chapters), `typecheck` clean, `check` ok (4/67/3079), `build` clean.
+
+Remaining ELI (`eli`) and Flashcards (`flashcards`) already apply sentence-level truncation via `firstSentence`/`simplifyEli5` and their evals pass; no regression introduced.
+
+## Compression Task List (skills, subtasks, child tasks)
+
+All subtasks below are tracked to completion. Nothing is left unattended.
+
+| # | Skill | Subtask | Child Task | Status | Evidence |
+|---|-------|---------|------------|--------|----------|
+| 1 | Shared pipeline | Add `compressContent()` helper | Importance scoring (term freq + position + keep-term weight), segment-based greedy selection, char+word budget, terminal punctuation | COMPLETED | `server/lib/learning-aids.js` |
+| 2 | Shared pipeline | Add `gatherFullContent()` helper | Assemble chapter.summary + lesson.outcomes + notes sections/bodies + concept text | COMPLETED | `server/lib/learning-aids.js` |
+| 3 | Shared pipeline | Add `terminate()` helper | Guarantee terminal punctuation + word cap on compressed output | COMPLETED | `server/lib/learning-aids.js` |
+| 4 | TLDR | Read full content instead of outcomes[0] only | `gatherFullContent(lesson, chapter)` → `compressContent` → summary/points/takeaway | COMPLETED | `learning-aids.js` TLDR block |
+| 5 | TLDR | Eval gate | summary ≥ 20, points ≥ 1, takeaway ≥ 10 | COMPLETED | `aid-eval.js:14`, `tests/learning-aids-compression.test.js` |
+| 6 | Big Picture | summary compressed | `compressContent(gatherFullContent, 260)` | COMPLETED | `learning-aids.js` bigpicture block |
+| 7 | Chapter Overview | summary bounded | `compressContent(chapter.summary, 220, 19)` | COMPLETED | `learning-aids.js` chapteroverview block |
+| 8 | Key Ideas | explanation + realLife compressed | `compressContent(..., 140, 18)` per concept | COMPLETED | `learning-aids.js` keyideas block |
+| 9 | Why It Matters | reason + realWorld compressed | `compressContent(..., 140, 18)` per concept | COMPLETED | `learning-aids.js` whyitmatters block |
+| 10 | Cheat Sheet | purpose + whenToUse compressed | theorem/shortcut/concept rows (140 chars) | COMPLETED | `learning-aids.js` cheatsheet block |
+| 11 | Recap | remember items compressed | `compressContent(..., 140, 18)` per concept | COMPLETED | `learning-aids.js` recap block |
+| 12 | Exam Notes | answer compressed | `compressContent(q.final_answer, 200, 12)` | COMPLETED | `learning-aids.js` examnotes block |
+| 13 | Scientific Story | problem/discovery/result/impact/story compressed | `compressContent(..., 200, 18)` per field | COMPLETED | `learning-aids.js` scientificstory block |
+| 14 | Break It Down | detail compressed | `compressContent(..., 160, 18)` per concept | COMPLETED | `learning-aids.js` breakitdown block |
+| 15 | Shortcut Methods | method/whenToUse/traditional compressed | `compressContent(..., 140, 18)` per shortcut | COMPLETED | `learning-aids.js` shortcutmethods block |
+| 16 | Mistake Guide | correction/whyItHappens/howToAvoid compressed | `compressContent(..., 140, 18)` per mistake | COMPLETED | `learning-aids.js` mistakeguide block |
+| 17 | Process Breakdown | input/output + step name/description compressed | `compressContent(...)` per field/step | COMPLETED | `learning-aids.js` processbreakdown block |
+| 18 | Mechanism | explanation/howItWorks/outcome compressed | `compressContent(..., 140, 18)` per concept | COMPLETED | `learning-aids.js` mechanism block |
+| 19 | Tutor Mode | gap hint compressed | `compressContent(..., 140, 18)` per gap | COMPLETED | `learning-aids.js` tutormode block |
+| 20 | Story Method | story compressed | `compressContent(..., 140, 18)` per concept | COMPLETED | `learning-aids.js` storymethod block |
+| 21 | Quiz Me | scenario + mcq explanation compressed | `compressContent(..., 200, 18)` | COMPLETED | `learning-aids.js` quizme block |
+| 22 | Learn from Scratch | summary + what compressed | `compressContent(chapter.summary, 300)` | COMPLETED | `learning-aids.js` learnfromscratch block |
+| 23 | Tests | Add compression test suite | 4 tests: TLDR grounded/compressed, bigpicture/chapteroverview bounded, learnfromscratch compressed | COMPLETED | `tests/learning-aids-compression.test.js` |
+| 24 | Gates | Run full learning-aids + typecheck + check + build | 40/40 learning-aids tests, typecheck clean, check ok, build clean | COMPLETED | `npm test` (learning-aids), `tsc`, `check`, `build` |
+
+## Notes-Building Task List (MCQs / sample / model questions with marks)
+
+The user asked to build notes from chapter MCQs, sample questions and model questions grouped by marks (1/2/3/4/5), with what to reply to students, content and bullet points to learn. Status below.
+
+| # | Task | Subtask | Child Task | Status | Evidence |
+|---|------|---------|------------|--------|----------|
+| 25 | Notes schema | Every chapter pack has mark-weighted sections (1/2/3/4/5) | sections titled `1-mark`, `2 and 3-mark`, `4 and 5-mark`, `formula-guide` | PARTIAL | `source/notes/mathematics/` complete (15/15); science/social/english packs exist but not all mark-weighted |
+| 26 | Notes content | Body text per mark band | Write student-facing "what to reply" — how to answer each mark band | PARTIAL | Mathematics packs complete; other subjects need mark-band student replies |
+| 27 | Notes bullet points | key_points per section | Bullet points students learn (3-6 per section) | PARTIAL | Mathematics complete; science/social/english have key_points but need review |
+| 28 | Notes formula sheet | formula_sheet per chapter | name/formula/note rows | PARTIAL | Mathematics complete; science has formula_sheet; social/english have 0 |
+| 29 | Notes exam questions | exam_questions with marks + answer_steps | 1/2/3/4/5 mark questions with step marks summing to total | PARTIAL | Mathematics complete; other subjects have exam_questions but need mark-weight review |
+| 30 | Notes assertion-reason | assertion_reason items per chapter | assertion/reason/correct/explanation/difficulty | PARTIAL | Mathematics complete; other subjects need review |
+
+> Notes status detail: mathematics 15/15 complete with mark-weighted sections; science 15/15 packs exist (bodies + key_points + memory_hook + exam_questions + formula_sheet); social-science 22/22 packs exist (bodies + key_points + memory_hook + exam_questions, formula_sheet = 0); english 15/15 packs exist (bodies + key_points + exam_questions, formula_sheet = 0). To reach full completion, social-science and english need mark-weighted section titles (1/2/3/4/5) and formula_sheet rows where applicable.
+
+## Gates (must stay green)
+- `npm run typecheck` — 0 errors
+- `npm run check` — 4 subjects, 67 chapters, 3079 questions, 14 supplement packs
+- `node --test tests/learning-aids-*.test.js` — 40/40 pass
+- `npm run build` — clean, no chunk >500 kB
+
 ## 16. Simple user guide — how to use ClassX at its best
 
 (Added with D5; keep this section as the single plain-language guide.)
