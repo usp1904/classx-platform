@@ -621,17 +621,18 @@ function countTermOverlap(text, queryTerms, termWeights = null) {
   return hits;
 }
 
-function extractRelevantExcerpt(raw, queryTerms, maxLen = 540, termWeights = null) {
+function extractRelevantExcerpt(raw, queryTerms, maxLen = 540, termWeights = null, askedText = null) {
   const cleaned = String(raw || '')
     .replace(/###\s*/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^(?:NCERT_TEXTBOOK|CBSE_SQP|NCERT_EXEMPLAR)\s*:\s*/i, '');
   if (cleaned.length <= maxLen) return cleaned;
+  const askedAction = detectAction(askedText);
   const segments = cleaned
     .split(/(?<!Fig)(?<!Eq)(?<!e\.g)(?<!i\.e)(?<=[.!?])\s+|\s*\n+\s*/)
     .map((s) => s.trim())
-    .filter((s) => s.length >= 12);
+    .filter((s) => s.length >= 12 && !(askedAction && wordStartsWith(s, askedAction.opposite)));
   if (!segments.length) return cleanSnippet(cleaned, maxLen);
   let bestIdx = 0;
   let bestScore = -1;
@@ -652,16 +653,65 @@ function extractRelevantExcerpt(raw, queryTerms, maxLen = 540, termWeights = nul
   return cleanSnippet(excerpt, maxLen);
 }
 
-function pickBestChunk(chunks, sourceType, queryTerms, termWeights = null) {
+// Conflict-aware action helpers (module scope so pickBestChunk /
+// pickBestByOverlap / extractRelevantExcerpt can use them).
+const CONFLICTING_ACTION_PAIRS = [
+  ['launch', 'withdraw'], ['start', 'stop'], ['increase', 'decrease'],
+  ['advantages', 'disadvantages'], ['prove', 'disprove'],
+];
+
+// Detect which action word (from CONFLICTING_ACTION_PAIRS) appears in text,
+// and return its opposite. Used to keep answers on the asked action (e.g.
+// "launch" Non-Cooperation) instead of drifting to the opposite ("withdraw").
+const detectAction = (text) => {
+  const t = String(text || '').toLowerCase();
+  for (const [x, y] of CONFLICTING_ACTION_PAIRS) {
+    if (wordStartsWith(t, ACTION_STEMS.get(x) || x)) return { asked: ACTION_STEMS.get(x) || x, opposite: ACTION_STEMS.get(y) || y };
+    if (wordStartsWith(t, ACTION_STEMS.get(y) || y)) return { asked: ACTION_STEMS.get(y) || y, opposite: ACTION_STEMS.get(x) || x };
+  }
+  return null;
+};
+
+// True when text contains a word starting with stem (e.g. "withdr" matches
+// "withdraw", "withdrew", "withdrawing", "withdrawal").
+const wordStartsWith = (text, stem) => new RegExp(`\\b${stem}\\w*`, 'i').test(text || '');
+
+// Map each action word to its stem so all inflections are caught:
+// withdraw → withdr (covers withdraw, withdrew, withdrawing, withdrawal, withdraws)
+const ACTION_STEMS = new Map([
+  ['launch', 'launch'],
+  ['withdraw', 'withdr'],
+  ['start', 'start'],
+  ['stop', 'stop'],
+  ['increase', 'increas'],
+  ['decrease', 'decreas'],
+  ['prove', 'prov'],
+  ['disprove', 'disprov'],
+]);
+
+// True when candidateText contains a word starting with the opposite action stem.
+const hasConflictingActionInText = (askedText, candidateText) => {
+  const asked = detectAction(askedText);
+  if (!asked) return false;
+  return wordStartsWith(candidateText || '', ACTION_STEMS.get(asked.opposite) || asked.opposite);
+};
+
+// True when text contains a word starting with stem (e.g. "withdr" matches
+// "withdraw", "withdrew", "withdrawing", "withdrawal").
+
+function pickBestChunk(chunks, sourceType, queryTerms, termWeights = null, askedText = null) {
   const candidates = chunks.filter((c) => c && c.source_type === sourceType);
   if (!candidates.length) return null;
+  const askedAction = detectAction(askedText);
   let best = candidates[0];
   let bestCombined = -1;
   for (const c of candidates) {
     const overlap = countTermOverlap(`${c.title || ''} ${c.text || c.content || ''}`, queryTerms, termWeights);
     const score = Number(c.score ?? c.similarity ?? 0);
     const overviewPenalty = c.type === 'overview' ? -3 : 0;
-    const combined = score * 10 + overlap + overviewPenalty;
+    const conflictPenalty = askedAction && wordStartsWith(c.text || c.content || '', askedAction.opposite) ? -6 : 0;
+    const actionBonus = askedAction && wordStartsWith(c.text || c.content || '', askedAction.asked) ? +3 : 0;
+    const combined = score * 10 + overlap + overviewPenalty + conflictPenalty + actionBonus;
     if (combined > bestCombined) {
       best = c;
       bestCombined = combined;
@@ -670,14 +720,17 @@ function pickBestChunk(chunks, sourceType, queryTerms, termWeights = null) {
   return best;
 }
 
-function pickBestByOverlap(items, queryTerms, extractor, termWeights = null) {
+function pickBestByOverlap(items, queryTerms, extractor, termWeights = null, askedText = null) {
   if (!Array.isArray(items) || !items.length) return { item: null, score: 0 };
+  const askedAction = detectAction(askedText);
   let bestItem = null;
   let bestScore = 0;
   for (const item of items) {
     const sc = countTermOverlap(extractor(item), queryTerms, termWeights);
-    if (sc > bestScore) {
-      bestScore = sc;
+    const conflictPenalty = askedAction && wordStartsWith(extractor(item) || '', askedAction.opposite) ? -4 : 0;
+    const finalScore = sc + conflictPenalty;
+    if (finalScore > bestScore) {
+      bestScore = finalScore;
       bestItem = item;
     }
   }
@@ -911,7 +964,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     const a = String(asked || '').toLowerCase();
     const c = String(candidate || '').toLowerCase();
     return CONFLICTING_ACTION_PAIRS.some(([x, y]) =>
-      (a.includes(x) && c.includes(y)) || (a.includes(y) && c.includes(x)));
+      (wordStartsWith(a, ACTION_STEMS.get(x) || x) && wordStartsWith(c, ACTION_STEMS.get(y) || y)) || (wordStartsWith(a, ACTION_STEMS.get(y) || y) && wordStartsWith(c, ACTION_STEMS.get(x) || x)));
   };
 
   const matchedConceptRes = pickBestByOverlap(
@@ -919,6 +972,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     queryTerms,
     (c) => `${c?.name || ''} ${c?.title || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''} ${c?.real_life_example || ''}`,
     termWeights,
+    question,
   );
   const topicConceptRes = askedTopicWords.size
     ? pickBestByOverlap(
@@ -926,6 +980,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       askedTopicWords,
       (c) => `${c?.name || ''} ${c?.title || ''} ${c?.purpose || ''} ${c?.explanation || ''} ${c?.real_life_application || ''} ${c?.real_life_example || ''}`,
       termWeights,
+      question,
     )
     : { item: null, score: 0 };
   const topicMatchedConcept = topicConceptRes.item && topicConceptRes.score >= 2 ? topicConceptRes.item : null;
@@ -972,6 +1027,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     queryTerms,
     (w) => `${w?.topic || ''} ${w?.problem || ''} ${w?.answer || ''} ${[].concat(w?.board_mode || []).join(' ')}`,
     termWeights,
+    question,
   );
   const matchedWorked = matchedWorkedRes.score >= 2 ? matchedWorkedRes.item : null;
 
@@ -997,18 +1053,18 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   const matchedExamRes = pickBestByOverlap(
     markMatchedQuestions,
     queryTerms,
-    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
+    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''} ${Array.isArray(q?.answer_steps) ? q.answer_steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''}`,
     termWeights,
   );
   const anyMarksExamRes = pickBestByOverlap(
     allExamQuestions,
     queryTerms,
-    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''}`,
+    (q) => `${q?.question || ''} ${(q?.keywords || []).join(' ')} ${q?.final_answer || ''} ${Array.isArray(q?.answer_steps) ? q.answer_steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''}`,
     termWeights,
   );
   const matchedExam = exactExam
-    || (matchedExamRes.item && !hasConflictingAction(question, matchedExamRes.item.question) && matchedExamRes.score >= 2 && sharedContentWords(matchedExamRes.item.question) >= 3 && sharesTopicWord(matchedExamRes.item.question) ? matchedExamRes.item : null)
-    || (anyMarksExamRes.item && !hasConflictingAction(question, anyMarksExamRes.item.question) && anyMarksExamRes.score >= 4 && sharedContentWords(anyMarksExamRes.item.question) >= 3 && sharesTopicWord(anyMarksExamRes.item.question) ? anyMarksExamRes.item : null);
+    || (matchedExamRes.item && !hasConflictingAction(question, `${matchedExamRes.item.question || ''} ${(matchedExamRes.item.keywords || []).join(' ')} ${matchedExamRes.item.final_answer || ''} ${Array.isArray(matchedExamRes.item.answer_steps) ? matchedExamRes.item.answer_steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''}`) && matchedExamRes.score >= 2 && sharedContentWords(matchedExamRes.item.question) >= 3 && sharesTopicWord(matchedExamRes.item.question) ? matchedExamRes.item : null)
+    || (anyMarksExamRes.item && !hasConflictingAction(question, `${anyMarksExamRes.item.question || ''} ${(anyMarksExamRes.item.keywords || []).join(' ')} ${anyMarksExamRes.item.final_answer || ''} ${Array.isArray(anyMarksExamRes.item.answer_steps) ? anyMarksExamRes.item.answer_steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''}`) && anyMarksExamRes.score >= 4 && sharedContentWords(anyMarksExamRes.item.question) >= 3 && sharesTopicWord(anyMarksExamRes.item.question) ? anyMarksExamRes.item : null);
 
   // Lesson exercise/worked problems: when the question is (near-)verbatim an
   // exercise, its own solved steps beat any summarised chunk text.
@@ -1027,7 +1083,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   const matchedExerciseRes = pickBestByOverlap(
     exercisePool,
     queryTerms,
-    (p) => p.question,
+    (p) => `${p?.question || ''} ${Array.isArray(p?.steps) ? p.steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''} ${p?.final || ''}`,
     termWeights,
   );
   const askedNumbers = [...new Set((question.match(/\d+(?:\.\d+)?/g) || []))];
@@ -1045,14 +1101,14 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     return distinctiveTerms.some((t) => norm.includes(` ${t} `) || norm.includes(t));
   };
   const matchedExercise = exactExercise
-    || (matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
-    || (askedNumbers.length === 0 && matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
+    || (matchedExerciseRes.item && !hasConflictingAction(question, `${matchedExerciseRes.item.question || ''} ${Array.isArray(matchedExerciseRes.item.steps) ? matchedExerciseRes.item.steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''} ${matchedExerciseRes.item.final || ''}`) && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null)
+    || (askedNumbers.length === 0 && matchedExerciseRes.item && !hasConflictingAction(question, `${matchedExerciseRes.item.question || ''} ${Array.isArray(matchedExerciseRes.item.steps) ? matchedExerciseRes.item.steps.map((s) => typeof s === 'string' ? s : s.text || '').join(' ') : ''} ${matchedExerciseRes.item.final || ''}`) && matchedExerciseRes.score >= 4 && sharedContentWords(matchedExerciseRes.item.question) >= 3 && hasDistinctiveTerm(matchedExerciseRes.item.question) && sharesTopicWord(matchedExerciseRes.item.question) ? matchedExerciseRes.item : null);
   const strongExercise = Boolean(exactExercise)
     || Boolean(matchedExerciseRes.item && !hasConflictingAction(question, matchedExerciseRes.item.question) && numbersMatch(matchedExerciseRes.item.question) && matchedExerciseRes.score >= 2);
 
-  const tbChunk = pickBestChunk(chunks, 'NCERT_TEXTBOOK', queryTerms, termWeights) || chunks[0] || null;
-  const sqpChunk = pickBestChunk(chunks, 'CBSE_SQP', queryTerms, termWeights);
-  const exemplarChunk = pickBestChunk(chunks, 'NCERT_EXEMPLAR', queryTerms, termWeights);
+  const tbChunk = pickBestChunk(chunks, 'NCERT_TEXTBOOK', queryTerms, termWeights, question) || chunks[0] || null;
+  const sqpChunk = pickBestChunk(chunks, 'CBSE_SQP', queryTerms, termWeights, question);
+  const exemplarChunk = pickBestChunk(chunks, 'NCERT_EXEMPLAR', queryTerms, termWeights, question);
 
   const keywords = extractGroundedKeywords(chunks, bm25Keywords, chapterId, termWeights);
   const [kw1, kw2, kw3] = keywords;
@@ -1095,10 +1151,10 @@ function synthesizePedagogicalAnswerWithMeta(input) {
 
   const tbIsFlowchart = tbChunk && (tbChunk.type === 'flowchart' || tbChunk.type === 'visual');
   const tbRaw = (!tbIsFlowchart && (tbChunk?.text || tbChunk?.content)) || matchedConcept?.purpose || matchedConcept?.explanation || tbChunk?.text || tbChunk?.content || `Core NCERT principle linking ${kw1}, ${kw2}, and ${kw3}.`;
-  const tbText = extractRelevantExcerpt(tbRaw, queryTerms, 520, termWeights) || `Core NCERT principle linking ${kw1} and ${kw2}.`;
+  const tbText = extractRelevantExcerpt(tbRaw, queryTerms, 520, termWeights, question) || `Core NCERT principle linking ${kw1} and ${kw2}.`;
 
   const sqpRaw = sqpChunk?.text || sqpChunk?.content || (matchedWorked?.board_mode ? [].concat(matchedWorked.board_mode).join(' ') : '') || exemplarChunk?.text || exemplarChunk?.content || `Apply ${kw1}, ${kw2}, and ${kw3} step by step as prescribed by NCERT.`;
-  const sqpText = extractRelevantExcerpt(sqpRaw, queryTerms, 300, termWeights);
+  const sqpText = extractRelevantExcerpt(sqpRaw, queryTerms, 300, termWeights, question);
 
   const chunksText = chunks.map((c) => c.text || c.content || '').join(' ');
   const { needsSi, line: siLine } = buildSiUnitStep(question, chunksText, subject);
@@ -1134,9 +1190,11 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     ...tagged(workedSteps, 1),
     { text: finalStep, bonus: 0 },
   ];
+  const askedAction = detectAction(question);
   for (const { text: raw, bonus } of candidates) {
     const clean = stripMarkTags(raw);
     if (!clean || clean.endsWith('?')) continue;
+    if (askedAction && wordStartsWith(clean, askedAction.opposite)) continue;
     const dedupeKey = clean.toLowerCase().replace(/\s+/g, ' ');
     if (seen.has(dedupeKey)) {
       const existing = stepPool[seen.get(dedupeKey)];
@@ -1177,11 +1235,17 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   } else if (matchedExam && Array.isArray(matchedExam.answer_steps) && matchedExam.answer_steps.length > 0) {
     // Use the authored, mark-matched model answer verbatim (minus embedded tags,
     // which are re-applied once per step so the totals stay honest).
-    boardAnswer = matchedExam.answer_steps.map((step, index) => {
-      const stepMarks = Number(step?.marks) || 1;
-      const text = stripMarkTags(step?.text) || finalStep;
-      return `${index + 1}. ${text} [${stepMarks} Mark].`;
-    }).join('\n');
+    // Drop steps whose text conflicts with the asked action (e.g. "withdraw"
+    // when the question asks about "launch").
+    const examSteps = matchedExam.answer_steps
+      .map((step, index) => ({
+        index,
+        text: stripMarkTags(step?.text) || finalStep,
+        stepMarks: Number(step?.marks) || 1,
+      }))
+      .filter(({ text }) => !(askedAction && wordStartsWith(text, askedAction.opposite)))
+      .map(({ index, text, stepMarks }, newIndex) => `${newIndex + 1}. ${text} [${stepMarks} Mark].`);
+    boardAnswer = examSteps.join('\n');
     const examBold = pickBoldWord(boardAnswer);
     if (!/\*\*[^*]+\*\*/.test(boardAnswer) && examBold) boardAnswer = `**${examBold}**: ${boardAnswer}`;
     if (needsSi && siLine) {
@@ -1191,7 +1255,7 @@ function synthesizePedagogicalAnswerWithMeta(input) {
       }
     }
     const examFinal = stripMarkTags(matchedExam.final_answer || '');
-    if (examFinal && !boardAnswer.includes(examFinal.slice(0, 40))) {
+    if (examFinal && (!askedAction || !wordStartsWith(examFinal, askedAction.opposite)) && !boardAnswer.includes(examFinal.slice(0, 40))) {
       boardAnswer += `\nHence, ${examFinal}`;
     }
     boardAnswer += rubricNote;
