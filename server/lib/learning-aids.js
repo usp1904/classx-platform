@@ -32,7 +32,132 @@ function conceptText(c = {}) {
   return '';
 }
 
-// Catalog derived from the agent registry (single source of truth):
+// Simple, student-friendly explanation: strips jargon, short sentences, plain words.
+function simpleExplain(text, maxWords = 45) {
+  const t = safeStr(text).replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  // Replace common jargon with student-friendly words
+  const jargon = [
+    ['photosynthesis', 'plants making food using sunlight'],
+    ['respiration', 'cells releasing energy from food'],
+    ['constitution', 'the supreme law of the land'],
+    ['democracy', 'rule by the people'],
+    ['federalism', 'sharing power between centre and states'],
+    ['globalisation', 'countries connecting through trade and technology'],
+    ['inflation', 'prices rising over time'],
+    ['gravity', 'the force that pulls things toward Earth'],
+    ['acceleration', 'how quickly speed changes'],
+    ['refraction', 'light bending when it changes medium'],
+    ['evaporation', 'water turning into vapour'],
+    ['combustion', 'burning'],
+    ['oxidation', 'a substance reacting with oxygen'],
+    ['catalyst', 'something that speeds up a reaction without being used up'],
+    ['allele', 'a version of a gene'],
+    ['photosynthetic', 'related to plants making food'],
+    ['autotrophic', 'making its own food'],
+    ['heterotrophic', 'depending on others for food'],
+  ];
+  let simplified = t;
+  for (const [j, rep] of jargon) {
+    simplified = simplified.replace(new RegExp(j, 'gi'), rep);
+  }
+  const sentences = simplified.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const picked = sentences.slice(0, 3);
+  let out = picked.join(' ');
+  if (out.length > maxWords * 6) {
+    const words = out.split(' ');
+    out = words.slice(0, maxWords).join(' ');
+  }
+  if (!/[.!?]$/.test(out)) out += '.';
+  return out;
+}
+
+// Memorable analogy: maps an abstract concept to an everyday Indian-life image.
+function makeAnalogy(conceptName, chapterName, conceptText) {
+  const c = String(conceptName || '').trim();
+  const ch = String(chapterName || '').trim();
+  const ctx = safeStr(conceptText).toLowerCase();
+  const analogies = {
+    'hcf': 'Think of HCF like cutting two cakes of different sizes into the largest equal pieces with nothing left over.',
+    'lcm': 'LCM is like two buses leaving a stand at different intervals — when will they leave together again?',
+    'irrational': 'An irrational number is like a road that never ends and never repeats its pattern.',
+    'polynomial': 'A polynomial is like a recipe with ingredients raised to whole-number powers.',
+    'quadratic': 'A quadratic equation is like throwing a ball — its path forms a curve (parabola).',
+    'triangle': 'Congruent triangles are like two identical photo prints; similar triangles are like a print and its enlargement.',
+    'circle': 'A tangent to a circle is like a road just touching a roundabout at one point.',
+    'trigonometry': 'Trigonometry is like measuring a tree height using its shadow and the angle of the sun.',
+    'arithmetic progression': 'An AP is like climbing stairs where every step is the same height.',
+    'probability': 'Probability is like drawing one ticket from a raffle — your chance of winning.',
+    'statistics': 'Statistics is like summarising your class marks into one average number.',
+    'photosynthesis': 'Photosynthesis is like a plant kitchen cooking food using sunlight, water and air.',
+    'respiration': 'Respiration is like burning food in your cells to release energy, just like burning wood releases heat.',
+    'refraction': 'Refraction is like a straw looking bent in a glass of water.',
+    'ohm': "Ohm's law is like water flow through a pipe — voltage is pressure, current is flow, resistance is a narrow part.",
+    'democracy': 'Democracy is like a class choosing its monitor by voting.',
+    'federalism': 'Federalism is like a family sharing decisions between parents and children.',
+    'globalisation': 'Globalisation is like your neighbourhood shop selling products from many countries.',
+    'non-cooperation': 'Non-Cooperation is like students peacefully refusing to attend classes until demands are met.',
+    'consumer rights': 'Consumer rights are like a shopkeeper giving you a proper bill and replacing a defective item.',
+  };
+  const key = c.toLowerCase();
+  for (const [k, a] of Object.entries(analogies)) {
+    if (key.includes(k) || ctx.includes(k)) return a;
+  }
+  // Generic analogy based on subject
+  if (ch.toLowerCase().includes('math')) return `Think of ${c} like a tool in a toolbox — used to solve a specific kind of problem.`;
+  if (ch.toLowerCase().includes('science')) return `Think of ${c} like a everyday phenomenon you can observe at home.`;
+  if (ch.toLowerCase().includes('social')) return `Think of ${c} like a rule or event that shapes how people live together.`;
+  return `Think of ${c} like a familiar everyday example you already know.`;
+}
+
+// Real-world application: when and where to use this concept, with Indian context.
+function realWorldApply(conceptName, subjectId, chapterName) {
+  const c = String(conceptName || '').trim();
+  const ch = String(chapterName || '').trim();
+  const sub = String(subjectId || '').toLowerCase();
+  const applications = {
+    'hcf': 'Use when dividing items equally — e.g. packing 420 samosas and 130 water bottles into identical gift boxes (HCF = 10 boxes).',
+    'lcm': 'Use when two repeating events coincide — e.g. two buses leaving every 12 and 18 minutes will leave together after LCM(12,18) = 36 minutes.',
+    'irrational': 'Use when measuring diagonal lengths — e.g. the diagonal of a square tile of side 1 unit is √2, which never ends.',
+    'polynomial': 'Use in business — e.g. profit = (price × quantity) − (rent + staff), which is a polynomial in quantity.',
+    'quadratic': 'Use in physics — e.g. a ball thrown upward follows a quadratic path; you can find when it hits the ground.',
+    'triangle': 'Use in construction — e.g. checking if a triangular frame is congruent to the design before erecting a roof.',
+    'circle': 'Use in wheels — e.g. the distance a wheel travels in one rotation equals its circumference (2πr).',
+    'trigonometry': 'Use in surveying — e.g. finding the height of Qutub Minar using the angle of elevation and distance from base.',
+    'arithmetic progression': 'Use in savings — e.g. saving ₹50 more each month: ₹500, ₹550, ₹600… is an AP.',
+    'probability': 'Use in risk — e.g. chance of drawing a red card from 52 cards is 26/52 = 1/2.',
+    'statistics': 'Use in report cards — e.g. your average (mean) across subjects shows overall performance.',
+    'photosynthesis': 'Use in farming — e.g. farmers ensure crops get sunlight, water and CO₂ so plants can make food.',
+    'respiration': 'Use in health — e.g. during exercise you breathe faster because cells need more energy from respiration.',
+    'refraction': 'Use in lenses — e.g. spectacles and camera lenses bend light to focus images.',
+    'ohm': 'Use in home wiring — e.g. choosing the right fuse based on current (I = V/R) drawn by appliances.',
+    'democracy': 'Use in elections — e.g. voting for class monitor or MP is direct participation in democracy.',
+    'federalism': 'Use in governance — e.g. education policy is decided by states, while defence is decided by the Centre.',
+    'globalisation': 'Use in trade — e.g. buying a phone with parts from multiple countries assembled in India.',
+    'non-cooperation': 'Use in civic action — e.g. peaceful boycott of goods to protest unfair policies.',
+    'consumer rights': 'Use in shopping — e.g. demanding a bill and replacing a defective product within warranty.',
+  };
+  const key = c.toLowerCase();
+  for (const [k, app] of Object.entries(applications)) {
+    if (key.includes(k)) return app;
+  }
+  // Generic by subject
+  if (sub === 'mathematics') return `Use when solving board questions that ask about ${c}; write the formula, substitute values, and show each step.`;
+  if (sub === 'science') return `Use when explaining everyday events — observe, identify ${c}, and relate it to what you see at home or school.`;
+  if (sub === 'social-science') return `Use when understanding news or history — e.g. how ${c} affects people's lives and government decisions.`;
+  if (sub === 'english') return `Use when writing or speaking — e.g. applying grammar rules makes your English clearer and correct.`;
+  return `Use in exams and daily life whenever you encounter ${c}; identify it, state the rule, and apply it step by step.`;
+}
+
+// Memory hook: one-line phrase to remember the concept forever.
+function memoryHook(text, name) {
+  const t = safeStr(text).replace(/\s+/g, ' ').trim();
+  const n = String(name || '').trim();
+  if (!t) return `Remember ${n}: first identify it, then apply the rule step by step.`;
+  const hook = t.split(/(?<=[.!?])\s+/).filter(Boolean)[0] || t;
+  const short = hook.length > 80 ? hook.slice(0, 77).trim() + '…' : hook;
+  return `Remember ${n}: ${short}`;
+}
 // 32 skills = original 30 + eli + flashcards, appended in spec order.
 const AID_IDS = AGENT_SPECS.map((spec) => spec.id);
 
@@ -268,28 +393,43 @@ function eli5(text) {
 /**
  * Build solved exercise with ELI5 step-by-step, comments per step, formulas, why it matters.
  */
-function buildSolvedExercise(problem, subjectId) {
+function buildSolvedExercise(problem, subjectId, chapterName, subjectName) {
   const steps = (problem.solution_step_by_step || problem.solution || [])
     .map((s) => String(s ?? '').trim())
     .filter(Boolean);
   const finalAnswer = problem.final_answer || problem.answer || '';
   const shortcut = problem.competitive_shortcut || problem.board_tip || '';
   const bookSource = problem.book_source || 'NCERT Textbook';
+  const pName = problem.question || problem.id || 'Exercise Problem';
 
   const formulaUsed = extractFormulaUsed(steps, subjectId);
   // ELI5-ify each step with a per-step WHY (formula purpose when known)
-  const eli5Steps = steps.map((s, i) => ({
-    stepNumber: i + 1,
-    text: s,
-    eli5: eli5(s, subjectId),
-    why: formulaUsed.formula ? formulaUsed.when : s,
-    comment: s,
-  }));
+  const eli5Steps = steps.map((s, i) => {
+    const simple = simpleExplain(s, 40);
+    const analogy = makeAnalogy(pName, chapterName || '', s);
+    const realWorld = realWorldApply(s, subjectId, chapterName);
+    return {
+      stepNumber: i + 1,
+      text: s,
+      simpleExplanation: simple,
+      analogy,
+      example: realWorld,
+      realWorldApplication: realWorld,
+      eli5: eli5(s, subjectId),
+      why: formulaUsed.formula ? formulaUsed.when : s,
+      comment: s,
+    };
+  });
 
   return {
     id: problem.id || '',
     question: problem.question,
     eli5Question: eli5(problem.question, subjectId),
+    simpleExplanation: simpleExplain(problem.question, 40),
+    analogy: makeAnalogy(pName, chapterName || '', problem.question),
+    example: realWorldApply(problem.question, subjectId, chapterName),
+    realWorldApplication: realWorldApply(problem.question, subjectId, chapterName),
+    memoryHook: problem.memoryHook || `Remember: ${truncateWords(problem.question, 40)}`,
     steps: eli5Steps,
     finalAnswer,
     shortcut,
@@ -297,7 +437,6 @@ function buildSolvedExercise(problem, subjectId) {
     whyThisMethod: extractWhyThisMethod(shortcut),
     bookSource,
     difficulty: problem.difficulty || 'medium',
-    memoryHook: problem.memoryHook || `Remember: ${truncateWords(problem.question, 40)}`,
   };
 }
 
@@ -600,22 +739,48 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     : tldrOutcomes.slice(0, 5).map((o) => o.split('.')[0].trim()).filter(Boolean);
   const tldrTakeaway = (tldrOutcomes.slice(-1)[0] || tldrChapterSummary || 'Master the concepts and practise the exercises.').trim();
 
+  // Simple-in-words summary: one plain sentence a Class X student can repeat.
+  const tldrSimple = simpleExplain(tldrSummary, 40);
+  // Analogy to anchor the chapter in everyday life.
+  const tldrAnalogy = tldrConcepts[0] ? makeAnalogy(tldrConcepts[0].name || tldrConcepts[0].title || chapter.name, chapter.name, tldrChapterSummary) : makeAnalogy(tldrKeyConcepts[0] || chapter.name, chapter.name, tldrChapterSummary);
+  // Concrete worked example students can picture.
+  const tldrExample = tldrQuickExample
+    ? `Example: ${tldrQuickExample.replace(/^Example:\s*/i, '')}`
+    : `Example: calculating ${tldrKeyConcepts[0] || chapter.name} step by step, as shown in the chapter exercises.`;
+  // Real-world when/where to apply.
+  const tldrRealWorld = realWorldApply(tldrKeyConcepts[0] || chapter.name, subjectId, chapter.name);
+
   const tldr = {
     title: 'TL;DR',
     summary: tldrSummary,
+    simpleExplanation: tldrSimple,
+    analogy: tldrAnalogy,
+    example: tldrExample,
+    realWorldApplication: tldrRealWorld,
+    memoryHook: memoryHook(tldrSummary, tldrKeyConcepts[0] || chapter.name),
     points: tldrPoints,
     takeaway: tldrTakeaway,
   };
 
   // ---- Key Ideas ----
-  const keyideas = concepts.slice(0, 6).map((c, i) => ({
-    id: `key-${i}`,
-    title: c.name || c.title || 'Key Concept',
-    explanation: compressContent(c.explanation || c.purpose || c.key_points?.[0] || '', 140, 18),
-    eli5: eli5(c.explanation || c.purpose || '', subjectId),
-    realLife: compressContent(c.real_life_example || c.real_life_application || c.day_to_day_usage
-      || (Array.isArray(c.key_points) ? c.key_points[0] : '') || c.explanation || c.purpose || '', 140, 18),
-  }));
+  const keyideas = concepts.slice(0, 6).map((c, i) => {
+    const name = c.name || c.title || `Concept ${i + 1}`;
+    const plainText = c.explanation || c.purpose || c.key_points?.[0] || '';
+    const simple = simpleExplain(plainText, 40);
+    const analogy = makeAnalogy(name, chapter.name, plainText);
+    const realWorld = realWorldApply(name, subjectId, chapter.name);
+    return {
+      id: `key-${i}`,
+      title: name,
+      explanation: compressContent(plainText, 140, 18),
+      simpleExplanation: simple,
+      analogy,
+      example: realWorld,
+      realWorldApplication: realWorld,
+      memoryHook: memoryHook(plainText, name),
+      eli5: eli5(plainText, subjectId),
+    };
+  });
 
   // ---- Big Picture ----
   const bigpictureOutcomes = lesson && lesson.outcomes ? lesson.outcomes.slice(0, 8) : [
@@ -647,6 +812,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     masteryOutcome: bigpictureOutcomes.slice(-1)[0] || `Explain and apply ${chapter.name} independently.`,
     focus: topicScope.name,
     summary: bigpictureSummary || compressContent(gatherFullContent(lesson, chapter), 260) || `${chapter.name} is taught as a connected arc from ${conceptArc[0]?.concept || 'foundations'} to ${conceptArc.slice(-1)[0]?.concept || 'mastery'}.`,
+    simpleExplanation: simpleExplain(bigpictureSummary || chapter?.summary || '', 45),
+    analogy: makeAnalogy(chapter.name, chapter.name, bigpictureSummary || chapter?.summary || ''),
+    example: realWorldApply(chapter.name, subjectId, chapter.name),
+    realWorldApplication: realWorldApply(chapter.name, subjectId, chapter.name),
+    memoryHook: memoryHook(bigpictureSummary || chapter?.summary || '', chapter.name),
   };
 
   // ---- Chapter Overview ----
@@ -654,6 +824,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     title: 'Chapter Overview',
     summary: chapter && chapter.summary ? compressContent(chapter.summary, 220, 19) : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
     focus: topicScope.name,
+    simpleExplanation: simpleExplain(chapter?.summary || `This chapter covers ${chapter.name}.`, 40),
+    analogy: makeAnalogy(chapter.name, chapter.name, chapter?.summary || ''),
+    example: realWorldApply(chapter.name, subjectId, chapter.name),
+    realWorldApplication: realWorldApply(chapter.name, subjectId, chapter.name),
+    memoryHook: memoryHook(chapter?.summary || chapter.name, chapter.name),
     sections: allConcepts.slice(0, 12).map((c) => ({
       title: conceptName(c) || 'Section',
       objective: conceptRole(c) || conceptText(c) || '',
@@ -663,12 +838,23 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
 
   // ---- Why It Matters ----
   const whyitmatters = concepts.slice(0, 5).map((c) => {
-    const reason = compressContent(c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '', 140, 18);
+    const name = c.name || c.title || 'Concept';
+    const plainText = c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '';
+    const reason = compressContent(plainText, 140, 18);
+    const simple = simpleExplain(plainText, 40);
+    const analogy = makeAnalogy(name, chapter.name, plainText);
+    const example = realWorldApply(name, subjectId, chapter.name);
+    const realWorld = realWorldApply(name, subjectId, chapter.name);
     return {
-      concept: c.name || c.title || 'Concept',
-      title: c.name || c.title || 'Concept',
+      concept: name,
+      title: name,
       reason,
       summary: reason,
+      simpleExplanation: simple,
+      analogy,
+      example,
+      realWorldApplication: realWorld,
+      memoryHook: memoryHook(plainText, name),
       realWorld: compressContent(c.real_life_example || c.real_life_application || '', 140, 18),
       exam: chapter.marks ? `Carries weightage in the ${chapter.marks}-mark board section` : (chapter.examWeightage ? `Exam weightage: ${chapter.examWeightage}` : ''),
       practical: c.real_life_example || c.real_life_application || '',
@@ -686,66 +872,114 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     return hit ? firstSentence(misconceptionText(hit)) : '';
   };
   const cheatsheet = [
-    ...theorems.slice(0, 8).map((t) => ({
-      name: t.name || 'Theorem',
-      kind: 'theorem',
-      type: 'theorem',
-      statement: t.statement || '',
-      formula: t.statement || '',
-      purpose: compressContent(firstNonEmpty(t.real_world_utility, t.why_proposed, t.historical_context, chapter?.summary) || '', 140, 18),
-      whenToUse: compressContent(firstNonEmpty(t.when_to_use, t.condition, `Use when the question asks about ${t.name || 'this theorem'}.`) || '', 140, 18),
-      trap: trapFor(t.name),
-      source: 'Authored lesson theorem',
-    })),
-    ...shortcuts.slice(0, 4).map((s) => ({
-      name: s.name || s.title || 'Shortcut',
-      kind: 'shortcut',
-      type: 'shortcut',
-      statement: firstNonEmpty(s.concept, s.description, s.method) || '',
-      formula: firstNonEmpty(s.method, s.concept) || '',
-      purpose: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept, 'Faster board-exam calculation with the same reasoning.') || '', 140, 18),
-      whenToUse: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept) || '', 140, 18),
-      trap: trapFor(s.name || s.title),
-      source: 'Authored shortcut method',
-    })),
-    ...concepts.slice(0, 8).map((c) => ({
-      name: conceptName(c) || 'Concept',
-      kind: 'concept',
-      type: 'concept',
-      statement: conceptText(c),
-      formula: firstNonEmpty(c.purpose, conceptSummary(c)) || '',
-      purpose: compressContent(firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c)) || '', 140, 18),
-      whenToUse: compressContent(`When a question tests ${conceptName(c) || 'this concept'}.`, 140, 18),
-      trap: trapFor(conceptName(c)),
-      source: 'Authored lesson concept',
-    })),
+    ...theorems.slice(0, 8).map((t) => {
+      const name = t.name || 'Theorem';
+      const plain = t.statement || t.real_world_utility || t.why_proposed || '';
+      return {
+        name,
+        kind: 'theorem',
+        type: 'theorem',
+        statement: t.statement || '',
+        formula: t.statement || '',
+        purpose: compressContent(firstNonEmpty(t.real_world_utility, t.why_proposed, t.historical_context, chapter?.summary) || '', 140, 18),
+        whenToUse: compressContent(firstNonEmpty(t.when_to_use, t.condition, `Use when the question asks about ${t.name || 'this theorem'}.`) || '', 140, 18),
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+        trap: trapFor(t.name),
+        source: 'Authored lesson theorem',
+      };
+    }),
+    ...shortcuts.slice(0, 4).map((s) => {
+      const name = s.name || s.title || 'Shortcut';
+      const plain = s.method || s.description || s.concept || '';
+      return {
+        name,
+        kind: 'shortcut',
+        type: 'shortcut',
+        statement: firstNonEmpty(s.concept, s.description, s.method) || '',
+        formula: firstNonEmpty(s.method, s.concept) || '',
+        purpose: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept, 'Faster board-exam calculation with the same reasoning.') || '', 140, 18),
+        whenToUse: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept) || '', 140, 18),
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+        trap: trapFor(s.name || s.title),
+        source: 'Authored shortcut method',
+      };
+    }),
+    ...concepts.slice(0, 8).map((c) => {
+      const name = conceptName(c) || 'Concept';
+      const plain = conceptText(c);
+      return {
+        name,
+        kind: 'concept',
+        type: 'concept',
+        statement: plain,
+        formula: firstNonEmpty(c.purpose, conceptSummary(c)) || '',
+        purpose: compressContent(firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c)) || '', 140, 18),
+        whenToUse: compressContent(`When a question tests ${name}.`, 140, 18),
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+        trap: trapFor(name),
+        source: 'Authored lesson concept',
+      };
+    }),
   ].filter((row) => row.name && row.statement);
 
   // ---- Recap ----
   const recap = {
     title: 'Recap',
-    learned: concepts.slice(0, 6).map((c) => c.name || c.title || 'Concept'),
+    learned: concepts.slice(0, 6).map((c) => {
+      const name = c.name || c.title || 'Concept';
+      const plain = c.key_points?.[0] || c.purpose || c.real_life_application || c.real_life_example || c.day_to_day_usage || firstSentence(c.explanation || '') || '';
+      return {
+        name,
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+      };
+    }),
     remember: concepts
-      .map((c) => compressContent((Array.isArray(c.key_points) && c.key_points[0])
-        || c.purpose || c.real_life_application || c.real_life_example
-        || c.day_to_day_usage || firstSentence(c.explanation || '') || '', 140, 18))
+      .map((c) => {
+        const plain = (Array.isArray(c.key_points) && c.key_points[0])
+          || c.purpose || c.real_life_application || c.real_life_example
+          || c.day_to_day_usage || firstSentence(c.explanation || '') || '';
+        return compressContent(plain, 140, 18);
+      })
       .filter(Boolean)
       .slice(0, 6),
   };
 
   // ---- Exam Notes ----
   const examnotes = [
-    ...examQuestions.map((q, index) => ({
-      id: q.id || `exam-q-${index + 1}`,
-      kind: 'question',
-      frequency: q.marks >= 4 ? 'high' : 'medium',
-      type: `Exam Question (${q.marks} mark${q.marks === 1 ? '' : 's'})`,
-      marks: q.marks,
-      content: `Q: ${q.question}`,
-      steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
-      answer: q.final_answer ? compressContent(q.final_answer, 200, 12) : '',
-      memoryHook: q.memory_hook || '',
-    })),
+    ...examQuestions.map((q, index) => {
+      const qName = q.question || `Exam Question ${index + 1}`;
+      return {
+        id: q.id || `exam-q-${index + 1}`,
+        kind: 'question',
+        frequency: q.marks >= 4 ? 'high' : 'medium',
+        type: `Exam Question (${q.marks} mark${q.marks === 1 ? '' : 's'})`,
+        marks: q.marks,
+        content: `Q: ${q.question}`,
+        steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
+        answer: q.final_answer ? compressContent(q.final_answer, 200, 12) : '',
+        memoryHook: q.memory_hook || '',
+        simpleExplanation: simpleExplain(q.question, 40),
+        analogy: makeAnalogy(q.question, chapter.name, q.final_answer || ''),
+        example: realWorldApply(q.question, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(q.question, subjectId, chapter.name),
+      };
+    }),
     ...theorems.slice(0, 2).map((t) => ({ kind: 'formula', frequency: 'medium', type: 'Theorem', content: `Theorem: ${t.name} — ${t.statement || ''}` })),
     ...exercises.slice(0, 3).map((e) => ({ kind: 'question', frequency: 'medium', type: 'Practice Question', content: `Q: ${e.question}` })),
     ...misconceptions.slice(0, 2).map((m) => ({ kind: 'definition', frequency: 'medium', type: 'Common Mistake', content: `Avoid: ${m.misconception || m}. Correct: ${m.correction || ''}` })),
@@ -753,7 +987,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
 
   // ---- Solved Exercises (Solve Like a Teacher) ----
   const solveliketeacher = exercises.length > 0
-    ? exercises.map((ex) => buildSolvedExercise(ex, subjectId))
+    ? exercises.map((ex) => buildSolvedExercise(ex, subjectId, chapter.name, chapter.subjectName || subjectId))
     : concepts.slice(0, 3).map((c, i) => ({
         id: i + 1,
         question: `Explain the fundamental concept of ${c.name || c.title} and outline its primary application.`,
@@ -800,14 +1034,25 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
 
   // ---- Shortcut Methods ----
   const shortcutmethods = shortcuts.length > 0
-    ? shortcuts.map((s) => ({
-        id: s.name || s.title || 'shortcut',
-        name: s.name || s.title || 'Shortcut Method',
-        method: compressContent(s.method || s.description || s.concept || '', 140, 18),
-        whenToUse: compressContent(s.when_to_use || s.real_numbers_application || s.concept || s.example || 'Use when the standard method is too lengthy for board exams.', 140, 18),
-        example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '',
-        traditional: compressContent(exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '', 140, 18),
-      }))
+    ? shortcuts.map((s) => {
+        const name = s.name || s.title || 'Shortcut';
+        const plain = s.method || s.description || s.concept || '';
+        return {
+          id: s.name || s.title || 'shortcut',
+          name,
+          kind: 'shortcut',
+          type: 'shortcut',
+          method: compressContent(plain, 140, 18),
+          whenToUse: compressContent(s.when_to_use || s.real_numbers_application || s.concept || s.example || 'Use when the standard method is too lengthy for board exams.', 140, 18),
+          example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '',
+          traditional: compressContent(exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '', 140, 18),
+          simpleExplanation: simpleExplain(plain, 40),
+          analogy: makeAnalogy(name, chapter.name, plain),
+          example: realWorldApply(name, subjectId, chapter.name),
+          realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+          memoryHook: memoryHook(plain, name),
+        };
+      })
     : concepts.slice(0, 5).map((c, i) => {
         const name = c.name || c.title || `Concept ${i + 1}`;
         const keyword = String(name).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4)[0] || '';
@@ -818,6 +1063,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
           name: `${name} — recall-first method`,
           method: compressContent(conceptText(c), 140, 18),
           whenToUse: compressContent(`When a board question tests ${name}.`, 140, 18),
+          simpleExplanation: simpleExplain(conceptText(c), 40),
+          analogy: makeAnalogy(name, chapter.name, conceptText(c)),
+          example: realWorldApply(name, subjectId, chapter.name),
+          realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+          memoryHook: memoryHook(conceptText(c), name),
           example: example?.question || example?.problem || '',
           traditional: 'Read the full concept, then answer using the recalled definition and example.',
         };
@@ -838,12 +1088,19 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const mistakeguide = misconceptions.length > 0
     ? misconceptions.map((m, index) => {
         const split = splitMisconception(m);
+        const name = (typeof m === 'string' ? m : m.misconception || 'Mistake') || `Mistake ${index + 1}`;
+        const plain = split.correction || split.misconception || '';
         return {
           id: (typeof m === 'string' ? `mistake-${index + 1}` : (m.id || m.misconception || 'mistake')),
           misconception: split.misconception,
           correction: compressContent(split.correction, 140, 18),
           whyItHappens: compressContent(typeof m === 'string' ? '' : (m.why || m.cause || m.reason || ''), 140, 18),
           howToAvoid: compressContent(typeof m === 'string' ? '' : (m.howToAvoid || m.avoid || ''), 140, 18),
+          simpleExplanation: simpleExplain(plain, 40),
+          analogy: makeAnalogy(name, chapter.name, plain),
+          example: realWorldApply(name, subjectId, chapter.name),
+          realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+          memoryHook: memoryHook(plain, name),
         };
       })
     : [
@@ -853,6 +1110,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
           correction: 'Always write the theorem name, governing law, and formula explicitly',
           whyItHappens: 'Rushing under time pressure',
           howToAvoid: 'Use the 4-step answer framework to capture step marks',
+          simpleExplanation: 'Write down every step and the rule you used, not just the final number.',
+          analogy: 'Like showing your work in a math exam so the teacher sees your thinking.',
+          example: 'For an HCF question, write each division step instead of jumping to 45.',
+          realWorldApplication: 'Use whenever writing board answers — markers award step marks for each correct step.',
+          memoryHook: 'Steps first, answer last.',
         },
         {
           id: 'mistake-2',
@@ -860,6 +1122,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
           correction: 'Circle the unit requirement in the question and verify upon completion',
           whyItHappens: 'Cognitive fatigue near exam end',
           howToAvoid: 'Check units during final review',
+          simpleExplanation: 'Always attach the correct unit (metre, second, kg) to your final answer.',
+          analogy: 'Like saying "5" instead of "5 kilograms" — the number alone is incomplete.',
+          example: 'Answer "5 kg" not just "5" when asked for mass.',
+          realWorldApplication: 'Use whenever answering numerical questions in Science or Mathematics board exams.',
+          memoryHook: 'Number + Unit = Complete Answer.',
         },
       ];
 
@@ -876,6 +1143,11 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
           pattern: e.question,
           type: e.difficulty || 'medium',
           solutionApproach: 'Identify the concept, apply the relevant formula/theorem, solve step-by-step, verify.',
+          simpleExplanation: simpleExplain(e.question, 40),
+          analogy: makeAnalogy(e.question, chapter.name, e.question),
+          example: realWorldApply(e.question, subjectId, chapter.name),
+          realWorldApplication: realWorldApply(e.question, subjectId, chapter.name),
+          memoryHook: memoryHook(e.question, patternType),
           similarQuestions: `See exercises in the same difficulty level (${e.difficulty || 'medium'}).`,
         };
       })
@@ -884,24 +1156,70 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         pattern: `Direct conceptual or descriptive question testing ${c.name || c.title}`,
         type: i % 2 === 0 ? 'simple' : 'medium',
         solutionApproach: 'State definition, provide mathematical or real-world example, summarize significance.',
+        simpleExplanation: simpleExplain(c.name || c.title || '', 40),
+        analogy: makeAnalogy(c.name || c.title, chapter.name, conceptText(c)),
+        example: realWorldApply(c.name || c.title, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(c.name || c.title, subjectId, chapter.name),
+        memoryHook: memoryHook(c.name || c.title, c.name || c.title),
         similarQuestions: 'Standard NCERT exercise questions',
       }));
 
   // ---- Formulasheet ----
   const rawFormulasheet = [
-    ...theorems.map((t) => ({ name: t.name, kind: 'formula', statement: t.statement || '', formula: t.statement || '', whenToUse: t.real_world_utility || 'Apply when the theorem condition is met', example: t.examples?.[0]?.problem || '' })),
-    ...shortcuts.map((s) => ({ name: s.name || s.title || 'Shortcut', kind: 'rule', statement: s.concept || s.description || '', formula: s.method || s.concept || '', whenToUse: s.when_to_use || s.real_numbers_application || s.concept || 'Use for quick calculation in board exams', example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '' })),
+    ...theorems.map((t) => {
+      const name = t.name || 'Theorem';
+      const plain = t.statement || t.real_world_utility || '';
+      return {
+        name,
+        kind: 'formula',
+        statement: t.statement || '',
+        formula: t.statement || '',
+        whenToUse: t.real_world_utility || 'Apply when the theorem condition is met',
+        example: t.examples?.[0]?.problem || '',
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+      };
+    }),
+    ...shortcuts.map((s) => {
+      const name = s.name || s.title || 'Shortcut';
+      const plain = s.method || s.description || s.concept || '';
+      return {
+        name,
+        kind: 'rule',
+        statement: s.concept || s.description || '',
+        formula: s.method || s.concept || '',
+        whenToUse: s.when_to_use || s.real_numbers_application || s.concept || 'Use for quick calculation in board exams',
+        example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '',
+        simpleExplanation: simpleExplain(plain, 40),
+        analogy: makeAnalogy(name, chapter.name, plain),
+        example: realWorldApply(name, subjectId, chapter.name),
+        realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+        memoryHook: memoryHook(plain, name),
+      };
+    }),
   ];
   const formulasheet = rawFormulasheet.length > 0
     ? rawFormulasheet
-    : concepts.slice(0, 5).map((c) => ({
-        name: c.name || c.title,
-        kind: subjectId === 'mathematics' || subjectId === 'science' ? 'rule' : 'pattern',
-        statement: conceptText(c),
-        formula: c.purpose || conceptText(c),
-        whenToUse: 'Apply when analyzing or writing board exam answers',
-        example: c.real_life_example || '',
-      }));
+    : concepts.slice(0, 5).map((c) => {
+        const name = c.name || c.title;
+        const plain = conceptText(c);
+        return {
+          name,
+          kind: subjectId === 'mathematics' || subjectId === 'science' ? 'rule' : 'pattern',
+          statement: plain,
+          formula: c.purpose || conceptText(c),
+          whenToUse: 'Apply when analyzing or writing board exam answers',
+          example: c.real_life_example || '',
+          simpleExplanation: simpleExplain(plain, 40),
+          analogy: makeAnalogy(name, chapter.name, plain),
+          example: realWorldApply(name, subjectId, chapter.name),
+          realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+          memoryHook: memoryHook(plain, name),
+        };
+      });
 
   // ---- Science-specific: Experiments ----
   let scienceExperiments = [];
@@ -921,11 +1239,20 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   }
 
   // ---- Cause & Effect ----
-  const causeeffect = concepts.map((c) => ({
-    cause: c.name || c.title || 'Concept',
-    effect: c.real_life_example || c.real_life_application || c.explanation || c.key_points?.[0] || '',
-    secondaryEffects: (c.key_points || []).slice(1, 3),
-  })).filter((row) => row.effect);
+  const causeeffect = concepts.map((c) => {
+    const name = c.name || c.title || 'Concept';
+    const plain = c.real_life_example || c.real_life_application || c.explanation || c.key_points?.[0] || '';
+    return {
+      cause: name,
+      effect: plain,
+      secondaryEffects: (c.key_points || []).slice(1, 3),
+      simpleExplanation: simpleExplain(plain, 40),
+      analogy: makeAnalogy(name, chapter.name, plain),
+      example: realWorldApply(name, subjectId, chapter.name),
+      realWorldApplication: realWorldApply(name, subjectId, chapter.name),
+      memoryHook: memoryHook(plain, name),
+    };
+  });
 
   // ---- Process Breakdown ----
   const normalizeSteps = (rawSteps, fallbackConcepts) => {
@@ -941,7 +1268,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const processbreakdown = {
     title: flowcharts[0]?.title || 'Process Breakdown',
     input: compressContent((lesson?.prerequisite_nodes || []).join(', ') || `${chapter.name} concepts and given data`, 160, 18),
-    steps: processSteps.map((s) => ({ ...s, name: compressContent(s.name || `Step ${s.step}`, 100, 12), description: compressContent(s.description || '', 140, 18) })),
+    steps: processSteps.map((s) => ({ ...s, name: compressContent(s.name || `Step ${s.step}`, 100, 12), description: compressContent(s.description || '', 140, 18), simpleExplanation: simpleExplain(s.name || `Step ${s.step}`, 30), analogy: makeAnalogy(s.name || `Step ${s.step}`, chapter.name, s.description || ''), realWorldApplication: realWorldApply(s.name || `Step ${s.step}`, subjectId, chapter.name), memoryHook: memoryHook(s.name || `Step ${s.step}`, `Step ${s.step}`) })),
     output: compressContent((lesson?.outcomes || [])[0] || `Understood ${chapter.name} process and solved board-style answers`, 160, 18),
     mermaid: flowchartSource(flowcharts[0]?.title || 'Process Breakdown', processSteps.map((s) => s.name)),
   };
