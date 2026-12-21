@@ -315,6 +315,16 @@ export interface PipelineStage {
   error?: string;
 }
 
+export interface TutorAlignment {
+  subjectId?: string | null;
+  chapterId?: string | null;
+  chapterName?: string | null;
+  coverage?: Record<string, number> | null;
+  textbookPages?: number[];
+  chunksByType?: Record<string, number>;
+  topics?: Array<{ id: string; name: string; conceptCount: number; textbookPages: number[]; chunkIds: string[] }>;
+}
+
 export interface TutorResponse {
   ok: boolean;
   answer: string;
@@ -333,6 +343,7 @@ export interface TutorResponse {
   provider?: { mode: string; model: string };
   intentMode?: IntentMode;
   analysis?: QueryAnalysis;
+  alignment?: TutorAlignment;
   graderVerdict?: 'PASS' | 'REWRITE_QUERY' | 'INSUFFICIENT_EVIDENCE';
   answerLayers?: LayeredAnswer | null;
   visualAid?: Visualization | null;
@@ -709,8 +720,50 @@ export interface LearningAid {
   personaView?: any;
   grounding?: {
     syllabusTopics: string[];
+    okfTopics?: Array<{ id: string; name: string; subjectId?: string; difficulty?: string; tags?: string[] }>;
     conceptIds: string[];
     sources: Array<{ book: string; pages?: string | number; topics?: string[]; url?: string }>;
+  };
+}
+
+export interface LearningAidAnswer {
+  ok: boolean;
+  aidId: string;
+  aidLabel: string;
+  mode: string;
+  answer: string;
+  simpleExplanation: string;
+  stepByStep: string[];
+  keyPoints?: string[];
+  followUp?: boolean;
+  followUpDepth?: number;
+  expandedExplanation?: string;
+  followUpStepByStep?: string[];
+  example: string;
+  whyItMatters: string;
+  followUps: string[];
+  sources: Array<{ chunkId: string; title: string; type: string; chapter?: string; subject?: string; page?: number; book?: string; anchor?: string }>;
+  okfTopics: Array<{ id: string; name: string; subjectId?: string; difficulty?: string; tags?: string[] }>;
+  focusConcept?: string;
+  matchedTerms?: string[];
+  checkpointId?: string;
+  evidence?: Array<{ chunkId?: string; title?: string; type?: string; chapter?: string; page?: number | null; book?: string; text: string }>;
+  agentTrace?: { observe: string[]; think: string[]; act: string[] };
+  alignment?: {
+    topics: Array<{ id: string; name: string; concepts: string[]; textbookPages: number[]; chunkIds: string[] }>;
+    concepts: Array<{ name: string; topicId: string | null; topicName: string | null }>;
+    textbookPages: number[];
+    chunksByType: Record<string, number>;
+    coverage: {
+      syllabusTopics: number;
+      okfTopics: number;
+      alignedTopics: number;
+      concepts: number;
+      alignedConcepts: number;
+      textbookChunks: number;
+      textbookPages: number;
+      retrievalChunks: number;
+    };
   };
 }
 export interface LearningAidsData {
@@ -724,6 +777,13 @@ export interface LearningAidsData {
   personaLabel?: string;
   topic?: { id: string; name: string; all: boolean; auto: boolean; basedOn: string };
   topics?: Array<{ id: string; name: string; type: string; conceptIds?: string[] }>;
+  okfTopics?: Array<{ id: string; name: string; subjectId?: string; difficulty?: string; tags?: string[] }>;
+  syllabusAlignment?: {
+    topics: Array<{ id: string; name: string; concepts: string[]; textbookPages: number[] }>;
+    concepts: Array<{ name: string; topicId: string | null; topicName: string | null }>;
+    textbookPages: number[];
+    coverage: Record<string, number>;
+  };
   aids: LearningAid[];
   aidsWithContent: LearningAid[];
   sharedContext?: any;

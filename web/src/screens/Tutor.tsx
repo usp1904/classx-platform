@@ -124,7 +124,7 @@ export default function Tutor() {
     const content = (override ?? question).trim();
     if (!content || loading) return;
     const userMessage: Message = { id: `u-${Date.now()}`, role: 'user', text: content };
-    const history = messages.slice(-6).map((message) => ({ role: message.role === 'tutor' ? 'assistant' : 'user', content: message.text }));
+    const history = messages.map((message) => ({ role: message.role === 'tutor' ? 'assistant' : 'user', content: message.text }));
     setMessages((current) => [...current, userMessage]);
     setQuestion('');
     setLoading(true);

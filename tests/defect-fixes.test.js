@@ -9,6 +9,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 test('D1: service worker busts stale shells (bumped cache, network-first navigations)', () => {
   const sw = read('web/public/sw.js');
   assert.ok(!sw.includes("const CACHE = 'classx-v1'"), 'stale v1 cache must not be served');
+  assert.ok(!sw.includes("const CACHE = 'classx-v3'"), 'UI bundle cache must be busted to v4');
   assert.match(sw, /request\.mode === 'navigate'/);
   assert.match(sw, /network-first/i);
 });

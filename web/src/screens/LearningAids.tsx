@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   BookOpen, Lightbulb, Zap, FileText, Target, Network, Share2, Menu,
@@ -455,70 +455,253 @@ function PersonaViewBlock({ view }: { view: any }) {
 }
 
 function AidAskBox({
+  aidId,
   aidLabel,
   subjectId,
   chapterId,
   persona,
 }: {
+  aidId: string;
   aidLabel: string;
   subjectId: string;
   chapterId: string;
   persona: string;
 }) {
   const [question, setQuestion] = useState('');
+  const [history, setHistory] = useState<Array<{ role: string; content: string }>>([]);
   const [asking, setAsking] = useState(false);
-  const [answer, setAnswer] = useState<{ text: string; example?: string } | null>(null);
+  const [stages, setStages] = useState<Array<{ name: string; status?: string; elapsedMs?: number; detail?: unknown }>>([]);
+  const [lastQuestion, setLastQuestion] = useState('');
+  const abortRef = useRef<AbortController | null>(null);
+  const [answer, setAnswer] = useState<{
+    text: string;
+    simpleExplanation?: string;
+    stepByStep?: string[];
+    keyPoints?: string[];
+    followUp?: boolean;
+    followUpDepth?: number;
+    expandedExplanation?: string;
+    followUpStepByStep?: string[];
+    example?: string;
+    whyItMatters?: string;
+    followUps?: string[];
+    sources?: Array<{ title: string; type?: string; chapter?: string; page?: number; book?: string }>;
+    okfTopics?: Array<{ id: string; name: string }>;
+    evidence?: Array<{ chunkId?: string; title?: string; type?: string; chapter?: string; page?: number | null; book?: string; text: string }>;
+    agentTrace?: { observe: string[]; think: string[]; act: string[] };
+  } | null>(null);
   const [error, setError] = useState('');
+
+  const runAsk = async (raw: string) => {
+    const q = raw.trim();
+    if (!q || asking) return;
+    const prior = history;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setLastQuestion(q);
+    setAsking(true);
+    setError('');
+    setStages([]);
+    try {
+      const res = await api.learningAidsAskStream(
+        { subjectId, chapterId, aidId, question: q, persona, history: prior },
+        {
+          signal: controller.signal,
+          onStage: (stage) => {
+            if (controller.signal.aborted) return;
+            setStages((prev) => {
+              const next = [...prev];
+              const index = next.findIndex((entry) => entry.name === stage.name);
+              if (index >= 0) next[index] = { ...next[index], ...stage };
+              else next.push(stage);
+              return next;
+            });
+          },
+        },
+      );
+      if (controller.signal.aborted) return;
+      const text = res.answer || 'No answer returned.';
+      setAnswer({
+        text,
+        simpleExplanation: res.simpleExplanation,
+        stepByStep: res.stepByStep,
+        keyPoints: res.keyPoints,
+        followUp: res.followUp,
+        followUpDepth: res.followUpDepth,
+        expandedExplanation: res.expandedExplanation,
+        followUpStepByStep: res.followUpStepByStep,
+        example: res.example,
+        whyItMatters: res.whyItMatters,
+        followUps: res.followUps,
+        sources: res.sources,
+        okfTopics: res.okfTopics,
+        evidence: res.evidence,
+        agentTrace: res.agentTrace,
+      });
+      setHistory([...prior, { role: 'user', content: q }, { role: 'assistant', content: text }]);
+      setQuestion('');
+    } catch (err) {
+      if (controller.signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) return;
+      setError(err instanceof Error ? err.message : 'Unable to ask this skill right now.');
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setAsking(false);
+      }
+    }
+  };
+
+  const stopAsk = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setAsking(false);
+  };
 
   const ask = async (e: React.FormEvent) => {
     e.preventDefault();
-    const q = question.trim();
-    if (!q || asking) return;
-    setAsking(true);
-    setError('');
-    try {
-      const res = await api.tutor({
-        question: q,
-        mode: 'board',
-        subjectId,
-        chapterId,
-        intentMode: 'BOARD_EXAM',
-        persona: { role: persona },
-      });
-      setAnswer({
-        text: res.answerLayers?.boardAnswer || res.answerLayers?.coreIntuition || res.answer || 'No answer returned.',
-        example: res.answerLayers?.coreIntuition || undefined,
-      });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to ask this skill right now.');
-    } finally {
-      setAsking(false);
-    }
+    await runAsk(question);
   };
+
+  const inputId = 'ask-' + aidLabel.replace(/\s+/g, '-').toLowerCase();
 
   return (
     <div className="p-3 rounded-xl bg-[#F3F1EC] border border-[#E4E2DD] space-y-2">
       <form onSubmit={ask} className="flex flex-wrap gap-2">
-        <label className="sr-only" htmlFor={`ask-${aidLabel.replace(/\s+/g, '-').toLowerCase()}`}>
+        <label className="sr-only" htmlFor={inputId}>
           Ask {aidLabel} about a topic
         </label>
         <input
-          id={`ask-${aidLabel.replace(/\s+/g, '-').toLowerCase()}`}
+          id={inputId}
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder={`Ask ${aidLabel} about any topic in this chapter…`}
+          placeholder={'Ask ' + aidLabel + ' about any topic in this chapter.'}
           className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-[#E4E2DD] bg-[#FAF9F6] text-xs text-[#18181B]"
         />
         <Button type="submit" variant="secondary" size="sm" disabled={asking || !question.trim()}>
-          {asking ? 'Asking…' : 'Ask this skill'}
+          {asking ? 'Asking.' : 'Ask this skill'}
         </Button>
+        {asking && (
+          <Button type="button" variant="secondary" size="sm" onClick={stopAsk}>
+            Stop
+          </Button>
+        )}
       </form>
-      {error && <p className="text-xs text-[#B91C1C]">{error}</p>}
+      {stages.length > 0 && (
+        <div className="flex flex-wrap gap-1 text-[11px] text-[#52525B]" aria-live="polite">
+          {stages.map((stage) => (
+            <span key={stage.name} className="px-2 py-0.5 rounded-full border border-[#E4E2DD] bg-[#FAF9F6]">
+              {stage.name.replace(/_/g, ' ')}{typeof stage.elapsedMs === 'number' ? ` ${stage.elapsedMs}ms` : ''}
+            </span>
+          ))}
+        </div>
+      )}
+      {history.length > 0 && (
+        <p className="text-[11px] text-[#52525B]">Follow-ups expand your previous answer and keep the current topic in focus.</p>
+      )}
+      {error && (
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#B91C1C]" role="alert">
+          <span>{error}</span>
+          {lastQuestion && (
+            <Button type="button" variant="secondary" size="sm" onClick={() => { void runAsk(lastQuestion); }}>
+              Retry
+            </Button>
+          )}
+        </div>
+      )}
       {answer && (
-        <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E4E2DD] space-y-1">
-          {answer.example && <p className="text-xs text-[#1B4332]">{answer.example}</p>}
-          <div className="text-xs text-[#18181B]"><RichText text={answer.text} /></div>
+        <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E4E2DD] space-y-2 text-xs text-[#18181B]">
+          <div><RichText text={answer.text} /></div>
+          {answer.simpleExplanation && (
+            <p><strong>In simple words:</strong> {answer.simpleExplanation}</p>
+          )}
+          {answer.keyPoints?.length ? (
+            <div>
+              <strong>Key points:</strong>
+              <ul className="list-disc pl-5 space-y-1">
+                {answer.keyPoints.map((point, idx) => <li key={idx}>{point}</li>)}
+              </ul>
+            </div>
+          ) : null}
+          {answer.stepByStep?.length ? (
+            <div>
+              <strong>Step by step:</strong>
+              <ol className="list-decimal pl-5 space-y-1">
+                {answer.stepByStep.map((step, idx) => <li key={idx}>{step}</li>)}
+              </ol>
+            </div>
+          ) : null}
+          {answer.expandedExplanation && (
+            <p><strong>More detail:</strong> {answer.expandedExplanation}</p>
+          )}
+          {answer.followUpStepByStep?.length ? (
+            <div>
+              <strong>Deeper step ladder:</strong>
+              <ol className="list-decimal pl-5 space-y-1">
+                {answer.followUpStepByStep.map((step, idx) => <li key={idx}>{step}</li>)}
+              </ol>
+            </div>
+          ) : null}
+          {answer.example && <p className="text-[#1B4332]"><strong>Example:</strong> {answer.example}</p>}
+          {answer.whyItMatters && <p><strong>Why it matters:</strong> {answer.whyItMatters}</p>}
+          {answer.okfTopics?.length ? (
+            <p className="text-[#52525B]"><strong>Syllabus metadata:</strong> {answer.okfTopics.map((t) => t.name).join(' ? ')}</p>
+          ) : null}
+          {answer.sources?.length ? (
+            <p className="text-[#52525B]">
+              <strong>Grounded in:</strong>{' '}
+              {answer.sources.map((s) => s.title + (s.page ? ' (p. ' + s.page + ')' : '')).join(' ? ')}
+            </p>
+          ) : null}
+          {answer.evidence?.length ? (
+            <details className="rounded-lg border border-[#E4E2DD] bg-white p-2">
+              <summary className="cursor-pointer text-[11px] font-medium text-[#52525B]">
+                Evidence ({answer.evidence.length})
+              </summary>
+              <div className="mt-2 space-y-2">
+                {answer.evidence.map((item, idx) => (
+                  <div key={item.chunkId || idx} className="space-y-1 border-t border-[#E4E2DD] pt-2 first:border-t-0 first:pt-0">
+                    <p className="text-[11px] font-medium text-[#18181B]">
+                      {item.title || item.chunkId || 'Source'}{item.page ? ` (p. ${item.page})` : ''}
+                    </p>
+                    <p className="whitespace-pre-wrap break-words text-[11px] text-[#52525B]">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ) : null}
+          {answer.agentTrace && (
+            <details className="rounded-lg border border-[#E4E2DD] bg-white p-2">
+              <summary className="cursor-pointer text-[11px] font-medium text-[#52525B]">Agent trace</summary>
+              <div className="mt-2 space-y-2 text-[11px] text-[#52525B]">
+                {(['observe', 'think', 'act'] as const).map((phase) => (
+                  answer.agentTrace?.[phase]?.length ? (
+                    <div key={phase}>
+                      <p className="font-medium capitalize text-[#18181B]">{phase}</p>
+                      <ul className="list-disc pl-4 space-y-0.5 break-words">
+                        {answer.agentTrace[phase].map((step, idx) => <li key={idx}>{step}</li>)}
+                      </ul>
+                    </div>
+                  ) : null
+                ))}
+              </div>
+            </details>
+          )}
+          {answer.followUps?.length ? (
+            <div className="flex flex-wrap gap-1">
+              {answer.followUps.map((followUp) => (
+                <button
+                  key={followUp}
+                  type="button"
+                  onClick={() => { setQuestion(followUp); void runAsk(followUp); }}
+                  className="px-2 py-1 rounded-md border border-[#E4E2DD] bg-white text-[11px] text-[#18181B]"
+                >
+                  {followUp}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
       )}
     </div>
@@ -815,6 +998,7 @@ export default function LearningAids() {
                     {renderAidData(aid.data, aid.id)}
                   </div>
                   <AidAskBox
+                    aidId={aid.id}
                     aidLabel={aid.label}
                     subjectId={subjectId}
                     chapterId={chapterId}

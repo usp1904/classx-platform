@@ -1,4 +1,4 @@
-const CACHE = 'classx-v3';
+const CACHE = 'classx-v4';
 const ASSETS = [
   './',
   './manifest.json',

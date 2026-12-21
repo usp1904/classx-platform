@@ -193,6 +193,7 @@ function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | 
 // server/data/learning-aids/**) and falls back to a lesson-derived build.
 import { applyPersonaToAids, resolvePersona, PERSONAS } from '../../../server/lib/agents/personas.js';
 import { resolveTopic } from '../../../server/lib/agents/topics.js';
+import { composeAidAnswer, makeHydePassage } from '../../../server/lib/agents/aid-compose.js';
 const MOCK_AID_IDS = [
   'tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters',
   'cheatsheet', 'recap', 'examnotes', 'mindmap', 'conceptmap',
@@ -2917,6 +2918,58 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
       query: q,
       results: results.slice(0, limit),
       diagnostics: { strategy: 'multimodel-mock', latencyMs: 4 },
+    } as unknown as T;
+  }
+
+    // 26b. POST /api/learning-aids/ask (metadata-correlated skill answer)
+  if (method === 'POST' && pathname === '/api/learning-aids/ask') {
+    const subjectId = String(body.subjectId || 'mathematics');
+    const chapterId = String(body.chapterId || 'real-numbers');
+    const aidId = String(body.aidId || 'tutormode');
+    const question = String(body.question || '').trim();
+    const persona = String(body.persona || 'student');
+    const history = Array.isArray(body.history) ? body.history : [];
+    const [lesson, curriculum, baseAids] = await Promise.all([
+      loadMockLesson(subjectId, chapterId) as Promise<any>,
+      loadRealCurriculum(),
+      loadMockLearningAids(subjectId, chapterId),
+    ]);
+    const chapterMeta = (curriculum as any)?.subjects
+      ?.find((s: any) => s.id === subjectId)
+      ?.chapters?.find((c: any) => c.id === chapterId);
+    const chapter = chapterMeta || {
+      id: chapterId,
+      subjectId,
+      name: baseAids.chapterName || chapterId,
+      subjectName: baseAids.subjectName || subjectId,
+      summary: '',
+      topics: [],
+    };
+    const okfTopics = baseAids.okfTopics?.length
+      ? baseAids.okfTopics
+      : (baseAids.topics || []).filter((t) => t.type !== 'all').map((t) => ({ id: t.id, name: t.name }));
+    const aidLabel = MOCK_AID_LABELS[aidId] || aidId;
+    const aidSpec = { id: aidId, label: aidLabel, goal: `Answer like the ${aidLabel} learning aid.` };
+    const hydePassage = makeHydePassage({ question, subjectId, chapter, lesson, okfTopics, aidSpec, history });
+    const answer = composeAidAnswer({
+      question,
+      subjectId,
+      chapterId,
+      chapter,
+      lesson,
+      aidId,
+      aidLabel,
+      aidSpec,
+      okfTopics,
+      chunks: [],
+      hydePassage,
+      persona,
+      history,
+    });
+    return {
+      ...answer,
+      mode: 'grounded-metadata',
+      retrieval: { strategy: 'mock-lesson-metadata', hyde: true, candidateCount: 0 },
     } as unknown as T;
   }
 

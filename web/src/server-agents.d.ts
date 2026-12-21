@@ -8,3 +8,8 @@ declare module '*/personas.js' {
 declare module '*/topics.js' {
   export function resolveTopic(opts?: any): any;
 }
+
+declare module '*/aid-compose.js' {
+  export function composeAidAnswer(opts?: any): any;
+  export function makeHydePassage(opts?: any): string;
+}

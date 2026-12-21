@@ -9,6 +9,7 @@ import type {
   IntentMode,
   LeaderboardEntry,
   LearningAid,
+  LearningAidAnswer,
   LearningAidsData,
   LearningAidsIds,
   LibraryData,
@@ -137,6 +138,65 @@ export const api = {
   },
   learningAidsIds: () => json<{ ok: boolean } & LearningAidsIds>('/api/learning-aids/ids'),
   learningAidsGroup: (group: string) => json<{ ok: boolean; group: string; aids: string[] }>(`/api/learning-aids/group/${group}`),
+  learningAidsAsk: (body: { subjectId: string; chapterId: string; aidId: string; question: string; persona?: string; history?: Array<{ role: string; content: string }> }) =>
+    json<LearningAidAnswer>('/api/learning-aids/ask', { method: 'POST', body: JSON.stringify(body) }),
+  learningAidsAskStream: async (
+    body: { subjectId: string; chapterId: string; aidId: string; question: string; persona?: string; history?: Array<{ role: string; content: string }> },
+    handlers: {
+      onStage?: (stage: { name: string; status?: string; detail?: unknown; elapsedMs?: number }) => void;
+      signal?: AbortSignal;
+    } = {},
+  ): Promise<LearningAidAnswer> => {
+    if (isMockMode()) {
+      handlers.onStage?.({ name: 'received', status: 'completed' });
+      const res = await json<LearningAidAnswer>('/api/learning-aids/ask', { method: 'POST', body: JSON.stringify(body) });
+      handlers.onStage?.({ name: 'completed', status: 'completed', detail: { cached: true } });
+      return res;
+    }
+    const response = await fetch('/api/learning-aids/ask/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: handlers.signal,
+    });
+    if (!response.ok || !response.body) {
+      throw new Error('Unable to stream this answer right now.');
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let finalAnswer: LearningAidAnswer | null = null;
+    let streamError = '';
+    const handleBlock = (block: string) => {
+      let event = 'message';
+      const dataLines: string[] = [];
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+      }
+      if (!dataLines.length) return;
+      let data: any = null;
+      try { data = JSON.parse(dataLines.join('\n')); } catch { return; }
+      if (event === 'stage') handlers.onStage?.(data);
+      else if (event === 'answer') finalAnswer = data as LearningAidAnswer;
+      else if (event === 'error') streamError = String(data?.error || 'Unable to stream this answer right now.');
+    };
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let boundary = buffer.indexOf('\n\n');
+      while (boundary !== -1) {
+        handleBlock(buffer.slice(0, boundary));
+        buffer = buffer.slice(boundary + 2);
+        boundary = buffer.indexOf('\n\n');
+      }
+    }
+    if (buffer.trim()) handleBlock(buffer);
+    if (streamError) throw new Error(streamError);
+    if (!finalAnswer) throw new Error('No answer returned.');
+    return finalAnswer;
+  },
   youtubeConfig: () => json<YouTubePlayerConfig>('/api/youtube/player-config'),
   youtubeValidate: (videoId: string) => json<YouTubeValidation>(`/api/youtube/validate/${encodeURIComponent(videoId)}`),
   youtubeSearch: (q: string, limit = 12) =>
