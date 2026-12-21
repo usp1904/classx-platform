@@ -938,3 +938,180 @@ Legend: "proposed Phase 8.x" = not covered by Phase 0–7; registered here as ne
 - **Nav / Learning-Aids / YouTube regressions (2026-12-11)** — Owner-reported: Learning Aids not working as required, back-navigation failing (blank page / page-not-found / network errors), YouTube videos not loading / buffering. Root causes fixed RED-first (`tests/nav-la-video-regressions.test.js`): (1) `/api/learning-aids/group/:group` shadowed by the `/:subjectId/:chapterId` route — static segments registered first; mock/static Learning Aids was a 5-aid stub, now serves real per-chapter payloads pre-rendered by `scripts/build-static.mjs` (gitignored `server/data/learning-aids/**`) with a lesson-derived fallback in `mockApi`, ids/group endpoints matching the server catalog. (2) Back-nav blanks: production served `index.html` with `Cache-Control: public, max-age=604800` (stale shell referencing dead hashed chunks) and the SPA fallback returned HTML 200 for missing `.js` chunks, so a stale tab's lazy import died silently — index is now `no-cache`, asset-like misses return 404 JSON, `App.tsx` has a chunk-load ErrorBoundary that reloads once then offers manual recovery, SW is `classx-v3` with a scope-relative offline fallback, and a real `favicon.svg` was added (the old fallback masked its absence). (3) `api.ts` auto-mock persisted `localStorage classx_mock_mode=true` after one transient failure, pinning students in stub data — now session-only. (4) `mockApi` glob loaders used a `typeof import.meta.glob` guard that survives Vite builds and discards the map in browsers (`.json` MIME failures fell back to embedded mini-data for lessons and aids) — direct call in try/catch now. (5) YouTube facade was gated on the validation round-trip, putting the play button seconds behind oEmbed — facade renders immediately (validation in background; a blocked verdict swaps it out pre-play) and the IFrame API warms via IntersectionObserver as well as hover/focus. Gates: regression suite 9/9, full suite 456/456 at the time, e2e PASS, browser-probed API mode + stale-chunk recovery (aborted lazy chunk → boundary reload → page renders) + GitHub-Pages static build.
 - **32 agent skills (2026-12-11)** — Learning Aids rebuilt as 32 independent agent skills inside the existing Learning Aids section (no new page/section): `server/lib/agents/registry.js` declares goal/reasoning/inputs/output-schema/handoffs per skill and is the catalog source of truth (original 30 + ELI + FlashCards); `context.js` builds the shared foundation context (curriculum structure + proficiency/learning history from progress; route resolves via `resolveUserId` + `getProgress`, guest defaults when anonymous, optional `?userId=`); new deterministic agents `eli.js` (levels 5/10/15/18: sentence caps, jargon replace/gloss, metrics), `flashcards.js` (basic/cloze/reverse), `mermaid.js` (mindmap/flowchart/concept-relation/diagram/process sources) and `quizmodes.js` (true/false + fill-blank derivations). Existing builders enriched additively to spec schemas with legacy locked fields preserved: structured TLDR/BigPicture/ChapterOverview/Recap, WhyItMatters exam field, ExamNotes kinds/frequency, concept relations with labels, cross-subject ConceptConnections, 4-level LearningPath with real completion from context, TutorMode socratic prompts/gaps, QuizMe 4 modes (MCQ/true-false/fill-blank/scenario) + adaptive target. UI (`web/src/components/learning-aids/`): `MermaidBlock` (lazy `mermaid@11`, strict + sanitized SVG, fallback), `FlashcardDeck`, `QuizMeRunner`, `EliViewer` — mounted only on card expand in the existing screen; counts dynamic; teacher-step shortcut/hook renderer bugs fixed. Design reviewed by a 3-investigator council (architecture: per-agent modules over rewrite; spec audit: additive schemas; UI/bundle: lazy components, no new page). `mermaid` ships as a separate lazy chunk (679 kB / 166 kB gzip, loads only on visual-aid expand). Originality guardrail now skips the generated `server/public` bundle only (vendor minified chunks false-tripped brand patterns; authored sources under `web/src` still fully scanned). SPEC-23, §8.x engine entry and `instructions.d/02_LEARNING_AIDS.md` updated 30→32. Gates: `tests/learning-aids-agents.test.js` 9/9 RED-first, full suite 465/465, typecheck 0, `npm run check` ok, `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34), browser-probed API mode (Mermaid SVG, ELI pills, flashcard flip, QuizMe check/feedback) + GitHub-Pages static build (badge `32 / 32 READY`); `npm audit` 2 low (pre-existing class, not force-fixed).
 - **Ship + Docker heap fix (2026-12-12)** — Committed `8388734` (31 files: both blocks above), pushed `main` + mirror `Siri_ClassX-Platform` (fast-forward, 0/0). Local `verify:sync:docker` then exposed a real deploy blocker: the Docker builder stage OOM-aborted (`exit 134`) because Rollup now parses the lazy `mermaid` chunk graph under the old `--max-old-space-size=512` builder cap (local Windows build passes — host heap is GBs). Builder heap raised to 1024 in `Dockerfile` (runner stays 512; Docker Desktop VM here is only ~2GB, so local image builds take >1h under host contention from long-running stacks — Render's builder is the parity proof for this ship, as in prior wedged-daemon entries). Sampling temperature policy: `TUTOR_TEMPERATURE` env clamped to 0.1–0.3 via `tutorTemperature()` in `server/lib/ai.js` (JS tutor default 0.25, agentic synthesis default 0.2; Python pipeline already 0.1/0.2).
+
+## 7r. Session Update — sync re-verified against current HEAD (this session)
+
+- `npm run verify:sync` re-ran against HEAD `a6e09b93a9d7249b4fa080ebff7a8b5bdcf20630` (branch `main`). `artifacts/sync-status.json` regenerated: tree clean, local == origin/main (0 ahead / 0 behind), no tracked secrets, docker context excludes `.env`/`.secrets`, package v1.0.0, node version contract ok, port/cookie contract ok, render.yaml branch `main` parity ok.
+- `npm run verify:sync:docker` **NOT completed this session**: local Docker image build exceeds the tool timeout (>1h under host contention, per §7o/§15.5). Docker daemon is running and `docker compose config` is valid, but the builder stage does not finish within the session window. Dangling containers/images from the timed-out run removed.
+- Result: local copy == Git == clean at `a6e09b9`. Docker parity vs current HEAD is **pending** — not claimed. Parity path is Render's Docker build (per §15.5 history) or a local `verify:sync:docker` run on a machine with uninterrupted builder time.
+- Unattended gates blocked on Docker: §13.3 item 11 (`npm run verify` + `verify:sync:docker`) and §15.2 step 11 (full verify + parity) remain `[ ]` until a clean `verify:sync:docker` passes against `a6e09b9`.
+
+## 7s. Session Update — Learning-aid detail/quality fix (this session)
+
+**Problem:** All 32 learning-aid skills emitted one-line or empty outputs ("trash" per user report). Root cause: every explanatory field was run through `compressContent(..., 140, 18)` (140 chars / 18 words max) in `server/lib/learning-aids.js`, strangling authored content into fragments. Chapters without rich authored fields fell back to generic one-liners (`"Use when the question tests X."`, empty hints, `"QED."`).
+
+**Fix** (`server/lib/learning-aids.js`):
+- Raised compression budgets: explanatory fields `explanation`/`reason`/`correction`/`whyItHappens`/`howToAvoid`/`method`/`whenToUse`/`discovery`/`result`/`impact`/`story`/`detail` now use 300 chars / 45 words; narrative fields (`scientificstory`) use 400 chars / 60 words. Intentionally short fields unchanged: chapterOverview summary (220/19, bounded lead by design), process step names (100/12), learnfromscratch (300).
+- Added `realLife` field to `keyideas` (was missing; value test expected it).
+- Fixed `tutormode` gap `hint` for string misconceptions (was empty; now reuses the misconception text). Non-string misconceptions get meaningful `whyItHappens`/`howToAvoid` defaults.
+- Improved generic fallbacks to draw from real concept text (`c.purpose`, `conceptText(c)`, chapter summary) instead of one-line strings (cheatsheet/shortcut `whenToUse`, mechanism explanation/howItWorks/outcome, scientificstory impact).
+
+**Test:** new `tests/learning-aids-detail.test.js` (RED first) asserts explanatory fields are non-empty, non-compression-truncated, and grounded across 8 real syllabus chapters (maths/science/social/english).
+
+**Gates:** 50/50 learning-aids tests pass (`tests/learning-aids-*.test.js`); `npm run check` ok (4/67/3079/14 packs); full suite 510/513 — the 3 failures (`persona-eval` ×2, `tutor-mark-weight`) are pre-existing on original code and unrelated to this change (verified via stash). `npm run verify:sync` PASS (clean tree, local == Git). Docker parity remains pending per §7r.
+
+## 7t. Session Update - Syllabus/textbook alignment + enterprise Agentic RAG plumbing (this session)
+
+**User directive:** align the CBSE syllabus with textbook content and use the production Agentic RAG pipeline for Learning Aids, Ask tutor, notes and content generation; keep Checkpoints, stores, streaming, hooks updated so progress is easy to track; record changes made and suggested fixes here.
+
+**Changes made so far (in working tree):**
+- OKF metadata alignment: `server/lib/okf-metadata.js` resolves topics by name/tag/chapter (`findByName`, `topicsForChapter`, `okfAlignResult` with chapter fallback). `server/lib/rag.js` stamps `okfTopicIds` on every lesson, textbook and supplement chunk. `server/lib/agents/topics.js` partial-matches focus topics to OKF metadata.
+- Shared alignment record: `server/lib/agents/syllabus-align.js` (pure) maps OKF topics <-> authored lesson concepts <-> retrieved textbook pages/chunks into one `alignment` object with `coverage` counters. Consumed by `composeAidAnswer` (`server/lib/agents/aid-compose.js`), `answerLearningAidQuestion` (`server/lib/agents/aid-answer.js`) and `buildLearningAids` (`syllabusAlignment` in payload) so notes/content generation can reuse the same mapping.
+- Ask tutor / Learning Aids ask: `POST /api/learning-aids/ask` (metadata-grounded answer with HyDE passage + semantic query over multimodal RAG, OKF metadata topics, sources, alignment) and `POST /api/learning-aids/ask/stream` (SSE stage events -> answer -> done).
+- Checkpoint store + hooks: `server/lib/agents/checkpoint-store.js` (in-memory TTL/capped run store, `registerHook`/`emitHook`, hashed question only, no raw question text) wired into ask pipeline (`received -> metadata_aligned -> retrieved -> composed -> completed`, `checkpointId`) and `runAgenticRag` (`agentic-rag` checkpoints, `rag:started` / `rag:completed` hooks). `GET /api/learning-aids/checkpoints` and `GET /api/learning-aids/checkpoints/:id` expose progress.
+- Shared student-voice helpers (`server/lib/agents/student-voice.js`) used by learning aids; detail budgets fixed (7s).
+- Tests: `tests/learning-aids-metadata.test.js` (7), `tests/learning-aids-detail.test.js`, new `tests/agentic-rag-platform.test.js` (alignment, learning-aids payload alignment, ask checkpoints/hooks, SSE streaming, tutor checkpoint hooks, wiring/docs).
+
+**Progress tracking (keep updated each session):**
+
+| Track | Status | Evidence / next checkpoint |
+|---|---|---|
+| Checkpoints | [x] In-memory run checkpoints (aid ask + agentic tutor), TTL 30m, cap 200, hashed question | `tests/agentic-rag-platform.test.js`; next: Redis/DB-backed checkpoint store for multi-instance |
+| Stores | [x] Run checkpoint store + OKF/alignment derivation; existing memory/Redis session + tutor cache stores | next: persist alignment/checkpoints in Redis when `REDIS_URL` set; bounded eviction metrics on `/api/health` |
+| Streaming | [x] SSE `/api/learning-aids/ask/stream` (stage/answer/done); UI still uses JSON ask | next: wire `LearningAids.tsx` stream reader; add tutor SSE streaming |
+| Hooks | [x] Hook registry + events `checkpoint`, `checkpoint:<status>`, `rag:started`, `rag:completed` | next: audit/metric hook subscriber; tutor request-level hooks |
+| Syllabus <-> textbook alignment | [x] Shared `alignSyllabusContent` + OKF topic IDs on lesson/textbook/supplement chunks + payload `syllabusAlignment` | next: expose alignment coverage in `/api/health` and notes/content-generation endpoints |
+| Ask tutor / Learning Aids ask | [x] Metadata ask endpoint + streaming + HyDE + sources/alignment | next: rate-limit/quota parity with `/api/tutor`, provider synthesis when key exists |
+| Notes / content generation | [x] Alignment helper reusable; learning-aids payload exposes it | next: generate/validate notes against aligned textbook pages; flag topics with no textbook page |
+
+**Suggested changes and fixes to implement next:**
+1. **Persistent stores:** move checkpoints (and optionally alignment cache) from process memory to Redis when `REDIS_URL` is set; fall back to memory. Add retention cleanup + counters to `/api/health`.
+2. **Streaming everywhere:** consume `/api/learning-aids/ask/stream` in `AidAskBox` (EventSource/fetch stream) with stage progress; add `/api/tutor/stream` reusing `runAgenticRag` checkpoint stages.
+3. **Content generation from alignment:** let notes/content generators request `alignSyllabusContent` for a chapter and require every OKF topic to cite a textbook page or authored concept; surface uncovered topics in coverage.
+4. **Enterprise retrieval upgrades:** real embedding/rerank provider is opt-in but untested against live endpoint here; add Recall@K alignment eval + drift floors, chunk-level topic coverage metrics, and graph expansion metrics on `/api/health`.
+5. **Guard parity:** apply tutor rate limit/quota/moderation/cache/validation gate to `/api/learning-aids/ask` and `/ask/stream` (currently only basic validation).
+6. **Tutor alignment:** include chapter `alignment` summary in `/api/tutor` and `/api/rag/analyze` responses (retrieval already carries OKF topic metadata and textbook page citations).
+7. **Provider LLM + streaming synthesis:** when a provider key is configured, stream tokens while still emitting checkpoint stages; keep grounded-fallback deterministic offline.
+8. **Docs/exports:** update `AGENTS.md` capability matrix + `Last verified` after the next commit; keep this section's checklist current every session.
+
+## 7u. Session Update - Unlimited full responses + follow-up expansion (this session)
+
+**User directive:** remove response-generation limits so Learning Aids and Ask tutor keep full, detailed, student-level explanations; avoid vague outcomes; use bullets where useful; expand topic explanations on follow-up questions.
+
+**Changes made:**
+- Response helpers: `server/lib/agents/student-voice.js` (`simpleExplain`, `memoryHook`) no longer clip sentences/words/chars. `server/lib/learning-aids.js` (`truncateWords`, `leadSentence`, `compressContent`, `terminate`) keeps full authored text; legacy budget arguments are accepted but ignored.
+- Metadata ask composer: `server/lib/agents/aid-compose.js` `clip` is full-text; added `normalizeHistory`, `historyText`, `asSentence`, `uniqueTexts`; `makeHydePassage` includes full prior conversation; compose detects follow-ups, retains prior topic focus, appends retrieved chunk text, and returns `keyPoints`, `followUp`, `followUpDepth`, `expandedExplanation`, `followUpStepByStep`.
+- Ask pipeline: `server/lib/agents/aid-answer.js` forwards `history` into alignment/HyDE/RAG/compose, hashes history+question for checkpoints, and streams history; `server/index.js` forwards request history (no `.slice(-6)` cap) and full fallback chunk content.
+- Tutor: `server/lib/ai.js` accepts full history, removes provider `max_tokens`, context `slice(0, 1200)` and `history.slice(-2)`, includes prior conversation in `buildPrompt`, prompts for thorough answers + bullets + follow-up expansion, and returns full fallback passages. `server/lib/agentic-rag.js` removes `history.slice(-2)`, `max_tokens`, and context text `slice(0, 500)`, and passes prior conversation into LLM synthesis. `web/src/screens/Tutor.tsx` sends all messages (no `slice(-6)`).
+- UI/API: `web/src/types.ts` adds answer fields; `web/src/api.ts` accepts `history`; `web/src/services/mockApi.ts` passes `history`; `web/src/screens/LearningAids.tsx` `AidAskBox` keeps conversation history, renders `keyPoints`/`expandedExplanation`/`followUpStepByStep`, and follow-up buttons auto-submit with prior turns.
+- Quality tests reconciled with the no-cap contract: `server/lib/agents/aid-eval.js` removes the 34-word bigpicture cap; `tests/learning-aids-quality.test.js` checks substantive readable text without arbitrary word caps. New `tests/learning-aids-no-limits.test.js` covers unlimited helpers, full composed answer, full chapter overview, follow-up expansion/history, tutor prompt history/no `max_tokens`, and UI history rendering.
+
+**Gates:** `tests/learning-aids-no-limits.test.js` 6/6; `tests/learning-aids-quality.test.js` 4/4; `tests/tutor.test.js` + `tests/security.test.js` + `tests/agentic-rag-citations.test.js` 33/33; `tests/mock-api.test.js` + `tests/learning-aids-persona-topic.test.js` 42/42; `npm run typecheck` 0 errors.
+
+**Suggested next:**
+1. Wire streaming stage UI (`/api/learning-aids/ask/stream`) into `AidAskBox`.
+2. Persist checkpoints/alignment in Redis when `REDIS_URL` is set with retention counters.
+3. Apply tutor quota/rate-limit/moderation/cache parity to Learning Aids ask endpoints.
+
+## 7v. Session Update - Intelligent synthesized outcomes (this session)
+
+**User directive:** Learning Aids and Ask-tutor outcomes must be intelligent, polished, audience-aware responses synthesized from OKF metadata + lesson structure + RAG. Source passages are evidence only and must not be pasted verbatim into the learner-facing answer.
+
+**Changes made:**
+- New pure module `server/lib/agents/outcome-synthesizer.js`: builds an observe/think/act fact packet from learning outcomes, concept purpose/key points, formula-sheet rows, worked examples, misconceptions and chapter metadata. Emits persona-specific answers (`student`: Big idea, Why it works, How to use it, Common mistake, Exam framing, Check yourself; `teacher`: Teaching objective, Board-ready explanation, Reasoning and marking points, Misconception clinic, Classroom check; `parent`: What your child is learning, Why it matters, Simple example, How to help at home, What to ask). Formula focus resolves by token coverage (e.g. cone question selects the Cone formula row). Added `polishChapterOverview()` for concise orientation summaries. Full source text is returned in `evidence` with observe/think/act `agentTrace`; raw source is never pasted into `answer`.
+- `server/lib/agents/aid-compose.js` now calls `synthesizeOutcome()` and returns synthesized `answer`, `simpleExplanation`, `stepByStep`, `keyPoints`, `whyItMatters`, `example`, `expandedExplanation`, plus `evidence`, `agentTrace`, and resolved `focusConcept`. The old retrieved-text append and secondary raw paragraph body were removed; existing `sources`, `alignment`, `okfTopics` and follow-up history behavior are preserved.
+- `server/lib/learning-aids.js`: TL;DR, Chapter Overview and Learn From Scratch use `polishChapterOverview()` instead of copying `chapter.summary`; Chapter Overview keeps the raw authored summary in `sourceSummary`.
+- `web/src/types.ts`: `LearningAidAnswer` declares optional `evidence` and `agentTrace`.
+- Tests (RED first, then GREEN):
+  - New `tests/learning-aids-intelligent-outcome.test.js` (3): synthesized student outcome with sections + separate evidence + trace; distinct student/teacher/parent outcomes; polished chapter overview (not raw summary).
+  - Deliberately redirected old copy-paste expectations without weakening them: `tests/learning-aids-no-limits.test.js` now asserts full source is preserved in `evidence[0].text` (unclipped) while answer is substantive and excludes the raw marker, and Chapter Overview keeps raw `sourceSummary` while `summary` is synthesized; `tests/learning-aids-compression.test.js` now asserts Learn From Scratch summary/what are polished orientations rather than raw copies.
+- No-limit work remains: full source passages are never clipped (only moved to `evidence`); synthesized answers are substantive; follow-ups still retain prior topic focus.
+
+**Gates:** `node --test tests/learning-aids-intelligent-outcome.test.js tests/learning-aids-no-limits.test.js tests/learning-aids-compression.test.js tests/learning-aids-quality.test.js tests/learning-aids-metadata.test.js tests/learning-aids-persona-topic.test.js tests/mock-api.test.js tests/tutor.test.js tests/security.test.js tests/agentic-rag-citations.test.js` = 99/99 pass. Synthetic matrix across all 67 chapters x student/teacher/parent = 201/201 substantive, no `[object Object]`, evidence+agentTrace present. `npm run typecheck` = 0 errors; `npm run check` = ok (4/67/3079).
+Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2), `tests/tutor-mark-weight.test.js`.
+
+**Suggested next:**
+1. Wire streaming stage UI (`/api/learning-aids/ask/stream`) into `AidAskBox`; if desired, expose an expandable Evidence/Agent-trace panel (full passages already returned, not pasted into answers).
+2. Persist checkpoints/alignment in Redis when `REDIS_URL` is set with retention counters.
+3. Apply tutor quota/rate-limit/moderation/cache parity to Learning Aids ask endpoints.
+
+## 7w. Session Update - Localhost recovery + full handoff backlog (2026-12-21)
+
+**Reported issue:** `http://localhost:8787` was down and content rendering failed.
+
+**Root cause / fix:**
+- No `node server/index.js` process was listening on `:8787` and no dev API/Vite process was running.
+- Started the production API on `:8787` (`node server/index.js`, log in `%TEMP%\classx-platform.log`, error log in `%TEMP%\classx-platform.err.log`). Health returned `ok:true` with 4 subjects / 67 chapters / 3079 questions / 7660 RAG chunks.
+- `server/public/index.html` was stale (last built 2026-12-16; `web/src` changed 2026-12-21). Rebuilt with `npm run build` so the SPA now serves the latest LearningAids/Tutor history UI.
+- Live API smoke passed: `/api/health`, `/api/curriculum`, `/api/chapters/mathematics/real-numbers`, `/api/learning-aids/mathematics/surface-areas-and-volumes`, `POST /api/learning-aids/ask` (student synthesized answer, evidence 8, `## Big idea`), `POST /api/tutor` (grounded answer, 3 sources).
+- Headless Edge smoke passed on `/`, `/courses/mathematics/surface-areas-and-volumes`, `/learning-aids/mathematics/surface-areas-and-volumes`, and `/tutor`: substantial rendered text, zero page errors, zero console errors, zero HTTP >=400 responses.
+- Note: the running process is in-memory; restarting it invalidates active practice/exam sessions.
+
+**Current verification state:**
+- Targeted intelligent-outcome + Learning Aids + mock/tutor/security/citation suites: 99/99 pass.
+- Synthetic chapter matrix: 201/201 student/teacher/parent outcomes substantive with evidence + agentTrace, no `[object Object]`.
+- `npm run typecheck`: 0 errors. `npm run check`: ok (4/67/3079). `npm run build`: succeeded, with pre-existing >500 kB chunk warnings (mermaid, cyto, some lesson chunks).
+- Known pre-existing unrelated failures: `tests/persona-eval.test.mjs` (x2), `tests/tutor-mark-weight.test.js`.
+- All current work is uncommitted/unpushed.
+
+**Pending to complete (existing session work):**
+1. Commit and push the current uncommitted tree to `main` and mirror branch `Siri_ClassX-Platform` after review; keep commits split by concern (outcome synthesis/tests, localhost/build docs, prior alignment/ask work).
+2. Wire SSE streaming (`POST /api/learning-aids/ask/stream`) into `AidAskBox` with stage progress; add `/api/tutor/stream` reusing checkpoint stages.
+3. Add an expandable Evidence / Agent trace panel in `AidAskBox` (API already returns full `evidence` + `agentTrace`; intentionally not pasted into the answer).
+4. Persist checkpoints/alignment (and optionally tutor cache) in Redis when `REDIS_URL` is set; memory fallback + retention cleanup + counters in `/api/health`.
+5. Apply tutor guard parity to `/api/learning-aids/ask` + `/ask/stream`: per-identity quota, rate limit, input moderation, response cache and validation gate.
+6. Include chapter `alignment` summary in `/api/tutor` and `/api/rag/analyze` responses.
+7. When an LLM provider key is configured, stream provider tokens while emitting checkpoint stages; keep deterministic `grounded-fallback` and synthesized metadata outcomes as the offline path. No key is available in this environment.
+8. Fix the two pre-existing test failures (`tests/persona-eval.test.mjs`, `tests/tutor-mark-weight.test.js`) without weakening checks; run full `npm test` and full `npm run verify` / `npm run e2e` when timeouts permit.
+9. Re-run `npm run verify:sync:docker` and Render/GitHub Pages smoke after commit/push; Docker parity is currently pending.
+10. Re-check mobile 390x844 overflow and accessibility for the updated `AidAskBox` (new fields/history/follow-up buttons) and confirm the service worker cache version is bumped if the UI bundle changed.
+
+**What to build further (roadmap, prioritized):**
+- **P0 - Agentic outcome quality:** add per-persona golden-set evals for synthesized outcomes (student/teacher/parent), check groundedness/no-copy-paste on all 67 chapters, and add drift floors so a future prompt/retriever change cannot regress into raw copy-paste. Add explicit evidence citations in UI with page/book anchor links.
+- **P0 - Streaming + persistence:** stream stage events to UI; persist checkpoint/alignment stores in Redis/Postgres with TTL and eviction metrics; make sessions survive restarts for production use.
+- **P0 - Guard/cache parity:** quota/rate-limit/moderation/cache/validation gate on all Learning Aids ask routes; audit trail entries for ask requests; consistent error JSON and no raw internal details.
+- **P1 - RAG production layers:** connectors (LMS/S3/Drive/webhook batch), OCR/layout/table/figure/equation extraction, page/bbox provenance, vector DB/object store, incremental update + deletion propagation, entity/relation graph with versioning, LLM query planner/decomposition/tool routing, multimodal image/table indices. Keep local dependency-free defaults and opt-in providers.
+- **P1 - Observability:** Recall@K and alignment-coverage metrics, chapter/topic retrieval evals, external trace backend, A/B and drift dashboards, admin trace retention controls. Currently only in-memory `/api/health.ragTelemetry`, `/api/eval/persona`, capped admin traces.
+- **P1 - Content generation from alignment:** require every OKF topic to attach to an authored concept or textbook page; flag uncovered topics in coverage; use alignment to generate and validate notes/exam questions. Keep raw textbook OKF bundle (gitignored) out of deploy unless redistributed intentionally.
+- **P1 - Deployment/ops:** Cloudflare secrets/DNS (account-side), YouTube Studio allowlist for 150/153, Render/Pages live smoke after next deploy, Docker verify on healthy daemon, VPS/PM2/Nginx path validation, health/commit sync proof.
+- **P2 - UX/performance:** reduce >500 kB chunks (mermaid/cytoscape lesson bundles) with deeper dynamic import; add offline/PWA cache invalidation test for new answer fields; improve Learning Aids ask UI with collapsible sources/evidence, loading stages, error recovery, and keyboard/a11y polish.
+- **P2 - Multi-tenant/security:** SaaS multi-tenancy, KMS, Redis/edge persistence for quota/audit/rate limits, external moderation provider integration; currently intentionally single-deployment by scope.
+
+**Local server operations:**
+- Start API: `node server/index.js` (or `npm start`); health at `http://localhost:8787/api/health`.
+- Rebuild SPA when `web/src/**` changes: `npm run build` (writes `server/public`, served by API).
+- If port is down: check `Get-NetTCPConnection -LocalPort 8787 -State Listen`, start process with logs, then smoke `/api/health` and `/`.
+
+## 7x. Session Update - Backlog checkpoint, regression fixes, guard parity, alignment summary (2026-12-22)
+
+**Checkpoint object:** Keep this section as the durable task registry. Mark each item done only when its acceptance gate passes; do not leave an item implicit. Runtime agent checkpoints are in `server/lib/agents/checkpoint-store.js` (memory by default, Redis write-through via `REDIS_URL`, TTL + newest-run cap).
+
+**Completed this slice:**
+1. **Mark-weight regression fixed** (`server/lib/agentic-rag.js`): matched authored exam answers are grouped to the requested mark count; every emitted step is `[1 Mark]`. Gate: `tests/tutor-mark-weight.test.js`.
+2. **Persona refusal regression fixed** (`server/lib/agentic-rag.js`, `backend/rag/grader.py`): `ANSWERABILITY_COVERAGE_THRESHOLD` raised `0.5 -> 0.6`; unrelated football question now refuses, golden positives still pass. Gate: `tests/persona-eval.test.mjs`, `tests/agentic-rag-answerability.test.js`.
+3. **Durable checkpoint store** (`server/lib/agents/checkpoint-store.js`): shared Redis-style persistence/read-through, newest-run cap, degradation/error counter, async snapshot/list/stats; `/api/health` and `/api/admin/status` expose `checkpointStore`. Gate: `tests/checkpoint-store.test.js` 3/3, `tests/agentic-rag-platform.test.js` 9/9.
+4. **Learning-aid validation gate** (`server/lib/response-guard.js`): `validateLearningAidResponse` / `applyLearningAidValidationGate` require real answer text and `sources.chunkId subsetOf retrieval.usedChunkIds`; failures withhold answer + structured fields. Gate: `tests/response-guard.test.js` 12/12.
+5. **Ask pipeline citation provenance** (`server/lib/agents/aid-answer.js`): adds `retrieval.usedChunkIds` from composed sources and applies the learning-aid validation gate; SSE supports a cached answer/checkpoint path and generic error text.
+6. **Ask guard parity** (`server/index.js`): `/api/learning-aids/ask` and `/ask/stream` now share `learningAidsAskRateLimit`, profanity moderation, per-identity `tutorQuota`, history-free hybrid cache with `mode=learning-aid:<aidId>`, audit records, forwarded history, and consistent 400/413/429/500 JSON. Gate: `tests/agentic-rag-platform.test.js` wiring + `tests/response-guard.test.js`.
+7. **Tutor/analyze alignment summary** (`server/lib/agentic-rag.js`, `server/index.js`, `web/src/types.ts`): `summarizeTutorAlignment()` returns chapter topic coverage, textbook pages, chunks-by-type and focused topic chunk IDs; included on `runAgenticRag()` results, tutor fallback, and `/api/tutor` + `/api/rag/analyze` (both use `runAgenticRag`). Gate: `tests/agentic-rag-platform.test.js` 18/18 with guard suite.
+8. **UI streaming** (`web/src/api.ts`, `web/src/screens/LearningAids.tsx`): `api.learningAidsAskStream()` parses SSE stage/answer/error/done events with static-mock fallback; `AidAskBox` renders stage chips, Stop via `AbortController`, Retry on error, and marks checkpoint completion only after validation.
+9. **Evidence/trace UI** (`LearningAids.tsx`): collapsible `Evidence (n)` panel with page/book/chunk text and `Agent trace` observe/think/act panel; never pasted into answer.
+10. **Tutor stream** (`server/index.js`): `POST /api/tutor/stream` shares moderation/quota/cache, streams checkpoint pipeline stages plus cached path, applies validation gate, emits `answer`/`done`/generic `error`.
+11. **Mobile/offline** (`web/public/sw.js`): cache bumped `classx-v3 -> classx-v4`; headless Edge at 390x844 showed 0 horizontal overflow, Evidence (8), Agent trace, 0 console errors.
+
+**Open checkpoints (must finish before session close):**
+- [x] **P0 UI streaming** - wired `POST /api/learning-aids/ask/stream` into `AidAskBox` with stage progress + Stop/Retry; added `/api/tutor/stream`. Gate: live SSE smoke + 390x844 browser run.
+- [x] **P0 Evidence/trace UI** - collapsible Evidence + Agent trace in `AidAskBox`; Gate: mobile browser smoke no overflow/errors, full evidence retained.
+- [x] **P0 Remaining persistence** - checkpoint runs + alignment coverage summaries persist in the shared Redis-write-through store (fallback memory); hybrid tutor cache already uses Redis when available. Gate: `tests/checkpoint-store.test.js` 3/3, `/api/health.checkpointStore`.
+- [ ] **P1 Provider streaming** - stream tokens when `OPENAI_API_KEY`/`OPENROUTER_API_KEY` exists while preserving deterministic offline path; no key in this env, so add provider-mock test only.
+- [x] **P1 Docs/contracts** - `AGENTS.md` + `INSTRUCTIONS.md` updated for guard parity, alignment summary, store, UI streaming/evidence, service-worker cache bump.
+- [ ] **P0 Verification** - targeted suites pass (`learning-aids-*`, guard, platform, checkpoint, persona, mark-weight); `npm run typecheck` 0, `npm run check` ok, `npm run build` succeeded; full `npm test` + `npm run e2e` still pending due timeout. Live PID `4024` on `:8787` serves latest routes.
+- [ ] **P0 Ship** - review diff, split commits by concern, push `main` + mirror `Siri_ClassX-Platform`, run `npm run verify:sync:docker`, Render/Pages smoke. No commit yet.
+- [ ] **P0 Golden-set outcomes** - per-persona synthesized outcome golden evals + drift floors, groundedness/no-copy-paste across all 67 chapters.
+- [ ] **P1 Production RAG layers** - connectors, OCR/layout/table/figure extraction, bbox provenance, vector DB/object store, incremental update/deletion, entity/relation graph, LLM query planner, multimodal indices; keep dependency-free defaults.
+- [ ] **P1 Observability/content/ops** - Recall@K + alignment coverage metrics, admin traces/drift, topic coverage enforcement for notes/questions, Cloudflare secrets/DNS, YouTube allowlist, VPS/nginx checks.
+- [ ] **P2 UX/security** - split >500 kB chunks, offline cache invalidation test, multi-tenant/KMS/external moderation/Redis quota+audit persistence.
+
+**Do not regress:** `sources` must stay subset of `usedChunkIds`; raw source passages stay in `evidence`; no LLM keys claimed; PowerShell `.Replace()` with `\n` inserts literal `\\n` (use edit tool or Node LF writes); CRLF files must preserve line endings.
+
+**Verification after this slice:** `tests/agentic-rag-platform.test.js tests/response-guard.test.js` 18/18; `tests/learning-aids-metadata.test.js` 7/7; learning-aid suite (`no-limits`, `quality`, `intelligent-outcome`, `compression`, `checkpoint-store`) 20/20; targeted regression suite 13/13. Live smoke: `/api/health` ok (checkpointStore memory), ask-stream + tutor-stream SSE include stage/answer/done, `/api/tutor` + `/api/rag/analyze` alignment coverage for `real-numbers`, 413 on >2000-char ask. Browser: 390x844 overflow 0, no console errors.
