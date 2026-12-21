@@ -13,6 +13,8 @@ import { resolveProvider, tutorTemperature } from './ai.js';
 import { composePersonaAnswer } from './persona-composer.js';
 import { verifyGroundedLayers } from './grounding-verifier.js';
 import { recordRagMetric } from './rag-telemetry.js';
+import { runStore, emitHook, hashQuestion } from './agents/checkpoint-store.js';
+import { alignSyllabusContent } from './agents/syllabus-align.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -166,10 +168,73 @@ export function buildAnswerPlan(persona) {
   };
 }
 
+export function summarizeTutorAlignment({ subjectId, chapterId, sources = [] } = {}) {
+  const resolvedSubject = subjectId || null;
+  const resolvedChapter = resolveChapterSlug(chapterId);
+  const chapter = resolvedSubject && resolvedChapter ? getChapter(resolvedSubject, resolvedChapter) : null;
+  if (!chapter) {
+    return { subjectId: resolvedSubject, chapterId: resolvedChapter || chapterId || null, chapterName: null, coverage: null, topics: [] };
+  }
+  const lesson = getLesson(resolvedSubject, chapter.id);
+  const okfTopics = okfIndex.topicsForChapter(resolvedSubject, chapter);
+  const chunks = (Array.isArray(sources) ? sources : []).map((source) => ({
+    id: source?.chunkId || source?.id || null,
+    title: source?.title || '',
+    text: source?.excerpt || source?.text || '',
+    type: source?.type || 'source',
+    page: source?.page ?? null,
+    pdfPage: source?.pdfPage ?? null,
+    book: source?.book || null,
+    okf: source?.okf,
+  }));
+  const full = alignSyllabusContent({ subjectId: resolvedSubject, chapter, lesson, okfTopics, chunks });
+  return {
+    subjectId: full.subjectId,
+    chapterId: full.chapterId,
+    chapterName: full.chapterName,
+    coverage: full.coverage,
+    textbookPages: full.textbookPages,
+    chunksByType: full.chunksByType,
+    topics: full.topics.map((topic) => ({
+      id: topic.id,
+      name: topic.name,
+      conceptCount: topic.concepts.length,
+      textbookPages: topic.textbookPages,
+      chunkIds: (topic.chunkIds || []).slice(0, 6),
+    })),
+  };
+}
+
 export async function runAgenticRag(options = {}) {
   const persona = resolvePersona(options);
   const startedAt = Date.now();
-  const result = await runAgenticRagCore(options);
+  const run = runStore.start({
+    kind: 'agentic-rag',
+    subjectId: options.subjectId || null,
+    chapterId: options.chapterId || null,
+    questionHash: hashQuestion(options.question || ''),
+    metadata: { persona, intentMode: options.intentMode || null },
+  });
+  emitHook('rag:started', { checkpointId: run.id, kind: 'agentic-rag' });
+  let result;
+  try {
+    result = await runAgenticRagCore(options);
+  } catch (error) {
+    runStore.stage(run.id, 'error', 'failed', { message: String(error?.message || error) });
+    runStore.finish(run.id, 'failed', { error: String(error?.message || error) });
+    throw error;
+  }
+  for (const stage of Array.isArray(result.pipelineStages) ? result.pipelineStages : []) {
+    runStore.stage(run.id, stage.node || stage.name || 'stage', stage.status || 'completed', stage.output ?? null);
+  }
+  const sourceCount = Array.isArray(result.sources) ? result.sources.length : 0;
+  runStore.stage(run.id, 'completed', result.ok ? 'completed' : 'failed', { sources: sourceCount });
+  runStore.finish(run.id, result.ok ? 'completed' : 'failed', {
+    answerable: result.answerability ? result.answerability.answerable !== false : Boolean(result.ok),
+    sources: sourceCount,
+    provider: result.provider?.mode || null,
+  });
+  emitHook('rag:completed', { checkpointId: run.id, ok: Boolean(result.ok), sources: sourceCount });
   const telemetry = recordRagMetric({
     latencyMs: Date.now() - startedAt,
     candidates: result.retrieval?.candidateCount ?? result.retrieval?.candidates,
@@ -178,7 +243,12 @@ export async function runAgenticRag(options = {}) {
     answerable: result.answerability ? result.answerability.answerable !== false : Boolean(result.ok),
     claimDrops: result.groundingValidation?.droppedClaims,
   });
-  return { ...result, persona, answerPlan: buildAnswerPlan(persona), ragTelemetry: telemetry };
+  const alignment = summarizeTutorAlignment({
+    subjectId: result.analysis?.okf_filters?.subject || options.subjectId,
+    chapterId: result.analysis?.okf_filters?.chapter_id || options.chapterId,
+    sources: result.sources || [],
+  });
+  return { ...result, alignment, checkpointId: run.id, persona, answerPlan: buildAnswerPlan(persona), ragTelemetry: telemetry };
 }
 
 const MULTI_HOP_RE = /\b(compare|contrast|difference between|relation between|relationship between|link between|interplay|connection between|both)\b/i;
@@ -415,7 +485,7 @@ export function gradeRetrieval({ intent_mode, chunks = [], threshold = 0.5, retr
   };
 }
 
-export const ANSWERABILITY_COVERAGE_THRESHOLD = 0.5;
+export const ANSWERABILITY_COVERAGE_THRESHOLD = 0.6;
 
 export function assessAnswerability({ analysis, chunks = [] } = {}) {
   const terms = [...new Set(
@@ -1237,14 +1307,18 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     // which are re-applied once per step so the totals stay honest).
     // Drop steps whose text conflicts with the asked action (e.g. "withdraw"
     // when the question asks about "launch").
-    const examSteps = matchedExam.answer_steps
-      .map((step, index) => ({
-        index,
-        text: stripMarkTags(step?.text) || finalStep,
-        stepMarks: Number(step?.marks) || 1,
-      }))
-      .filter(({ text }) => !(askedAction && wordStartsWith(text, askedAction.opposite)))
-      .map(({ index, text, stepMarks }, newIndex) => `${newIndex + 1}. ${text} [${stepMarks} Mark].`);
+    const examTexts = matchedExam.answer_steps
+      .map((step) => stripMarkTags(step?.text) || finalStep)
+      .filter((text) => !(askedAction && wordStartsWith(text, askedAction.opposite)));
+    // A verbatim authored answer can be reused for a different mark weight.
+    // Fit it to the asked weight so a 1-mark question never inherits five steps.
+    const targetSteps = Math.max(1, Math.min(requestedMarks || 3, examTexts.length));
+    const groups = Array.from({ length: targetSteps }, () => []);
+    examTexts.forEach((text, index) => {
+      const group = Math.min(targetSteps - 1, Math.floor((index * targetSteps) / examTexts.length));
+      groups[group].push(text);
+    });
+    const examSteps = groups.map((parts, index) => `${index + 1}. ${parts.join(' ')} [1 Mark].`);
     boardAnswer = examSteps.join('\n');
     const examBold = pickBoldWord(boardAnswer);
     if (!/\*\*[^*]+\*\*/.test(boardAnswer) && examBold) boardAnswer = `**${examBold}**: ${boardAnswer}`;
@@ -1878,7 +1952,7 @@ function queryPythonWorker(payload, timeoutMs = 10000) {
   });
 }
 
-async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subject }) {
+async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subject, history = [] }) {
   if (process.env.CLASSX_OFFLINE_MODE === '1') return null;
   const provider = resolveProvider();
   if (!provider) return null;
@@ -1887,7 +1961,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
   // B6: capture the exact 6-chunk slice placed in LLM context so citations never exceed used chunks
   const llmChunks = dedupeChunks((Array.isArray(chunks) ? chunks : []).slice(0, 6));
   const contextText = llmChunks
-    .map((c, idx) => `[S${idx + 1} ${c.source_type}] ${(c.text || c.content || '').slice(0, 500)}`)
+    .map((c, idx) => `[S${idx + 1} ${c.source_type}] ${c.text || c.content || ''}`)
     .join('\n\n');
 
   const controller = new AbortController();
@@ -1902,7 +1976,6 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
       body: JSON.stringify({
         model: provider.model,
         temperature: tutorTemperature(0.2),
-        max_tokens: 900,
         response_format: { type: 'json_object' },
         messages: [
           {
@@ -1917,7 +1990,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
           },
           {
             role: 'user',
-            content: `Question: ${question}\nIntent: ${analysis.intent_mode}\nContext:\n${contextText}`,
+            content: `Prior conversation:\n${(Array.isArray(history) ? history : []).map((m) => `${m.role === 'assistant' ? 'Tutor' : 'Student'}: ${m.content}`).join('\n') || '(none)'}\n\nQuestion: ${question}\nIntent: ${analysis.intent_mode}\nContext:\n${contextText}`,
           },
         ],
       }),
@@ -1971,10 +2044,19 @@ async function runAgenticRagCore({
   const resolvedSubject = analysis.okf_filters.subject || subjectId;
   const resolvedChapter = resolveChapterSlug(analysis.okf_filters.chapter_id || chapterId);
   const chapter = resolvedSubject && resolvedChapter ? getChapter(resolvedSubject, resolvedChapter) : null;
-  const cleanHistory = (Array.isArray(history) ? history.slice(-2) : [])
-    .map((m) => (m && typeof m.content === 'string' ? sanitizePromptInput(m.content).sanitized : ''))
+  const cleanHistory = (Array.isArray(history) ? history : [])
+    .map((m) => {
+      if (typeof m === 'string') {
+        const content = sanitizePromptInput(m).sanitized;
+        return content ? { role: 'user', content } : null;
+      }
+      if (!m || typeof m !== 'object') return null;
+      const content = sanitizePromptInput(String(m.content || m.text || '')).sanitized;
+      if (!content) return null;
+      return { role: m.role === 'assistant' || m.role === 'tutor' ? 'assistant' : 'user', content };
+    })
     .filter(Boolean);
-  const searchQuery = [cleanQuestion, analysis.hyde_passage ? analysis.bm25_keywords.join(' ') : '', chapter?.name, ...cleanHistory]
+  const searchQuery = [cleanQuestion, analysis.hyde_passage ? analysis.bm25_keywords.join(' ') : '', chapter?.name, ...cleanHistory.map((m) => m.content)]
     .filter(Boolean)
     .join(' ');
 
@@ -2135,6 +2217,7 @@ async function runAgenticRagCore({
     analysis,
     chunks: activeChunks,
     subject: analysis.okf_filters.subject,
+    history: cleanHistory,
   });
 
   const synthResult = llmAttempt

@@ -550,7 +550,7 @@ def grade_retrieval(
     )
 
 
-ANSWERABILITY_COVERAGE_THRESHOLD = 0.5
+ANSWERABILITY_COVERAGE_THRESHOLD = 0.6
 
 
 def assess_answerability(

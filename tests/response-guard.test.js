@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   validateTutorResponse,
   applyValidationGate,
+  validateLearningAidResponse,
+  applyLearningAidValidationGate,
   createTutorCache,
   tutorCacheKey,
   createHybridTutorCache,
@@ -129,4 +131,30 @@ test('tutor cache key: normalized question + mode/subject/chapter/persona, histo
   assert.equal(a, b);
   const c = tutorCacheKey({ question: 'What is DNA?', mode: 'eli5', subjectId: 'science', chapterId: 'heredity-and-evolution', persona: null });
   assert.notEqual(a, c);
+});
+
+const learningAid = {
+  ok: true,
+  answer: 'A grounded synthesized answer.',
+  sources: [{ chunkId: 'a' }, { chunkId: 'b' }],
+  retrieval: { usedChunkIds: ['a', 'b'] },
+};
+
+test('response-guard: learning-aid answer needs real text and cited chunks', () => {
+  assert.equal(validateLearningAidResponse(learningAid).passed, true);
+  const thin = validateLearningAidResponse({ ...learningAid, answer: '   ' });
+  assert.equal(thin.passed, false);
+  assert.ok(thin.reasons.includes('missing_answer'));
+  const leaked = validateLearningAidResponse({ ...learningAid, sources: [{ chunkId: 'a' }, { chunkId: 'outside' }] });
+  assert.equal(leaked.passed, false);
+  assert.ok(leaked.reasons.includes('citation_mismatch'));
+  assert.deepEqual(leaked.filteredSources.map((s) => s.chunkId), ['a']);
+});
+
+test('response-guard: failed learning-aid validation withholds the answer', () => {
+  const gated = applyLearningAidValidationGate({ ...learningAid, sources: [{ chunkId: 'outside' }] });
+  assert.equal(gated.ok, false);
+  assert.equal(gated.validation.passed, false);
+  assert.match(gated.answer, /withheld/i);
+  assert.deepEqual(gated.sources, []);
 });

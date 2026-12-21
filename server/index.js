@@ -13,8 +13,10 @@ import { getConceptGraph, getIndex, ragStats } from './lib/rag.js';
 import { getMultimodelRag } from './lib/rag-multimodel.js';
 import { okfIndex } from './lib/okf-metadata.js';
 import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, getAgentSpecs, AID_LABELS } from './lib/learning-aids.js';
+import { answerLearningAidQuestion, streamLearningAidAnswer } from './lib/agents/aid-answer.js';
+import { checkpointSnapshotAsync, listCheckpointsAsync, checkpointStoreStats } from './lib/agents/checkpoint-store.js';
 import { askTutor } from './lib/ai.js';
-import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer } from './lib/agentic-rag.js';
+import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer, summarizeTutorAlignment } from './lib/agentic-rag.js';
 import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
 import { ragMetricsSnapshot, recordRagTrace, ragTracesSnapshot } from './lib/rag-telemetry.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
@@ -158,6 +160,11 @@ const tutorRateLimit = makeRateLimiter({
   windowMs: 60 * 1000,
   max: 24,
   message: 'Tutor rate limit reached. Try again in a minute.',
+});
+const learningAidsAskRateLimit = makeRateLimiter({
+  windowMs: 60 * 1000,
+  max: 24,
+  message: 'Learning aid ask rate limit reached. Try again in a minute.',
 });
 const ragAnalyzeRateLimit = makeRateLimiter({
   windowMs: 60 * 1000,
@@ -338,6 +345,7 @@ app.get('/api/health', (req, res) => {
     videos: catalogStats(),
     aiProvider: Boolean(process.env.OPENAI_API_KEY || process.env.openAI_API_KEY || process.env.OPENROUTER_API_KEY),
     personaEval: personaEvalSnapshot(),
+    checkpointStore: checkpointStoreStats(),
     ragTelemetry: ragMetricsSnapshot(),
   });
 });
@@ -351,6 +359,7 @@ app.get('/api/admin/status', requireAdmin('admin:status'), (req, res) => {
     tutorCache: tutorCache.snapshot(),
     traces: { window: 100, retained: ragTracesSnapshot().traces.length },
     audit: auditLog.snapshot(),
+    checkpointStore: checkpointStoreStats(),
     sessionStore: sessionStoreKind(),
     uptimeSec: Math.round((Date.now() - startedAt) / 1000),
   });
@@ -451,6 +460,74 @@ app.get('/api/search', (req, res) => {
   res.json(payload);
 });
 
+app.post('/api/tutor/stream', tutorRateLimit, async (req, res) => {
+  const { question, mode, subjectId, chapterId, history, intentMode, persona } = req.body || {};
+  if (!question || typeof question !== 'string') return res.status(400).json({ ok: false, error: 'question is required' });
+  if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) {
+    recordAudit(req, 'tutor:moderation', 'blocked');
+    return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  }
+  const safeMode = ['socratic', 'board', 'competitive', 'eli5'].includes(mode) ? mode : 'socratic';
+  const cacheKey = tutorCacheKey({ question, mode: safeMode, subjectId, chapterId, persona });
+  const cacheable = !Array.isArray(history) || history.length === 0;
+  let cachedAnswer = cacheable ? await tutorCache.get(cacheKey) : null;
+  if (!cachedAnswer) {
+    const quota = tutorQuota.consume(identityKey(req));
+    if (!quota.allowed) {
+      recordAudit(req, 'tutor:quota', 'denied');
+      res.setHeader('Retry-After', Math.ceil((quota.resetAt - Date.now()) / 1000));
+      return res.status(429).json({
+        ok: false,
+        error: 'Daily tutor quota reached. Try again later.',
+        quota: { limit: tutorQuota.snapshot().limit, remaining: 0, resetAt: new Date(quota.resetAt).toISOString() },
+      });
+    }
+  }
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  if (typeof res.flushHeaders === 'function') res.flushHeaders();
+  const send = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  try {
+    if (cachedAnswer) {
+      recordAudit(req, 'tutor:ask', 'cache-hit');
+      send('stage', { name: 'cache', status: 'completed', detail: { cached: true } });
+      send('answer', cachedAnswer);
+      send('done', { ok: Boolean(cachedAnswer.ok), checkpointId: cachedAnswer.checkpointId || null, cached: true });
+      res.end();
+      return;
+    }
+    send('stage', { name: 'query_analyzer', status: 'running' });
+    const result = await runAgenticRag({
+      question: question.trim(),
+      mode: safeMode,
+      persona,
+      subjectId,
+      chapterId,
+      intentMode,
+      history: Array.isArray(history) ? history : [],
+    });
+    const gated = applyValidationGate(result);
+    for (const stage of Array.isArray(gated.pipelineStages) ? gated.pipelineStages : []) {
+      send('stage', { name: stage.node || stage.name || 'stage', status: stage.status || 'completed', output: stage.output ?? null });
+    }
+    if (!gated.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
+    else if (cacheable && gated.ok) await tutorCache.set(cacheKey, gated);
+    recordAudit(req, 'tutor:ask', gated.validation.passed ? 'allowed' : 'validation-denied');
+    send('answer', gated);
+    send('done', { ok: Boolean(gated.ok), checkpointId: gated.checkpointId || null });
+    res.end();
+  } catch {
+    recordAudit(req, 'tutor:ask', 'error');
+    send('error', { ok: false, error: 'Tutor failed' });
+    send('done', { ok: false });
+    res.end();
+  }
+});
+
 app.post('/api/tutor', tutorRateLimit, async (req, res) => {
   const traceStart = Date.now();
   const { question, mode, subjectId, chapterId, history, intentMode, persona } = req.body || {};
@@ -499,7 +576,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
       subjectId,
       chapterId,
       intentMode,
-      history: Array.isArray(history) ? history.slice(-6) : [],
+      history: Array.isArray(history) ? history : [],
     });
     const gated = applyValidationGate(result);
     if (!gated.validation.passed) recordAudit(req, 'tutor:validation', 'denied');
@@ -520,7 +597,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         subjectId,
         chapterId,
         persona,
-        history: Array.isArray(history) ? history.slice(-6) : [],
+        history: Array.isArray(history) ? history : [],
       });
       const fallbackOk = Boolean(fallback?.ok && fallbackAnalysis.is_valid);
       const answerLayers = fallbackOk
@@ -528,7 +605,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
             question: question.trim(),
             intentMode: fallbackAnalysis.intent_mode,
             analysis: fallbackAnalysis,
-            chunks: fallback.answer ? [{ source_type: 'NCERT_TEXTBOOK', content: String(fallback.answer).slice(0, 1200) }] : [],
+            chunks: fallback.answer ? [{ source_type: 'NCERT_TEXTBOOK', content: String(fallback.answer) }] : [],
             subjectId: fallbackAnalysis.okf_filters.subject,
             chapterId: fallbackAnalysis.okf_filters.chapter_id,
             mode: safeMode,
@@ -545,6 +622,11 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         ...fallback,
         ok: fallbackOk,
         sources: alignedSources,
+        alignment: summarizeTutorAlignment({
+          subjectId: fallbackAnalysis.okf_filters.subject,
+          chapterId: fallbackAnalysis.okf_filters.chapter_id,
+          sources: alignedSources,
+        }),
         retrieval: { ...(fallback?.retrieval || {}), usedChunkIds: alignedUsedChunkIds },
         intentMode: fallbackAnalysis.intent_mode,
         analysis: fallbackAnalysis,
@@ -567,6 +649,11 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         error: 'Tutor failed',
         intentMode: fallbackAnalysis.intent_mode,
         analysis: fallbackAnalysis,
+        alignment: summarizeTutorAlignment({
+          subjectId: fallbackAnalysis.okf_filters.subject,
+          chapterId: fallbackAnalysis.okf_filters.chapter_id,
+          sources: [],
+        }),
         graderVerdict: 'REWRITE_QUERY',
         answerLayers: null,
         visualAidVideo: null,
@@ -597,7 +684,7 @@ app.post('/api/rag/analyze', ragAnalyzeRateLimit, async (req, res) => {
       subjectId,
       chapterId,
       intentMode,
-      history: Array.isArray(history) ? history.slice(-6) : [],
+      history: Array.isArray(history) ? history : [],
     });
     const gated = applyValidationGate(result);
     if (!gated.validation.passed) recordAudit(req, 'rag:validation', 'denied');
@@ -862,6 +949,133 @@ app.get('/api/learning-aids/group/:group', (req, res) => {
   const aids = getAllAidIds().filter((id) => getAidGroup(id) === group);
   res.json({ ok: true, group, aids });
 });
+app.post('/api/learning-aids/ask', learningAidsAskRateLimit, async (req, res) => {
+  const body = req.body || {};
+  const question = String(body.question || '').trim();
+  if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
+  if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) {
+    recordAudit(req, 'learning-aid:ask:moderation', 'blocked');
+    return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  }
+  const history = Array.isArray(body.history) ? body.history : [];
+  const cacheable = history.length === 0;
+  const cacheKey = tutorCacheKey({
+    question,
+    mode: `learning-aid:${String(body.aidId || 'tutormode')}`,
+    subjectId: String(body.subjectId || 'mathematics'),
+    chapterId: String(body.chapterId || 'real-numbers'),
+    persona: String(body.persona || 'student'),
+  });
+  if (cacheable) {
+    const hit = await tutorCache.get(cacheKey);
+    if (hit) {
+      recordAudit(req, 'learning-aid:ask', 'cache-hit');
+      return res.json(hit);
+    }
+  }
+  const quota = tutorQuota.consume(identityKey(req));
+  if (!quota.allowed) {
+    recordAudit(req, 'learning-aid:ask:quota', 'denied');
+    res.setHeader('Retry-After', Math.ceil((quota.resetAt - Date.now()) / 1000));
+    return res.status(429).json({
+      ok: false,
+      error: 'Daily tutor quota reached. Try again later.',
+      quota: { limit: tutorQuota.snapshot().limit, remaining: 0, resetAt: new Date(quota.resetAt).toISOString() },
+    });
+  }
+  try {
+    const answer = await answerLearningAidQuestion({
+      subjectId: String(body.subjectId || 'mathematics'),
+      chapterId: String(body.chapterId || 'real-numbers'),
+      aidId: String(body.aidId || 'tutormode'),
+      question,
+      persona: String(body.persona || 'student'),
+      history,
+    });
+    if (!answer.ok) recordAudit(req, 'learning-aid:ask:validation', 'denied');
+    else {
+      recordAudit(req, 'learning-aid:ask', 'allowed');
+      if (cacheable) await tutorCache.set(cacheKey, answer);
+    }
+    return res.json(answer);
+  } catch {
+    recordAudit(req, 'learning-aid:ask', 'error');
+    return res.status(500).json({ ok: false, error: 'Unable to answer this question right now.' });
+  }
+});
+app.post('/api/learning-aids/ask/stream', learningAidsAskRateLimit, async (req, res) => {
+  const body = req.body || {};
+  const question = String(body.question || '').trim();
+  if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
+  if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) {
+    recordAudit(req, 'learning-aid:ask:moderation', 'blocked');
+    return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  }
+  const history = Array.isArray(body.history) ? body.history : [];
+  const cacheable = history.length === 0;
+  const cacheKey = tutorCacheKey({
+    question,
+    mode: `learning-aid:${String(body.aidId || 'tutormode')}`,
+    subjectId: String(body.subjectId || 'mathematics'),
+    chapterId: String(body.chapterId || 'real-numbers'),
+    persona: String(body.persona || 'student'),
+  });
+  let cachedAnswer = null;
+  if (cacheable) {
+    cachedAnswer = await tutorCache.get(cacheKey);
+    if (cachedAnswer) recordAudit(req, 'learning-aid:ask', 'cache-hit');
+  }
+  if (!cachedAnswer) {
+    const quota = tutorQuota.consume(identityKey(req));
+    if (!quota.allowed) {
+      recordAudit(req, 'learning-aid:ask:quota', 'denied');
+      res.setHeader('Retry-After', Math.ceil((quota.resetAt - Date.now()) / 1000));
+      return res.status(429).json({
+        ok: false,
+        error: 'Daily tutor quota reached. Try again later.',
+        quota: { limit: tutorQuota.snapshot().limit, remaining: 0, resetAt: new Date(quota.resetAt).toISOString() },
+      });
+    }
+  }
+  try {
+    const answer = await streamLearningAidAnswer({ res, body: { ...body, question, history }, cachedAnswer });
+    if (answer) {
+      if (!answer.ok) recordAudit(req, 'learning-aid:ask:validation', 'denied');
+      else if (!cachedAnswer) {
+        recordAudit(req, 'learning-aid:ask', 'allowed');
+        if (cacheable) await tutorCache.set(cacheKey, answer);
+      }
+    }
+    return answer;
+  } catch {
+    recordAudit(req, 'learning-aid:ask', 'error');
+    if (!res.headersSent) return res.status(500).json({ ok: false, error: 'Unable to answer this question right now.' });
+    return res.end();
+  }
+});
+app.get('/api/learning-aids/checkpoints', async (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+  try {
+    const checkpoints = await listCheckpointsAsync({ kind: req.query.kind ? String(req.query.kind) : undefined, limit });
+    res.json({ ok: true, checkpoints });
+  } catch {
+    res.status(500).json({ ok: false, error: 'Unable to list checkpoints' });
+  }
+});
+app.get('/api/learning-aids/checkpoints/:id', async (req, res) => {
+  try {
+    const checkpoint = await checkpointSnapshotAsync(req.params.id);
+    if (!checkpoint) return res.status(404).json({ ok: false, error: 'Checkpoint not found' });
+    return res.json({ ok: true, checkpoint });
+  } catch {
+    return res.status(500).json({ ok: false, error: 'Unable to load checkpoint' });
+  }
+});
+
 app.get('/api/learning-aids/:subjectId/:chapterId', async (req, res) => {
   const { subjectId, chapterId } = req.params;
   // Shared context: proficiency + history personalize ELI default level,

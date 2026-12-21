@@ -54,6 +54,53 @@ export function applyValidationGate(result) {
   };
 }
 
+export function validateLearningAidResponse(result) {
+  const reasons = [];
+  if (!result || typeof result !== 'object') {
+    return { passed: false, reasons: ['invalid_result'], filteredSources: [] };
+  }
+  const sources = Array.isArray(result.sources) ? result.sources : [];
+  const used = result.retrieval?.usedChunkIds;
+  let filteredSources = sources;
+  if (sources.length) {
+    if (!Array.isArray(used)) {
+      reasons.push('citation_mismatch');
+      filteredSources = [];
+    } else {
+      const usedSet = new Set(used);
+      filteredSources = sources.filter((s) => s && typeof s.chunkId === 'string' && usedSet.has(s.chunkId));
+      if (filteredSources.length !== sources.length) reasons.push('citation_mismatch');
+    }
+  }
+  if (result.ok) {
+    if (typeof result.answer !== 'string' || !result.answer.trim()) reasons.push('missing_answer');
+    if (result.retrieval?.blocked === true || result.provider?.mode === 'security-guard') {
+      reasons.push('blocked_claims_ok');
+    }
+  }
+  return { passed: reasons.length === 0, reasons, filteredSources };
+}
+
+export function applyLearningAidValidationGate(result) {
+  const validation = validateLearningAidResponse(result);
+  if (validation.passed) {
+    return { ...result, validation: { passed: true, checks: ['citation_subset', 'answer_present', 'blocked_coherent'] } };
+  }
+  return {
+    ...result,
+    ok: false,
+    error: result?.error || 'Answer failed validation and was withheld. Please rephrase your question.',
+    answer: 'Answer withheld by validation. Please rephrase your question.',
+    simpleExplanation: '',
+    stepByStep: [],
+    keyPoints: [],
+    expandedExplanation: '',
+    followUpStepByStep: [],
+    sources: validation.filteredSources,
+    validation: { passed: false, reasons: validation.reasons },
+  };
+}
+
 function clone(value) {
   return value === undefined ? value : structuredClone(value);
 }
