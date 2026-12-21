@@ -111,26 +111,55 @@ export function resolveTopic({ chapter, lesson, topic, mode, progress } = {}) {
   const concepts = Array.isArray(lesson?.concepts) ? lesson.concepts : [];
   const index = buildChapterTopics(chapter, lesson);
   const wanted = clean(topic);
+  const select = (match, basedOn) => {
+    if (match.type === 'concept') {
+      const scoped = pickByIds(lesson, match.conceptIds);
+      return { id: match.id, name: match.name, concepts: scoped, all: false, auto: false, basedOn: 'selected topic', index };
+    }
+    let scoped = pickByIds(lesson, match.conceptIds);
+    if (!scoped.length) {
+      const topicWords = significantWords(match.name);
+      scoped = concepts
+        .map((concept) => ({ concept, score: [...significantWords(conceptName(concept))].filter((w) => topicWords.has(w)).length }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((entry) => entry.concept);
+    }
+    return {
+      id: match.id,
+      name: match.name,
+      concepts: scoped.length ? scoped : concepts,
+      all: false,
+      auto: false,
+      basedOn,
+      index,
+    };
+  };
 
   if (wanted && wanted !== 'all' && wanted !== 'whole' && wanted !== 'weak') {
+    const wantedLower = wanted.toLowerCase();
     const match = [...index.official, ...index.concepts].find(
-      (entry) => entry.id === wanted || slugTopic(entry.name) === slugTopic(wanted) || entry.name.toLowerCase() === wanted.toLowerCase(),
+      (entry) => entry.id === wanted || slugTopic(entry.name) === slugTopic(wanted) || entry.name.toLowerCase() === wantedLower,
     );
-    if (match) {
-      if (match.type === 'concept') {
-        const scoped = pickByIds(lesson, match.conceptIds);
-        return { id: match.id, name: match.name, concepts: scoped, all: false, auto: false, basedOn: 'selected topic', index };
+    if (match) return select(match, match.type === 'concept' ? 'selected topic' : 'selected syllabus topic');
+
+    // Metadata/keyword alignment: a partial syllabus or concept phrase focuses the best matching authored topic.
+    const wantedWords = [...significantWords(wanted)];
+    if (wantedWords.length) {
+      const scored = [...index.official, ...index.concepts]
+        .map((entry) => {
+          const nameLower = entry.name.toLowerCase();
+          const nameWords = significantWords(entry.name);
+          const hits = wantedWords.filter((w) => nameWords.has(w) || nameLower.includes(w)).length;
+          const phrase = wantedLower.length >= 4 && nameLower.includes(wantedLower);
+          return { entry, hits, phrase };
+        })
+        .filter(({ entry, hits, phrase }) => phrase || (hits >= Math.min(2, wantedWords.length) && hits / wantedWords.length >= 0.5))
+        .sort((a, b) => Number(b.phrase) - Number(a.phrase) || b.hits - a.hits);
+      if (scored.length) {
+        const best = scored[0].entry;
+        return select(best, best.type === 'concept' ? 'matched concept metadata' : 'matched syllabus metadata');
       }
-      const scoped = pickByIds(lesson, match.conceptIds);
-      return {
-        id: match.id,
-        name: match.name,
-        concepts: scoped.length ? scoped : concepts,
-        all: false,
-        auto: false,
-        basedOn: 'selected syllabus topic',
-        index,
-      };
     }
   }
 

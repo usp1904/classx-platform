@@ -38,12 +38,19 @@ export const okfTopicRecord = (subjectId, topic) => ({
   academicYear: '2026-27',
 });
 
+const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+const normKey = (value) => clean(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const slugKey = (value) => normKey(value).replace(/\s+/g, '_');
+const words = (value) => new Set(normKey(value).split(' ').filter((w) => w.length > 3));
+
 // Build a flat OKF topic index keyed by chapter id (derived from parent_unit -> chapter mapping).
 export class OkfMetadataIndex {
   constructor() {
     this.topics = new Map();   // topicId -> record
     this.byChapter = new Map(); // chapterId -> topicId[]
     this.byUnit = new Map();   // unitId -> topicId[]
+    this.byName = new Map();   // normalized topic name -> topicId
+    this.byTag = new Map();    // normalized tag / slug -> topicId
     this.tags = new Map();     // tag -> topicId[]
     this.loaded = false;
   }
@@ -60,10 +67,18 @@ export class OkfMetadataIndex {
         this.byUnit.set(unit.id, (this.byUnit.get(unit.id) || []).concat(units.map((u) => u.id)));
         for (const topic of unit.topics || []) {
           const rec = okfTopicRecord(subjectId, topic);
+          rec.subjectId = subjectId;
           this.topics.set(topic.id, rec);
+          this.byName.set(normKey(topic.name), topic.id);
+          this.byTag.set(slugKey(topic.name), topic.id);
           this.byUnit.set(unit.id, (this.byUnit.get(unit.id) || []).concat([topic.id]));
           for (const tag of rec.tags) {
+            this.byTag.set(tag.toLowerCase(), topic.id);
             this.tags.set(tag, (this.tags.get(tag) || []).concat([topic.id]));
+          }
+          const chapterKey = rec.tags.map((t) => t.toLowerCase()).find((t) => t.length > 4 && !['mathematics', 'science', 'english', 'social', 'social-science', 'writing skills with grammar'].includes(t));
+          if (chapterKey) {
+            this.byChapter.set(chapterKey, (this.byChapter.get(chapterKey) || []).concat([topic.id]));
           }
         }
       }
@@ -85,6 +100,70 @@ export class OkfMetadataIndex {
     return this.topics.get(topicId) || null;
   }
 
+  findByName(name) {
+    const key = normKey(name);
+    if (!key) return null;
+    const exact = this.byName.get(key) || this.byTag.get(slugKey(name));
+    if (exact) return this.topics.get(exact) || null;
+    const wanted = words(name);
+    if (!wanted.size) return null;
+    let best = null;
+    let bestScore = 0;
+    for (const rec of this.topics.values()) {
+      const have = words(rec.topicName);
+      let hits = 0;
+      for (const w of wanted) if (have.has(w)) hits += 1;
+      if (!hits) continue;
+      const score = hits / wanted.size + hits / Math.max(have.size, 1);
+      if (hits === wanted.size && score > bestScore) {
+        best = rec;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  // Align an authored curriculum chapter (id, name, official topics) to OKF metadata topics.
+  topicsForChapter(subjectId, chapter = {}) {
+    if (!this.loaded) return [];
+    const ids = new Set();
+    const add = (rec) => { if (rec) ids.add(rec.topicId); };
+    for (const raw of chapter.topics || []) {
+      add(this.findByName(typeof raw === 'string' ? raw : raw?.name || raw?.topic || ''));
+    }
+    const chapterNames = [chapter.name, chapter.id, ...(chapter.topics || []).map((t) => (typeof t === 'string' ? t : t?.name || t?.topic || ''))]
+      .map(clean)
+      .filter(Boolean);
+    for (const name of chapterNames) {
+      const slug = slugKey(name);
+      for (const id of this.byChapter.get(slug) || []) ids.add(id);
+      add(this.findByName(name));
+    }
+    // Fallback: token overlap with subject-scoped OKF topic names.
+    if (!ids.size) {
+      for (const rec of this.topics.values()) {
+        if (subjectId && rec.subjectId !== subjectId) continue;
+        const wanted = new Set(chapterNames.flatMap((name) => [...words(name)]));
+        const have = words(rec.topicName);
+        let hits = 0;
+        for (const w of wanted) if (have.has(w)) hits += 1;
+        if (hits >= 2 && hits / Math.max(have.size, 1) >= 0.5) ids.add(rec.topicId);
+      }
+    }
+    return [...ids]
+      .map((id) => this.topics.get(id))
+      .filter(Boolean)
+      .map((rec) => ({
+        id: rec.topicId,
+        name: rec.topicName,
+        subjectId: rec.subjectId,
+        parentUnit: rec.parentUnit,
+        difficulty: rec.difficulty,
+        estimatedPeriods: rec.estimatedPeriods,
+        tags: rec.tags,
+      }));
+  }
+
   stats() {
     return {
       loaded: this.loaded,
@@ -100,13 +179,23 @@ export const okfIndex = new OkfMetadataIndex().load();
 
 export const okfAlignResult = (chunk, okfIdx = okfIndex) => {
   // Attach OKF metadata to a RAG chunk for metadata-aligned retrieval.
-  const topicMatch = chunk.topicId ? okfIdx.topic(chunk.topicId) : null;
-  const tags = topicMatch ? topicMatch.tags : [];
+  const explicitTopicId = chunk.topicId || chunk.okfTopicId || null;
+  const topicId = explicitTopicId
+    || (Array.isArray(chunk.okfTopicIds) ? chunk.okfTopicIds[0] : null);
+  const topicMatch = topicId
+    ? okfIdx.topic(topicId)
+    : (chunk.chapterName ? okfIdx.findByName(chunk.chapterName) : null);
+  const chapterTopics = topicMatch
+    ? [topicMatch]
+    : (chunk.subjectId || chunk.chapterId ? okfIdx.topicsForChapter(chunk.subjectId, { id: chunk.chapterId, name: chunk.chapterName, topics: [] }) : []);
+  const tags = topicMatch ? topicMatch.tags : [...new Set(chapterTopics.flatMap((t) => t.tags || []))];
   return {
     ...chunk,
     okf: {
       version: OKF_VERSION,
-      topic: topicMatch ? { id: topicMatch.topicId, name: topicMatch.topicName, difficulty: topicMatch.difficulty } : null,
+      // Chapter-level metadata must not activate strict per-topic difficulty
+      // filtering; only explicit topic-tagged chunks carry filterable difficulty.
+      topic: topicMatch ? { id: topicMatch.topicId, name: topicMatch.topicName, difficulty: explicitTopicId ? topicMatch.difficulty : null } : null,
       tags,
       board: 'CBSE',
       class: 'X',
@@ -118,7 +207,7 @@ export const okfAlignResult = (chunk, okfIdx = okfIndex) => {
 export const okfFilter = ({ difficulty, tags, board, class: cls, academicYear } = {}) => (chunk) => {
   const okf = chunk.okf || {};
   const topic = okf.topic;
-  if (difficulty && topic && topic.difficulty !== difficulty) return false;
+  if (difficulty && topic && topic.difficulty && topic.difficulty !== difficulty) return false;
   if (tags && tags.length) {
     const chunkTags = okf.tags || [];
     if (!tags.some((t) => chunkTags.includes(t))) return false;

@@ -1,5 +1,6 @@
 import { getLesson, getChapter, subjects, sources, supplements } from './data.js';
 import { textbookChunks } from './textbook-okf.js';
+import { okfIndex } from './okf-metadata.js';
 import crypto from 'node:crypto';
 
 const STOP = new Set('a an and are as at be but by for from has have how in into is it its of on or that the their then there these this to was were what when where which who why will with you your'.split(' '));
@@ -272,6 +273,7 @@ class HybridIndex {
     this.docChunkCounters = new Map();
     for (const subject of subjects) {
       for (const chapter of subject.chapters) {
+        const chapterOkfTopics = okfIndex.topicsForChapter(subject.id, chapter);
         const base = {
           subjectId: subject.id,
           subjectName: subject.name,
@@ -280,6 +282,7 @@ class HybridIndex {
           unitId: chapter.unitId,
           anchor: 'overview',
           source: `${subject.name} · ${chapter.name}`,
+          okfTopicIds: chapterOkfTopics.map((t) => t.id),
         };
         const lesson = getLesson(subject.id, chapter.id);
         if (!lesson) {
@@ -536,9 +539,18 @@ class HybridIndex {
         }
       }
     }
-    for (const chunk of textbookChunks()) this.add(chunk);
+    for (const chunk of textbookChunks()) {
+      const chapterOkfTopics = okfIndex.topicsForChapter(chunk.subjectId, {
+        id: chunk.chapterId, name: chunk.chapterName, topics: [],
+      });
+      this.add({ ...chunk, okfTopicIds: chapterOkfTopics.map((t) => t.id) });
+    }
     for (const pack of supplements.packs || []) {
+      const packOkfTopics = okfIndex.topicsForChapter(pack.subjectId, {
+        id: pack.chapterId, name: pack.chapterName, topics: [],
+      });
       this.add({
+        okfTopicIds: packOkfTopics.map((t) => t.id),
         subjectId: pack.subjectId,
         subjectName: pack.subjectName,
         chapterId: pack.chapterId,

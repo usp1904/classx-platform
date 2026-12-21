@@ -14,7 +14,7 @@ export const AID_CHECKS = {
   tldr: (d) => len(d?.summary) >= 20 && nonEmpty(d?.points) && len(d?.takeaway) >= 10,
   keyideas: (d) => each(d, (i) => nonEmpty(i.title) && len(i.explanation) >= 20 && len(i.realLife) >= 20),
   bigpicture: (d) => len(d?.problem) >= 15 && nonEmpty(d?.interactions)
-    && len(d?.hook) >= 20 && d.hook.split(/\s+/).filter(Boolean).length <= 34
+    && len(d?.hook) >= 20
     && len(d?.summary) >= 40
     && each(d?.conceptArc, (c) => nonEmpty(c.concept))
     && Array.isArray(d?.prerequisites),

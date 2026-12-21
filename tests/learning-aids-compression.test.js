@@ -5,6 +5,7 @@ import { getLesson, getChapter } from '../server/lib/data.js';
 
 const SUBJECT = 'mathematics';
 const CHAPTER = 'real-numbers';
+const cleanText = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
 test('tldr emits summary, points and takeaway grounded in authored content', () => {
   const payload = buildLearningAids(SUBJECT, CHAPTER);
@@ -43,13 +44,16 @@ test('bigpicture and chapteroverview summaries are bounded and non-empty', () =>
   assert.ok(co.summary.length <= 240, `chapteroverview summary too long: ${co.summary.length}`);
 });
 
-test('learnfromscratch summary and what are compressed from chapter summary', () => {
+test('learnfromscratch summary and what are polished orientations, not raw chapter copies', () => {
   const payload = buildLearningAids(SUBJECT, CHAPTER);
   const lfs = payload.aids.find((a) => a.id === 'learnfromscratch').data;
   assert.ok(lfs, 'learnfromscratch aid present');
   const chapter = getChapter(SUBJECT, CHAPTER);
   assert.ok(typeof lfs.summary === 'string' && lfs.summary.length >= 40);
   assert.ok(typeof lfs.what === 'string' && lfs.what.length >= 40);
-  assert.ok(lfs.summary.length <= chapter.summary.length + 1, 'learnfromscratch.summary not compressed');
-  assert.ok(lfs.what.length <= chapter.summary.length + 1, 'learnfromscratch.what not compressed');
+  assert.notEqual(cleanText(lfs.summary), cleanText(chapter.summary), 'learnfromscratch.summary must not copy the raw chapter summary');
+  assert.notEqual(cleanText(lfs.what), cleanText(chapter.summary), 'learnfromscratch.what must not copy the raw chapter summary');
+  assert.match(lfs.summary, /Real Numbers/i);
+  assert.match(lfs.summary, /this chapter|you will|you can/i);
+  assert.match(lfs.what, /this chapter|you will|you can/i);
 });

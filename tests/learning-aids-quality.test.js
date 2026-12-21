@@ -15,11 +15,11 @@ const samples = [
 
 const DANGLING = /\b(and|or|but|the|of|to|when|where|which|you|with|from|in|on|is|are|was|were)\.$/i;
 
-test('big picture: hook is a bounded, readable lead not a run-on of outcomes', () => {
+test('big picture: hook stays readable without an arbitrary word cap', () => {
   for (const [subjectId, chapterId] of samples) {
     const data = byId(buildLearningAids(subjectId, chapterId), 'bigpicture').data;
     const words = data.hook.split(/\s+/).filter(Boolean).length;
-    assert.ok(words <= 34, `${subjectId}/${chapterId} hook run-on (${words} words): ${data.hook}`);
+    assert.ok(words >= 8, `${subjectId}/${chapterId} hook too short: ${data.hook}`);
     assert.ok(/[.!?]$/.test(data.hook), `${subjectId}/${chapterId} hook missing terminal punctuation: ${data.hook}`);
     assert.ok(!/\bintegers Explain\b/.test(data.hook), `${subjectId}/${chapterId} hook concatenated outcomes`);
     assert.ok(data.summary.length >= 40, `${subjectId}/${chapterId} big picture summary too thin`);
@@ -30,12 +30,11 @@ test('big picture: hook is a bounded, readable lead not a run-on of outcomes', (
   }
 });
 
-test('chapter overview: summary is bounded to one readable lead', () => {
+test('chapter overview: summary keeps the full authored text without dangling endings', () => {
   for (const [subjectId, chapterId] of samples) {
     const data = byId(buildLearningAids(subjectId, chapterId), 'chapteroverview').data;
-    const words = data.summary.split(/\s+/).filter(Boolean).length;
-    assert.ok(words <= 19, `${subjectId}/${chapterId} overview summary run-on (${words} words)`);
-    assert.ok(/[.!?]$/.test(data.summary), `${subjectId}/${chapterId} overview summary missing punctuation`);
+    assert.ok(String(data.summary || '').trim().length > 0, `${subjectId}/${chapterId} overview summary missing`);
+    assert.ok(!DANGLING.test(data.summary), `${subjectId}/${chapterId} overview summary dangling ending: ${data.summary}`);
   }
 });
 

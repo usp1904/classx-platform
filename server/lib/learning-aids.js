@@ -9,6 +9,10 @@ import { buildTrueFalse, buildFillBlank } from './agents/quizmodes.js';
 import { resolvePersona, applyPersonaToAids, PERSONAS } from './agents/personas.js';
 import { resolveTopic, conceptName, conceptSummary } from './agents/topics.js';
 import { buildScienceExperiments } from './agents/science-experiments.js';
+import { simpleExplain, makeAnalogy, realWorldApply, memoryHook } from './agents/student-voice.js';
+import { okfIndex } from './okf-metadata.js';
+import { alignSyllabusContent } from './agents/syllabus-align.js';
+import { polishChapterOverview } from './agents/outcome-synthesizer.js';
 
 export { getAgentSpec, getAgentSpecs };
 
@@ -32,132 +36,6 @@ function conceptText(c = {}) {
   return '';
 }
 
-// Simple, student-friendly explanation: strips jargon, short sentences, plain words.
-function simpleExplain(text, maxWords = 45) {
-  const t = safeStr(text).replace(/\s+/g, ' ').trim();
-  if (!t) return '';
-  // Replace common jargon with student-friendly words
-  const jargon = [
-    ['photosynthesis', 'plants making food using sunlight'],
-    ['respiration', 'cells releasing energy from food'],
-    ['constitution', 'the supreme law of the land'],
-    ['democracy', 'rule by the people'],
-    ['federalism', 'sharing power between centre and states'],
-    ['globalisation', 'countries connecting through trade and technology'],
-    ['inflation', 'prices rising over time'],
-    ['gravity', 'the force that pulls things toward Earth'],
-    ['acceleration', 'how quickly speed changes'],
-    ['refraction', 'light bending when it changes medium'],
-    ['evaporation', 'water turning into vapour'],
-    ['combustion', 'burning'],
-    ['oxidation', 'a substance reacting with oxygen'],
-    ['catalyst', 'something that speeds up a reaction without being used up'],
-    ['allele', 'a version of a gene'],
-    ['photosynthetic', 'related to plants making food'],
-    ['autotrophic', 'making its own food'],
-    ['heterotrophic', 'depending on others for food'],
-  ];
-  let simplified = t;
-  for (const [j, rep] of jargon) {
-    simplified = simplified.replace(new RegExp(j, 'gi'), rep);
-  }
-  const sentences = simplified.split(/(?<=[.!?])\s+/).filter(Boolean);
-  const picked = sentences.slice(0, 3);
-  let out = picked.join(' ');
-  if (out.length > maxWords * 6) {
-    const words = out.split(' ');
-    out = words.slice(0, maxWords).join(' ');
-  }
-  if (!/[.!?]$/.test(out)) out += '.';
-  return out;
-}
-
-// Memorable analogy: maps an abstract concept to an everyday Indian-life image.
-function makeAnalogy(conceptName, chapterName, conceptText) {
-  const c = String(conceptName || '').trim();
-  const ch = String(chapterName || '').trim();
-  const ctx = safeStr(conceptText).toLowerCase();
-  const analogies = {
-    'hcf': 'Think of HCF like cutting two cakes of different sizes into the largest equal pieces with nothing left over.',
-    'lcm': 'LCM is like two buses leaving a stand at different intervals — when will they leave together again?',
-    'irrational': 'An irrational number is like a road that never ends and never repeats its pattern.',
-    'polynomial': 'A polynomial is like a recipe with ingredients raised to whole-number powers.',
-    'quadratic': 'A quadratic equation is like throwing a ball — its path forms a curve (parabola).',
-    'triangle': 'Congruent triangles are like two identical photo prints; similar triangles are like a print and its enlargement.',
-    'circle': 'A tangent to a circle is like a road just touching a roundabout at one point.',
-    'trigonometry': 'Trigonometry is like measuring a tree height using its shadow and the angle of the sun.',
-    'arithmetic progression': 'An AP is like climbing stairs where every step is the same height.',
-    'probability': 'Probability is like drawing one ticket from a raffle — your chance of winning.',
-    'statistics': 'Statistics is like summarising your class marks into one average number.',
-    'photosynthesis': 'Photosynthesis is like a plant kitchen cooking food using sunlight, water and air.',
-    'respiration': 'Respiration is like burning food in your cells to release energy, just like burning wood releases heat.',
-    'refraction': 'Refraction is like a straw looking bent in a glass of water.',
-    'ohm': "Ohm's law is like water flow through a pipe — voltage is pressure, current is flow, resistance is a narrow part.",
-    'democracy': 'Democracy is like a class choosing its monitor by voting.',
-    'federalism': 'Federalism is like a family sharing decisions between parents and children.',
-    'globalisation': 'Globalisation is like your neighbourhood shop selling products from many countries.',
-    'non-cooperation': 'Non-Cooperation is like students peacefully refusing to attend classes until demands are met.',
-    'consumer rights': 'Consumer rights are like a shopkeeper giving you a proper bill and replacing a defective item.',
-  };
-  const key = c.toLowerCase();
-  for (const [k, a] of Object.entries(analogies)) {
-    if (key.includes(k) || ctx.includes(k)) return a;
-  }
-  // Generic analogy based on subject
-  if (ch.toLowerCase().includes('math')) return `Think of ${c} like a tool in a toolbox — used to solve a specific kind of problem.`;
-  if (ch.toLowerCase().includes('science')) return `Think of ${c} like a everyday phenomenon you can observe at home.`;
-  if (ch.toLowerCase().includes('social')) return `Think of ${c} like a rule or event that shapes how people live together.`;
-  return `Think of ${c} like a familiar everyday example you already know.`;
-}
-
-// Real-world application: when and where to use this concept, with Indian context.
-function realWorldApply(conceptName, subjectId, chapterName) {
-  const c = String(conceptName || '').trim();
-  const ch = String(chapterName || '').trim();
-  const sub = String(subjectId || '').toLowerCase();
-  const applications = {
-    'hcf': 'Use when dividing items equally — e.g. packing 420 samosas and 130 water bottles into identical gift boxes (HCF = 10 boxes).',
-    'lcm': 'Use when two repeating events coincide — e.g. two buses leaving every 12 and 18 minutes will leave together after LCM(12,18) = 36 minutes.',
-    'irrational': 'Use when measuring diagonal lengths — e.g. the diagonal of a square tile of side 1 unit is √2, which never ends.',
-    'polynomial': 'Use in business — e.g. profit = (price × quantity) − (rent + staff), which is a polynomial in quantity.',
-    'quadratic': 'Use in physics — e.g. a ball thrown upward follows a quadratic path; you can find when it hits the ground.',
-    'triangle': 'Use in construction — e.g. checking if a triangular frame is congruent to the design before erecting a roof.',
-    'circle': 'Use in wheels — e.g. the distance a wheel travels in one rotation equals its circumference (2πr).',
-    'trigonometry': 'Use in surveying — e.g. finding the height of Qutub Minar using the angle of elevation and distance from base.',
-    'arithmetic progression': 'Use in savings — e.g. saving ₹50 more each month: ₹500, ₹550, ₹600… is an AP.',
-    'probability': 'Use in risk — e.g. chance of drawing a red card from 52 cards is 26/52 = 1/2.',
-    'statistics': 'Use in report cards — e.g. your average (mean) across subjects shows overall performance.',
-    'photosynthesis': 'Use in farming — e.g. farmers ensure crops get sunlight, water and CO₂ so plants can make food.',
-    'respiration': 'Use in health — e.g. during exercise you breathe faster because cells need more energy from respiration.',
-    'refraction': 'Use in lenses — e.g. spectacles and camera lenses bend light to focus images.',
-    'ohm': 'Use in home wiring — e.g. choosing the right fuse based on current (I = V/R) drawn by appliances.',
-    'democracy': 'Use in elections — e.g. voting for class monitor or MP is direct participation in democracy.',
-    'federalism': 'Use in governance — e.g. education policy is decided by states, while defence is decided by the Centre.',
-    'globalisation': 'Use in trade — e.g. buying a phone with parts from multiple countries assembled in India.',
-    'non-cooperation': 'Use in civic action — e.g. peaceful boycott of goods to protest unfair policies.',
-    'consumer rights': 'Use in shopping — e.g. demanding a bill and replacing a defective product within warranty.',
-  };
-  const key = c.toLowerCase();
-  for (const [k, app] of Object.entries(applications)) {
-    if (key.includes(k)) return app;
-  }
-  // Generic by subject
-  if (sub === 'mathematics') return `Use when solving board questions that ask about ${c}; write the formula, substitute values, and show each step.`;
-  if (sub === 'science') return `Use when explaining everyday events — observe, identify ${c}, and relate it to what you see at home or school.`;
-  if (sub === 'social-science') return `Use when understanding news or history — e.g. how ${c} affects people's lives and government decisions.`;
-  if (sub === 'english') return `Use when writing or speaking — e.g. applying grammar rules makes your English clearer and correct.`;
-  return `Use in exams and daily life whenever you encounter ${c}; identify it, state the rule, and apply it step by step.`;
-}
-
-// Memory hook: one-line phrase to remember the concept forever.
-function memoryHook(text, name) {
-  const t = safeStr(text).replace(/\s+/g, ' ').trim();
-  const n = String(name || '').trim();
-  if (!t) return `Remember ${n}: first identify it, then apply the rule step by step.`;
-  const hook = t.split(/(?<=[.!?])\s+/).filter(Boolean)[0] || t;
-  const short = hook.length > 80 ? hook.slice(0, 77).trim() + '…' : hook;
-  return `Remember ${n}: ${short}`;
-}
 // 32 skills = original 30 + eli + flashcards, appended in spec order.
 const AID_IDS = AGENT_SPECS.map((spec) => spec.id);
 
@@ -202,13 +80,10 @@ function safeStr(value) {
   return String(value);
 }
 
-function truncateWords(value, max) {
+function truncateWords(value) {
   const s = safeStr(value).replace(/\s+/g, ' ').trim();
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max);
-  const space = cut.lastIndexOf(' ');
-  const head = space > max * 0.5 ? cut.slice(0, space) : cut;
-  return `${head.replace(/[.,;:!?\-–—]+$/, '')}…`;
+  if (!s) return '';
+  return /[.!?]$/.test(s) ? s : `${s}.`;
 }
 
 function slugify(value) {
@@ -252,8 +127,10 @@ function groundingFor({ chapter, lesson, usedConcepts = [] }) {
   for (const web of (lesson?.web_references || []).slice(0, 3)) {
     if (web?.url) sources.push({ book: web.title || web.source || 'Web reference', url: web.url });
   }
+  const okfTopics = okfIndex.topicsForChapter(chapter?.subjectId, chapter);
   return {
     syllabusTopics: topics,
+    okfTopics,
     conceptIds: usedConcepts.map((c) => c.id || slugify(conceptName(c))).filter(Boolean),
     sources,
   };
@@ -268,94 +145,24 @@ function sentenceList(values = []) {
   return out;
 }
 
-// Bounded lead sentence: keeps a complete sentence when one exists, otherwise
-// trims authored run-on text to a readable length instead of emitting the whole
-// blob. Used for the Big Picture hook/overview where a wall of text defeats the
-// purpose of the aid.
-function leadSentence(text, maxWords = 26) {
-  const t = safeStr(text).replace(/\s+/g, ' ').trim();
-  if (!t) return '';
-  const match = t.match(/^.{12,200}?[.!?](\s|$)/);
-  if (match) return match[0].trim();
-  const words = t.split(' ');
-  if (words.length <= maxWords) return /[.!?]$/.test(t) ? t : `${t}.`;
-  return `${words.slice(0, maxWords).join(' ').replace(/[,;:—–-]+$/, '')}.`;
+// Full authored lead: no artificial word/character cap. Keeps the complete
+// authored explanation and only ensures terminal punctuation.
+function leadSentence(text) {
+  return terminate(text);
 }
 
-// Content compressor: reads full authored text, scores each segment by term
-// frequency, position and keep-term weight, drops low-importance segments and
-// returns a compressed summary within maxChars and maxWords. Deterministic
-// (no LLM, no network). Always terminates with sentence punctuation when the
-// source has any, so callers never emit a dangling run-on.
-function compressContent(fullText, maxChars = 320, maxWords = 40, keepTerms = []) {
-  const text = safeStr(fullText).replace(/\s+/g, ' ').trim();
-  if (!text) return '';
-  if (text.length <= maxChars) {
-    return terminate(text, maxWords);
-  }
-
-  const keepSet = new Set((keepTerms || []).map((t) => String(t).toLowerCase()));
-  const allWords = text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4);
-  const freq = {};
-  for (const w of allWords) freq[w] = (freq[w] || 0) + 1;
-
-  // Split into segments: sentence boundaries first, then semicolons/dots,
-  // then commas, then word-chunks — so text without sentence terminators still
-  // compresses instead of returning a raw run-on.
-  let segments = text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
-  if (!segments.length) {
-    segments = text.split(/;\s+/).map((s) => s.trim()).filter(Boolean);
-  }
-  if (!segments.length) {
-    segments = text.split(/,\s+/).map((s) => s.trim()).filter(Boolean);
-  }
-  if (!segments.length) {
-    const words = text.split(' ');
-    segments = [];
-    for (let i = 0; i < words.length; i += 12) segments.push(words.slice(i, i + 12).join(' '));
-  }
-
-  const scored = segments.map((s, i) => {
-    const words = s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4);
-    let score = (segments.length - i) * 3;
-    score += words.filter((w) => keepSet.has(w)).length * 6;
-    score += words.reduce((sum, w) => sum + (freq[w] || 0), 0);
-    score += (words.length >= 4 && words.length <= 40) ? 2 : 0;
-    return { sentence: s, score, index: i };
-  });
-
-  const chosenIndexes = new Set();
-  let budget = maxChars;
-  let chosenWords = 0;
-  for (const s of [...scored].sort((a, b) => b.score - a.score || a.index - b.index)) {
-    const sw = s.sentence.split(/\s+/).filter(Boolean).length;
-    const len = s.sentence.length + (chosenIndexes.size ? 1 : 0);
-    if (chosenWords + sw > maxWords) continue;
-    if (len > budget) continue;
-    chosenIndexes.add(s.index);
-    budget -= len;
-    chosenWords += sw;
-  }
-
-  let result = '';
-  for (let i = 0; i < segments.length; i += 1) {
-    if (!chosenIndexes.has(i)) continue;
-    const add = result ? ` ${segments[i]}` : segments[i];
-    if (result.length + add.length > maxChars) break;
-    result += add;
-  }
-  return terminate(result || truncateWords(text, maxChars), maxWords);
+// Full content: return the complete authored text, not a compressed fragment.
+// Callers may still pass legacy budget arguments; they are intentionally ignored
+// because learning-aid responses must stay detailed and complete.
+function compressContent(fullText, _maxChars, _maxWords, _keepTerms = []) {
+  return safeStr(fullText).replace(/\s+/g, ' ').trim();
 }
 
-// Ensure a compressed summary ends with terminal punctuation and stays within
-// maxWords; never returns a dangling run-on.
-function terminate(text, maxWords) {
+// Ensure text ends with terminal punctuation; never truncate.
+function terminate(text) {
   const t = safeStr(text).replace(/\s+/g, ' ').trim();
   if (!t) return '';
-  const words = t.split(' ');
-  if (words.length > maxWords) return `${words.slice(0, maxWords).join(' ')}.`;
-  if (/[.!?]$/.test(t)) return t;
-  return `${t}.`;
+  return /[.!?]$/.test(t) ? t : `${t}.`;
 }
 
 // Gather every authored text field for a chapter into one source string for
@@ -713,11 +520,18 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const web_references = lesson?.web_references || [];
   const educational_disclaimer = lesson?.educational_disclaimer || 'This content is for educational purposes only.';
 
+  const polishedOverview = polishChapterOverview({
+    chapter,
+    lesson,
+    concepts: (lesson?.concepts && lesson.concepts.length) ? lesson.concepts : allConcepts,
+    outcomes: lesson?.outcomes || [],
+  });
+
   // ---- TL;DR ----
   // Built as a rich, student-facing summary (what-the-chapter-is-about,
   // key-concepts, why-it-matters, quick-example) so it serves its purpose
   // instead of a one-line compressed sentence.
-  const tldrChapterSummary = safeStr(chapter?.summary || '');
+  const tldrChapterSummary = safeStr(polishedOverview || chapter?.summary || '');
   const tldrOutcomes = lesson?.outcomes || [];
   const tldrConcepts = lesson?.concepts || [];
   const firstConceptExample = (tldrConcepts[0]?.real_life_example || tldrConcepts[0]?.real_life_application || '').trim();
@@ -769,14 +583,15 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     const simple = simpleExplain(plainText, 40);
     const analogy = makeAnalogy(name, chapter.name, plainText);
     const realWorld = realWorldApply(name, subjectId, chapter.name);
-    return {
-      id: `key-${i}`,
-      title: name,
-      explanation: compressContent(plainText, 140, 18),
-      simpleExplanation: simple,
-      analogy,
-      example: realWorld,
-      realWorldApplication: realWorld,
+      return {
+        id: `key-${i}`,
+        title: name,
+        explanation: compressContent(plainText, 300, 45),
+        simpleExplanation: simple,
+        analogy,
+        example: realWorld,
+        realLife: realWorld,
+        realWorldApplication: realWorld,
       memoryHook: memoryHook(plainText, name),
       eli5: eli5(plainText, subjectId),
     };
@@ -822,9 +637,10 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Chapter Overview ----
   const chapteroverview = {
     title: 'Chapter Overview',
-    summary: chapter && chapter.summary ? compressContent(chapter.summary, 220, 19) : `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
+    summary: polishedOverview || `This chapter covers ${chapter.name} in the CBSE Class X curriculum.`,
+    sourceSummary: chapter?.summary || '',
     focus: topicScope.name,
-    simpleExplanation: simpleExplain(chapter?.summary || `This chapter covers ${chapter.name}.`, 40),
+    simpleExplanation: simpleExplain(polishedOverview || chapter?.summary || `This chapter covers ${chapter.name}.`, 40),
     analogy: makeAnalogy(chapter.name, chapter.name, chapter?.summary || ''),
     example: realWorldApply(chapter.name, subjectId, chapter.name),
     realWorldApplication: realWorldApply(chapter.name, subjectId, chapter.name),
@@ -840,7 +656,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const whyitmatters = concepts.slice(0, 5).map((c) => {
     const name = c.name || c.title || 'Concept';
     const plainText = c.real_life_example || c.real_life_application || c.purpose || c.explanation || c.key_points?.[0] || '';
-    const reason = compressContent(plainText, 140, 18);
+    const reason = compressContent(plainText, 300, 45);
     const simple = simpleExplain(plainText, 40);
     const analogy = makeAnalogy(name, chapter.name, plainText);
     const example = realWorldApply(name, subjectId, chapter.name);
@@ -855,7 +671,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
       example,
       realWorldApplication: realWorld,
       memoryHook: memoryHook(plainText, name),
-      realWorld: compressContent(c.real_life_example || c.real_life_application || '', 140, 18),
+      realWorld: compressContent(c.real_life_example || c.real_life_application || '', 300, 45),
       exam: chapter.marks ? `Carries weightage in the ${chapter.marks}-mark board section` : (chapter.examWeightage ? `Exam weightage: ${chapter.examWeightage}` : ''),
       practical: c.real_life_example || c.real_life_application || '',
     };
@@ -881,8 +697,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         type: 'theorem',
         statement: t.statement || '',
         formula: t.statement || '',
-        purpose: compressContent(firstNonEmpty(t.real_world_utility, t.why_proposed, t.historical_context, chapter?.summary) || '', 140, 18),
-        whenToUse: compressContent(firstNonEmpty(t.when_to_use, t.condition, `Use when the question asks about ${t.name || 'this theorem'}.`) || '', 140, 18),
+        purpose: compressContent(firstNonEmpty(t.real_world_utility, t.why_proposed, t.historical_context, chapter?.summary) || '', 300, 45),
+        whenToUse: compressContent(firstNonEmpty(t.when_to_use, t.condition, `Use when the question asks about ${t.name || 'this theorem'}.`) || '', 300, 45),
         simpleExplanation: simpleExplain(plain, 40),
         analogy: makeAnalogy(name, chapter.name, plain),
         example: realWorldApply(name, subjectId, chapter.name),
@@ -901,8 +717,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         type: 'shortcut',
         statement: firstNonEmpty(s.concept, s.description, s.method) || '',
         formula: firstNonEmpty(s.method, s.concept) || '',
-        purpose: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept, 'Faster board-exam calculation with the same reasoning.') || '', 140, 18),
-        whenToUse: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept) || '', 140, 18),
+        purpose: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept, 'Faster board-exam calculation with the same reasoning.') || '', 300, 45),
+        whenToUse: compressContent(firstNonEmpty(s.when_to_use, s.real_numbers_application, s.concept) || '', 300, 45),
         simpleExplanation: simpleExplain(plain, 40),
         analogy: makeAnalogy(name, chapter.name, plain),
         example: realWorldApply(name, subjectId, chapter.name),
@@ -921,8 +737,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         type: 'concept',
         statement: plain,
         formula: firstNonEmpty(c.purpose, conceptSummary(c)) || '',
-        purpose: compressContent(firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c)) || '', 140, 18),
-        whenToUse: compressContent(`When a question tests ${name}.`, 140, 18),
+        purpose: compressContent(firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c)) || '', 300, 45),
+        whenToUse: compressContent(firstNonEmpty(c.purpose, conceptSummary(c), conceptText(c), `When a board question tests ${name}.`) || `When a board question tests ${name}.`, 300, 45),
         simpleExplanation: simpleExplain(plain, 40),
         analogy: makeAnalogy(name, chapter.name, plain),
         example: realWorldApply(name, subjectId, chapter.name),
@@ -954,7 +770,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         const plain = (Array.isArray(c.key_points) && c.key_points[0])
           || c.purpose || c.real_life_application || c.real_life_example
           || c.day_to_day_usage || firstSentence(c.explanation || '') || '';
-        return compressContent(plain, 140, 18);
+        return compressContent(plain, 300, 45);
       })
       .filter(Boolean)
       .slice(0, 6),
@@ -972,7 +788,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         marks: q.marks,
         content: `Q: ${q.question}`,
         steps: Array.isArray(q.answer_steps) ? q.answer_steps : [],
-        answer: q.final_answer ? compressContent(q.final_answer, 200, 12) : '',
+        answer: q.final_answer ? compressContent(q.final_answer, 300, 45) : '',
         memoryHook: q.memory_hook || '',
         simpleExplanation: simpleExplain(q.question, 40),
         analogy: makeAnalogy(q.question, chapter.name, q.final_answer || ''),
@@ -1042,10 +858,10 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
           name,
           kind: 'shortcut',
           type: 'shortcut',
-          method: compressContent(plain, 140, 18),
-          whenToUse: compressContent(s.when_to_use || s.real_numbers_application || s.concept || s.example || 'Use when the standard method is too lengthy for board exams.', 140, 18),
+          method: compressContent(plain, 300, 45),
+          whenToUse: compressContent(s.when_to_use || s.real_numbers_application || s.concept || s.example || 'Use when the standard method is too lengthy for board exams.', 300, 45),
           example: s.example || s.examples?.[0]?.problem || s.examples?.[0]?.question || '',
-          traditional: compressContent(exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '', 140, 18),
+          traditional: compressContent(exercises[0] ? `Standard method: ${firstSentence(exercises[0].solution_step_by_step?.[0] || exercises[0].solution?.[0] || exercises[0].question || '')}` : '', 300, 45),
           simpleExplanation: simpleExplain(plain, 40),
           analogy: makeAnalogy(name, chapter.name, plain),
           example: realWorldApply(name, subjectId, chapter.name),
@@ -1061,8 +877,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         return {
           id: `shortcut-c${i + 1}`,
           name: `${name} — recall-first method`,
-          method: compressContent(conceptText(c), 140, 18),
-          whenToUse: compressContent(`When a board question tests ${name}.`, 140, 18),
+          method: compressContent(conceptText(c), 300, 45),
+          whenToUse: compressContent(conceptText(c) || `When a board question tests ${name}.`, 300, 45),
           simpleExplanation: simpleExplain(conceptText(c), 40),
           analogy: makeAnalogy(name, chapter.name, conceptText(c)),
           example: realWorldApply(name, subjectId, chapter.name),
@@ -1093,9 +909,9 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
         return {
           id: (typeof m === 'string' ? `mistake-${index + 1}` : (m.id || m.misconception || 'mistake')),
           misconception: split.misconception,
-          correction: compressContent(split.correction, 140, 18),
-          whyItHappens: compressContent(typeof m === 'string' ? '' : (m.why || m.cause || m.reason || ''), 140, 18),
-          howToAvoid: compressContent(typeof m === 'string' ? '' : (m.howToAvoid || m.avoid || ''), 140, 18),
+          correction: compressContent(split.correction, 300, 45),
+          whyItHappens: compressContent(typeof m === 'string' ? 'Students skip steps and jump straight to the final answer under exam time pressure.' : (m.why || m.cause || m.reason || 'Learners often apply the idea without checking the conditions under which it holds true.'), 300, 45),
+          howToAvoid: compressContent(typeof m === 'string' ? 'Write the governing rule or formula first, then show each step before stating the final answer.' : (m.howToAvoid || m.avoid || 'Pause before answering, state the rule, and verify each step against it.'), 300, 45),
           simpleExplanation: simpleExplain(plain, 40),
           analogy: makeAnalogy(name, chapter.name, plain),
           example: realWorldApply(name, subjectId, chapter.name),
@@ -1267,44 +1083,44 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const processSteps = normalizeSteps(flowcharts[0]?.steps, concepts);
   const processbreakdown = {
     title: flowcharts[0]?.title || 'Process Breakdown',
-    input: compressContent((lesson?.prerequisite_nodes || []).join(', ') || `${chapter.name} concepts and given data`, 160, 18),
-    steps: processSteps.map((s) => ({ ...s, name: compressContent(s.name || `Step ${s.step}`, 100, 12), description: compressContent(s.description || '', 140, 18), simpleExplanation: simpleExplain(s.name || `Step ${s.step}`, 30), analogy: makeAnalogy(s.name || `Step ${s.step}`, chapter.name, s.description || ''), realWorldApplication: realWorldApply(s.name || `Step ${s.step}`, subjectId, chapter.name), memoryHook: memoryHook(s.name || `Step ${s.step}`, `Step ${s.step}`) })),
-    output: compressContent((lesson?.outcomes || [])[0] || `Understood ${chapter.name} process and solved board-style answers`, 160, 18),
+    input: compressContent((lesson?.prerequisite_nodes || []).join(', ') || `${chapter.name} concepts and given data`, 300, 45),
+    steps: processSteps.map((s) => ({ ...s, name: compressContent(s.name || `Step ${s.step}`, 100, 12), description: compressContent(s.description || '', 300, 45), simpleExplanation: simpleExplain(s.name || `Step ${s.step}`, 30), analogy: makeAnalogy(s.name || `Step ${s.step}`, chapter.name, s.description || ''), realWorldApplication: realWorldApply(s.name || `Step ${s.step}`, subjectId, chapter.name), memoryHook: memoryHook(s.name || `Step ${s.step}`, `Step ${s.step}`) })),
+    output: compressContent((lesson?.outcomes || [])[0] || `Understood ${chapter.name} process and solved board-style answers`, 300, 45),
     mermaid: flowchartSource(flowcharts[0]?.title || 'Process Breakdown', processSteps.map((s) => s.name)),
   };
 
   // ---- Mechanism ----
   const mechanism = concepts.slice(0, 5).map((c) => ({
     concept: c.name || c.title || 'Concept',
-    explanation: compressContent(c.explanation || c.key_points?.[0] || '', 140, 18),
-    howItWorks: compressContent(c.day_to_day_usage?.[0] || '', 140, 18),
+    explanation: compressContent(c.explanation || c.key_points?.[0] || conceptText(c) || `The concept ${name} is a syllabus module under ${chapter.name}.`, 300, 45),
+    howItWorks: compressContent(c.day_to_day_usage?.[0] || c.explanation || conceptText(c) || `It works by applying the governing rule of ${name} step by step.`, 300, 45),
     components: concepts.slice(0, 5).map((x) => x.name || x.title || ''),
     interactions: conceptRelations(
       concepts.slice(0, 6).map((x, idx) => ({ id: `n-${idx}`, label: x.name || x.title })),
       concepts.slice(1, 6).map((_, idx) => [`n-${idx}`, `n-${idx + 1}`]),
     ).slice(0, 4),
-    outcome: compressContent(c.purpose || '', 140, 18),
+    outcome: compressContent(c.purpose || conceptText(c) || `Understand and apply ${name} in board questions.`, 300, 45),
   }));
 
   // ---- Scientific Story ----
   const scientificstory = (theorems && theorems.length) ? {
     title: 'Scientific Story',
-    problem: compressContent(chapter.summary || `A problem in ${chapter.name} needed solving.`, 200, 18),
-    discovery: compressContent(theorems[0].statement || conceptText(concepts[0]) || chapter.summary || '', 200, 18),
+    problem: compressContent(chapter.summary || `A problem in ${chapter.name} needed solving.`, 400, 60),
+    discovery: compressContent(theorems[0].statement || conceptText(concepts[0]) || chapter.summary || '', 400, 60),
     experiment: scienceExperiments[0]?.objective || '',
-    result: compressContent(theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || '', 200, 18),
-    impact: compressContent(theorems[0].real_world_utility || concepts[0]?.real_life_example || '', 200, 18),
-    story: compressContent(theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[0]) || '', 200, 18),
+    result: compressContent(theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || '', 400, 60),
+    impact: compressContent(theorems[0]?.real_world_utility || concepts[0]?.real_life_example || concepts[0]?.real_life_application || concepts[0]?.purpose || chapter?.summary || '', 400, 60),
+    story: compressContent(theorems[0].historical_context || theorems[0].why_proposed || conceptText(concepts[0]) || '', 400, 60),
     scientist: theorems[0].proposed_by?.name || 'Historical Scholar',
     era: theorems[0].proposed_by?.era || '',
   } : {
     title: 'Scientific Story & Historical Arc',
-    problem: compressContent(chapter.summary || `The progressive development of ${chapter.name}.`, 200, 18),
-    discovery: compressContent(conceptText(concepts[0]) || chapter.summary || '', 200, 18),
+    problem: compressContent(chapter.summary || `The progressive development of ${chapter.name}.`, 400, 60),
+    discovery: compressContent(conceptText(concepts[0]) || chapter.summary || '', 400, 60),
     experiment: scienceExperiments[0]?.objective || '',
-    result: compressContent(conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`, 200, 18),
-    impact: compressContent(concepts[0]?.real_life_example || concepts[0]?.real_life_application || '', 200, 18),
-    story: compressContent(conceptText(concepts[0]) || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`, 200, 18),
+    result: compressContent(conceptText(concepts[1]) || (lesson?.outcomes || []).slice(-1)[0] || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`, 400, 60),
+    impact: compressContent(concepts[0]?.real_life_example || concepts[0]?.real_life_application || concepts[0]?.purpose || chapter?.summary || '', 400, 60),
+    story: compressContent(conceptText(concepts[0]) || chapter.summary || `The progressive development of ${chapter.name} spans seminal contributions by educators and scholars.`, 400, 60),
     scientist: 'Core Educational Tradition',
     era: 'Curriculum Foundations',
   };
@@ -1312,7 +1128,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Break It Down ----
   const breakitdown = concepts.slice(0, 6).map((c, i) => ({
     part: c.name || c.title || 'Part',
-    detail: compressContent((Array.isArray(c.key_points) && c.key_points.length ? c.key_points.join('; ') : '') || conceptText(c), 160, 18),
+    detail: compressContent((Array.isArray(c.key_points) && c.key_points.length ? c.key_points.join('; ') : '') || conceptText(c), 300, 45),
     depth: i + 1,
     dependsOn: i > 0 ? [concepts[i - 1].name || concepts[i - 1].title || ''] : [],
   }));
@@ -1320,8 +1136,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   // ---- Learn from Scratch ----
   const learnfromscratch = chapter && chapter.summary ? {
     title: 'Learn from Scratch',
-    summary: compressContent(chapter.summary, 300),
-    what: compressContent(chapter.summary, 300),
+    summary: polishedOverview || compressContent(chapter.summary, 300),
+    what: polishedOverview || compressContent(chapter.summary, 300),
     why: (lesson?.outcomes || [])[0] || concepts[0]?.purpose || '',
     how: ['Read each concept carefully.', 'Solve the worked examples.', 'Attempt practice exercises.', 'Review using Cheat Sheet and Exam Notes.'],
     examples: workedexamples.slice(0, 3).map((w) => w.problem || w.title || ''),
@@ -1347,7 +1163,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     gaps: misconceptions.slice(0, 4).map((m) => ({
       concept: typeof m === 'string' ? '' : (m.concept || ''),
       check: typeof m === 'string' ? m : (m.misconception || ''),
-      hint: compressContent(typeof m === 'string' ? '' : (m.correction || ''), 140, 18),
+      hint: compressContent(typeof m === 'string' ? m : (m.correction || m.misconception || ''), 300, 45),
     })),
   };
 
@@ -1359,7 +1175,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
       id: name,
       hook: name,
       concept: name,
-      story: compressContent(c.real_life_example || c.real_life_application || c.purpose || c.explanation || '', 140, 18),
+      story: compressContent(c.real_life_example || c.real_life_application || c.purpose || c.explanation || '', 300, 45),
       memoryHook,
       recallTrigger: memoryHook ? `When you see "${name}", think: ${memoryHook}` : '',
     };
@@ -1431,7 +1247,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
       marks: q.marks,
       steps: stepTexts,
       answer: q.final_answer || '',
-      explanation: compressContent(stepTexts.join(' ') || q.final_answer || '', 200, 18),
+      explanation: compressContent(stepTexts.join(' ') || q.final_answer || '', 300, 45),
       memoryHook: q.memory_hook || '',
     };
   });
@@ -1453,7 +1269,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
             question: q.question,
             options: q.options || [],
             correctIndex: q.correct != null ? q.correct : 0,
-            explanation: compressContent((typeof q.explanation === 'string' ? q.explanation : q.explanation?.correct) || 'Refer to NCERT textbook.', 200, 18),
+            explanation: compressContent((typeof q.explanation === 'string' ? q.explanation : q.explanation?.correct) || `Apply the concept from ${chapter.name}: read the question carefully, identify the governing rule or formula, work through the values step by step, and select the matching option.`, 300, 45),
           }))
         : concepts.slice(0, 3).map((c, i) => ({
             id: `quiz-${i + 1}`,
@@ -1467,7 +1283,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
               'None of the above',
             ],
             correctIndex: 0,
-            explanation: compressContent(`In the CBSE Class X curriculum, ${c.name || c.title} is an essential assessment benchmark.`, 200, 18),
+            explanation: compressContent(`In the CBSE Class X curriculum, ${c.name || c.title} is an essential assessment benchmark.`, 300, 45),
           }))),
       ...buildTrueFalse(concepts),
       ...buildFillBlank(flashcardsData),
@@ -1720,6 +1536,13 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     concepts: allConcepts,
     misconceptions,
   });
+  const okfTopics = okfIndex.topicsForChapter(chapter.subjectId || subjectId, chapter);
+  const syllabusAlignment = alignSyllabusContent({
+    subjectId: chapter.subjectId || subjectId,
+    chapter,
+    lesson,
+    okfTopics,
+  });
   const topics = [
     topicScope.index.whole,
     ...topicScope.index.official,
@@ -1737,6 +1560,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     personaLabel: PERSONAS[activePersona]?.label || 'Student',
     topic: { id: topicScope.id, name: topicScope.name, all: topicScope.all, auto: topicScope.auto, basedOn: topicScope.basedOn },
     topics,
+    okfTopics,
+    syllabusAlignment,
     aids: framedAids,
     aidsWithContent: framedAids.filter((a) => a.hasContent),
     sharedContext: {
