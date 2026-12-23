@@ -121,3 +121,15 @@ test('regressions: YouTube facade is not gated behind the validation round-trip'
   assert.ok(!player.includes('Checking video safety'), 'facade must render immediately; validation runs in background');
   assert.match(player, /IntersectionObserver/, 'warm the IFrame API when the facade scrolls into view');
 });
+
+test('regressions: video lesson practice buttons use the /practice query route', () => {
+  const app = read('web/src/App.tsx');
+  assert.ok(!app.includes('path="practice/:'), 'practice is a query-driven route, not a chapter path');
+  const video = read('web/src/screens/VideoLesson.tsx');
+  const targets = [...video.matchAll(/navigate\(`([^`]+)`\)/g)].map((match) => match[1]).filter((target) => target.startsWith('/practice'));
+  assert.equal(targets.length, 2, 'both practice buttons must navigate');
+  for (const target of targets) {
+    assert.match(target, /^\/practice\?subject=\$\{[^}]+\}&chapter=\$\{[^}]+\}/, `bad practice target: ${target}`);
+  }
+  assert.match(targets[1], /&count=\$\{[^}]+\}/, 'hub practice button must preserve the suggested question count');
+});

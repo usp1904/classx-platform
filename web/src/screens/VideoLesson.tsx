@@ -259,7 +259,7 @@ export default function VideoLesson() {
           <Button variant="secondary" size="sm" onClick={() => navigate(`/courses/${subjectId}/${chapterId}`)}>
             <BookOpen size={14} /><span>Read notes</span>
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => navigate(`/practice/${subjectId}/${chapterId}`)}>
+          <Button variant="secondary" size="sm" onClick={() => navigate(`/practice?subject=${subjectId}&chapter=${chapterId}`)}>
             <PenTool size={14} /><span>Practice</span>
           </Button>
           <Button variant="secondary" size="sm" disabled={!selectedVideo} onClick={() => window.open(videoUrlExternal, '_blank')}>
@@ -431,7 +431,7 @@ export default function VideoLesson() {
             <HubSection icon={<PenTool size={18} />} title="5. Apply" description="Worked examples, board-style steps and practice direction.">
               <WorkedExamples examples={hub.apply.workedExamples} />
               <BulletList items={hub.apply.tips} limit={5} />
-              <Button variant="primary" size="sm" onClick={() => navigate(`/practice/${hub.apply.practice.subjectId}/${hub.apply.practice.chapterId}`)}>
+              <Button variant="primary" size="sm" onClick={() => navigate(`/practice?subject=${hub.apply.practice.subjectId}&chapter=${hub.apply.practice.chapterId}&count=${hub.apply.practice.suggestedCount}`)}>
                 <ArrowRight size={14} /><span>Start {hub.apply.practice.suggestedCount}-question practice</span>
               </Button>
             </HubSection>
