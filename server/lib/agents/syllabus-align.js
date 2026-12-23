@@ -6,8 +6,16 @@
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
+const stem = (word) => {
+  const w = word.replace(/['’]s$/, '');
+  if (w.length > 4 && w.endsWith('ies')) return `${w.slice(0, -3)}y`;
+  if (w.length > 4 && /(?:sses|xes|zes|ches|shes)$/.test(w)) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  return w;
+};
+
 const words = (value) => new Set(
-  clean(value).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3),
+  clean(value).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3).map(stem),
 );
 
 function sharedWords(a, b) {
@@ -22,11 +30,14 @@ function sharedWords(a, b) {
 function normalizeTopics(okfTopics = [], chapter = {}) {
   const out = [];
   const seen = new Set();
+  const seenNames = new Set();
   const add = (topic) => {
     const id = clean(topic?.id || topic?.topicId);
     const name = clean(topic?.name || topic?.topicName);
-    if (!id || !name || seen.has(id)) return;
+    const nameKey = name.toLowerCase();
+    if (!id || !name || seen.has(id) || seenNames.has(nameKey)) return;
     seen.add(id);
+    seenNames.add(nameKey);
     out.push({
       id,
       name,
@@ -47,13 +58,17 @@ function normalizeTopics(okfTopics = [], chapter = {}) {
   return out;
 }
 
+function topicScore(topic, text) {
+  const hits = sharedWords(topic.name, text);
+  if (!hits.length) return 0;
+  return hits.length + hits.length / Math.max(words(topic.name).size, 1);
+}
+
 function matchTopic(topics, text) {
   let best = null;
   let bestScore = 0;
   for (const topic of topics) {
-    const hits = sharedWords(topic.name, text);
-    if (!hits.length) continue;
-    const score = hits.length + hits.length / Math.max(words(topic.name).size, 1);
+    const score = topicScore(topic, text);
     if (score > bestScore) {
       best = topic;
       bestScore = score;
@@ -70,17 +85,48 @@ export function alignSyllabusContent({
   chunks = [],
 } = {}) {
   const topics = normalizeTopics(okfTopics, chapter);
-  const concepts = (lesson?.concepts || [])
-    .map((concept) => clean(concept?.name || concept?.title))
-    .filter(Boolean)
-    .map((name) => {
-      const topic = matchTopic(topics, name);
-      if (topic) {
-        topic.concepts.push(name);
-        if (!topic.chunkIds.includes(`concept:${name}`)) topic.chunkIds.push(`concept:${name}`);
+  const singleTopic = topics.length === 1 ? topics[0] : null;
+  const conceptRecords = (lesson?.concepts || [])
+    .map((concept) => ({
+      name: clean(concept?.name || concept?.title),
+      text: [
+        clean(concept?.explanation),
+        clean(concept?.purpose),
+        ...(Array.isArray(concept?.key_points) ? concept.key_points.map(clean) : []),
+        clean(concept?.real_life_application),
+        clean(concept?.real_life_example),
+        ...(Array.isArray(concept?.day_to_day_usage) ? concept.day_to_day_usage.map(clean) : []),
+      ].filter(Boolean).join(' '),
+    }))
+    .filter((concept) => concept.name);
+  const concepts = conceptRecords.map(({ name, text }) => {
+    const topic = matchTopic(topics, `${name} ${text}`) || singleTopic;
+    if (topic) {
+      topic.concepts.push(name);
+      if (!topic.chunkIds.includes(`concept:${name}`)) topic.chunkIds.push(`concept:${name}`);
+    }
+    return { name, topicId: topic?.id || null, topicName: topic?.name || null };
+  });
+  for (const topic of topics) {
+    if (topic.concepts.length) continue;
+    let best = null;
+    let bestScore = 0;
+    for (const concept of conceptRecords) {
+      const score = topicScore(topic, `${concept.name} ${concept.text}`);
+      if (score > bestScore) {
+        best = concept;
+        bestScore = score;
       }
-      return { name, topicId: topic?.id || null, topicName: topic?.name || null };
-    });
+    }
+    if (!best) continue;
+    topic.concepts.push(best.name);
+    if (!topic.chunkIds.includes(`concept:${best.name}`)) topic.chunkIds.push(`concept:${best.name}`);
+    const entry = concepts.find((concept) => concept.name === best.name);
+    if (entry && !entry.topicId) {
+      entry.topicId = topic.id;
+      entry.topicName = topic.name;
+    }
+  }
 
   const chunkTypes = {};
   const alignedChunks = [];
@@ -122,12 +168,15 @@ export function alignSyllabusContent({
 
   const alignedConcepts = concepts.filter((c) => c.topicId).length;
   const alignedTopics = topics.filter((t) => t.concepts.length || t.chunkIds.length || t.textbookPages.length).length;
+  const uncovered = topics.filter((t) => !t.concepts.length && !t.chunkIds.length && !t.textbookPages.length);
+  const rate = (part, total) => (total ? Math.round((part / total) * 10000) / 10000 : 1);
   return {
     subjectId: subjectId || chapter.subjectId || null,
     chapterId: chapter.id || null,
     chapterName: chapter.name || null,
     topics,
     concepts,
+    uncoveredTopics: uncovered.map((topic) => topic.name),
     textbookPages,
     chunksByType: chunkTypes,
     alignedChunks: alignedChunks.slice(0, 24),
@@ -135,11 +184,30 @@ export function alignSyllabusContent({
       syllabusTopics: (chapter.topics || []).length,
       okfTopics: topics.length,
       alignedTopics,
+      topicCoverage: rate(alignedTopics, topics.length),
       concepts: concepts.length,
       alignedConcepts,
+      conceptCoverage: rate(alignedConcepts, concepts.length),
+      uncoveredTopics: uncovered.length,
       textbookChunks: chunkTypes.textbook || 0,
       textbookPages: textbookPages.length,
       retrievalChunks: alignedChunks.length,
     },
+  };
+}
+
+export const CONTENT_ALIGNMENT_MIN_TOPIC_COVERAGE = 1;
+
+export function assessContentAlignment(alignment, { minTopicCoverage = CONTENT_ALIGNMENT_MIN_TOPIC_COVERAGE } = {}) {
+  const coverage = alignment?.coverage || {};
+  const topicCoverage = Number.isFinite(Number(coverage.topicCoverage)) ? Number(coverage.topicCoverage) : 0;
+  const uncoveredTopics = Array.isArray(alignment?.uncoveredTopics) ? alignment.uncoveredTopics : [];
+  return {
+    ok: uncoveredTopics.length === 0 && topicCoverage >= minTopicCoverage,
+    minTopicCoverage,
+    topicCoverage,
+    alignedTopics: Number(coverage.alignedTopics) || 0,
+    okfTopics: Number(coverage.okfTopics) || 0,
+    uncoveredTopics,
   };
 }

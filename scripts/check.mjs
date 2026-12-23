@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { curriculum, questions, sources, supplements, getStats } from '../server/lib/data.js';
+import { okfIndex } from '../server/lib/okf-metadata.js';
+import { alignSyllabusContent, assessContentAlignment } from '../server/lib/agents/syllabus-align.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -55,6 +57,16 @@ for (const subject of curriculum.subjects) {
     if (chapter.stats && !chapter.isPartial) {
       const concepts = lesson.concepts?.length ?? 0;
       if (chapter.stats.concepts !== concepts && concepts) fail(`concept count mismatch for ${chapter.id}: curriculum ${chapter.stats.concepts}, lesson ${concepts}`);
+    }
+    const aligned = alignSyllabusContent({
+      subjectId: subject.id,
+      chapter,
+      lesson,
+      okfTopics: okfIndex.topicsForChapter(subject.id, chapter),
+    });
+    const gate = assessContentAlignment(aligned);
+    if (!gate.ok) {
+      fail(`content alignment gate failed for ${subject.id}:${chapter.id}: uncovered topics: ${gate.uncoveredTopics.join(', ') || 'none'}`);
     }
   }
 }

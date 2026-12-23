@@ -42,6 +42,8 @@ test('syllabus alignment: maps OKF topics, lesson concepts and textbook chunks o
   assert.ok(aligned.concepts.length > 0, 'expected authored concepts');
   assert.ok(aligned.coverage.alignedConcepts > 0, 'concepts should link to syllabus topics');
   assert.ok(aligned.coverage.alignedTopics > 0, 'topics should show content coverage');
+  assert.ok(aligned.coverage.topicCoverage > 0 && aligned.coverage.topicCoverage <= 1, 'topic coverage metric');
+  assert.ok(aligned.coverage.conceptCoverage > 0 && aligned.coverage.conceptCoverage <= 1, 'concept coverage metric');
   assert.deepEqual(aligned.textbookPages, [142]);
   assert.equal(aligned.chunksByType.textbook, 1);
   assert.equal(aligned.alignedChunks[0].topicId, okfTopics[0]?.id);
@@ -158,6 +160,8 @@ test('platform wiring: streaming + checkpoint routes and docs exist', () => {
   assert.ok(index.includes('moderateText(question)'), 'learning aid ask moderation missing');
   assert.ok(index.includes("mode: `learning-aid:${String(body.aidId || 'tutormode')}`"), 'learning aid ask cache key missing');
   assert.ok(index.includes('summarizeTutorAlignment'), 'tutor alignment summary wiring missing');
+  assert.ok(index.includes("'/api/eval/outcome'"), 'outcome golden-set route missing');
+  assert.ok(index.includes('outcomeEvalSnapshot()'), 'outcome golden-set health wiring missing');
   const types = fs.readFileSync(path.join(ROOT, 'web/src/types.ts'), 'utf8');
   assert.ok(types.includes('syllabusAlignment'), 'types should describe syllabusAlignment');
   const instructions = fs.readFileSync(path.join(ROOT, 'INSTRUCTIONS.md'), 'utf8');

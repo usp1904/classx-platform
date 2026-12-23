@@ -11,7 +11,7 @@ import { resolveTopic, conceptName, conceptSummary } from './agents/topics.js';
 import { buildScienceExperiments } from './agents/science-experiments.js';
 import { simpleExplain, makeAnalogy, realWorldApply, memoryHook } from './agents/student-voice.js';
 import { okfIndex } from './okf-metadata.js';
-import { alignSyllabusContent } from './agents/syllabus-align.js';
+import { alignSyllabusContent, assessContentAlignment } from './agents/syllabus-align.js';
 import { polishChapterOverview } from './agents/outcome-synthesizer.js';
 
 export { getAgentSpec, getAgentSpecs };
@@ -215,27 +215,27 @@ function buildSolvedExercise(problem, subjectId, chapterName, subjectName) {
     const simple = simpleExplain(s, 40);
     const analogy = makeAnalogy(pName, chapterName || '', s);
     const realWorld = realWorldApply(s, subjectId, chapterName);
-    return {
+    const step = {
       stepNumber: i + 1,
       text: s,
-      simpleExplanation: simple,
-      analogy,
-      example: realWorld,
-      realWorldApplication: realWorld,
-      eli5: eli5(s, subjectId),
-      why: formulaUsed.formula ? formulaUsed.when : s,
-      comment: s,
     };
+    if (simple && simple !== s) step.simpleExplanation = simple;
+    if (analogy && analogy !== s) step.analogy = analogy;
+    if (realWorld && realWorld !== s) step.example = realWorld;
+    const simplified = eli5(s, subjectId);
+    if (simplified && simplified !== s && simplified !== simple) step.eli5 = simplified;
+    if (formulaUsed.formula && formulaUsed.when && formulaUsed.when !== s) step.why = formulaUsed.when;
+    return step;
   });
 
-  return {
+  const questionEli5 = eli5(problem.question, subjectId);
+  const questionSimple = simpleExplain(problem.question, 40);
+  const questionRealWorld = realWorldApply(problem.question, subjectId, chapterName);
+  const result = {
     id: problem.id || '',
     question: problem.question,
-    eli5Question: eli5(problem.question, subjectId),
-    simpleExplanation: simpleExplain(problem.question, 40),
     analogy: makeAnalogy(pName, chapterName || '', problem.question),
-    example: realWorldApply(problem.question, subjectId, chapterName),
-    realWorldApplication: realWorldApply(problem.question, subjectId, chapterName),
+    example: questionRealWorld,
     memoryHook: problem.memoryHook || `Remember: ${truncateWords(problem.question, 40)}`,
     steps: eli5Steps,
     finalAnswer,
@@ -245,6 +245,9 @@ function buildSolvedExercise(problem, subjectId, chapterName, subjectName) {
     bookSource,
     difficulty: problem.difficulty || 'medium',
   };
+  if (questionEli5 && questionEli5 !== problem.question) result.eli5Question = questionEli5;
+  if (questionSimple && questionSimple !== problem.question) result.simpleExplanation = questionSimple;
+  return result;
 }
 
 function extractFormulaUsed(text, subjectId) {
@@ -514,6 +517,21 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   });
   sharedContext.allConcepts = allConcepts;
   sharedContext.focusConcepts = concepts;
+
+  const okfTopics = okfIndex.topicsForChapter(chapter.subjectId || subjectId, chapter);
+  const syllabusAlignment = alignSyllabusContent({
+    subjectId: chapter.subjectId || subjectId,
+    chapter,
+    lesson,
+    okfTopics,
+  });
+  const alignmentGate = assessContentAlignment(syllabusAlignment);
+  if (lesson && !alignmentGate.ok) {
+    throw new Error(
+      `Content alignment gate failed for ${subjectId}:${effectiveChapterId}: `
+      + `uncovered topics: ${alignmentGate.uncoveredTopics.join(', ') || 'none'}`,
+    );
+  }
 
   // ---- Source References ----
   const source_references = lesson?.source_references || {};
@@ -1536,13 +1554,6 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     concepts: allConcepts,
     misconceptions,
   });
-  const okfTopics = okfIndex.topicsForChapter(chapter.subjectId || subjectId, chapter);
-  const syllabusAlignment = alignSyllabusContent({
-    subjectId: chapter.subjectId || subjectId,
-    chapter,
-    lesson,
-    okfTopics,
-  });
   const topics = [
     topicScope.index.whole,
     ...topicScope.index.official,
@@ -1562,6 +1573,7 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     topics,
     okfTopics,
     syllabusAlignment,
+    alignmentGate,
     aids: framedAids,
     aidsWithContent: framedAids.filter((a) => a.hasContent),
     sharedContext: {

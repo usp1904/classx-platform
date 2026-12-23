@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runAgenticRag, shutdownPythonWorker } from '../server/lib/agentic-rag.js';
+import { runAgenticRag, shutdownPythonWorker, analyzeQuery, assessAnswerability } from '../server/lib/agentic-rag.js';
 import { getMultimodelRag } from '../server/lib/rag-multimodel.js';
 
 test.after(() => {
@@ -108,6 +108,26 @@ test('B3 Answerability: low-evidence retrieval refuses instead of emitting thin 
     if (prevPy === undefined) delete process.env.AGENTIC_RAG_PYTHON;
     else process.env.AGENTIC_RAG_PYTHON = prevPy;
   }
+});
+
+test('B3 Answerability: generic prompt words do not block a grounded Ohm law query', () => {
+  const analysis = analyzeQuery({
+    question: "State Ohm's law and discuss the physical conditions under which it holds true.",
+    subjectId: 'science',
+    chapterId: 'electricity',
+  });
+  const chunks = [
+    {
+      id: 'science:electricity:concept:1',
+      title: "Ohm's Law and Resistance",
+      text: "Ohm's law states that V = IR at constant temperature. The V-I graph of an ohmic conductor is a straight line.",
+      chapterId: 'electricity',
+      type: 'concept',
+    },
+  ];
+  const result = assessAnswerability({ analysis, chunks });
+  assert.equal(result.answerable, true, `expected answerable, got ${JSON.stringify(result)}`);
+  assert.ok(result.coverage >= 0.6);
 });
 
 test('B3 Answerability: grounded in-syllabus query still answers with layers and citations', async () => {

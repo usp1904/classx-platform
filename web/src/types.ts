@@ -320,6 +320,7 @@ export interface TutorAlignment {
   chapterId?: string | null;
   chapterName?: string | null;
   coverage?: Record<string, number> | null;
+  uncoveredTopics?: string[];
   textbookPages?: number[];
   chunksByType?: Record<string, number>;
   topics?: Array<{ id: string; name: string; conceptCount: number; textbookPages: number[]; chunkIds: string[] }>;
@@ -752,14 +753,17 @@ export interface LearningAidAnswer {
   alignment?: {
     topics: Array<{ id: string; name: string; concepts: string[]; textbookPages: number[]; chunkIds: string[] }>;
     concepts: Array<{ name: string; topicId: string | null; topicName: string | null }>;
+    uncoveredTopics?: string[];
     textbookPages: number[];
     chunksByType: Record<string, number>;
     coverage: {
       syllabusTopics: number;
       okfTopics: number;
       alignedTopics: number;
+      topicCoverage?: number;
       concepts: number;
       alignedConcepts: number;
+      conceptCoverage?: number;
       textbookChunks: number;
       textbookPages: number;
       retrievalChunks: number;
@@ -781,8 +785,17 @@ export interface LearningAidsData {
   syllabusAlignment?: {
     topics: Array<{ id: string; name: string; concepts: string[]; textbookPages: number[] }>;
     concepts: Array<{ name: string; topicId: string | null; topicName: string | null }>;
+    uncoveredTopics?: string[];
     textbookPages: number[];
     coverage: Record<string, number>;
+  };
+  alignmentGate?: {
+    ok: boolean;
+    minTopicCoverage: number;
+    topicCoverage: number;
+    alignedTopics: number;
+    okfTopics: number;
+    uncoveredTopics: string[];
   };
   aids: LearningAid[];
   aidsWithContent: LearningAid[];

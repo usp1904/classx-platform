@@ -551,6 +551,13 @@ def grade_retrieval(
 
 
 ANSWERABILITY_COVERAGE_THRESHOLD = 0.6
+# Generic prompt/framing words are not topical evidence; ignoring them keeps
+# coverage focused on syllabus terms while unrelated queries still refuse.
+ANSWERABILITY_GENERIC_TERMS = {
+    "it", "its", "like", "such", "given", "following",
+    "physical", "condition", "conditions", "hold", "holds", "true", "false",
+    "curve", "change", "changes",
+}
 
 
 def assess_answerability(
@@ -564,7 +571,11 @@ def assess_answerability(
         terms = [str(t).strip().lower() for t in (analysis.bm25_keywords or []) if str(t).strip()]
     if not terms and query:
         terms = extract_bm25_keywords(query, limit=10)
-    terms = list(dict.fromkeys(t for t in terms if len(t) >= 2))
+    raw_terms = list(dict.fromkeys(
+        re.sub(r"['\u2019]", "", t) for t in terms if len(re.sub(r"['\u2019]", "", t)) >= 2
+    ))
+    topical_terms = [t for t in raw_terms if t not in ANSWERABILITY_GENERIC_TERMS]
+    terms = topical_terms or raw_terms
 
     usable = [c for c in (chunks or []) if isinstance(c, dict)]
     if not terms or not usable:
@@ -579,7 +590,11 @@ def assess_answerability(
 
     haystacks = []
     for chunk in usable:
-        text = f"{chunk.get('title', '')} {chunk.get('content', '')} {chunk.get('chapterName', '')}".lower()
+        text = re.sub(
+            r"['\u2019]",
+            "",
+            f"{chunk.get('title', '')} {chunk.get('content', '')} {chunk.get('chapterName', '')}".lower(),
+        )
         haystacks.append((chunk, text, re.sub(r"[\s-]+", "", text)))
 
     matched = set()

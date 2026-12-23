@@ -25,7 +25,9 @@ export function recordRagMetric({
   engine = 'unknown',
   answerable = true,
   claimDrops = 0,
+  alignmentCoverage = null,
 } = {}) {
+  const coverage = Number(alignmentCoverage);
   const sample = {
     latencyMs: Math.max(0, numberOrZero(latencyMs)),
     candidates: Math.max(0, numberOrZero(candidates)),
@@ -33,6 +35,9 @@ export function recordRagMetric({
     engine: String(engine || 'unknown').slice(0, 64),
     answerable: answerable !== false,
     claimDrops: Math.max(0, numberOrZero(claimDrops)),
+    alignmentCoverage: alignmentCoverage === null || alignmentCoverage === undefined || !Number.isFinite(coverage)
+      ? null
+      : Math.min(1, Math.max(0, coverage)),
     at: Date.now(),
   };
   samples.push(sample);
@@ -57,6 +62,7 @@ export function ragMetricsSnapshot() {
     counts[sample.engine] = (counts[sample.engine] || 0) + 1;
     return counts;
   }, {});
+  const alignments = samples.map((sample) => sample.alignmentCoverage).filter((value) => value !== null && value !== undefined);
 
   return {
     status: 'ok',
@@ -68,6 +74,8 @@ export function ragMetricsSnapshot() {
     avgTopScore: average(scores),
     answerRate: Math.round((samples.filter((sample) => sample.answerable).length / samples.length) * 1000) / 1000,
     claimDrops: samples.reduce((sum, sample) => sum + sample.claimDrops, 0),
+    avgAlignmentCoverage: average(alignments),
+    alignmentSamples: alignments.length,
     engines,
     lastSampleAt: new Date(samples[samples.length - 1].at).toISOString(),
     endpoint: '/api/health',

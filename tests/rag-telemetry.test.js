@@ -11,9 +11,9 @@ test('RAG telemetry: empty snapshot is not-run', () => {
 
 test('RAG telemetry: aggregates latency, candidates, top score and answer rate', () => {
   resetRagMetrics();
-  recordRagMetric({ latencyMs: 100, candidates: 8, topScore: 0.9, engine: 'js-agentic-fallback', answerable: true, claimDrops: 1 });
+  recordRagMetric({ latencyMs: 100, candidates: 8, topScore: 0.9, engine: 'js-agentic-fallback', answerable: true, claimDrops: 1, alignmentCoverage: 0.8 });
   recordRagMetric({ latencyMs: 300, candidates: 4, topScore: 0.5, engine: 'js-agentic-fallback', answerable: false, claimDrops: 2 });
-  recordRagMetric({ latencyMs: 200, candidates: 6, topScore: 0.7, engine: 'langgraph-python', answerable: true, claimDrops: 0 });
+  recordRagMetric({ latencyMs: 200, candidates: 6, topScore: 0.7, engine: 'langgraph-python', answerable: true, claimDrops: 0, alignmentCoverage: 1 });
 
   const snapshot = ragMetricsSnapshot();
   assert.equal(snapshot.status, 'ok');
@@ -24,6 +24,8 @@ test('RAG telemetry: aggregates latency, candidates, top score and answer rate',
   assert.equal(snapshot.avgTopScore, 0.7);
   assert.equal(snapshot.answerRate, 0.667);
   assert.equal(snapshot.claimDrops, 3);
+  assert.equal(snapshot.avgAlignmentCoverage, 0.9);
+  assert.equal(snapshot.alignmentSamples, 2);
   assert.equal(snapshot.engines['js-agentic-fallback'], 2);
   assert.equal(snapshot.engines['langgraph-python'], 1);
 });

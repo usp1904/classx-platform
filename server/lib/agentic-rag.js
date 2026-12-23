@@ -193,6 +193,7 @@ export function summarizeTutorAlignment({ subjectId, chapterId, sources = [] } =
     chapterId: full.chapterId,
     chapterName: full.chapterName,
     coverage: full.coverage,
+    uncoveredTopics: full.uncoveredTopics || [],
     textbookPages: full.textbookPages,
     chunksByType: full.chunksByType,
     topics: full.topics.map((topic) => ({
@@ -235,6 +236,11 @@ export async function runAgenticRag(options = {}) {
     provider: result.provider?.mode || null,
   });
   emitHook('rag:completed', { checkpointId: run.id, ok: Boolean(result.ok), sources: sourceCount });
+  const alignment = summarizeTutorAlignment({
+    subjectId: result.analysis?.okf_filters?.subject || options.subjectId,
+    chapterId: result.analysis?.okf_filters?.chapter_id || options.chapterId,
+    sources: result.sources || [],
+  });
   const telemetry = recordRagMetric({
     latencyMs: Date.now() - startedAt,
     candidates: result.retrieval?.candidateCount ?? result.retrieval?.candidates,
@@ -242,11 +248,7 @@ export async function runAgenticRag(options = {}) {
     engine: result.retrieval?.engine || result.provider?.mode || 'unknown',
     answerable: result.answerability ? result.answerability.answerable !== false : Boolean(result.ok),
     claimDrops: result.groundingValidation?.droppedClaims,
-  });
-  const alignment = summarizeTutorAlignment({
-    subjectId: result.analysis?.okf_filters?.subject || options.subjectId,
-    chapterId: result.analysis?.okf_filters?.chapter_id || options.chapterId,
-    sources: result.sources || [],
+    alignmentCoverage: alignment.coverage?.topicCoverage ?? null,
   });
   return { ...result, alignment, checkpointId: run.id, persona, answerPlan: buildAnswerPlan(persona), ragTelemetry: telemetry };
 }
@@ -486,13 +488,22 @@ export function gradeRetrieval({ intent_mode, chunks = [], threshold = 0.5, retr
 }
 
 export const ANSWERABILITY_COVERAGE_THRESHOLD = 0.6;
+// Generic prompt/framing words are not topical evidence; ignoring them keeps
+// coverage focused on syllabus terms while unrelated queries still refuse.
+const ANSWERABILITY_GENERIC_TERMS = new Set([
+  'it', 'its', 'like', 'such', 'given', 'following',
+  'physical', 'condition', 'conditions', 'hold', 'holds', 'true', 'false',
+  'curve', 'change', 'changes',
+]);
 
 export function assessAnswerability({ analysis, chunks = [] } = {}) {
-  const terms = [...new Set(
+  const rawTerms = [...new Set(
     (Array.isArray(analysis?.bm25_keywords) ? analysis.bm25_keywords : [])
-      .map((term) => String(term || '').toLowerCase().trim())
+      .map((term) => String(term || '').toLowerCase().replace(/['’]/g, '').trim())
       .filter((term) => term.length >= 2),
   )];
+  const topicalTerms = rawTerms.filter((term) => !ANSWERABILITY_GENERIC_TERMS.has(term));
+  const terms = topicalTerms.length ? topicalTerms : rawTerms;
   const allUsable = (Array.isArray(chunks) ? chunks : []).filter((chunk) => chunk && typeof chunk === 'object');
   // Coverage is a topical-evidence gate: auxiliary notes/formula/examq chunks
   // are paraphrase-rich and would inflate coverage for off-syllabus queries
@@ -514,7 +525,9 @@ export function assessAnswerability({ analysis, chunks = [] } = {}) {
   }
 
   const haystacks = usableChunks.map((chunk) => {
-    const text = `${chunk.title || ''} ${chunk.text || chunk.content || ''} ${chunk.chapterName || ''}`.toLowerCase();
+    const text = `${chunk.title || ''} ${chunk.text || chunk.content || ''} ${chunk.chapterName || ''}`
+      .toLowerCase()
+      .replace(/['’]/g, '');
     return { chunk, lower: text, collapsed: text.replace(/[\s-]+/g, '') };
   });
 
@@ -657,10 +670,13 @@ function cleanSnippet(raw, maxLen = 280) {
 }
 
 function termMatches(term, lowerText, collapsedText) {
-  if (lowerText.includes(term)) return true;
-  if (term.length >= 6) {
-    const compact = term.replace(/-/g, '');
-    if (compact.length >= 6 && collapsedText.includes(compact)) return true;
+  const cleanTerm = String(term || '').toLowerCase().replace(/['’]/g, '');
+  const lower = String(lowerText || '').replace(/['’]/g, '');
+  const collapsed = String(collapsedText || '').replace(/['’]/g, '');
+  if (lower.includes(cleanTerm)) return true;
+  if (cleanTerm.length >= 6) {
+    const compact = cleanTerm.replace(/-/g, '');
+    if (compact.length >= 6 && collapsed.includes(compact)) return true;
   }
   return false;
 }
