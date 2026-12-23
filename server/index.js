@@ -18,6 +18,7 @@ import { checkpointSnapshotAsync, listCheckpointsAsync, checkpointStoreStats } f
 import { askTutor } from './lib/ai.js';
 import { analyzeQuery, runAgenticRag, synthesizePedagogicalAnswer, summarizeTutorAlignment } from './lib/agentic-rag.js';
 import { getPersonaEval, personaEvalSnapshot } from './lib/persona-eval.js';
+import { getOutcomeEval, outcomeEvalSnapshot } from './lib/agents/outcome-eval.js';
 import { ragMetricsSnapshot, recordRagTrace, ragTracesSnapshot } from './lib/rag-telemetry.js';
 import { startPractice, startExam, submitSession, getExamKey } from './lib/practice.js';
 import { getProgressAsync as getProgress, updateProgressAsync as updateProgress, awardXpAsync as awardXp, getBadges, getLeaderboard, getParentView, linkParent } from './lib/progress.js';
@@ -345,6 +346,7 @@ app.get('/api/health', (req, res) => {
     videos: catalogStats(),
     aiProvider: Boolean(process.env.OPENAI_API_KEY || process.env.openAI_API_KEY || process.env.OPENROUTER_API_KEY),
     personaEval: personaEvalSnapshot(),
+    outcomeEval: outcomeEvalSnapshot(),
     checkpointStore: checkpointStoreStats(),
     ragTelemetry: ragMetricsSnapshot(),
   });
@@ -380,6 +382,11 @@ app.get('/api/admin/traces', requireAdmin('admin:traces'), (req, res) => {
 
 app.get('/api/eval/persona', async (req, res) => {
   const metrics = await getPersonaEval({ refresh: req.query.refresh === '1' });
+  res.json({ ok: metrics.ok, metrics });
+});
+
+app.get('/api/eval/outcome', async (req, res) => {
+  const metrics = await getOutcomeEval({ refresh: req.query.refresh === '1' });
   res.json({ ok: metrics.ok, metrics });
 });
 
