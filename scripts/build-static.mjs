@@ -71,7 +71,7 @@ function generateLearningAids() {
   for (const subject of subjects) {
     for (const chapter of subject.chapters) {
       try {
-        const payload = getLearningAids(subject.id, chapter.id);
+        const { aidsWithContent: _derived, ...payload } = getLearningAids(subject.id, chapter.id);
         const dir = path.join(outRoot, subject.id);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, `${chapter.id}.json`), JSON.stringify(payload));

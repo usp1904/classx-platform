@@ -238,6 +238,11 @@ try {
 }
 const mockLearningAidCache = new Map<string, Promise<LearningAidsData | null>>();
 
+function withDerivedAidFields(data: LearningAidsData): LearningAidsData {
+  if (Array.isArray(data.aidsWithContent)) return data;
+  return { ...data, aidsWithContent: data.aids.filter((a) => a.hasContent) };
+}
+
 function loadGeneratedLearningAids(subjectId: string, chapterId: string): Promise<LearningAidsData | null> {
   const key = `${subjectId}:${chapterId}`;
   if (!mockLearningAidCache.has(key)) {
@@ -247,9 +252,9 @@ function loadGeneratedLearningAids(subjectId: string, chapterId: string): Promis
     } else {
       const globLoader = generatedLearningAidModules[`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`];
       const load = globLoader
-        ? globLoader().then((mod) => (mod as { default: LearningAidsData }).default)
+        ? globLoader().then((mod) => withDerivedAidFields((mod as { default: LearningAidsData }).default))
         : import(/* @vite-ignore */ new URL(`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`, import.meta.url).href, { with: { type: 'json' } })
-          .then((mod) => (mod as { default: LearningAidsData }).default);
+          .then((mod) => withDerivedAidFields((mod as { default: LearningAidsData }).default));
       mockLearningAidCache.set(key, load.catch(() => null));
     }
   }
