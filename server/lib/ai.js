@@ -226,7 +226,39 @@ function fallbackAnswerWithUsed({ question, mode, results, chapter }) {
   return { answer: lines.join('\n\n'), usedResults };
 }
 
-export async function askTutor({ question, mode = 'socratic', subjectId, chapterId, history = [], persona }) {
+async function readProviderStream(response, onToken) {
+  const reader = response.body?.getReader?.();
+  if (!reader) throw new Error('provider stream unavailable');
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let answer = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() || '';
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith('data:')) continue;
+      const data = trimmed.slice(5).trim();
+      if (!data || data === '[DONE]') continue;
+      let payload;
+      try {
+        payload = JSON.parse(data);
+      } catch {
+        continue;
+      }
+      const token = payload.choices?.[0]?.delta?.content ?? payload.choices?.[0]?.message?.content ?? '';
+      if (!token) continue;
+      answer += token;
+      if (typeof onToken === 'function') onToken(token);
+    }
+  }
+  return answer.trim();
+}
+
+export async function askTutor({ question, mode = 'socratic', subjectId, chapterId, history = [], persona, onToken }) {
   const sanitization = sanitizePromptInput(question || '');
   if (sanitization.isBlocked) {
     return {
@@ -287,14 +319,20 @@ ${r.text}`)
         body: JSON.stringify({
           model: provider.model,
           temperature: tutorTemperature(0.25),
+          stream: typeof onToken === 'function',
           messages: buildPrompt({ question: cleanQuestion, mode: effectiveMode, context, chapter, history: cleanHistory }),
         }),
         signal: controller.signal,
       });
-      clearTimeout(timeout);
       if (!response.ok) throw new Error(`provider ${response.status}`);
-      const payload = await response.json();
-      const answer = payload.choices?.[0]?.message?.content?.trim();
+      let answer;
+      if (typeof onToken === 'function') {
+        answer = await readProviderStream(response, onToken);
+      } else {
+        const payload = await response.json();
+        answer = payload.choices?.[0]?.message?.content?.trim();
+      }
+      clearTimeout(timeout);
       if (!answer) throw new Error('empty provider response');
       const sources = getCitations(results);
       const usedChunkIds = sources.map((s) => s.chunkId);
