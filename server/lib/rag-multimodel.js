@@ -225,9 +225,14 @@ export class MultimodelRag {
   stats() {
     this.base.ensureBuilt();
     const base = this.base;
+    let graphEdges = 0;
+    for (const neighbors of base.graph.values()) graphEdges += neighbors.size;
     return {
-      chunks: base.chunks.length,
+      chunks: base.activeCount,
+      documents: base.docChunks.size,
       graphNodes: base.conceptNodes.size,
+      graphEdges,
+      graphVersion: base.graphVersion,
       embeddingProvider: process.env.RAG_EMBEDDING_PROVIDER || 'local',
       rerankProvider: process.env.RAG_RERANK_PROVIDER || 'none',
       okf: this.okf.stats(),

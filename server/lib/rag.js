@@ -165,7 +165,7 @@ function splitIntoChunks(text, maxChunkSize = 500 * 1024, overlap = 100) {
   return chunks.length === 0 ? [''] : chunks;
 }
 
-class HybridIndex {
+export class HybridIndex {
   constructor() {
     this.chunks = [];
     this.df = new Map();
@@ -176,6 +176,9 @@ class HybridIndex {
     this.graph = new Map();
     this.conceptNodes = new Map();
     this.docChunkCounters = new Map();
+    this.docChunks = new Map();
+    this.activeCount = 0;
+    this.graphVersion = null;
     this.built = false;
   }
 
@@ -231,6 +234,7 @@ class HybridIndex {
     chunk.tf = tf;
     chunk.len = tokens.length;
     chunk.vector = vector;
+    chunk.deleted = false;
     this.chunks.push(chunk);
     // tf keys are already unique per chunk, so one pass builds df + postings.
     for (let k = 0; k < unique.length; k += 1) {
@@ -243,6 +247,63 @@ class HybridIndex {
       }
       list.push(id);
     }
+    let docIds = this.docChunks.get(chunk.docId);
+    if (!docIds) {
+      docIds = new Set();
+      this.docChunks.set(chunk.docId, docIds);
+    }
+    docIds.add(id);
+    this.activeCount += 1;
+  }
+
+  recomputeAvgdl() {
+    let total = 0;
+    for (const chunk of this.chunks) {
+      if (chunk && !chunk.deleted) total += chunk.len;
+    }
+    this.avgdl = total / Math.max(this.activeCount, 1);
+  }
+
+  deleteDocument(docId) {
+    this.ensureBuilt();
+    const ids = this.docChunks.get(docId);
+    if (!ids || !ids.size) return { docId, deleted: 0 };
+    let deleted = 0;
+    for (const id of ids) {
+      const chunk = this.chunks[id];
+      if (!chunk || chunk.deleted) continue;
+      for (const token of Object.keys(chunk.tf || {})) {
+        const list = this.postings.get(token);
+        if (list) {
+          const next = list.filter((item) => item !== id);
+          if (next.length) this.postings.set(token, next);
+          else this.postings.delete(token);
+        }
+        const df = this.df.get(token) || 0;
+        if (df <= 1) this.df.delete(token);
+        else this.df.set(token, df - 1);
+      }
+      chunk.deleted = true;
+      deleted += 1;
+      this.activeCount = Math.max(0, this.activeCount - 1);
+    }
+    this.docChunks.delete(docId);
+    this.recomputeAvgdl();
+    return { docId, deleted };
+  }
+
+  upsertDocument(docId, chunks) {
+    this.ensureBuilt();
+    const { deleted } = this.deleteDocument(docId);
+    const list = Array.isArray(chunks) ? chunks : [chunks];
+    let added = 0;
+    for (const raw of list) {
+      if (!raw) continue;
+      this.add({ ...raw, docId });
+      added += 1;
+    }
+    this.recomputeAvgdl();
+    return { docId, deleted, added };
   }
 
   addChunkedItems(base, chapterId, items, type, titleFn, textFn) {
@@ -271,6 +332,9 @@ class HybridIndex {
     this.graph = new Map();
     this.conceptNodes = new Map();
     this.docChunkCounters = new Map();
+    this.docChunks = new Map();
+    this.activeCount = 0;
+    this.graphVersion = null;
     for (const subject of subjects) {
       for (const chapter of subject.chapters) {
         const chapterOkfTopics = okfIndex.topicsForChapter(subject.id, chapter);
@@ -580,6 +644,16 @@ class HybridIndex {
       this.vectors[i] = c.vector;
     });
     this.nodeVectors = [];
+    const graphEntries = [...this.graph.entries()]
+      .sort(([a], [b]) => String(a).localeCompare(String(b)))
+      .map(([key, neighbors]) => [key, [...neighbors].sort()]);
+    const conceptEntries = [...this.conceptNodes.entries()]
+      .sort(([a], [b]) => String(a).localeCompare(String(b)))
+      .map(([key, node]) => [key, node.subjectId, node.chapterId, node.label]);
+    this.graphVersion = crypto.createHash('sha256')
+      .update(JSON.stringify({ graphEntries, conceptEntries }))
+      .digest('hex')
+      .slice(0, 16);
   }
 
   expandQuery(query) {
@@ -599,12 +673,14 @@ class HybridIndex {
     const scores = new Float32Array(this.chunks.length);
     const k1 = 1.35;
     const b = 0.72;
+    const total = Math.max(this.activeCount, 1);
     for (const token of tokens) {
       const ids = this.postings.get(token);
       if (!ids) continue;
-      const idf = Math.log(1 + (this.chunks.length - ids.length + 0.5) / (ids.length + 0.5));
+      const idf = Math.log(1 + (total - ids.length + 0.5) / (ids.length + 0.5));
       for (const id of ids) {
         const chunk = this.chunks[id];
+        if (!chunk || chunk.deleted) continue;
         if (filter && !filter(chunk)) continue;
         const tf = chunk.tf[token] || 0;
         scores[id] += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * chunk.len) / this.avgdl)));
@@ -626,6 +702,8 @@ class HybridIndex {
     for (let i = 0; i < query.length; i += 1) query[i] /= norm;
     const scores = new Float32Array(this.chunks.length);
     for (let i = 0; i < this.vectors.length; i += 1) {
+      const chunk = this.chunks[i];
+      if (!chunk || chunk.deleted) continue;
       let dot = 0;
       for (let j = 0; j < 512; j += 1) dot += query[j] * this.vectors[i][j];
       scores[i] = dot;
@@ -636,7 +714,9 @@ class HybridIndex {
   candidates(scores, limit, filter) {
     const out = [];
     for (let i = 0; i < scores.length; i += 1) {
-      if (filter && !this.chunks[i] || (filter && !filter(this.chunks[i]))) continue;
+      const chunk = this.chunks[i];
+      if (!chunk || chunk.deleted) continue;
+      if (filter && !filter(chunk)) continue;
       if (scores[i] > 0) out.push({ id: i, score: scores[i] });
     }
     out.sort((a, b) => b.score - a.score);
@@ -675,6 +755,7 @@ class HybridIndex {
     const queryNorm = phrase.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
     for (let id = 0; id < this.chunks.length; id += 1) {
       const chunk = this.chunks[id];
+      if (!chunk || chunk.deleted) continue;
       let bonus = 0;
       if (queryNorm && chunk.title.toLowerCase().includes(queryNorm)) bonus += 0.14;
       if (queryNorm && chunk.chapterName.toLowerCase().includes(queryNorm)) bonus += 0.12;
@@ -702,7 +783,9 @@ class HybridIndex {
     }
     if (structural.size) {
       for (let id = 0; id < this.chunks.length; id += 1) {
-        if (structural.has(`${this.chunks[id].subjectId}:${this.chunks[id].chapterId}`)) add(id, 0.028);
+        const chunk = this.chunks[id];
+        if (!chunk || chunk.deleted) continue;
+        if (structural.has(`${chunk.subjectId}:${chunk.chapterId}`)) add(id, 0.028);
       }
     }
 
@@ -712,7 +795,7 @@ class HybridIndex {
     const maxTextbookPerChapter = Math.max(1, Number(options.maxTextbookPerChapter) || 1);
     const ranked = [...scores.entries()]
       .map(([id, score]) => ({ id, item: this.chunks[id], score }))
-      .filter(({ id, item }) => item.tokens.some((token) => qLexical.has(token)) || vector[id] >= vectorOnlyThreshold)
+      .filter(({ id, item }) => item && !item.deleted && (item.tokens.some((token) => qLexical.has(token)) || vector[id] >= vectorOnlyThreshold))
       .sort((a, b) => b.score - a.score);
     const perChapter = new Map();
     const perChapterTextbook = new Map();
@@ -736,7 +819,7 @@ class HybridIndex {
         query: normalized,
         expandedTerms: tokens.slice(0, 24),
         strategy: chapterId ? 'tree-filter + bm25 + hashed-vector + rrf' : 'bm25 + hashed-vector + graph-boost + rrf',
-        candidates: this.chunks.length,
+        candidates: this.activeCount,
         candidateCount: results.length,
         topScore: Math.round((Number(results[0]?.score) || 0) * 10000) / 10000,
         latencyMs: Math.round((performance.now() - started) * 10) / 10,
@@ -747,11 +830,14 @@ class HybridIndex {
 
   similar(chapterId, limit = 5) {
     this.ensureBuilt();
-    const anchor = this.chunks.find((c) => c.chapterId === chapterId && c.type === 'concept') || this.chunks.find((c) => c.chapterId === chapterId);
+    const anchor = this.chunks.find((c) => c && !c.deleted && c.chapterId === chapterId && c.type === 'concept')
+      || this.chunks.find((c) => c && !c.deleted && c.chapterId === chapterId);
     if (!anchor) return [];
     const scores = new Float32Array(this.chunks.length);
     for (let i = 0; i < this.vectors.length; i += 1) {
-      if (this.chunks[i].chapterId === chapterId) continue;
+      const chunk = this.chunks[i];
+      if (!chunk || chunk.deleted) continue;
+      if (chunk.chapterId === chapterId) continue;
       let dot = 0;
       for (let j = 0; j < 512; j += 1) dot += anchor.vector[j] * this.vectors[i][j];
       scores[i] = dot;
@@ -844,11 +930,19 @@ export function getSourcePdfs() {
 
 export const ragStats = () => {
   const index = getIndex();
+  const active = index.built ? index.chunks.filter((c) => c && !c.deleted) : [];
+  let graphEdges = 0;
+  if (index.built) {
+    for (const neighbors of index.graph.values()) graphEdges += neighbors.size;
+  }
   return {
     indexed: index.built,
-    chunks: index.built ? index.chunks.length : 0,
+    chunks: active.length,
+    documents: index.built ? index.docChunks.size : 0,
     graphNodes: index.built ? index.conceptNodes.size : 0,
-    textbookChunks: index.built ? index.chunks.filter((c) => c.type === 'textbook').length : 0,
-    supplementChunks: index.built ? index.chunks.filter((c) => c.type === 'supplement').length : 0,
+    graphEdges,
+    graphVersion: index.built ? index.graphVersion : null,
+    textbookChunks: active.filter((c) => c.type === 'textbook').length,
+    supplementChunks: active.filter((c) => c.type === 'supplement').length,
   };
 };
