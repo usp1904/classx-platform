@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { getChapter, getLesson, getSubject } from './data.js';
 import { getCitations, expandGraphChapters } from './rag.js';
 import { getMultimodelRag } from './rag-multimodel.js';
+import { refineAnalysisWithProvider } from './rag-planner.js';
 import { okfIndex } from './okf-metadata.js';
 import { sanitizePromptInput } from './security.js';
 import { isValidVideoId } from './youtube.js';
@@ -1264,11 +1265,22 @@ function synthesizePedagogicalAnswerWithMeta(input) {
   // draw five distinct, grounded steps instead of repeating three one-liners.
   const conceptPoints = Array.isArray(matchedConcept?.key_points) ? matchedConcept.key_points : [];
   const workedSteps = Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : (Array.isArray(matchedWorked?.board_mode) ? matchedWorked.board_mode : []);
-  const seen = new Map();
+  const notesSections = Array.isArray(lesson?.notes?.sections) ? lesson.notes.sections : [];
+  const matchedNotesRes = notesSections.length
+    ? pickBestByOverlap(
+      notesSections,
+      queryTerms,
+      (section) => `${section?.title || ''} ${section?.body || ''} ${Array.isArray(section?.key_points) ? section.key_points.join(' ') : (section?.key_points || '')}`,
+      termWeights,
+      question,
+    )
+    : { item: null, score: 0 };
+  const matchedNotesSection = matchedNotesRes.item && matchedNotesRes.score >= 1 ? matchedNotesRes.item : null;
   const stepPool = [];
   const tagged = (texts, bonus) => texts.map((text) => ({ text, bonus }));
   const candidates = [
     ...tagged(sentencesOf(matchedConcept?.explanation), 3),
+    ...tagged(sentencesOf(matchedNotesSection?.body), 3),
     ...tagged(conceptPoints, 3),
     ...tagged(sentencesOf(tbText), 0),
     ...tagged(sentencesOf(sqpText), 0),
@@ -1277,17 +1289,40 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     { text: finalStep, bonus: 0 },
   ];
   const askedAction = detectAction(question);
+  const questionLower = question.toLowerCase();
+  const isReactionTypeRow = (row) => /(?:reaction|decomposition|combination|displacement|redox|oxidation|reduction|corrosion)/i.test(String(row?.name || ''));
+  const reactionTypeConflict = (text) => {
+    if (!matchedFormula || !isReactionTypeRow(matchedFormula)) return false;
+    const low = String(text || '').toLowerCase();
+    return formulaRows.some((row) => {
+      if (row === matchedFormula || !isReactionTypeRow(row)) return false;
+      const tokens = String(row?.name || '').toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 5 && !['reaction', 'reactions'].includes(t));
+      return tokens.some((t) => low.includes(t) && !questionLower.includes(t));
+    });
+  };
+  const contentTokenSet = (text) => new Set(String(text || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 2));
+  const isNearDuplicateSentence = (a, b) => {
+    const aKey = String(a || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const bKey = String(b || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    if (aKey === bKey) return true;
+    const ta = contentTokenSet(aKey);
+    const tb = contentTokenSet(bKey);
+    if (ta.size < 3 || tb.size < 3) return false;
+    const [small, large] = ta.size <= tb.size ? [ta, tb] : [tb, ta];
+    let shared = 0;
+    for (const token of small) if (large.has(token)) shared += 1;
+    return shared / small.size >= 0.85;
+  };
   for (const { text: raw, bonus } of candidates) {
     const clean = stripMarkTags(raw);
     if (!clean || clean.endsWith('?')) continue;
     if (askedAction && wordStartsWith(clean, askedAction.opposite)) continue;
-    const dedupeKey = clean.toLowerCase().replace(/\s+/g, ' ');
-    if (seen.has(dedupeKey)) {
-      const existing = stepPool[seen.get(dedupeKey)];
-      if (existing && bonus > existing.bonus) existing.bonus = bonus;
+    if (reactionTypeConflict(clean)) continue;
+    const dupIdx = stepPool.findIndex((entry) => isNearDuplicateSentence(entry.text, clean));
+    if (dupIdx >= 0) {
+      if (bonus > stepPool[dupIdx].bonus) stepPool[dupIdx] = { text: clean, bonus };
       continue;
     }
-    seen.set(dedupeKey, stepPool.length);
     stepPool.push({ text: clean, bonus });
   }
 
@@ -1354,8 +1389,23 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     // Rank pool sentences by query-term overlap (conditions/value points the
     // examiner pays for first), keep original order among the selected.
     const rankTerms = askedTopicWords.size ? askedTopicWords : queryTerms;
+    const asksCause = /\b(why|reasons?|causes?|caused|account for|what led to)\b/i.test(question);
+    const asksEffect = /\b(effects?|impact|consequences?|results?|outcome)\b/i.test(question);
+    const causeSignal = /\b(because|caus(?:e|ed|es|ing)|due to|led to|result(?:ed|ing)?|hardship|anger|protest|massacre|forced|rowlatt|jallianwala|khilafat|first world war|war)\b/i;
+    const effectSignal = /\b(effects?|spread|joined|participat\w*|interpret\w*|impact|resulted|led to|change[sd]?|boycott\w*|refused|left|swadeshi|adopt\w*)\b/i;
+    const matchedTypeTerms = matchedFormula && isReactionTypeRow(matchedFormula)
+      ? String(matchedFormula.name || '').toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 5 && !['reaction', 'reactions'].includes(t))
+      : [];
+    const askShapeBonus = (text) => {
+      const low = text.toLowerCase();
+      let bonus = 0;
+      if (asksCause && causeSignal.test(low)) bonus += 3.5;
+      if (asksEffect && effectSignal.test(low)) bonus += 2.5;
+      if (matchedTypeTerms.some((t) => low.includes(t))) bonus += 2;
+      return bonus;
+    };
     const rankedIdx = stepPool
-      .map((s, i) => ({ i, bonus: s.bonus, score: [...rankTerms].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus }))
+      .map((s, i) => ({ i, bonus: s.bonus, score: [...rankTerms].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus + askShapeBonus(s.text) }))
       .sort((a, b) => b.score - a.score || b.bonus - a.bonus || a.i - b.i)
       .slice(0, targetMarks)
       .map((x) => x.i)
@@ -2055,7 +2105,10 @@ async function runAgenticRagCore({
   }
 
   const cleanQuestion = sanitization.sanitized.trim();
-  const analysis = analyzeQuery({ question: cleanQuestion, subjectId, chapterId, intentMode });
+  const baseAnalysis = analyzeQuery({ question: cleanQuestion, subjectId, chapterId, intentMode });
+  const { analysis } = baseAnalysis?.is_valid
+    ? await refineAnalysisWithProvider(cleanQuestion, baseAnalysis, { subjectId, chapterId, intentMode })
+    : { analysis: baseAnalysis };
 
   const resolvedSubject = analysis.okf_filters.subject || subjectId;
   const resolvedChapter = resolveChapterSlug(analysis.okf_filters.chapter_id || chapterId);

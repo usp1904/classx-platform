@@ -78,5 +78,22 @@ test('benchmark social: non-cooperation answer carries the movement dates and tr
   const board = await ask('Why did Mahatma Gandhi decide to launch the Non-Cooperation Movement? Explain the effects of the Non-Cooperation Movement on Indian society.', 'social-science', 'nationalism-in-india');
   const low = board.toLowerCase();
   assert.ok(low.includes('non-cooperation') || low.includes('non cooperation'), 'movement named');
-  assert.ok(low.includes('1920') || low.includes('chauri chaura') || low.includes('1922'), 'movement date/trigger present');
+  assert.ok(low.includes('1920') || low.includes('1921') || low.includes('1922'), 'movement date present');
+});
+
+test('benchmark social: why-launch Non-Cooperation answer selects launch causes and effects, not withdrawal', async () => {
+  const board = await ask('Why did Mahatma Gandhi decide to launch the Non-Cooperation Movement? Explain the effects of the Non-Cooperation Movement on Indian society.', 'social-science', 'nationalism-in-india');
+  const low = board.toLowerCase();
+  const causes = ['first world war', 'rowlatt', 'jallianwala', 'khilafat'].filter((term) => low.includes(term));
+  assert.ok(causes.length >= 2, `expected at least two launch causes, got: ${causes.join(', ') || 'none'}`);
+  assert.ok(['spread', 'boycott', 'students', 'peasants', 'swaraj'].some((term) => low.includes(term)), 'effects of the movement present');
+  assert.ok(!low.includes('chauri') && !low.includes('withdrew'), 'withdrawal must not hijack a launch question');
+});
+
+test('benchmark science: calcium oxide reaction answer stays on CaO + H2O and combination type', async () => {
+  const board = await ask('Explain the reaction of calcium oxide with water. Write the balanced chemical equation and state the type of reaction.', 'science', 'chemical-reactions-and-equations');
+  assert.match(board, /CaO\s*\+\s*H2O/, 'balanced equation present');
+  assert.match(board, /Ca\(OH\)2|calcium hydroxide/i, 'product present');
+  assert.match(board, /combination/i, 'reaction type present');
+  assert.doesNotMatch(board, /thermal decomposition|CaCO3|carbon dioxide/i, 'unrelated decomposition example must not be selected');
 });
