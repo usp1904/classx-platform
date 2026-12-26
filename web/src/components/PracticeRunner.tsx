@@ -16,6 +16,7 @@ interface Props {
 export function PracticeRunner({ subjectId, chapterId, count = 10, difficulty, onComplete, compact = false }: Props) {
   const [questions, setQuestions] = useState<PracticeQuestion[]>([]);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [itsMode, setItsMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -32,7 +33,29 @@ export function PracticeRunner({ subjectId, chapterId, count = 10, difficulty, o
     setResult(null);
     setAnswers({});
     setIndex(0);
+    const useIts = subjectId === 'mathematics' && chapterId === 'real-numbers';
+    setItsMode(useIts);
     try {
+      if (useIts) {
+        const session = await api.itsQuiz(count);
+        const mapped: PracticeQuestion[] = session.questions.map((item) => ({
+          id: item.id,
+          type: 'mcq',
+          question: item.question,
+          options: item.options,
+          marks: item.marks,
+          difficulty: item.difficulty,
+          chapterId: item.chapterId || chapterId || 'real-numbers',
+          chapterName: item.chapterName || 'Real Numbers',
+          subjectId: item.subjectId || subjectId,
+          source: item.source || 'Adaptive ITS quiz',
+        }));
+        setQuestions(mapped);
+        setSessionId(session.sessionId);
+        setDuration(session.durationMin * 60);
+        setSeconds(0);
+        return;
+      }
       const session = await api.startPractice({ subjectId, chapterId, count, difficulty });
       setQuestions(session.questions);
       setSessionId(session.sessionId);
@@ -57,7 +80,9 @@ export function PracticeRunner({ subjectId, chapterId, count = 10, difficulty, o
     if (unanswered > 0 && !window.confirm(`${unanswered} question${unanswered === 1 ? '' : 's'} unanswered. Submit anyway?`)) return;
     setSubmitting(true);
     try {
-      const payload = await api.submitPractice(sessionId, answers);
+      const payload = itsMode
+        ? await api.itsSubmitQuiz({ questionIds: questions.map((item) => item.id), answers })
+        : await api.submitPractice(sessionId, answers);
       setResult(payload);
       onComplete?.(payload);
     } catch (submitError) {
@@ -65,7 +90,7 @@ export function PracticeRunner({ subjectId, chapterId, count = 10, difficulty, o
     } finally {
       setSubmitting(false);
     }
-  }, [answers, onComplete, questions.length, sessionId, submitting]);
+  }, [answers, itsMode, onComplete, questions, sessionId, submitting]);
 
   useEffect(() => {
     if (result || loading || !sessionId || seconds >= duration) return;
@@ -97,7 +122,8 @@ export function PracticeRunner({ subjectId, chapterId, count = 10, difficulty, o
               {result.percentage >= 85 ? 'Excellent' : result.percentage >= 70 ? 'On track' : result.percentage >= 40 ? 'Needs revision' : 'Rebuild the concept'}
             </Badge>
             <h2>{result.score} / {result.total} marks</h2>
-            <p>{result.attempted} of {result.questionCount} attempted · {result.accuracy}% accuracy on MCQs</p>
+            <p>{result.attempted} of {result.questionCount} attempted · {result.accuracy}% accuracy on MCQs{result.engine === 'its' ? ' · adaptive ITS' : ''}</p>
+            {result.nextSkill && <p>Next skill: <strong>{result.nextSkill.name}</strong> — {result.nextSkill.reason}</p>}
           </div>
         </div>
         <div className="result-actions">

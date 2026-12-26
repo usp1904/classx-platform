@@ -315,10 +315,24 @@ export interface PipelineStage {
   error?: string;
 }
 
+export interface TextbookReference {
+  okfVersion: string;
+  rawVersion?: string;
+  generatedAt?: string | null;
+  subjectId: string;
+  chapterId: string;
+  chapterName: string;
+  bookCode: string;
+  pages: number | null;
+  sha256: string | null;
+}
+
 export interface TutorAlignment {
   subjectId?: string | null;
   chapterId?: string | null;
   chapterName?: string | null;
+  okfVersion?: string;
+  textbook?: TextbookReference | null;
   coverage?: Record<string, number> | null;
   uncoveredTopics?: string[];
   textbookPages?: number[];
@@ -404,6 +418,10 @@ export interface PracticeResult {
   questionCount: number;
   accuracy: number;
   review: ReviewItem[];
+  nextSkill?: ItsNextSkill | null;
+  mastery?: ItsMasteryMap;
+  deterministic?: boolean;
+  engine?: string;
 }
 
 export interface ExamSection {
@@ -693,6 +711,11 @@ export interface OkfStats {
   tagCount: number;
   unitCount: number;
   okfVersion: string;
+  syllabusFormat?: string;
+  textbookOkfVersion?: string | null;
+  textbookVersion?: string | null;
+  textbookChapters?: number;
+  textbookGeneratedAt?: string | null;
 }
 export interface OkfSearchResult extends SearchResult {
   okf?: {
@@ -746,6 +769,10 @@ export interface LearningAidAnswer {
   sources: Array<{ chunkId: string; title: string; type: string; chapter?: string; subject?: string; page?: number; book?: string; anchor?: string }>;
   okfTopics: Array<{ id: string; name: string; subjectId?: string; difficulty?: string; tags?: string[] }>;
   focusConcept?: string;
+  intent?: string;
+  depth?: string;
+  marks?: number | null;
+  provider?: { mode: string; model: string; error?: string };
   matchedTerms?: string[];
   checkpointId?: string;
   evidence?: Array<{ chunkId?: string; title?: string; type?: string; chapter?: string; page?: number | null; book?: string; text: string }>;
@@ -809,6 +836,7 @@ export interface LearningAidsData {
   web_references: any;
   educational_disclaimer: string;
   okf_version: string;
+  textbook?: TextbookReference | null;
   board: string;
   class: string;
   academicYear: string;
@@ -821,5 +849,193 @@ export interface LearningAidsIds {
 export interface LearningAidGroup {
   group: string;
   aids: string[];
+}
+
+export interface ItsSource {
+  id: string;
+  sourceId?: string;
+  kind?: string;
+  title: string;
+  chapterId?: string;
+  subjectId?: string;
+}
+export interface ItsConceptRef {
+  id: string;
+  name: string;
+  skillId?: string;
+}
+export interface ItsHint {
+  level: number;
+  maxLevel: number;
+  text: string;
+  ladder: string[];
+  questionId?: string;
+  revealAtLevel: number;
+}
+export interface ItsQuizQuestion {
+  id: string;
+  type: string;
+  question: string;
+  options: string[];
+  marks: number;
+  difficulty: string;
+  subjectId?: string;
+  chapterId?: string;
+  chapterName?: string;
+  source?: string;
+  conceptId?: string;
+}
+export interface ItsNextSkill {
+  conceptId: string;
+  name: string;
+  state: string;
+  mastery: number;
+  reason: string;
+  nextRevisionAt?: string | null;
+}
+export interface ItsAnswer {
+  ok: boolean;
+  deterministic: boolean;
+  engine: string;
+  provider: string;
+  intent: string;
+  question: string;
+  followUp: boolean;
+  concept: ItsConceptRef | null;
+  answer: string;
+  explanation?: string;
+  sourceId?: string | null;
+  sources: ItsSource[];
+  confidence: number;
+  confidenceLabel?: string;
+  state: 'answered' | 'clarification' | 'fallback' | 'out_of_syllabus';
+  followUpActions: string[];
+  hint?: ItsHint | null;
+  quiz?: { question: ItsQuizQuestion; conceptId: string; difficulty?: string } | null;
+  revision?: unknown;
+  nextSkill?: ItsNextSkill | null;
+  clarification?: string | null;
+  skill?: unknown;
+  userId?: string;
+  trace?: Record<string, unknown>;
+  retrieval?: { strategy?: string; candidates?: number; topScore?: number; latencyMs?: number };
+  generatedAt?: string;
+}
+export interface ItsSkillNode {
+  id: string;
+  label: string;
+  group?: string;
+  state: string;
+  mastery: number;
+  prerequisites: string[];
+  skillId?: string;
+}
+export interface ItsSkillMap {
+  ok: boolean;
+  deterministic: boolean;
+  title: string;
+  nodes: ItsSkillNode[];
+  edges: [string, string][];
+  average?: number;
+  nextSkill?: ItsNextSkill | null;
+}
+export interface ItsMasteryConcept {
+  id: string;
+  name: string;
+  skillId?: string;
+  state: string;
+  mastery: number;
+  attempts: number;
+  correct: number;
+  prerequisites: string[];
+  prerequisitesMet: boolean;
+  nextRevisionAt?: string | null;
+}
+export interface ItsMasteryMap {
+  concepts: ItsMasteryConcept[];
+  average: number;
+}
+export interface ItsRevisionQueue {
+  due: ItsMasteryConcept[];
+  next: ItsMasteryConcept[];
+  counts: { due: number; next: number };
+}
+export interface ItsRevisionResponse {
+  ok: boolean;
+  deterministic: boolean;
+  queue: ItsRevisionQueue;
+  mistakes: Array<{ questionId: string; question?: string; wrongExplanation?: string; conceptId?: string }>;
+  mastery: ItsMasteryMap;
+  nextSkill: ItsNextSkill | null;
+}
+export interface ItsFlashcard {
+  id: string;
+  mode: string;
+  front: string;
+  back: string;
+  concept: string;
+  difficulty: string;
+  conceptId?: string;
+  sourceId?: string;
+  mastery?: number;
+  state?: string;
+  due?: boolean;
+}
+export interface ItsFlashcardsResponse {
+  ok: boolean;
+  deterministic: boolean;
+  cards: ItsFlashcard[];
+  srs: ItsRevisionQueue;
+}
+export interface ItsWorkedExample {
+  id?: string;
+  topic?: string;
+  problem?: string;
+  question?: string;
+  solution?: string[];
+  board_mode?: string[];
+  boardMode?: string[];
+  speedMode?: string;
+  speed_mode?: string;
+  competitiveShortcut?: string;
+  competitive_shortcut?: string;
+  answer?: string;
+  finalAnswer?: string;
+  groupTitle?: string;
+  conceptId?: string;
+}
+export interface ItsExamplesResponse {
+  ok: boolean;
+  deterministic: boolean;
+  conceptId: string | null;
+  workedExamples: ItsWorkedExample[];
+  exercises: ItsWorkedExample[];
+  count: number;
+}
+export interface ItsQuizResponse {
+  ok: boolean;
+  deterministic: boolean;
+  sessionId: string;
+  durationMin: number;
+  questions: ItsQuizQuestion[];
+  meta: {
+    count: number;
+    subjectId: string;
+    chapterId: string;
+    totalMarks: number;
+    adaptive: boolean;
+    engine: string;
+    nextSkill: ItsNextSkill | null;
+  };
+}
+export interface ItsStateResponse {
+  ok: boolean;
+  deterministic: boolean;
+  userId: string;
+  mastery: ItsMasteryMap;
+  nextSkill: ItsNextSkill | null;
+  revision: ItsRevisionQueue;
+  mistakes: ItsRevisionResponse['mistakes'];
+  updatedAt: string | null;
 }
 

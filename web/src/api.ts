@@ -7,6 +7,13 @@ import type {
   ExamKey,
   GamifyXpResult,
   IntentMode,
+  ItsAnswer,
+  ItsExamplesResponse,
+  ItsFlashcardsResponse,
+  ItsQuizResponse,
+  ItsRevisionResponse,
+  ItsSkillMap,
+  ItsStateResponse,
   LeaderboardEntry,
   LearningAid,
   LearningAidAnswer,
@@ -140,6 +147,25 @@ export const api = {
   learningAidsGroup: (group: string) => json<{ ok: boolean; group: string; aids: string[] }>(`/api/learning-aids/group/${group}`),
   learningAidsAsk: (body: { subjectId: string; chapterId: string; aidId: string; question: string; persona?: string; history?: Array<{ role: string; content: string }> }) =>
     json<LearningAidAnswer>('/api/learning-aids/ask', { method: 'POST', body: JSON.stringify(body) }),
+  itsAsk: (body: { question: string; history?: Array<{ role: string; content: string }>; conceptId?: string; questionId?: string; selected?: number; hintLevel?: number }) =>
+    json<ItsAnswer>('/api/its/ask', { method: 'POST', body: JSON.stringify(body) }),
+  itsAttempt: (body: { conceptId: string; questionId?: string; correct: boolean; hintUsed?: boolean; misconception?: string; question?: string; selected?: number; correctIndex?: number; explanation?: string; wrongExplanation?: string }) =>
+    json<{ ok: boolean; deterministic: boolean; concept: unknown; nextSkill: ItsAnswer['nextSkill']; averageMastery: number }>('/api/its/attempt', { method: 'POST', body: JSON.stringify(body) }),
+  itsQuiz: (count = 5) => json<ItsQuizResponse>(`/api/its/quiz?count=${count}`),
+  itsSubmitQuiz: (body: { questionIds: string[]; answers: Record<string, number> }) =>
+    json<PracticeResult>('/api/its/quiz/submit', { method: 'POST', body: JSON.stringify(body) }),
+  itsState: () => json<ItsStateResponse>('/api/its/state'),
+  itsRevision: () => json<ItsRevisionResponse>('/api/its/revision'),
+  itsExamples: (conceptId?: string, query?: string) => {
+    const params = new URLSearchParams();
+    if (conceptId) params.set('conceptId', conceptId);
+    if (query) params.set('q', query);
+    const qs = params.toString();
+    return json<ItsExamplesResponse>(`/api/its/examples${qs ? `?${qs}` : ''}`);
+  },
+  itsFlashcards: () => json<ItsFlashcardsResponse>('/api/its/flashcards'),
+  itsSkillMap: () => json<ItsSkillMap>('/api/its/skill-map'),
+  itsEval: () => json<Record<string, unknown>>('/api/its/eval'),
   learningAidsAskStream: async (
     body: { subjectId: string; chapterId: string; aidId: string; question: string; persona?: string; history?: Array<{ role: string; content: string }> },
     handlers: {

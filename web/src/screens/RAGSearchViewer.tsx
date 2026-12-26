@@ -63,7 +63,7 @@ export default function RAGSearchViewer() {
               <h3 className="font-semibold">{results.length} result(s)</h3>
               <p className="text-xs text-muted">{diagnostics?.strategy || 'multimodel search'} · {diagnostics?.latencyMs}ms</p>
             </div>
-            <Badge tone="neutral">{diagnostics?.okfVersion || 'OKF-v1'} aligned</Badge>
+            <Badge tone="neutral">{diagnostics?.okfVersion || 'OKF-v0.2'} aligned</Badge>
           </div>
           {results.length ? (
             <div className="space-y-2">

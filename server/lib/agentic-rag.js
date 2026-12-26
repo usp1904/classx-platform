@@ -16,6 +16,7 @@ import { verifyGroundedLayers } from './grounding-verifier.js';
 import { recordRagMetric } from './rag-telemetry.js';
 import { runStore, emitHook, hashQuestion } from './agents/checkpoint-store.js';
 import { alignSyllabusContent } from './agents/syllabus-align.js';
+import { routeQuestionToChapter } from './question-routing.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -188,11 +189,22 @@ export function summarizeTutorAlignment({ subjectId, chapterId, sources = [] } =
     book: source?.book || null,
     okf: source?.okf,
   }));
-  const full = alignSyllabusContent({ subjectId: resolvedSubject, chapter, lesson, okfTopics, chunks });
+  const textbook = okfIndex.textbookForChapter(resolvedSubject, chapter.id);
+  const full = alignSyllabusContent({
+    subjectId: resolvedSubject,
+    chapter,
+    lesson,
+    okfTopics,
+    chunks,
+    textbook,
+    okfVersion: okfIndex.stats().okfVersion,
+  });
   return {
     subjectId: full.subjectId,
     chapterId: full.chapterId,
     chapterName: full.chapterName,
+    okfVersion: full.okfVersion,
+    textbook: full.textbook,
     coverage: full.coverage,
     uncoveredTopics: full.uncoveredTopics || [],
     textbookPages: full.textbookPages,
@@ -289,7 +301,28 @@ export function analyzeQuery(input) {
     .filter((token) => token.length > 1 && !STOP_WORDS.has(token));
 
   if (rawTokens.length === 0) {
-    return invalidPayload();
+    const followUpRouting = routeQuestionToChapter(trimmed, {
+      subjectId: typeof input === 'object' ? input?.subjectId : undefined,
+      chapterId: typeof input === 'object' ? resolveChapterSlug(input?.chapterId) : undefined,
+      history: typeof input === 'object' ? input?.history : undefined,
+    });
+    if (!followUpRouting) return invalidPayload();
+    const routedChapter = resolveChapterSlug(followUpRouting.chapterId);
+    return {
+      intent_mode: 'BOARD_EXAM',
+      target_exam: 'CBSE_BOARD',
+      okf_filters: {
+        subject: followUpRouting.subjectId,
+        chapter_id: followUpRouting.chapterId,
+        topic_tag: 'general',
+        content_block_type: 'concept',
+        source_type: 'NCERT_TEXTBOOK',
+      },
+      bm25_keywords: [],
+      hyde_passage: '',
+      is_valid: true,
+      plan: { intent: 'BOARD_EXAM', chapters: routedChapter ? [routedChapter] : [], needsGraph: false },
+    };
   }
 
   const bm25_keywords = [...new Set(rawTokens)].slice(0, 10);
@@ -331,18 +364,34 @@ export function analyzeQuery(input) {
   let subject = (typeof input === 'object' && input?.subjectId) ? input.subjectId : 'science';
   let chapter_id = (typeof input === 'object' && input?.chapterId) ? input.chapterId : 'general-chapter';
   let topic_tag = 'general_topic';
+  const explicitSubjectSlug = (typeof input === 'object' && input?.subjectId) ? input.subjectId : '';
   const explicitChapterSlug = (typeof input === 'object' && input?.chapterId) ? resolveChapterSlug(input.chapterId) : '';
+  const routing = routeQuestionToChapter(trimmed, {
+    subjectId: explicitSubjectSlug || undefined,
+    chapterId: explicitChapterSlug || undefined,
+    history: typeof input === 'object' ? input?.history : undefined,
+  });
 
   let matched = false;
-  if (explicitChapterSlug) {
-    for (const rule of TOPIC_RULES) {
-      if (resolveChapterSlug(rule.chapterId) === explicitChapterSlug && rule.re.test(trimmed)) {
-        subject = rule.subject;
-        topic_tag = rule.topicTag;
-        matched = true;
-        break;
-      }
+  if (routing) {
+    subject = routing.subjectId;
+    chapter_id = routing.chapterId;
+    matched = true;
+  }
+
+  const matchingRule = TOPIC_RULES.find((rule) => (
+    rule.re.test(trimmed)
+    && (!routing || resolveChapterSlug(rule.chapterId) === resolveChapterSlug(chapter_id))
+  ));
+  if (matchingRule) {
+    if (!routing) {
+      const explicitSubject = typeof input === 'object' && input?.subjectId ? input.subjectId : null;
+      const explicitChapter = typeof input === 'object' && input?.chapterId ? input.chapterId : null;
+      subject = matchingRule.subject;
+      if (!explicitChapter || (explicitSubject && explicitSubject !== matchingRule.subject)) chapter_id = matchingRule.chapterId;
     }
+    topic_tag = matchingRule.topicTag;
+    matched = true;
   }
 
   if (!matched) {
@@ -393,8 +442,8 @@ export function analyzeQuery(input) {
   };
 
   const planChapters = new Set();
-  if (explicitChapterSlug) planChapters.add(explicitChapterSlug);
-  if (chapter_id && chapter_id !== 'general-chapter') planChapters.add(chapter_id);
+  if (explicitChapterSlug && (!routing || explicitChapterSlug === resolveChapterSlug(chapter_id))) planChapters.add(explicitChapterSlug);
+  if (chapter_id && chapter_id !== 'general-chapter') planChapters.add(resolveChapterSlug(chapter_id));
   const multiHop = MULTI_HOP_RE.test(trimmed);
   if (multiHop) {
     for (const rule of TOPIC_RULES) {
@@ -2105,7 +2154,7 @@ async function runAgenticRagCore({
   }
 
   const cleanQuestion = sanitization.sanitized.trim();
-  const baseAnalysis = analyzeQuery({ question: cleanQuestion, subjectId, chapterId, intentMode });
+  const baseAnalysis = analyzeQuery({ question: cleanQuestion, subjectId, chapterId, intentMode, history });
   const { analysis } = baseAnalysis?.is_valid
     ? await refineAnalysisWithProvider(cleanQuestion, baseAnalysis, { subjectId, chapterId, intentMode })
     : { analysis: baseAnalysis };

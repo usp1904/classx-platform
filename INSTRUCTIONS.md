@@ -1141,3 +1141,94 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 **Gates:** full `npm test` 557/557; `npm run typecheck` 0; `npm run check` ok; `npm run coverage` 0 warnings; `npm run build` ok; `node scripts/e2e.mjs` PASS (Chrome 56 / Edge 34 / Firefox 34 after one transient Chrome timeout under parallel load); docs/platform suite 30/30. Shipped `ce455ab` + `40cef7f` to `main` + mirror; `npm run verify:sync:docker` PASS at `40cef7fb5429`.
 
 **Remaining / blocked:** Render live smoke `429`/timeout retry; Cloudflare secrets/DNS + YouTube allowlist/custom domain account-side; browser/public route smoke; out-of-scope connectors/OCR/vector DB/object store/multimodal/multi-tenant work; GitHub Dependabot 2 advisories (1 critical, 1 low).
+
+## 7z. Session Update - Expert Learning Aids Ask Tutor checkpoint (2026-12-25)
+
+**Objective:** Upgrade `/api/learning-aids/ask` and `/api/learning-aids/ask/stream` into a provider-first expert tutor with persona/query-intent understanding, a specific grounded deterministic fallback, and regression coverage. Preserve response shape, sources/evidence contract, and existing streaming/checkpoint stages; no commit/push without explicit approval.
+
+**Planned:**
+1. Add pure `server/lib/agents/tutor-understanding.js` for query intent, persona, marks/depth, focus formula/concept/topic, supporting formula parts, worked example and misconception selection.
+2. Add `server/lib/agents/aid-provider.js` for OpenAI-compatible provider calls with an expert Indian/CBSE pedagogy prompt, grounded `[S1]` evidence context, structured JSON merge, timeout/cooldown circuit breaker, and `resetAidProviderCircuit()`.
+3. Refactor `server/lib/agents/outcome-synthesizer.js` to consume the understanding layer and produce specific student/teacher/parent answers (direct answer, why, method ladder, worked cone example, misconception, exam marks structure, lesson flow, home guidance).
+4. Integrate provider-first composition in `server/lib/agents/aid-answer.js` while retaining deterministic fallback, selected source ids and validation gate parity.
+5. Gate with `tests/learning-aids-expert-tutor.test.js`, existing Learning Aids/outcome golden sets, typecheck and full test suite.
+
+**Completed this checkpoint:**
+- Added `tests/learning-aids-expert-tutor.test.js` (8 tests): cone focus/formulas/slant-height, CSA vs TSA, 1/3 volume reason, 5-mark CBSE structure, teacher lesson plan, parent home guidance, mocked provider structured output, provider failure fallback metadata. RED confirmed: imports missing `aid-provider.js`.
+- Added `server/lib/agents/tutor-understanding.js` with intent/focus/formula/example/misconception understanding.
+- Replaced `server/lib/agents/outcome-synthesizer.js` with persona-aware synthesis built on the understanding layer and specific focus/formula/example selection.
+
+**Completed this checkpoint (continued):**
+- Added `server/lib/agents/aid-provider.js`: OpenAI-compatible request, expert CBSE/Indian pedagogy prompt with persona guidance, verified formula/example/misconception facts plus `[S1]` evidence context, JSON parsing, timeout/cooldown circuit (`resetAidProviderCircuit`), provider merge, and deterministic failure metadata.
+- Wired provider-first composition in `server/lib/agents/aid-answer.js`: provider success sets `mode: 'provider-expert'` and `provider.mode: 'openai-compatible'`; failure/no-key keeps `grounded-metadata` with `provider.mode: 'grounded-fallback'` and records the normalized error.
+- Added `intent`, `depth`, `marks` passthrough in `aid-compose.js`; fixed candidate focus precision so `surface area of a cone` selects the cone formula row over the combination-of-solids concept.
+- New gate `node --test tests/learning-aids-expert-tutor.test.js`: **8/8 pass**.
+
+**Ongoing:**
+- Targeted regression suite is GREEN; full `npm test`, `npm run typecheck`, and build not yet run for this slice.
+
+**Completed targeted recheck:**
+- `node --test tests/learning-aids-expert-tutor.test.js tests/learning-aids-no-limits.test.js tests/learning-aids-intelligent-outcome.test.js tests/learning-aids-quality.test.js tests/learning-aids-metadata.test.js tests/outcome-eval.test.js tests/agentic-rag-platform.test.js tests/response-guard.test.js` -> **48/48 pass** (includes 201/201 outcome golden cases and response-guard/checkpoint/streaming contracts).
+
+**Full-suite recheck (completed):**
+- First `npm test` exceeded the 600000 ms shell timeout under parallel load; two `nav-la-video-regressions` cases (`learning-aids group endpoint is not shadowed`, `missing static chunk returns 404`) hit ~30s server-start timeouts.
+- Isolated recheck: `node --test tests/nav-la-video-regressions.test.js` -> **10/10 pass** (parallel server-start contention, not an Ask Tutor regression).
+- Full `npm test` rerun with a 900000 ms timeout -> **565/565 pass** (duration ~568s).
+- `npm run typecheck` -> **0 errors**; `npm run check` -> **ok (4 subjects, 67 chapters, 3079 questions, 4 sources, 14 supplement packs)**.
+- Updated `SPEC.md` (SPEC-23/SPEC-29), `AGENTS.md` backend map + outcome contract + Last verified, and `web/src/types.ts` (`intent`, `depth`, `marks`, `provider` optional fields).
+
+**Final docs/typecheck recheck (completed):**
+- `npm run typecheck` after contract/type edits -> **0 errors**.
+- `node --test tests/learning-aids-expert-tutor.test.js tests/outcome-eval.test.js tests/agentic-rag-platform.test.js tests/workflows-and-docs.test.mjs` -> **36/36 pass**.
+- Status: **COMPLETE for code + docs + tests checkpoint**; no pending validation item in this slice.
+
+**Expected to complete (future, not this slice):**
+- Optional `npm run build` + browser/SSE smoke when the next UI or deployment slice runs.
+- Explicit commit/push approval if the user wants the uncommitted Ask Tutor changes shipped.
+
+**Unattended / not yet verified:**
+- Build and browser/SSE smoke were not re-run for this server-only slice; no frontend runtime behavior changed beyond optional type fields.
+- Commit/push remain intentionally unattended pending explicit approval.
+- Older unrelated backlog remains: Render live smoke retry, Cloudflare/YouTube account blockers, out-of-scope RAG connectors/OCR/vector DB/multimodal/multi-tenant work.
+
+**Checkpoint map:** Objective -> completed; provider -> completed; deterministic synthesis -> completed; new gate 8/8 -> pass; regression 48/48 -> pass; full suite 565/565 -> pass; typecheck 0 -> pass; check 4/67/3079 -> pass; docs contract SPEC-23/29 + AGENTS + types -> updated; final targeted 36/36 -> pass.
+
+**Validation / recheck map:**
+- Gate: `node --test tests/learning-aids-expert-tutor.test.js` -> 8/8 pass.
+- Regression rechecks: `tests/learning-aids-no-limits.test.js`, `tests/learning-aids-intelligent-outcome.test.js`, `tests/learning-aids-quality.test.js`, `tests/learning-aids-metadata.test.js`, `tests/outcome-eval.test.js`, `tests/agentic-rag-platform.test.js`.
+- Current status: new-tutor gate GREEN; regression recheck pending.
+
+## 7aa. Session Update - Deterministic ITS Real Numbers vertical slice checkpoint (2026-12-25)
+
+**Objective:** Deliver one deterministic, no-LLM Intelligent Tutoring System vertical slice for Class X English-medium Mathematics -> Real Numbers. Refine existing UI/features only; do not add a new screen, navigation entry, or tab, and do not invent curriculum facts.
+
+**Scope constraints:**
+- Seed content is derived only from existing authored `source/lessons/mathematics/real-numbers.json` / generated lesson data and existing Real Numbers question bank; retain source IDs and verify provenance in tests.
+- No provider/LLM/agent call in ITS paths. Existing provider-backed Ask Tutor remains untouched for its existing surfaces.
+- Reuse existing surfaces: Tutor Ask panel, Chapter Practice tab (`PracticeRunner`), Revision tab, Examples tab, Learning Aids (`FlashcardDeck`/`QuizMe`), Progress, and `ConceptMap`.
+- Required capabilities: deterministic query normalization/intent routing (explain, example, analogy, hint, quiz, why-wrong, next-step, revision), keyword/synonym/fuzzy/BM25/TF-IDF retrieval, concept + source + confidence + clarification/fallback, follow-ups and hint ladder; per-user mastery/prerequisites/next-skill; adaptive quiz, mistake notebook, SM-2 revision queue, worked examples, skill map; 50-question golden eval from existing content.
+
+**Planned:**
+1. Build ITS content schema and Real Numbers seed by extracting existing authored lesson facts/question references only; add structural validation tests.
+2. Build deterministic ITS tutor engine and mastery/recommendation store reusing existing guest/user progress identity and persistence patterns; add focused unit tests first.
+3. Wire existing Practice, Revision, Learning Aids, and Ask Tutor UI to ITS endpoints only for Real Numbers; no new UI surface/tab.
+4. Add 50-question golden set evaluation using existing content and report accuracy/fallback behavior; run `npm test`, `npm run typecheck`, `npm run check`.
+
+**Completed this checkpoint:**
+- Repository inspection complete: Express routes, `data.js` lesson loader, `progress.js` persistence, `PracticeRunner`, `Chapter.tsx` tabs, `Tutor.tsx`, `LearningAids.tsx`, `FlashcardDeck`, `flashcards.js`, Real Numbers lesson shape (6 concepts, 4 worked examples, 30 quizzes, 59 question-bank items) and existing concept-map nodes identified.
+- `SPEC.md` updated with `SPEC-32` and verification-matrix placeholder.
+
+**Completed (2026-12-26):**
+- Implemented ITS engine modules: `server/lib/its/{seed,retrieval,mastery,tutor,store,eval,service,text}.js`; Real Numbers seed retains source IDs from authored lesson/question data only; deterministic intents, BM25/TF-IDF+synonyms/fuzzy retrieval, hint ladder, follow-ups, low-confidence/out-of-syllabus fallback; learner mastery/prereq/SM-2/mistake notebook/adaptive quiz/flashcards/skill map persisted via `session-store`.
+- Added ITS routes in `server/index.js`: `/api/its/{state,ask,attempt,quiz,quiz/submit,revision,examples,flashcards,skill-map,eval}`; wired existing surfaces only (`Tutor.tsx`, `PracticeRunner.tsx`, `Chapter.tsx`, `LearningAids.tsx`, `Progress.tsx`, `ItsRealNumbers.tsx`, `api.ts`, `types.ts`, `mockApi.ts`). No new screen/nav/tab.
+- Added `createItsCache` hybrid memory + optional Redis cache (`classx:itscache:`, 5-min TTL, keyed by user/question/context/state.updatedAt) with `X-Cache`/`X-ITS-Cache-Backend`/`X-Response-Time` headers and `/api/health.itsCache`.
+- General Ask Tutor extension: `server/lib/question-routing.js` routes arbitrary free-form Class X questions across subjects/chapters with weighted tokens, aliases, phrase bonus, follow-up history and explicit-context preservation; wired into `analyzeQuery`/`runAgenticRag` including stopword-only follow-up routing. `Tutor.tsx` falls back to `/api/tutor` when ITS returns `out_of_syllabus`, and copy/placeholder now invite any Class X question.
+- OKF v0.2 correlation: `server/lib/okf-metadata.js` exposes canonical `OKF-v0.2` and attaches textbook manifest entries (`bookCode`, `pages`, `sha256`, version) to topics/chunks; `syllabus-align.js`, `learning-aids.js`, `agentic-rag.js` (`summarizeTutorAlignment`), `/api/okf/stats`, `/api/okf/topics`, types and mocks carry `textbook` + `okfVersion`. Textbook chapter 8-14 mapping fixed in `scripts/ingest-textbooks.py` and bundle regenerated (49 chapters; maths 14 with `probability` and without `constructions`).
+- Tests added: `tests/its-deterministic.test.js` 9/9 (`EVAL 50/50`, fallback 0, out-of-syllabus 0); `tests/tutor-routing-okf.test.js` 6/6 (routing/context override/follow-up, OKF textbook correlation, ITS cache hit/state invalidation, UI fallback). Targeted router/planner/answerability tests pass; typecheck 0; `npm run check` ok (4/67/3079).
+
+**Ongoing / not yet verified:**
+- Full `npm test` and `npm run build` pending this checkpoint; targeted ITS, routing/OKF, textbook, alignment, and platform suites passed individually (parallel heavy runs exceeding 120s tool timeout need split runs).
+- English textbook retrieval remains unavailable because no English textbook bundle exists (English grounded via authored lessons).
+- Uncommitted work remains pending explicit commit/push approval; Render live smoke and Docker parity remain unchanged/pending.
+
+**Checkpoint map:** Objective -> completed; repo inspection -> completed; SPEC-32 -> implemented (uncommitted); content schema/seed -> completed; deterministic tutor -> completed; mastery/prerequisites -> completed; learning aids reuse -> completed; existing-UI wiring -> completed; 50-question golden eval -> 50/50 completed; routing/OKF/cache extension -> completed; targeted gates -> pass; full suite/build -> pending; docs -> updated.

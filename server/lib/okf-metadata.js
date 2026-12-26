@@ -5,8 +5,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const SYLLABUS_DIR = path.resolve(ROOT, 'source', 'syllabus');
+const TEXTBOOK_MANIFEST = path.resolve(ROOT, 'source', 'textbooks', 'manifest.json');
 
-const OKF_VERSION = 'OKF-v1';
+export const OKF_VERSION = 'OKF-v0.2';
+const SYLLABUS_OKF_VERSION = 'OKF-v1';
 
 const readJson = (file) => {
   try {
@@ -22,6 +24,19 @@ const loadOkfSubject = (subjectId) => {
 };
 
 const loadCombinedOkf = () => readJson(path.resolve(SYLLABUS_DIR, 'combined_syllabus_okf.json'));
+const loadTextbookManifest = () => readJson(TEXTBOOK_MANIFEST);
+
+const textbookRecord = (entry = {}, manifest = {}) => ({
+  okfVersion: `OKF-v${String(manifest?.okfVersion || '0.2')}`,
+  rawVersion: String(manifest?.okfVersion || '0.2'),
+  generatedAt: manifest?.generatedAt || null,
+  subjectId: entry.subjectId || null,
+  chapterId: entry.chapterId || null,
+  chapterName: entry.chapterName || null,
+  bookCode: entry.bookCode || null,
+  pages: Number.isFinite(Number(entry.pages)) ? Number(entry.pages) : null,
+  sha256: entry.sha256 || null,
+});
 
 // Normalize an OKF topic into a metadata record usable by retrieval + UI.
 export const okfTopicRecord = (subjectId, topic) => ({
@@ -52,6 +67,8 @@ export class OkfMetadataIndex {
     this.byName = new Map();   // normalized topic name -> topicId
     this.byTag = new Map();    // normalized tag / slug -> topicId
     this.tags = new Map();     // tag -> topicId[]
+    this.textbooks = new Map(); // subjectId:chapterId -> OKF v0.2 textbook record
+    this.textbookManifest = null;
     this.loaded = false;
   }
 
@@ -60,6 +77,21 @@ export class OkfMetadataIndex {
     if (!combined || !combined.okf) {
       this.loaded = false;
       return this;
+    }
+    const manifest = loadTextbookManifest();
+    if (manifest && Array.isArray(manifest.chapters)) {
+      this.textbookManifest = {
+        rawVersion: String(manifest.okfVersion || '0.2'),
+        okfVersion: `OKF-v${String(manifest.okfVersion || '0.2')}`,
+        generatedAt: manifest.generatedAt || null,
+        generator: manifest.generator || null,
+        bundle: manifest.bundle || null,
+        chapterCount: manifest.chapters.length,
+      };
+      for (const entry of manifest.chapters) {
+        if (!entry?.subjectId || !entry?.chapterId) continue;
+        this.textbooks.set(`${entry.subjectId}:${entry.chapterId}`, textbookRecord(entry, manifest));
+      }
     }
     for (const [subjectId, okfSubject] of Object.entries(combined.okf)) {
       const units = okfSubject.knowledge_units || [];
@@ -123,6 +155,13 @@ export class OkfMetadataIndex {
     return best;
   }
 
+  textbookForChapter(subjectId, chapterId) {
+    const resolvedSubject = subjectId || '';
+    const resolvedChapter = chapterId || '';
+    if (!resolvedSubject || !resolvedChapter) return null;
+    return this.textbooks.get(`${resolvedSubject}:${resolvedChapter}`) || null;
+  }
+
   // Align an authored curriculum chapter (id, name, official topics) to OKF metadata topics.
   topicsForChapter(subjectId, chapter = {}) {
     if (!this.loaded) return [];
@@ -150,6 +189,7 @@ export class OkfMetadataIndex {
         if (hits >= 2 && hits / Math.max(have.size, 1) >= 0.5) ids.add(rec.topicId);
       }
     }
+    const textbook = this.textbookForChapter(subjectId, chapter.id);
     return [...ids]
       .map((id) => this.topics.get(id))
       .filter(Boolean)
@@ -161,16 +201,24 @@ export class OkfMetadataIndex {
         difficulty: rec.difficulty,
         estimatedPeriods: rec.estimatedPeriods,
         tags: rec.tags,
+        okfVersion: OKF_VERSION,
+        textbook,
       }));
   }
 
   stats() {
+    const manifest = this.textbookManifest;
     return {
       loaded: this.loaded,
       topicCount: this.topics.size,
       tagCount: this.tags.size,
       unitCount: this.byUnit.size,
       okfVersion: OKF_VERSION,
+      syllabusFormat: SYLLABUS_OKF_VERSION,
+      textbookOkfVersion: manifest?.okfVersion || null,
+      textbookVersion: manifest?.rawVersion || null,
+      textbookChapters: this.textbooks.size,
+      textbookGeneratedAt: manifest?.generatedAt || null,
     };
   }
 }
@@ -189,6 +237,7 @@ export const okfAlignResult = (chunk, okfIdx = okfIndex) => {
     ? [topicMatch]
     : (chunk.subjectId || chunk.chapterId ? okfIdx.topicsForChapter(chunk.subjectId, { id: chunk.chapterId, name: chunk.chapterName, topics: [] }) : []);
   const tags = topicMatch ? topicMatch.tags : [...new Set(chapterTopics.flatMap((t) => t.tags || []))];
+  const textbook = chunk.subjectId && chunk.chapterId ? okfIdx.textbookForChapter(chunk.subjectId, chunk.chapterId) : null;
   return {
     ...chunk,
     okf: {
@@ -200,6 +249,7 @@ export const okfAlignResult = (chunk, okfIdx = okfIndex) => {
       board: 'CBSE',
       class: 'X',
       academicYear: '2026-27',
+      textbook: textbook ? { ...textbook } : null,
     },
   };
 };

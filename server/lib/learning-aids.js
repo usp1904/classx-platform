@@ -524,6 +524,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     chapter,
     lesson,
     okfTopics,
+    textbook: okfIndex.textbookForChapter(chapter.subjectId || subjectId, chapter.id),
+    okfVersion: okfIndex.stats().okfVersion,
   });
   const alignmentGate = assessContentAlignment(syllabusAlignment);
   if (lesson && !alignmentGate.ok) {
@@ -1524,7 +1526,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     socialStudiesData,
     // Source references and metadata
     source_references,
-    okf_version: 'OKF-v1',
+    okf_version: syllabusAlignment.okfVersion,
+    textbook: syllabusAlignment.textbook,
     board: 'CBSE',
     class: 'X',
     academicYear: '2026-27',
@@ -1572,6 +1575,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     topic: { id: topicScope.id, name: topicScope.name, all: topicScope.all, auto: topicScope.auto, basedOn: topicScope.basedOn },
     topics,
     okfTopics,
+    okf_version: syllabusAlignment.okfVersion,
+    textbook: syllabusAlignment.textbook,
     syllabusAlignment,
     alignmentGate,
     aids: framedAids,
@@ -1595,7 +1600,8 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
     socialStudiesData,
     source_references,
     educational_disclaimer,
-    okf_version: 'OKF-v1',
+    okf_version: syllabusAlignment.okfVersion,
+    textbook: syllabusAlignment.textbook,
     board: 'CBSE',
     class: 'X',
     academicYear: '2026-27',

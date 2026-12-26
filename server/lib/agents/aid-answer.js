@@ -3,6 +3,8 @@ import { okfIndex } from '../okf-metadata.js';
 import { getMultimodelRag } from '../rag-multimodel.js';
 import { getAgentSpec } from './registry.js';
 import { composeAidAnswer, makeHydePassage, tokens, normalizeHistory, historyText } from './aid-compose.js';
+import { analyzeTutorQuestion } from './tutor-understanding.js';
+import { askAidProvider, mergeAidProviderAnswer, fallbackAidProviderAnswer } from './aid-provider.js';
 import { alignSyllabusContent } from './syllabus-align.js';
 import { runStore, hashQuestion } from './checkpoint-store.js';
 import { applyLearningAidValidationGate } from '../response-guard.js';
@@ -128,7 +130,7 @@ export async function answerLearningAidQuestion({
     strategy: diagnostics.strategy || 'multimodel-okf',
   });
 
-  const composed = composeAidAnswer({
+  const baseComposed = composeAidAnswer({
     question: q,
     subjectId: resolvedSubjectId,
     chapterId: effectiveChapterId,
@@ -143,7 +145,7 @@ export async function answerLearningAidQuestion({
     persona,
     history: prior,
   });
-  const alignment = composed.alignment || alignSyllabusContent({
+  const alignment = baseComposed.alignment || alignSyllabusContent({
     subjectId: resolvedSubjectId,
     chapter,
     lesson,
@@ -151,10 +153,33 @@ export async function answerLearningAidQuestion({
     chunks,
   });
   stage('composed', 'completed', {
-    sources: composed.sources?.length || 0,
+    sources: baseComposed.sources?.length || 0,
     alignedTopics: alignment.coverage?.alignedTopics ?? 0,
     textbookPages: alignment.coverage?.textbookPages ?? 0,
   });
+
+  const analysis = analyzeTutorQuestion({
+    question: q,
+    persona,
+    prior,
+    chapter,
+    lesson,
+    okfTopics,
+    aidSpec,
+    focusName: baseComposed.focusConcept,
+  });
+  const providerResult = await askAidProvider({
+    question: q,
+    persona: analysis.persona,
+    baseAnswer: baseComposed,
+    analysis,
+    chapterName: chapter.name,
+    evidence: baseComposed.evidence,
+    trace: baseComposed.agentTrace,
+  });
+  const composed = providerResult.ok
+    ? mergeAidProviderAnswer(baseComposed, providerResult)
+    : fallbackAidProviderAnswer(baseComposed, providerResult);
 
   const usedChunkIds = [...new Set((composed.sources || []).map((s) => s?.chunkId).filter(Boolean))];
   const result = applyLearningAidValidationGate({
@@ -179,7 +204,7 @@ export async function answerLearningAidQuestion({
       aligned: chunks.some((c) => c.type === 'textbook' && c.okf?.topic?.id),
     },
   });
-  stage('completed', result.ok ? 'completed' : 'failed', { mode: result.ok ? 'grounded-metadata' : 'validation-denied' });
+  stage('completed', result.ok ? 'completed' : 'failed', { mode: result.ok ? result.mode || 'grounded-metadata' : 'validation-denied' });
   runStore.finish(run.id, result.ok ? 'completed' : 'failed', {
     sources: composed.sources?.length || 0,
     alignment: alignment.coverage || null,

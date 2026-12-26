@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { Badge, Button, Card, ProgressBar, ProgressRing, SectionHeader, Stat } from '../components/ui';
+import { ItsSkillMap } from '../components/learning-aids/ItsRealNumbers';
 
 export default function ProgressPage() {
   const { curriculum, progress, resetProgress, toggleBookmark } = useApp();
@@ -98,6 +99,8 @@ export default function ProgressPage() {
               ))}
             </div>
           </Card>
+
+          <ItsSkillMap />
 
           <Card>
             <SectionHeader eyebrow="Mock performance" title="Paper history" action={<Link to="/mock-tests" className="link-arrow">New paper <ArrowRight size={14} /></Link>} />

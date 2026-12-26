@@ -47,11 +47,21 @@ def subject_chapter_map():
 
 CHAPTERS = subject_chapter_map()
 
-MATHS_ORDER = [
-    "real-numbers", "polynomials", "pair-of-linear-equations", "quadratic-equations",
-    "arithmetic-progressions", "triangles", "coordinate-geometry", "circles",
-    "introduction-to-trigonometry", "constructions", "applications-of-trigonometry",
-    "areas-related-to-circles", "surface-areas-and-volumes", "statistics", "probability",
+MATH_FILES = [
+    ("real-numbers", "jemh101"),
+    ("polynomials", "jemh102"),
+    ("pair-of-linear-equations", "jemh103"),
+    ("quadratic-equations", "jemh104"),
+    ("arithmetic-progressions", "jemh105"),
+    ("triangles", "jemh106"),
+    ("coordinate-geometry", "jemh107"),
+    ("introduction-to-trigonometry", "jemh108"),
+    ("applications-of-trigonometry", "jemh109"),
+    ("circles", "jemh110"),
+    ("areas-related-to-circles", "jemh111"),
+    ("surface-areas-and-volumes", "jemh112"),
+    ("statistics", "jemh113"),
+    ("probability", "jemh114"),
 ]
 SCIENCE_ORDER = [
     "chemical-reactions-and-equations", "acids-bases-and-salts", "metals-and-non-metals",
@@ -303,13 +313,13 @@ def write_concept(record):
 def ingest_single(root, generated_at, manifest):
     count = 0
     maths_book = "Mathematics - Textbook for Class X"
-    for number, chapter_id in enumerate(MATHS_ORDER, start=1):
-        pdf = root / "Maths" / f"jemh1{number:02d}.pdf"
+    for chapter_id, book_code in MATH_FILES:
+        pdf = root / "Maths" / f"{book_code}.pdf"
         if pdf.exists():
-            record = build_concept(pdf, "mathematics", chapter_id, maths_book, f"jemh1{number:02d}", generated_at)
+            record = build_concept(pdf, "mathematics", chapter_id, maths_book, book_code, generated_at)
             if record:
                 write_concept(record)
-                manifest.append(entry(pdf, "mathematics", chapter_id, f"jemh1{number:02d}", count))
+                manifest.append(entry(pdf, "mathematics", chapter_id, book_code, count))
                 count += 1
 
     for folder_name, cfg in SOCIAL_BOOKS.items():

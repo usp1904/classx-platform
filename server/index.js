@@ -11,7 +11,7 @@ import session from 'express-session';
 import { curriculum, subjects, getChapter, getLesson, getPlan, getStats, getSubject, sources, getQuestions } from './lib/data.js';
 import { getConceptGraph, getIndex, ragStats } from './lib/rag.js';
 import { getMultimodelRag } from './lib/rag-multimodel.js';
-import { okfIndex } from './lib/okf-metadata.js';
+import { okfIndex, OKF_VERSION } from './lib/okf-metadata.js';
 import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, getAgentSpecs, AID_LABELS } from './lib/learning-aids.js';
 import { answerLearningAidQuestion, streamLearningAidAnswer } from './lib/agents/aid-answer.js';
 import { checkpointSnapshotAsync, listCheckpointsAsync, checkpointStoreStats } from './lib/agents/checkpoint-store.js';
@@ -29,6 +29,7 @@ import { getPlayerConfig, searchVideos, validateVideo } from './lib/youtube.js';
 import { resolveCommit } from './lib/runtime-info.js';
 import { resolveRole, canAccess, identityKey, createQuota, moderateText, createAuditLog } from './lib/control-plane.js';
 import { applyValidationGate, createTutorCache, createHybridTutorCache, tutorCacheKey } from './lib/response-guard.js';
+import { itsAsk, itsAttempt, itsQuiz, itsSubmitQuiz, itsState, itsRevision, itsExamples, itsFlashcards, itsSkillMap, itsEval, itsCacheSnapshot } from './lib/its/service.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -359,6 +360,7 @@ app.get('/api/admin/status', requireAdmin('admin:status'), (req, res) => {
     role: req.controlRole,
     quota: tutorQuota.snapshot(),
     tutorCache: tutorCache.snapshot(),
+    itsCache: itsCacheSnapshot(),
     traces: { window: 100, retained: ragTracesSnapshot().traces.length },
     audit: auditLog.snapshot(),
     checkpointStore: checkpointStoreStats(),
@@ -915,16 +917,111 @@ app.post('/api/practice/adaptive', (req, res) => {
   res.json({ ok: true, ...result, adaptive: { difficulty, accuracy } });
 });
 
+/* ---- SPEC-32 Deterministic ITS slice (Mathematics -> Real Numbers only) ---- */
+function itsRequestUserId(req) {
+  const requested = req.body?.userId ?? req.query?.userId;
+  return resolveUserId(req, requested ? String(requested) : '') || 'guest';
+}
+
+app.get('/api/its/state', async (req, res) => {
+  res.json(await itsState({ userId: itsRequestUserId(req) }));
+});
+
+app.post('/api/its/ask', async (req, res) => {
+  const body = req.body || {};
+  const question = String(body.question || '').trim();
+  if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
+  if (question.length > 2000) return res.status(413).json({ ok: false, error: 'question too long' });
+  const moderation = moderateText(question);
+  if (moderation.blocked) return res.status(400).json({ ok: false, blocked: true, moderation, error: 'Message blocked by moderation. Please rephrase as a study question.' });
+  const history = Array.isArray(body.history) ? body.history.slice(-12) : [];
+  const startedAt = performance.now();
+  const response = await itsAsk({
+    userId: itsRequestUserId(req),
+    question,
+    history,
+    conceptId: body.conceptId ? String(body.conceptId) : null,
+    questionId: body.questionId ? String(body.questionId) : null,
+    selected: Number.isInteger(body.selected) ? body.selected : null,
+    hintLevel: Number(body.hintLevel) || 1,
+  });
+  res.setHeader('X-Cache', response.cache?.hit ? 'HIT' : 'MISS');
+  res.setHeader('X-ITS-Cache-Backend', response.cache?.backend || 'unknown');
+  res.setHeader('X-Response-Time', `${Math.max(0, Math.round(performance.now() - startedAt))}ms`);
+  res.json(response);
+});
+
+app.post('/api/its/attempt', async (req, res) => {
+  const body = req.body || {};
+  if (!body.conceptId) return res.status(400).json({ ok: false, error: 'conceptId is required' });
+  const response = await itsAttempt({
+    userId: itsRequestUserId(req),
+    conceptId: String(body.conceptId),
+    questionId: body.questionId ? String(body.questionId) : null,
+    correct: Boolean(body.correct),
+    hintUsed: Boolean(body.hintUsed),
+    misconception: body.misconception ? String(body.misconception) : '',
+    question: body.question ? String(body.question) : '',
+    selected: Number.isInteger(body.selected) ? body.selected : null,
+    correctIndex: Number.isInteger(body.correctIndex) ? body.correctIndex : null,
+    explanation: body.explanation ? String(body.explanation) : '',
+    wrongExplanation: body.wrongExplanation ? String(body.wrongExplanation) : '',
+  });
+  res.json(response);
+});
+
+app.get('/api/its/quiz', async (req, res) => {
+  const count = Math.min(Math.max(Number(req.query.count) || 5, 1), 20);
+  res.json(await itsQuiz({ userId: itsRequestUserId(req), count }));
+});
+
+app.post('/api/its/quiz/submit', async (req, res) => {
+  const body = req.body || {};
+  const answers = body.answers && typeof body.answers === 'object' ? body.answers : {};
+  const questionIds = Array.isArray(body.questionIds) ? body.questionIds.map(String) : [];
+  res.json(await itsSubmitQuiz({ userId: itsRequestUserId(req), answers, questionIds }));
+});
+
+app.get('/api/its/revision', async (req, res) => {
+  res.json(await itsRevision({ userId: itsRequestUserId(req) }));
+});
+
+app.get('/api/its/examples', (req, res) => {
+  res.json(itsExamples({ conceptId: req.query.conceptId ? String(req.query.conceptId) : '', query: req.query.q ? String(req.query.q) : '' }));
+});
+
+app.get('/api/its/flashcards', async (req, res) => {
+  res.json(await itsFlashcards({ userId: itsRequestUserId(req) }));
+});
+
+app.get('/api/its/skill-map', async (req, res) => {
+  res.json(await itsSkillMap({ userId: itsRequestUserId(req) }));
+});
+
+app.get('/api/its/eval', (req, res) => {
+  res.json(itsEval());
+});
+
 /* ---- OKF metadata alignment ---- */
 app.get('/api/okf/stats', (req, res) => {
   const mm = getMultimodelRag();
-  res.json({ ok: true, ...mm.stats() });
+  const stats = mm.stats();
+  const okfStats = okfIndex.stats();
+  res.json({ ok: true, ...stats, ...okfStats, okf: stats.okf });
 });
 app.get('/api/okf/topics', (req, res) => {
   const { tags } = req.query;
   const tagList = tags ? String(tags).split(',').filter(Boolean) : [];
   const topics = tagList.length ? okfIndex.topicsForTags(tagList) : [...okfIndex.topics.values()];
-  res.json({ ok: true, okfVersion: 'OKF-v1', topics });
+  const okfStats = okfIndex.stats();
+  res.json({
+    ok: true,
+    okfVersion: OKF_VERSION,
+    syllabusOkfFormat: okfStats.syllabusFormat,
+    textbookOkfVersion: okfStats.textbookOkfVersion,
+    textbookChapters: okfStats.textbookChapters,
+    topics,
+  });
 });
 
 /* ---- Multimodel RAG search ---- */

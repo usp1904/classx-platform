@@ -48,6 +48,7 @@ function normalizeTopics(okfTopics = [], chapter = {}) {
       concepts: [],
       textbookPages: [],
       chunkIds: [],
+      textbook: topic.textbook || null,
     });
   };
   for (const topic of Array.isArray(okfTopics) ? okfTopics : []) add(topic);
@@ -83,6 +84,8 @@ export function alignSyllabusContent({
   lesson,
   okfTopics = [],
   chunks = [],
+  textbook = null,
+  okfVersion = null,
 } = {}) {
   const topics = normalizeTopics(okfTopics, chapter);
   const singleTopic = topics.length === 1 ? topics[0] : null;
@@ -170,10 +173,18 @@ export function alignSyllabusContent({
   const alignedTopics = topics.filter((t) => t.concepts.length || t.chunkIds.length || t.textbookPages.length).length;
   const uncovered = topics.filter((t) => !t.concepts.length && !t.chunkIds.length && !t.textbookPages.length);
   const rate = (part, total) => (total ? Math.round((part / total) * 10000) / 10000 : 1);
+  const correlatedTextbook = textbook
+    || topics.find((topic) => topic.textbook)?.textbook
+    || null;
+  const correlatedOkfVersion = okfVersion
+    || (Array.isArray(okfTopics) ? okfTopics.find((topic) => topic?.okfVersion)?.okfVersion : null)
+    || 'OKF-v0.2';
   return {
     subjectId: subjectId || chapter.subjectId || null,
     chapterId: chapter.id || null,
     chapterName: chapter.name || null,
+    okfVersion: correlatedOkfVersion,
+    textbook: correlatedTextbook ? { ...correlatedTextbook } : null,
     topics,
     concepts,
     uncoveredTopics: uncovered.map((topic) => topic.name),

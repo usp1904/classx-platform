@@ -194,6 +194,10 @@ function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | 
 import { applyPersonaToAids, resolvePersona, PERSONAS } from '../../../server/lib/agents/personas.js';
 import { resolveTopic } from '../../../server/lib/agents/topics.js';
 import { composeAidAnswer, makeHydePassage } from '../../../server/lib/agents/aid-compose.js';
+import { buildRealNumbersSeed } from '../../../server/lib/its/seed.js';
+import { getItsEngine } from '../../../server/lib/its/tutor.js';
+import { buildItsFlashcards, buildSkillMap, deriveMasteryMap, emptyLearnerState, gradeItsQuiz, mistakeNotebook, nextBestSkill, publicQuizQuestion, recordAttempt, revisionQueue, selectAdaptiveQuiz } from '../../../server/lib/its/mastery.js';
+import { runGoldenEval } from '../../../server/lib/its/eval.js';
 const MOCK_AID_IDS = [
   'tldr', 'keyideas', 'bigpicture', 'chapteroverview', 'whyitmatters',
   'cheatsheet', 'recap', 'examnotes', 'mindmap', 'conceptmap',
@@ -362,7 +366,7 @@ async function loadMockLearningAids(subjectId: string, chapterId: string): Promi
     source_references: lesson?.source_references || {},
     web_references: lesson?.web_references || [],
     educational_disclaimer: lesson?.educational_disclaimer || 'For educational use only under CBSE Class X syllabus guidelines.',
-    okf_version: 'OKF-v1',
+    okf_version: 'OKF-v0.2',
     board: 'CBSE',
     class: 'X',
     academicYear: '2026-27',
@@ -2827,7 +2831,11 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
       topicCount: 45,
       tagCount: 28,
       unitCount: 16,
-      okfVersion: 'OKF-v1',
+      okfVersion: 'OKF-v0.2',
+      syllabusFormat: 'OKF-v1',
+      textbookOkfVersion: 'OKF-v0.2',
+      textbookVersion: '0.2',
+      textbookChapters: 49,
     };
     return { ok: true, ...stats } as unknown as T;
   }
@@ -2846,7 +2854,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         difficulty: 'medium',
         estimatedPeriods: 4,
         tags: ['algebra', 'primes', 'hcf', 'lcm'],
-        okfVersion: 'OKF-v1',
+        okfVersion: 'OKF-v0.2',
         board: 'CBSE',
         class: 'X',
         academicYear: '2026-27',
@@ -2859,7 +2867,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         difficulty: 'medium',
         estimatedPeriods: 5,
         tags: ['algebra', 'equations', 'roots'],
-        okfVersion: 'OKF-v1',
+        okfVersion: 'OKF-v0.2',
         board: 'CBSE',
         class: 'X',
         academicYear: '2026-27',
@@ -2872,7 +2880,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         difficulty: 'medium',
         estimatedPeriods: 5,
         tags: ['chemistry', 'reactions', 'stoichiometry'],
-        okfVersion: 'OKF-v1',
+        okfVersion: 'OKF-v0.2',
         board: 'CBSE',
         class: 'X',
         academicYear: '2026-27',
@@ -2885,7 +2893,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
 
     return {
       ok: true,
-      okfVersion: 'OKF-v1',
+      okfVersion: 'OKF-v0.2',
       topics: filtered,
     } as unknown as T;
   }
@@ -2908,7 +2916,7 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
         anchor: '#fundamental-theorem',
         score: 0.94,
         okf: {
-          version: 'OKF-v1',
+          version: 'OKF-v0.2',
           topic: { id: 'real-numbers-fta', name: 'Fundamental Theorem of Arithmetic', difficulty: 'medium' },
           tags: ['algebra', 'primes'],
           board: 'CBSE',
@@ -3002,6 +3010,95 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
   if (method === 'GET' && pathname.startsWith('/api/learning-aids/group/')) {
     const group = pathname.replace('/api/learning-aids/group/', '');
     return { ok: true, group, aids: MOCK_AID_GROUPS[group] || [] } as unknown as T;
+  }
+
+  // 30. SPEC-32 deterministic ITS (Real Numbers only)
+  if (pathname.startsWith('/api/its/')) {
+    const lesson = await loadMockLesson('mathematics', 'real-numbers');
+    const questionsModule = await import('../../../server/data/questions.json', { with: { type: 'json' } });
+    const allQuestions = (questionsModule.default as unknown as Array<Record<string, unknown>>) || [];
+    const questions = allQuestions.filter((q) => q.subjectId === 'mathematics' && q.chapterId === 'real-numbers');
+    const seed = buildRealNumbersSeed(lesson, questions);
+    const engine = getItsEngine(seed);
+    const userId = String(body.userId || searchParams.get('userId') || 'guest').slice(0, 80);
+    const now = Date.now();
+    const states = (globalThis as any).__classxMockItsStates || ((globalThis as any).__classxMockItsStates = new Map());
+    const getState = () => states.get(userId) || emptyLearnerState(userId);
+    const saveState = (next: any) => { states.set(userId, next); return next; };
+    if (method === 'POST' && pathname === '/api/its/ask') {
+      const response = engine.ask({
+        question: String(body.question || ''),
+        history: Array.isArray(body.history) ? body.history : [],
+        conceptId: body.conceptId ? String(body.conceptId) : null,
+        questionId: body.questionId ? String(body.questionId) : null,
+        selected: Number.isInteger(body.selected) ? body.selected : null,
+        hintLevel: Number(body.hintLevel) || 1,
+        state: getState(),
+        userId,
+        now,
+      });
+      return response as unknown as T;
+    }
+    if (method === 'POST' && pathname === '/api/its/attempt') {
+      const next = recordAttempt(getState(), {
+        conceptId: String(body.conceptId || ''),
+        questionId: body.questionId ? String(body.questionId) : null,
+        correct: Boolean(body.correct),
+        hintUsed: Boolean(body.hintUsed),
+        misconception: body.misconception ? String(body.misconception) : '',
+        question: body.question ? String(body.question) : '',
+        selected: Number.isInteger(body.selected) ? body.selected : null,
+        correctIndex: Number.isInteger(body.correctIndex) ? body.correctIndex : null,
+        explanation: body.explanation ? String(body.explanation) : '',
+        wrongExplanation: body.wrongExplanation ? String(body.wrongExplanation) : '',
+        now,
+      });
+      const saved = saveState(next);
+      const map = deriveMasteryMap(seed, saved, now);
+      return { ok: true, deterministic: true, concept: map.concepts.find((item: any) => item.id === body.conceptId) || null, nextSkill: nextBestSkill(seed, saved, now), averageMastery: map.average } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/quiz') {
+      const count = Math.min(Math.max(Number(searchParams.get('count')) || 5, 1), 20);
+      const state = getState();
+      const picked = selectAdaptiveQuiz(seed, state, { count, now });
+      return { ok: true, deterministic: true, sessionId: `its-quiz-${now}`, durationMin: Math.max(5, picked.length * 2), questions: picked.map((question: any) => publicQuizQuestion(seed, question)), meta: { count: picked.length, subjectId: seed.subjectId, chapterId: seed.chapterId, totalMarks: picked.reduce((sum: number, q: any) => sum + (q.marks || 1), 0), adaptive: true, engine: 'its', nextSkill: nextBestSkill(seed, state, now) } } as unknown as T;
+    }
+    if (method === 'POST' && pathname === '/api/its/quiz/submit') {
+      const { result, state } = gradeItsQuiz(seed, getState(), { answers: body.answers && typeof body.answers === 'object' ? body.answers : {}, questionIds: Array.isArray(body.questionIds) ? body.questionIds.map(String) : [], userId, now });
+      const saved = saveState(state);
+      return { ...result, mastery: deriveMasteryMap(seed, saved, now), nextSkill: nextBestSkill(seed, saved, now), deterministic: true, engine: 'its' } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/state') {
+      const state = getState();
+      return { ok: true, deterministic: true, userId, mastery: deriveMasteryMap(seed, state, now), nextSkill: nextBestSkill(seed, state, now), revision: revisionQueue(seed, state, { now }), mistakes: mistakeNotebook(state), updatedAt: state.updatedAt } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/revision') {
+      const state = getState();
+      return { ok: true, deterministic: true, queue: revisionQueue(seed, state, { now }), mistakes: mistakeNotebook(state), mastery: deriveMasteryMap(seed, state, now), nextSkill: nextBestSkill(seed, state, now) } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/examples') {
+      const filterConcept = searchParams.get('conceptId') || null;
+      const q = String(searchParams.get('q') || '').toLowerCase();
+      const match = (item: any) => {
+        if (filterConcept && item.conceptId !== filterConcept) return false;
+        if (!q) return true;
+        return `${item.topic || item.groupTitle || ''} ${item.problem || item.question || ''} ${item.text || ''}`.toLowerCase().includes(q);
+      };
+      const workedExamples = seed.workedExamples.filter(match);
+      const exercises = seed.exercises.filter(match);
+      return { ok: true, deterministic: true, conceptId: filterConcept, workedExamples, exercises, count: workedExamples.length + exercises.length } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/flashcards') {
+      const state = getState();
+      return { ok: true, deterministic: true, cards: buildItsFlashcards(seed, state, { now }), srs: revisionQueue(seed, state, { now }) } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/skill-map') {
+      const state = getState();
+      return { ok: true, deterministic: true, ...buildSkillMap(seed, state, now), nextSkill: nextBestSkill(seed, state, now) } as unknown as T;
+    }
+    if (method === 'GET' && pathname === '/api/its/eval') {
+      return runGoldenEval(seed, engine) as unknown as T;
+    }
   }
 
 // Catch-all fallback for any other route

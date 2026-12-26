@@ -10,6 +10,7 @@ import { MermaidBlock } from '../components/learning-aids/MermaidBlock';
 import { FlashcardDeck } from '../components/learning-aids/FlashcardDeck';
 import { QuizMeRunner } from '../components/learning-aids/QuizMeRunner';
 import { EliViewer } from '../components/learning-aids/EliViewer';
+import { ItsRealNumbersFlashcards } from '../components/learning-aids/ItsRealNumbers';
 import YouTubePlayer from '../components/YouTubePlayer';
 import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { RichText } from '../components/RichText';
@@ -45,7 +46,7 @@ function aidPreview(data: any): string {
   return '';
 }
 
-function renderAidData(data: any, aidId: string): React.ReactNode {
+function renderAidData(data: any, aidId: string, subjectId = '', chapterId = ''): React.ReactNode {
   if (!data) return <span className="text-muted">No content available for this aid yet.</span>;
 
   // ---- Solved Exercise / Teacher Mode ----
@@ -378,6 +379,7 @@ function renderAidData(data: any, aidId: string): React.ReactNode {
 
   // ---- Flashcards: active recall ----
   if (aidId === 'flashcards') {
+    if (subjectId === 'mathematics' && chapterId === 'real-numbers') return <ItsRealNumbersFlashcards />;
     return <FlashcardDeck cards={data?.cards || (Array.isArray(data) ? data : [])} />;
   }
 
@@ -995,7 +997,7 @@ export default function LearningAids() {
                     </div>
                   )}
                   <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DD] overflow-hidden">
-                    {renderAidData(aid.data, aid.id)}
+                    {renderAidData(aid.data, aid.id, subjectId, chapterId)}
                   </div>
                   <AidAskBox
                     aidId={aid.id}

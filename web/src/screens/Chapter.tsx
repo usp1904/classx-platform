@@ -36,6 +36,7 @@ import { RichText } from '../components/RichText';
 import { PracticeRunner } from '../components/PracticeRunner';
 import { VisualBlock } from '../components/VisualBlock';
 import { ConceptMap } from '../components/ConceptMap';
+import { ItsExamples, ItsRevision, ItsSkillMap } from '../components/learning-aids/ItsRealNumbers';
 
 type TabId = 'learn' | 'notes' | 'theorems' | 'examples' | 'practice' | 'revision' | 'visuals';
 
@@ -486,6 +487,7 @@ export default function ChapterPage() {
 
   const chapter = detail.chapter;
   const isMath = chapter.subjectId === 'mathematics';
+  const isItsChapter = subjectId === 'mathematics' && chapterId === 'real-numbers';
   const sourceLabel = isMath ? 'NCERT Mathematics · CBSE 2026-27' : `${chapter.subjectName} · CBSE 2026-27`;
 
   return (
@@ -547,7 +549,7 @@ export default function ChapterPage() {
               {lesson.theorems?.length ? lesson.theorems.map((theorem, index) => <TheoremCard key={index} theorem={theorem} index={index} />) : <Card className="empty-state small"><h3>No theorems in this chapter</h3><p>This chapter is concept- and application-led. Switch to Learn or Examples.</p></Card>}
             </div>
           )}
-          {lesson && hasLessonBody && tab === 'examples' && <WorkedExamples lesson={lesson} />}
+          {lesson && hasLessonBody && tab === 'examples' && (isItsChapter ? <ItsExamples /> : <WorkedExamples lesson={lesson} />)}
           {lesson && hasLessonBody && tab === 'practice' && (
             <div className="inline-practice">
               <div className="practice-intro">
@@ -558,9 +560,15 @@ export default function ChapterPage() {
               <PracticeRunner key={key} subjectId={subjectId} chapterId={chapterId} count={10} onComplete={(result) => recordPractice(result, subjectId)} />
             </div>
           )}
-          {lesson && hasLessonBody && tab === 'revision' && <Revision lesson={lesson} />}
+          {lesson && hasLessonBody && tab === 'revision' && (
+            <div className="lesson-stack">
+              {isItsChapter && <ItsRevision />}
+              <Revision lesson={lesson} />
+            </div>
+          )}
           {lesson && hasLessonBody && tab === 'visuals' && (
             <div className="lesson-stack">
+              {isItsChapter && <ItsSkillMap />}
               {lesson.visualizations?.map((viz, index) => <VisualBlock key={index} viz={viz} />)}
               {lesson.concept_maps?.nodes && (
                 <Card className="conceptmap-card" id="concept-map">

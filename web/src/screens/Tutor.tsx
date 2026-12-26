@@ -19,7 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { api } from '../api';
-import type { Citation, TutorResponse } from '../types';
+import type { Citation, ItsAnswer, TutorResponse } from '../types';
 import { useApp } from '../lib/store';
 import { Badge, Button, Card, SectionHeader, Segmented } from '../components/ui';
 import { RichText } from '../components/RichText';
@@ -31,6 +31,7 @@ interface Message {
   role: 'user' | 'tutor';
   text: string;
   response?: TutorResponse;
+  its?: ItsAnswer;
 }
 
 const modes = [
@@ -95,13 +96,22 @@ export default function Tutor() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [itsHintLevel, setItsHintLevel] = useState<Record<string, number>>({});
   const endRef = useRef<HTMLDivElement | null>(null);
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const subject = curriculum?.subjects.find((item) => item.id === subjectId);
   const chapters = subject?.chapters || [];
   const chapter = chapters.find((item) => item.id === chapterId);
-  const prompts = starterPrompts[subjectId] || starterPrompts.mathematics;
+  const isItsContext = subjectId === 'mathematics' && chapterId === 'real-numbers';
+  const prompts = isItsContext
+    ? [
+      'Explain why the square root of 2 is irrational',
+      'Explain Euclid division lemma with a real-life analogy',
+      'Show a worked example for HCF by Euclid division algorithm',
+      'What should I learn next?',
+    ]
+    : (starterPrompts[subjectId] || starterPrompts.mathematics);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -120,7 +130,7 @@ export default function Tutor() {
     setParams(next, { replace: true });
   };
 
-  const ask = async (override?: string) => {
+  const ask = async (override?: string, nextHintLevel?: number) => {
     const content = (override ?? question).trim();
     if (!content || loading) return;
     const userMessage: Message = { id: `u-${Date.now()}`, role: 'user', text: content };
@@ -130,8 +140,20 @@ export default function Tutor() {
     setLoading(true);
     setError(null);
     try {
-      const response = await api.tutor({ question: content, mode, subjectId: subjectId || undefined, chapterId: chapterId || undefined, history });
-      setMessages((current) => [...current, { id: `t-${Date.now()}`, role: 'tutor', text: response.answer, response }]);
+      if (isItsContext) {
+        const its = await api.itsAsk({ question: content, history, hintLevel: nextHintLevel });
+        if (its.state === 'out_of_syllabus') {
+          const response = await api.tutor({ question: content, mode, subjectId: subjectId || undefined, chapterId: chapterId || undefined, history });
+          setMessages((current) => [...current, { id: `t-${Date.now()}`, role: 'tutor', text: response.answer, response }]);
+        } else {
+          setMessages((current) => [...current, { id: `t-${Date.now()}`, role: 'tutor', text: its.answer, its }]);
+          const conceptId = its.concept?.id;
+          if (conceptId && its.intent === 'hint') setItsHintLevel((current) => ({ ...current, [conceptId]: Math.min((its.hint?.level || current[conceptId] || 1) + 1, its.hint?.maxLevel || 4) }));
+        }
+      } else {
+        const response = await api.tutor({ question: content, mode, subjectId: subjectId || undefined, chapterId: chapterId || undefined, history });
+        setMessages((current) => [...current, { id: `t-${Date.now()}`, role: 'tutor', text: response.answer, response }]);
+      }
     } catch (askError) {
       setError(askError instanceof Error ? askError.message : 'The tutor could not answer that.');
     } finally {
@@ -158,8 +180,8 @@ export default function Tutor() {
       <div className="page-head">
         <div>
           <div className="eyebrow"><GraduationCap size={14} /> Grounded AI tutor</div>
-          <h1>Ask the chapter, not the internet.</h1>
-          <p>Every answer is retrieved from the CBSE syllabus, authored lessons, and question bank — with citations.</p>
+          <h1>Ask any Class X question. Get cited answers.</h1>
+          <p>Every answer is retrieved from the CBSE syllabus, authored lessons, and question bank, and routed to the right chapter automatically.</p>
         </div>
         <div className="tutor-head-badges">
           <Badge tone="mint"><ShieldCheck size={13} /> Source-grounded</Badge>
@@ -229,7 +251,7 @@ export default function Tutor() {
               <div className="chat-empty">
                 <div className="chat-empty-icon"><GraduationCap size={30} /></div>
                 <h2>What is blocking you right now?</h2>
-                <p>Ask a concept, a proof step, a board-answer structure, or a speed shortcut. The tutor will retrieve the exact chapter context first.</p>
+                <p>Ask any Maths, Science, Social Science, or English question, a proof step, a board-answer structure, or a speed shortcut. The tutor routes it to the right chapter and retrieves the exact context first.</p>
                 <div className="prompt-grid">
                   {prompts.map((prompt) => (
                     <button key={prompt} onClick={() => void ask(prompt)}>
@@ -266,6 +288,48 @@ export default function Tutor() {
                       )}
                     </>
                   )}
+                  {message.its && (
+                    <>
+                      <div className="chat-meta-row">
+                        <span><BrainCircuit size={13} /> deterministic ITS</span>
+                        <span><Target size={13} /> {Math.round(message.its.confidence * 100)}% confidence</span>
+                        <span><BookOpen size={13} /> {message.its.intent}</span>
+                        {message.its.concept && <Badge tone="mint">{message.its.concept.name}</Badge>}
+                        {message.its.state !== 'answered' && <Badge tone="saffron">{message.its.state.replace(/_/g, ' ')}</Badge>}
+                      </div>
+                      {message.its.sources.length > 0 && (
+                        <div className="citation-strip">
+                          {message.its.sources.slice(0, 4).map((source) => (
+                            <span key={source.id} className="citation-card">
+                              <span className="citation-type">{source.kind || 'source'}</span>
+                              <span><strong>{source.title}</strong><small>{source.id}</small></span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {message.its.followUpActions?.length > 0 && (
+                        <div className="prompt-grid">
+                          {message.its.followUpActions.map((action) => (
+                            <button key={action} disabled={loading} onClick={() => {
+                              if (action === 'Hint' && message.its?.concept?.id) {
+                                const level = itsHintLevel[message.its.concept.id] || 1;
+                                void ask(`Hint level ${level}`, level);
+                              } else {
+                                void ask(action);
+                              }
+                            }}>
+                              <Lightbulb size={14} /> <span>{action}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {message.its.nextSkill && (
+                        <div className="result-note">
+                          Next skill: <strong>{message.its.nextSkill.name}</strong> — {message.its.nextSkill.reason}
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -291,7 +355,7 @@ export default function Tutor() {
                   void ask();
                 }
               }}
-              placeholder={`Ask about ${chapter?.name || subject?.name || 'Class X'}…`}
+              placeholder="Ask any Class X question…"
               rows={2}
               aria-label="Ask the tutor"
             />

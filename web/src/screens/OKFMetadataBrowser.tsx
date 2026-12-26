@@ -49,7 +49,7 @@ export default function OKFMetadataBrowser() {
         <Stat label="Topics" value={stats?.topicCount || topics.length} icon={<BookOpen size={20} className="text-[#1B4332]"/>} tone="forest"/>
         <Stat label="Tags" value={stats?.tagCount || allTags.length} icon={<Tag size={20} className="text-[#B45309]"/>} tone="saffron"/>
         <Stat label="Units" value={stats?.unitCount || '—'} icon={<Layers size={20} className="text-[#D95D39]"/>} tone="rose"/>
-        <Stat label="OKF Version" value={stats?.okfVersion || 'OKF-v1'} icon={<Search size={20} className="text-[#1B4332]"/>} tone="mint"/>
+        <Stat label="OKF Version" value={stats?.okfVersion || 'OKF-v0.2'} icon={<Search size={20} className="text-[#1B4332]"/>} tone="mint"/>
       </div>
       <div className="card p-4 space-y-4">
         <div className="flex flex-wrap gap-2 items-center">
