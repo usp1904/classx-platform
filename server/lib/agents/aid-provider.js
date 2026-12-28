@@ -178,7 +178,7 @@ export async function askAidProvider({
       },
       body: JSON.stringify({
         model: provider.model,
-        temperature: tutorTemperature(0.25),
+        temperature: tutorTemperature(0.1),
         messages,
       }),
       signal: controller.signal,

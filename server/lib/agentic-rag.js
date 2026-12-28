@@ -2090,7 +2090,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
       },
       body: JSON.stringify({
         model: provider.model,
-        temperature: tutorTemperature(0.2),
+        temperature: tutorTemperature(0.1),
         response_format: { type: 'json_object' },
         messages: [
           {

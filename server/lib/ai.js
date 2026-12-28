@@ -25,14 +25,14 @@ function resolveProvider() {
   return null;
 }
 
-// Sampling temperature kept low (0.1-0.3) for grounded, deterministic tutor
+// Sampling temperature kept low (0-0.2) for grounded, deterministic tutor
 // answers. TUTOR_TEMPERATURE env overrides within the clamp.
-export function tutorTemperature(defaultValue = 0.25) {
+export function tutorTemperature(defaultValue = 0.1) {
   const raw = Number(process.env.TUTOR_TEMPERATURE);
   const value = Number.isFinite(raw) && process.env.TUTOR_TEMPERATURE !== undefined && process.env.TUTOR_TEMPERATURE !== ''
     ? raw
     : defaultValue;
-  return Math.min(0.3, Math.max(0.1, value));
+  return Math.min(0.2, Math.max(0, value));
 }
 
 const str = (value) => {
@@ -318,7 +318,7 @@ ${r.text}`)
         },
         body: JSON.stringify({
           model: provider.model,
-          temperature: tutorTemperature(0.25),
+          temperature: tutorTemperature(0.1),
           stream: typeof onToken === 'function',
           messages: buildPrompt({ question: cleanQuestion, mode: effectiveMode, context, chapter, history: cleanHistory }),
         }),
