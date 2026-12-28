@@ -1,0 +1,45 @@
+name: Keep Render API awake
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake and verify Render service
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://classx-platform.onrender.com/api/health"
+
+          for attempt in 1 2; do
+            echo "Keepalive attempt ${attempt}"
+            headers="$(mktemp)"
+            body="$(mktemp)"
+            code="$(curl -sS --max-time 90 -o "$body" -D "$headers" -w '%{http_code}' \
+              -A 'ClassX-KeepAlive/1.0' "$URL" || true)"
+            routing="$(grep -i '^x-render-routing:' "$headers" | tr -d '\r' | awk '{print $2}' || true)"
+            echo "HTTP ${code} routing=${routing:-none}"
+
+            if [ "$code" = "200" ] && grep -q '"ok":true' "$body"; then
+              echo "Render service is awake and healthy."
+              exit 0
+            fi
+
+            if [ "$code" = "429" ] && [ "$routing" = "hibernate-rate-limited" ]; then
+              echo "Render instance is hibernating; waiting before one retry."
+              sleep 75
+            else
+              sleep 15
+            fi
+          done
+
+          echo "::error::Render keepalive failed after retries"
+          exit 1
