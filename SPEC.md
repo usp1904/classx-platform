@@ -1,7 +1,7 @@
 # ClassX Platform - Acceptance and Engineering Specification
 
-**Document version:** 2.0
-**Date:** 2026-12-25
+**Document version:** 2.5
+**Date:** 2026-12-28
 **Status:** As-built + roadmap specification
 **Owner:** ClassX Platform maintainers
 **Source of truth:** This file for automated checks and acceptance behavior. `AGENTS.md` and `INSTRUCTIONS.md` remain the operating and recovery guides.
@@ -719,6 +719,48 @@ npm run verify:sync:docker
 - Acceptance gates: `tests/its-deterministic.test.js` (seed provenance, intents/confidence, hint ladder, follow-ups/out-of-syllabus/determinism, mastery/SM-2/mistake notebook, adaptive quiz/flashcards/skill map, 50-question golden eval 50/50, service shapes, static UI/API wiring); `tests/tutor-routing-okf.test.js` (routing, follow-ups, OKF textbook correlation, ITS cache hit/invalidation/UI fallback). Full `npm test`, `npm run typecheck`, `npm run check` gate remains.
 - Update `INSTRUCTIONS.md` and this spec at every implementation checkpoint with planned, ongoing, completed, expected, unattended, and validation map entries.
 
+### SPEC-33 Grounded tutor framing and explicit-navigation reliability
+
+- Status: **Partial (implemented locally; uncommitted; full verification and Render live check pending)**.
+- Question-framing words such as `clear`, `statement`, `proof` and `outline` must not count as missing curriculum evidence. They are excluded from answerability coverage and retrieval scoring without removing real curriculum terms.
+- An explicitly supplied subject/chapter route must be preserved by question routing; alias keys must resolve for their authored chapter slugs (including `human-eye-and-colourful-world` and `bpt` for Triangles).
+- JS and Python answerability paths must stay aligned on framing-term exclusions.
+- Acceptance evidence: `tests/agentic-rag-answerability.test.js` (BPT theorem query), `tests/tutor-routing-okf.test.js` (rainbow/selected-chapter preservation), `tests/test_agentic_rag.py` (`test_b3_framing_words_do_not_block_grounded_answerability`). Latest targeted run: JS 11/11, Python 30/30. Full `npm test`, typecheck, check, build, commit/push and Render smoke remain pending.
+
+### SPEC-34 Subject-wise chapter notes completeness and solved-problem visibility
+
+- Status: **Completed locally (2026-12-28; all 67 packs regenerated, UI/tests/build green, full JS suite 585/585; uncommitted, E2E/Docker/commit/Render pending)**.
+- All 67 chapters across Mathematics (15), Science (15), Social Science (22) and English (15) must expose complete chapter notes built from original authored content. Repair order: Mathematics → Science → Social Science → English.
+- Every chapter's notes must include:
+  - authored concept overview, key points and memory hooks;
+  - every worked example and exercise problem represented as specific solved Q&A with question text, step-by-step working, final answer, and marks/difficulty where available;
+  - practice sets where the source provides them;
+  - teacher-facing explanation/marking guidance and student-facing answer/solution content in the existing Notes tab; no new navigation or page is required.
+- Shared Byju's URLs supplied by the owner are reference/quality benchmarks only. Do not copy third-party wording; authored notes must be original and must pass the existing originality guardrail.
+- Generated notes and rendered notes must contain no generic filler such as `Read the question statement carefully`, `Write the standard formula`, or `draw a rough diagram`.
+- Notes must remain synced from `source/**` through `scripts/sync-content.mjs`; do not hand-edit generated `server/data/**`.
+- Implemented root-cause fixes and behavior:
+  - `scripts/build-notes-solutions.mjs` deterministically preserves authored concept sections and generates solved `problems` for every worked example/exercise plus `practiceSets` from model papers for all subjects; `scripts/generate-maths-exercise-solutions.mjs` is now a thin wrapper.
+  - `scripts/sync-content.mjs` now calls `matchLesson(lessons, chapter.name)` once instead of `lessons.find((l) => matchLesson([l], ...))`; the old per-file shortcut let substring `development` hijack `resources-and-development`, mis-assigning Development content to the Geography chapter.
+  - `web/src/types.ts` adds `NoteProblem`/`NotePracticeSet`; `web/src/screens/Chapter.tsx` renders solved problems and practice sets with student/teacher Notes views, board tips and final-answer chips; `web/src/courses-chapter.css` styles them.
+- Acceptance evidence: `tests/notes-completeness.test.js` passes (all 67 chapters, every worked/exercise problem matched with nonempty steps/final answer, exercise answers equal source, zero banned filler, section depth/key points/memory hook, UI schema); `tests/notes-schema.test.js` + `tests/sync.test.js` pass 7/7; sync regenerates 4/67/3079; typecheck 0; check ok; build succeeded; final full `npm test` **585/585 pass**. E2E, Docker parity, commit/push and Render smoke pending.
+
+### SPEC-35 Syllabus-scoped explanations with additional foundation notes
+
+- Status: **Implemented; gates and synchronization recorded in `INSTRUCTIONS.md`**.
+- Ask Tutor and Learning Aids answers must not be artificially limited to four lines. The core answer must be complete enough to explain the exact question, method, example, misconception and exam framing for the requested persona, marks and depth, while staying strictly within the CBSE Class X syllabus for the named subject and chapter.
+- Every Ask Tutor/Learning Aids answer must include an `Additional notes` section with three explicit parts:
+  - **Why it is required:** connects the focus to the Class X subject/chapter syllabus and the board answer expectation.
+  - **How it helps:** explains the beyond-the-textbook reasoning skill, such as changing a condition/value, predicting the effect and checking why the method works, with a student or teacher use.
+  - **Foundation for +1/+2 (intermediate):** explains how the idea supports Classes XI-XII study, and explicitly says this is a foundation link that does not add any extra topic to the Class X exam syllabus.
+- Deterministic generation and the optional provider path must both produce `additionalNotes`. The provider prompt must require `additionalNotes` as separate JSON, forbid higher-class methods in the core answer, and adopt provider notes only after grounded validation; missing or unsupported provider notes fall back to the deterministic notes.
+- The rendered answer must contain the `Additional notes` heading once, must not duplicate the section, and must not leak intermediate-class content into the core Class X explanation.
+- `web/src/types.ts` exposes optional `additionalNotes`; existing answer rendering displays the section through the normal rich-text answer body.
+- `server/lib/agents/outcome-eval.js` adds `additionalNotesRate` to the 201-case golden evaluation with a drift floor; every case must retain the section while existing persona headings, grounding, evidence, no-copy and trace checks stay green.
+- Quality bar: responses must be original, specific and demonstrably stronger than the owner-cited benchmark set without copying benchmark wording or naming commercial benchmarks in authored content. The representative subject/persona rubric requires at least 250 words, at least three steps, a concrete example, misconception/reasoning sections, the full additional notes, grounded sources/evidence and syllabus traceability.
+- Documentation contract: every implementation/update checkpoint must be logged in `INSTRUCTIONS.md`; requirement changes must be reflected in this spec. Local, Docker, Git and Render copies must be kept in sync; nginx changes are limited to those actually required for runtime behavior.
+- Acceptance evidence: `tests/learning-aids-grounding-hardening.test.js` (deterministic depth/generality/quality, provider grounding, Additional Notes, scope guard), `tests/outcome-eval.test.js` (201/201 with notes rate), `tests/learning-aids-expert-tutor.test.js`, plus typecheck, check, build, full suite and sync checks recorded in `INSTRUCTIONS.md`.
+
 ---
 
 ## 9. Complete RAG model
@@ -1029,6 +1071,9 @@ npm run verify:sync:docker
 | SPEC-30 | `tests/workflows-and-docs.test.mjs`, `tests/e2e-deployment.test.mjs`, `tests/mock-api.test.js`, `tests/mock-resilience.test.js`, `tests/knowledge-hub-halves.test.js`, `tests/nav-la-video-regressions.test.js` | Sync/static/deploy. |
 | SPEC-31 | `tests/workflows-and-docs.test.mjs`, `tests/agentic-rag-platform.test.js`, `tests/originality-guardrail.test.js`, `tests/verification.test.mjs` | Docs/traceability/brand. |
 | SPEC-32 | `tests/its-deterministic.test.js`, `tests/tutor-routing-okf.test.js` | Deterministic Real Numbers ITS slice; 50/50 golden eval; ITS cache; free-form fallback; OKF v0.2 textbook correlation. |
+| SPEC-33 | `tests/agentic-rag-answerability.test.js`, `tests/tutor-routing-okf.test.js`, `tests/test_agentic_rag.py` | Framing-term answerability and explicit chapter routing; targeted JS 11/11, Python 30/30; uncommitted. |
+| SPEC-34 | `tests/notes-completeness.test.js`, `tests/notes-schema.test.js`, `tests/sync.test.js` | Subject-wise solved notes for all 67 chapters; implemented locally, notes-completeness 2/2 + schema/sync 7/7 green. |
+| SPEC-35 | `tests/learning-aids-grounding-hardening.test.js`, `tests/outcome-eval.test.js`, `tests/learning-aids-expert-tutor.test.js` | Syllabus-scoped core answers, Additional Notes with beyond-textbook and +1/+2 foundation, provider parity, quality rubric, docs and sync contract. |
 
 ---
 
@@ -1087,7 +1132,8 @@ npm run verify:sync:docker
 
 | Item | Status | Action |
 |---|---|---|
-| Render live smoke | Blocked by `429 Too Many Requests` | Retry later; report status; do not claim live parity. |
+| Render live smoke | Blocked by `429 Too Many Requests`; keepalive workflow shipped in `8eac9c2`, scheduled/manual check still pending | Retry later; report status; do not claim live parity. |
+| Subject-wise chapter notes repair | Completed locally: all 67 packs regenerated with solved problems/practice sets, UI renders student/teacher views, sync matcher bug fixed; uncommitted | Review diff; run final full gates; commit/push/deploy after explicit approval. |
 | Critical `vite` advisory | Pending owner approval | Approve fix; update lockfile; run gates/build; push; rebuild Docker if needed. |
 | Cloudflare Pages / custom domain | Account-side secrets/DNS missing | Add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional zone/domain; run workflow. |
 | YouTube allowlist / Education mode | Account-side setup | Set `YOUTUBE_ORIGIN`; allow production domains; partner agreement/base/token for Education. |
@@ -1112,8 +1158,10 @@ npm run verify:sync:docker
 
 ### 16.4 Uncommitted work
 
-- At authoring, repository tree was clean at `bb5c3ab763fe`; this `SPEC.md` revision is the only pending change after write.
-- Commit/push only when the owner requests it; keep `main` and `Siri_ClassX-Platform` aligned.
+- Current uncommitted tutor/routing changes: `server/lib/agentic-rag.js`, `server/lib/question-routing.js`, `backend/rag/analyzer.py`, `backend/rag/grader.py`, and their tests `tests/agentic-rag-answerability.test.js`, `tests/tutor-routing-okf.test.js`, `tests/test_agentic_rag.py`.
+- Current uncommitted docs: `SPEC.md`, `INSTRUCTIONS.md` (checkpoint update).
+- Untracked local artifacts exist (`.markdown-collab/`, `.mcp.json`); do not stage unless explicitly intended.
+- Commit/push only when the owner requests it; keep `main` and `Siri_ClassX-Platform` aligned. Latest pushed commit: `8eac9c2`.
 
 ---
 
@@ -1149,7 +1197,10 @@ npm run verify:sync:docker
 
 | Version | Date | Change |
 |---|---|---|
+| 2.5 | 2026-12-29 | Added `SPEC-35`: syllabus-scoped full explanations, mandatory Additional Notes (why required, beyond-textbook reasoning, +1/+2 intermediate foundation with scope guard), provider/deterministic parity, stronger quality rubric, 201-case notes evaluation, documentation and synchronization contract. |
+| 2.4 | 2026-12-28 | Completed local SPEC-34 notes repair implementation: deterministic solved notes/practice sets for all 67 chapters, student/teacher Notes UI, sync matcher root-cause fix, and notes-completeness test; recorded gates and pending commit/push/Render. |
 | 2.1 | 2026-12-25 | Added `SPEC-32` planned deterministic ITS Real Numbers vertical slice using existing UI surfaces and authored content only; recorded acceptance gates and doc-checkpoint rule. No runtime behavior change. |
+| 2.3 | 2026-12-28 | Added `SPEC-33` (tutor framing/answerability and explicit-navigation routing) and `SPEC-34` (subject-wise solved chapter notes repair); recorded checkpoint status, audit findings, targeted green tests, and pending notes/UI/sync work. No runtime behavior change in this docs-only update. |
 | 2.2 | 2026-12-26 | Marked `SPEC-32` implemented (uncommitted pending approval); recorded ITS engine/seed/learner-model/UI wiring, 50/50 golden eval, ITS cache, free-form `/api/tutor` fallback for out-of-syllabus ITS asks, question routing, OKF v0.2 textbook correlation, and corrected textbook chapter mapping. |
 | 2.0 | 2026-12-25 | Comprehensive expansion: charter, scope, stakeholders, SOW, SDD lifecycle, E2E architecture, tools/skills/repos/MCP, complete RAG model, data/API/frontend contracts, NFRs, traceability, risks, gaps, open questions. Preserved `SPEC-01..25`; fixed stale claims; added `SPEC-26..31`. No runtime behavior change. |
 | 1.0 | Prior | Original acceptance specification with `SPEC-01..25`; source of truth for automated checks. |

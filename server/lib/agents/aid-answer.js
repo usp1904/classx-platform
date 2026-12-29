@@ -2,7 +2,7 @@ import { getChapter, getLesson, subjects } from '../data.js';
 import { okfIndex } from '../okf-metadata.js';
 import { getMultimodelRag } from '../rag-multimodel.js';
 import { getAgentSpec } from './registry.js';
-import { composeAidAnswer, makeHydePassage, tokens, normalizeHistory, historyText } from './aid-compose.js';
+import { composeAidAnswer, makeHydePassage, tokens, normalizeHistory, historyText, summarizeTraceability } from './aid-compose.js';
 import { analyzeTutorQuestion } from './tutor-understanding.js';
 import { askAidProvider, mergeAidProviderAnswer, fallbackAidProviderAnswer } from './aid-provider.js';
 import { alignSyllabusContent } from './syllabus-align.js';
@@ -130,6 +130,15 @@ export async function answerLearningAidQuestion({
     strategy: diagnostics.strategy || 'multimodel-okf',
   });
 
+  const analysis = analyzeTutorQuestion({
+    question: q,
+    persona,
+    prior,
+    chapter,
+    lesson,
+    okfTopics,
+    aidSpec,
+  });
   const baseComposed = composeAidAnswer({
     question: q,
     subjectId: resolvedSubjectId,
@@ -144,6 +153,7 @@ export async function answerLearningAidQuestion({
     hydePassage,
     persona,
     history: prior,
+    analysis,
   });
   const alignment = baseComposed.alignment || alignSyllabusContent({
     subjectId: resolvedSubjectId,
@@ -152,22 +162,14 @@ export async function answerLearningAidQuestion({
     okfTopics,
     chunks,
   });
+  const traceabilitySummary = summarizeTraceability(baseComposed.traceability);
   stage('composed', 'completed', {
     sources: baseComposed.sources?.length || 0,
     alignedTopics: alignment.coverage?.alignedTopics ?? 0,
     textbookPages: alignment.coverage?.textbookPages ?? 0,
+    traceability: traceabilitySummary,
   });
 
-  const analysis = analyzeTutorQuestion({
-    question: q,
-    persona,
-    prior,
-    chapter,
-    lesson,
-    okfTopics,
-    aidSpec,
-    focusName: baseComposed.focusConcept,
-  });
   const providerResult = await askAidProvider({
     question: q,
     persona: analysis.persona,
@@ -204,10 +206,14 @@ export async function answerLearningAidQuestion({
       aligned: chunks.some((c) => c.type === 'textbook' && c.okf?.topic?.id),
     },
   });
-  stage('completed', result.ok ? 'completed' : 'failed', { mode: result.ok ? result.mode || 'grounded-metadata' : 'validation-denied' });
+  stage('completed', result.ok ? 'completed' : 'failed', {
+    mode: result.ok ? result.mode || 'grounded-metadata' : 'validation-denied',
+    traceability: summarizeTraceability(result.traceability),
+  });
   runStore.finish(run.id, result.ok ? 'completed' : 'failed', {
     sources: composed.sources?.length || 0,
     alignment: alignment.coverage || null,
+    traceability: summarizeTraceability(result.traceability),
     textbook: {
       chunks: chunks.filter((c) => c.type === 'textbook').length,
       aligned: chunks.some((c) => c.type === 'textbook' && c.okf?.topic?.id),

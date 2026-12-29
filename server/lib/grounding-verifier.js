@@ -64,21 +64,98 @@ function isValidCitation(target, citationIds, citationChunks) {
   return Boolean(chunk && citationIds.has(chunkId(chunk)));
 }
 
+function groundingContext({ groundingChunks = [], citationChunks = [], minMatchedTerms = 1 } = {}) {
+  return {
+    minMatchedTerms: Math.max(1, Number(minMatchedTerms) || 1),
+    groundingTerms: new Set(
+      (Array.isArray(groundingChunks) ? groundingChunks : [])
+        .flatMap((chunk) => contentTerms(`${chunk?.title || ''} ${chunk?.text || chunk?.content || ''}`)),
+    ),
+    citationIds: new Set(
+      (Array.isArray(citationChunks) ? citationChunks : []).map(chunkId).filter(Boolean),
+    ),
+    citationChunks: Array.isArray(citationChunks) ? citationChunks : [],
+  };
+}
+
+function verifyText(value, { context, layer = null } = {}) {
+  const original = String(value || '');
+  const keptLines = [];
+  const dropped = [];
+  const invalidCitations = [];
+  let checkedClaims = 0;
+  let supportedClaims = 0;
+
+  for (const line of original.split(/\r?\n/)) {
+    const keptSentences = [];
+    for (const sentence of splitSentences(line)) {
+      checkedClaims += 1;
+      const { hasCitation, ids } = citationTargets(sentence);
+      const invalid = ids.filter((target) => !isValidCitation(target, context.citationIds, context.citationChunks));
+
+      if (invalid.length > 0) {
+        invalidCitations.push(...invalid.map((target) => target.id || `S${target.index}`));
+        dropped.push({ layer, reason: 'invalid-citation' });
+        continue;
+      }
+
+      if (hasCitation) {
+        supportedClaims += 1;
+        keptSentences.push(sentence);
+        continue;
+      }
+
+      const terms = contentTerms(sentence);
+      const matched = terms.filter((term) => context.groundingTerms.has(term));
+      const required = Math.min(context.minMatchedTerms || 1, Math.max(1, terms.length));
+      if (!context.groundingTerms.size || terms.length === 0 || matched.length >= required) {
+        supportedClaims += 1;
+        keptSentences.push(sentence);
+      } else {
+        dropped.push({ layer, reason: 'no-grounding-overlap' });
+      }
+    }
+    if (keptSentences.length > 0) keptLines.push(keptSentences.join(' '));
+  }
+
+  return {
+    text: keptLines.join('\n').trim(),
+    dropped,
+    invalidCitations,
+    checkedClaims,
+    supportedClaims,
+  };
+}
+
+function aggregateValidation({ dropped = [], invalidCitations = [], checkedClaims = 0, supportedClaims = 0 } = {}) {
+  return {
+    ok: dropped.length === 0,
+    checkedClaims,
+    supportedClaims,
+    droppedClaims: dropped.length,
+    invalidCitations: [...new Set(invalidCitations)],
+    droppedByReason: dropped.reduce((counts, item) => {
+      counts[item.reason] = (counts[item.reason] || 0) + 1;
+      return counts;
+    }, {}),
+  };
+}
+
+export function verifyGroundedText(value, { groundingChunks = [], citationChunks = [], minMatchedTerms = 1 } = {}) {
+  const result = verifyText(value, { context: groundingContext({ groundingChunks, citationChunks, minMatchedTerms }) });
+  return {
+    text: result.text,
+    validation: aggregateValidation(result),
+  };
+}
+
 export function verifyGroundedLayers(layers, { groundingChunks = [], citationChunks = [] } = {}) {
   const output = {};
   const dropped = [];
   const invalidCitations = [];
   let checkedClaims = 0;
   let supportedClaims = 0;
-
-  const groundingTerms = new Set(
-    (Array.isArray(groundingChunks) ? groundingChunks : [])
-      .flatMap((chunk) => contentTerms(`${chunk?.title || ''} ${chunk?.text || chunk?.content || ''}`)),
-  );
-  const citationIds = new Set(
-    (Array.isArray(citationChunks) ? citationChunks : []).map(chunkId).filter(Boolean),
-  );
-  const canCheckGrounding = groundingTerms.size > 0;
+  const context = groundingContext({ groundingChunks, citationChunks });
 
   for (const key of LAYER_KEYS) {
     const original = String(layers?.[key] || '');
@@ -87,53 +164,16 @@ export function verifyGroundedLayers(layers, { groundingChunks = [], citationChu
       continue;
     }
 
-    const keptLines = [];
-    for (const line of original.split(/\r?\n/)) {
-      const keptSentences = [];
-      for (const sentence of splitSentences(line)) {
-        checkedClaims += 1;
-        const { hasCitation, ids } = citationTargets(sentence);
-        const invalid = ids.filter((target) => !isValidCitation(target, citationIds, citationChunks));
-
-        if (invalid.length > 0) {
-          invalidCitations.push(...invalid.map((target) => target.id || `S${target.index}`));
-          dropped.push({ layer: key, reason: 'invalid-citation' });
-          continue;
-        }
-
-        if (hasCitation) {
-          supportedClaims += 1;
-          keptSentences.push(sentence);
-          continue;
-        }
-
-        const terms = contentTerms(sentence);
-        if (!canCheckGrounding || terms.length === 0 || terms.some((term) => groundingTerms.has(term))) {
-          supportedClaims += 1;
-          keptSentences.push(sentence);
-        } else {
-          dropped.push({ layer: key, reason: 'no-grounding-overlap' });
-        }
-      }
-      if (keptSentences.length > 0) keptLines.push(keptSentences.join(' '));
-    }
-
-    const filtered = keptLines.join('\n').trim();
-    output[key] = filtered || PLACEHOLDER;
+    const result = verifyText(original, { context, layer: key });
+    output[key] = result.text || PLACEHOLDER;
+    dropped.push(...result.dropped);
+    invalidCitations.push(...result.invalidCitations);
+    checkedClaims += result.checkedClaims;
+    supportedClaims += result.supportedClaims;
   }
 
   return {
     layers: output,
-    validation: {
-      ok: dropped.length === 0,
-      checkedClaims,
-      supportedClaims,
-      droppedClaims: dropped.length,
-      invalidCitations: [...new Set(invalidCitations)],
-      droppedByReason: dropped.reduce((counts, item) => {
-        counts[item.reason] = (counts[item.reason] || 0) + 1;
-        return counts;
-      }, {}),
-    },
+    validation: aggregateValidation({ dropped, invalidCitations, checkedClaims, supportedClaims }),
   };
 }

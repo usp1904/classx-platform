@@ -426,6 +426,112 @@ function buildExpandedExplanation({ history, candidates, lesson, focusName, chap
   return parts.join(' ');
 }
 
+function normalizeSourceReferences(lesson = {}) {
+  const raw = lesson?.source_references;
+  const entries = Array.isArray(raw)
+    ? raw.map((item, index) => [item?.id || `reference-${index + 1}`, item])
+    : Object.entries(raw && typeof raw === 'object' ? raw : {});
+  return entries
+    .map(([key, item]) => {
+      if (!item || typeof item !== 'object') return null;
+      const title = clean(item.book_title || item.title || item.book || item.name || key);
+      if (!title) return null;
+      return {
+        id: clean(item.id || key),
+        title,
+        chapter: clean(item.chapter || item.chapter_title || ''),
+        pages: clean(item.page_reference || item.pages || item.page || ''),
+        topics: (Array.isArray(item.topics_covered) ? item.topics_covered : [])
+          .map(clean).filter(Boolean),
+        referenceType: clean(item.reference_type || item.type || 'reference'),
+      };
+    })
+    .filter(Boolean);
+}
+
+function normalizeWebReferences(lesson = {}) {
+  return (Array.isArray(lesson?.web_references) ? lesson.web_references : [])
+    .map((item) => {
+      const url = clean(item?.url || item?.href || '');
+      if (!/^https?:\/\//i.test(url)) return null;
+      return {
+        title: clean(item?.title || item?.name || url),
+        url,
+        type: clean(item?.type || 'web_reference'),
+        description: clean(item?.description || ''),
+      };
+    })
+    .filter(Boolean);
+}
+
+function enrichSourcesWithAlignment(sources = [], alignment = null) {
+  const aligned = new Map(
+    (alignment?.alignedChunks || [])
+      .filter((item) => item?.chunkId)
+      .map((item) => [item.chunkId, item]),
+  );
+  return sources.map((source) => {
+    const match = aligned.get(source.chunkId);
+    if (!match) return source;
+    return {
+      ...source,
+      ...(source.topicId || !match.topicId ? {} : { topicId: match.topicId }),
+      ...(source.topicName || !match.topicName ? {} : { topicName: match.topicName }),
+      ...(source.page != null || match.page == null ? {} : { page: match.page }),
+      ...(source.book || !match.book ? {} : { book: match.book }),
+    };
+  });
+}
+
+function buildTraceability({ subjectId, chapter, lesson, alignment, sources }) {
+  const syllabusTopics = (alignment?.topics || []).map((topic) => ({
+    id: clean(topic?.id),
+    name: clean(topic?.name),
+    ...(topic?.difficulty ? { difficulty: topic.difficulty } : {}),
+    ...(Array.isArray(topic?.tags) && topic.tags.length ? { tags: topic.tags } : {}),
+    ...(Array.isArray(topic?.textbookPages) && topic.textbookPages.length ? { textbookPages: topic.textbookPages } : {}),
+    ...(Array.isArray(topic?.chunkIds) && topic.chunkIds.length ? { chunkIds: topic.chunkIds } : {}),
+  })).filter((topic) => topic.id && topic.name);
+  const alignedSources = sources.map((source) => ({
+    chunkId: source.chunkId,
+    title: source.title,
+    type: source.type,
+    ...(source.topicId ? { topicId: source.topicId } : {}),
+    ...(source.topicName ? { topicName: source.topicName } : {}),
+    ...(source.page != null ? { page: source.page } : {}),
+    ...(source.book ? { book: source.book } : {}),
+  }));
+  return {
+    board: 'CBSE',
+    classLevel: 'X',
+    academicYear: '2026-27',
+    subjectId: subjectId || chapter?.subjectId || null,
+    chapterId: chapter?.id || null,
+    chapterName: chapter?.name || null,
+    syllabus: { topics: syllabusTopics },
+    textbook: {
+      okfVersion: alignment?.okfVersion || 'OKF-v0.2',
+      correlated: alignment?.textbook || null,
+      pages: Array.isArray(alignment?.textbookPages) ? alignment.textbookPages : [],
+      chunks: alignedSources.filter((source) => source.type === 'textbook'),
+    },
+    alignedSources,
+    sourceReferences: normalizeSourceReferences(lesson),
+    webReferences: normalizeWebReferences(lesson),
+  };
+}
+
+export function summarizeTraceability(traceability = {}) {
+  return {
+    syllabusTopics: traceability?.syllabus?.topics?.length || 0,
+    textbookPages: traceability?.textbook?.pages?.length || 0,
+    textbookChunks: traceability?.textbook?.chunks?.length || 0,
+    alignedSources: traceability?.alignedSources?.length || 0,
+    sourceReferences: traceability?.sourceReferences?.length || 0,
+    webReferences: traceability?.webReferences?.length || 0,
+  };
+}
+
 export function composeAidAnswer({
   question,
   subjectId,
@@ -440,6 +546,7 @@ export function composeAidAnswer({
   hydePassage = '',
   persona = 'student',
   history = [],
+  analysis = null,
 } = {}) {
   const q = clean(question);
   const prior = normalizeHistory(history);
@@ -477,10 +584,12 @@ export function composeAidAnswer({
     followUp,
     prior,
     primary,
+    analysis,
   });
   const resolvedFocus = synthesized.focusConcept || focusName;
   const simpleExplanation = synthesized.simpleExplanation;
   const whyItMatters = synthesized.whyItMatters;
+  const additionalNotes = synthesized.additionalNotes;
   const stepByStep = synthesized.stepByStep;
   const keyPoints = synthesized.keyPoints;
   const example = synthesized.example;
@@ -493,7 +602,14 @@ export function composeAidAnswer({
   ];
   const answer = synthesized.answer;
 
-  const sources = (chunks.length ? chunks : candidates.filter((c) => c.kind !== 'concept')).map((chunk) => ({
+  const alignment = alignSyllabusContent({
+    subjectId: resolvedSubject,
+    chapter: safeChapter,
+    lesson,
+    okfTopics: topics,
+    chunks,
+  });
+  const rawSources = (chunks.length ? chunks : candidates.filter((c) => c.kind !== 'concept')).map((chunk) => ({
     chunkId: chunk.id || chunk.chunkId || `${resolvedSubject}:${safeChapter.id}:${chunk.type || 'chunk'}`,
     title: clean(chunk.title) || safeChapter.name,
     type: chunk.type || chunk.kind || 'lesson',
@@ -503,8 +619,8 @@ export function composeAidAnswer({
     ...(chunk.book ? { book: chunk.book } : {}),
     ...(chunk.anchor ? { anchor: chunk.anchor } : {}),
   }));
-  if (!sources.length) {
-    sources.push({
+  if (!rawSources.length) {
+    rawSources.push({
       chunkId: `${resolvedSubject}:${safeChapter.id}:overview`,
       title: primary.title || safeChapter.name,
       type: primary.type || 'overview',
@@ -512,13 +628,13 @@ export function composeAidAnswer({
       subject: safeChapter.subjectName || resolvedSubject,
     });
   }
-
-  const alignment = alignSyllabusContent({
+  const sources = enrichSourcesWithAlignment(rawSources, alignment);
+  const traceability = buildTraceability({
     subjectId: resolvedSubject,
     chapter: safeChapter,
     lesson,
-    okfTopics: topics,
-    chunks,
+    alignment,
+    sources,
   });
 
   return {
@@ -534,6 +650,7 @@ export function composeAidAnswer({
     keyPoints,
     example,
     whyItMatters,
+    additionalNotes,
     followUps,
     followUp,
     followUpDepth: priorUserTurns,
@@ -542,6 +659,7 @@ export function composeAidAnswer({
     sources,
     okfTopics: topics,
     alignment,
+    traceability,
     focusConcept: resolvedFocus,
     intent: synthesized.intent || 'explain',
     depth: synthesized.depth || 'standard',

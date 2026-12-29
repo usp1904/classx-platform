@@ -127,6 +127,40 @@ function isConeFocus(focusLabel, formula) {
   return /\bcone\b/.test(text) && !/frustum/.test(text);
 }
 
+function isSolidGeometry({ focusLabel = '', formula = null } = {}) {
+  const text = clean(
+    `${focusLabel} ${formula?.name || ''} ${formula?.formula || ''} ${formula?.note || ''}`,
+  ).toLowerCase();
+  return /\b(cone|cylinder|sphere|hemisphere|frustum|cuboid|cube|surface area|curved surface|lateral surface|slant height|volume)\b/.test(text);
+}
+
+function competitiveShortcut({ focusLabel, formula, geometry }) {
+  if (formula && geometry) {
+    if (hasCsaTsa(formula)) {
+      return 'Keep π symbolic until the last step, cancel common factors in ratios, and convert all lengths to one unit before substituting.';
+    }
+    return 'Keep π or the radical symbolic until the end, cancel common factors before multiplying, and use a quick unit check to reject a wrong formula.';
+  }
+  if (formula) {
+    return 'Memorise the structure of the formula, substitute in one line, and use a quick unit or limiting-case check to confirm the result.';
+  }
+  return `Reduce ${focusLabel} to a one-line test, eliminate options that violate the definition or condition, and justify the elimination.`;
+}
+
+function applyDepthTone(direct, { focusLabel, formula, concept, analysis }) {
+  if (analysis.depth === 'eli5') {
+    return `In very simple words: ${everydayAnalogy({ focusLabel, formula, concept })} ${direct}`;
+  }
+  if (analysis.depth === 'competitive') {
+    return `${direct} Competitive shortcut: ${competitiveShortcut({
+      focusLabel,
+      formula,
+      geometry: isSolidGeometry({ focusLabel, formula }),
+    })}`;
+  }
+  return direct;
+}
+
 function formulaAnchor({ formula, focusLabel, measures }) {
   if (!formula) return '';
   const parts = selectedPartsFor(formula, measures);
@@ -142,35 +176,34 @@ function buildDirectAnswer({ focusLabel, formula, formulaParts, concept, analysi
   const parts = formulaParts.length ? formulaParts : (formula ? selectedPartsFor(formula, measures) : []);
   const formulaText = parts.join('; ');
   const lower = clean(`${focusLabel} ${formula?.name || ''}`).toLowerCase();
+  let direct = '';
 
   if (analysis.intent === 'compare' && hasCsaTsa(formula)) {
     const csa = parts.find((part) => /\bcsa\b|curved/i.test(part)) || 'CSA = curved surface area only';
     const tsa = parts.find((part) => /\btsa\b|total/i.test(part)) || 'TSA = curved surface area + base area';
     const cone = /\bcone\b/.test(lower) && !/frustum/.test(lower);
-    return `The difference is what each formula counts. ${csa} covers the curved surface only, so it leaves out the circular base${cone ? ' (πr²)' : ''}. ${tsa} adds that base (and any other end face the solid has) to the curved surface${cone ? ': πr(l + r) = πrl + πr²' : ''}.`;
-  }
-
-  if (analysis.intent === 'why' && formula) {
+    direct = `The difference is what each formula counts. ${csa} covers the curved surface only, so it leaves out the circular base${cone ? ' (πr²)' : ''}. ${tsa} adds that base (and any other end face the solid has) to the curved surface${cone ? ': πr(l + r) = πrl + πr²' : ''}.`;
+  } else if (analysis.intent === 'why' && formula) {
     if (/1\/3|one-third/.test(clean(formula.formula).toLowerCase()) && /\bcone\b/.test(lower) && /volume|\bv\b/.test(lower)) {
-      return `A cone's volume uses 1/3 because the cone is exactly one-third of a cylinder that has the same base and the same height: ${formulaText}. That comparison gives V = (1/3)πr²h, not one-half of the cylinder.`;
+      direct = `A cone's volume uses 1/3 because the cone is exactly one-third of a cylinder that has the same base and the same height: ${formulaText}. That comparison gives V = (1/3)πr²h, not one-half of the cylinder.`;
+    } else if (hasCsaTsa(formula)) {
+      direct = `The rule works because it separates the surfaces you can actually see. CSA counts only the curved surface, while TSA adds the circular base; that is why ${formulaText} has an extra base term.`;
+    } else {
+      direct = `${formula.note ? sentence(formula.note) : ''}${formula.usage ? ` ${sentence(formula.usage)}` : ''}The formula is the chapter's compact relationship for ${focusLabel}: identify the quantities it links, then substitute only after the conditions are satisfied.`.trim();
     }
-    if (hasCsaTsa(formula)) {
-      return `The rule works because it separates the surfaces you can actually see. CSA counts only the curved surface, while TSA adds the circular base; that is why ${formulaText} has an extra base term.`;
-    }
-    return `${formula.note ? sentence(formula.note) : ''}${formula.usage ? ` ${sentence(formula.usage)}` : ''}The formula is the chapter's compact relationship for ${focusLabel}: identify the quantities it links, then substitute only after the conditions are satisfied.`.trim();
-  }
-
-  if (formula) {
+  } else if (formula) {
     const what = analysis.measures.includes('surface') && !analysis.measures.includes('volume')
       ? 'For surface area, decide first whether the problem asks for the curved surface only (CSA/LSA) or the total surface including the base/ends (TSA).'
       : '';
-    return `To work out ${focusLabel}, use the formula ${formulaText}. ${formula.note ? `Condition to check: ${sentence(formula.note)} ` : ''}${what}`
+    direct = `To work out ${focusLabel}, use the formula ${formulaText}. ${formula.note ? `Condition to check: ${sentence(formula.note)} ` : ''}${what}`
       .replace(/\s+/g, ' ')
       .trim();
+  } else {
+    const idea = firstSentence(conceptCore(concept));
+    direct = idea || `The key idea of ${focusLabel} is to connect the definition, the reason it works, and the method you use in a question.`;
   }
 
-  const idea = firstSentence(conceptCore(concept));
-  return idea || `The key idea of ${focusLabel} is to connect the definition, the reason it works, and the method you use in a question.`;
+  return applyDepthTone(direct, { focusLabel, formula, concept, analysis });
 }
 
 function buildWhy({ focusLabel, formula, formulaParts, concept, analysis }) {
@@ -213,35 +246,44 @@ function buildMethodSteps({ focusLabel, formula, formulaParts, worked, concept, 
   const parts = formulaParts.length ? formulaParts : (formula ? selectedPartsFor(formula, analysis.measures) : []);
   const measures = analysis.measures;
   const steps = [];
+  const geometry = isSolidGeometry({ focusLabel, formula });
 
   if (formula) {
     const formulaText = parts.join('; ') || clean(formula.formula);
     const asksSurface = measures.includes('surface') || measures.includes('tsa') || measures.includes('csa') || measures.includes('lsa');
     const asksVolume = measures.includes('volume');
-    steps.push(`Identify exactly what is asked about ${focusLabel}: write down the given quantities and the unknown.${asksSurface ? ' Decide whether the question wants only the curved surface (CSA/LSA) or the total surface (TSA), which includes the base/ends.' : ''}${asksVolume ? ' For volume, use cubic units and check whether the solid is being melted/recast.' : ''}`);
+    steps.push(`Identify exactly what is asked about ${focusLabel}: write down the given quantities and the unknown.${asksSurface && geometry ? ' Decide whether the question wants only the curved surface (CSA/LSA) or the total surface (TSA), which includes the base/ends.' : ''}${asksVolume && geometry ? ' For volume, use cubic units and check whether the solid is being melted/recast.' : ''}`);
     steps.push(`Write the relevant formula before substituting anything: ${formulaText}.`);
     const slantNote = formula.note && /l\s*=|slant/i.test(formula.note)
       ? formula.note
       : '';
     if (slantNote) steps.push(`If the slant height is not given directly, find it first from the condition: ${sentence(slantNote)}`);
     else if (formula.note) steps.push(`Check the condition or assumption attached to the formula: ${sentence(formula.note)}`);
-    steps.push(`Substitute the given values carefully, keeping all lengths in the same unit. Show the substitution so the method earns marks.`);
-    steps.push(`Simplify one step at a time, then write a concluding line with the correct unit${asksSurface ? '; for TSA, double-check that the base/end has been added.' : ''}.`);
+    steps.push(geometry
+      ? 'Substitute the given values carefully, keeping all lengths in the same unit. Show the substitution so the method earns marks.'
+      : 'Substitute the given values carefully and keep units consistent. Show the substitution so the method earns marks.');
+    steps.push(geometry
+      ? `Simplify one step at a time, then write a concluding line with the correct unit${asksSurface ? '; for TSA, double-check that the base/end has been added.' : ''}.`
+      : 'Simplify one step at a time, then write a concluding line that states the result and its unit when one applies.');
     if (worked?.solution?.length) {
       const workedStep = worked.solution.find((line) => /^step\s*\d|formula|substitut/i.test(line)) || worked.solution[0];
       if (workedStep) steps.push(`Use the worked example as a model: ${sentence(workedStep)}`);
     }
-    return steps;
+  } else {
+    if (worked?.solution?.length >= 2) {
+      steps.push(...unique(worked.solution.map((line) => clean(line)).filter((line) => line.length >= 8)).slice(0, 6));
+    } else {
+      for (const point of conceptKeyPoints(concept).slice(0, 3)) steps.push(sentence(point));
+    }
+    if (steps.length < 3) {
+      steps.push(`Write what the question gives and what it asks about ${focusLabel}.`);
+      steps.push(`Recall the definition or rule for ${focusLabel} and apply it to those values.`);
+      steps.push(`Check the result against the question and state the conclusion clearly.`);
+    }
   }
 
-  if (worked?.solution?.length >= 2) {
-    return unique(worked.solution.map((line) => clean(line)).filter((line) => line.length >= 8)).slice(0, 6);
-  }
-  for (const point of conceptKeyPoints(concept).slice(0, 3)) steps.push(sentence(point));
-  if (steps.length < 3) {
-    steps.push(`Write what the question gives and what it asks about ${focusLabel}.`);
-    steps.push(`Recall the definition or rule for ${focusLabel} and apply it to those values.`);
-    steps.push(`Check the result against the question and state the conclusion clearly.`);
+  if (analysis.depth === 'competitive') {
+    steps.push(`Competitive shortcut: ${competitiveShortcut({ focusLabel, formula, geometry })}`);
   }
   return steps;
 }
@@ -266,7 +308,7 @@ function buildWorkedExample({ focusLabel, worked, concept, analysis }) {
       : '';
     return `${lead}${sentence(realLife)} Use it to explain the idea in one everyday situation, then try one board-style question.`;
   }
-  return `Use the formula or rule for ${focusLabel} on a simple example from ${analysis.focusLabel}: state the given values, show the substitution, and check the unit.`;
+  return `Use the formula or rule for ${focusLabel} on a simple example from ${analysis.focusLabel || analysis.focus?.focusName || 'this chapter'}: state the given values, show the substitution, and check the final answer.`;
 }
 
 function buildExampleField({ worked, concept, focusLabel }) {
@@ -302,6 +344,48 @@ function buildWhyItMatters({ focusLabel, concept, worked }) {
   return `Understanding ${focusLabel} helps you choose the right method, explain your reasoning, and answer board questions without memorising a disconnected rule.`;
 }
 
+function subjectLabel(chapter = {}) {
+  const id = clean(chapter?.subjectId || '').toLowerCase();
+  const name = clean(chapter?.subjectName || '');
+  if (id === 'mathematics' || /math/i.test(name)) return 'Mathematics';
+  if (id === 'science' || /science/i.test(name)) return 'Science';
+  if (id === 'social-science' || /social/i.test(name)) return 'Social Science';
+  if (id === 'english' || /english/i.test(name)) return 'English';
+  return name || 'Class X';
+}
+
+function intermediateBridge({ chapter = {}, focusLabel = '' }) {
+  const subject = subjectLabel(chapter);
+  if (subject === 'Mathematics') {
+    return `In Classes XI-XII (intermediate), ${focusLabel} becomes a foundation for algebra, coordinate geometry, trigonometry and calculus, where the same relation is used with more general conditions.`;
+  }
+  if (subject === 'Science') {
+    return `In Classes XI-XII (intermediate), ${focusLabel} becomes a foundation for Physics, Chemistry and Biology, where the same idea is extended with equations, experiments and applications.`;
+  }
+  if (subject === 'Social Science') {
+    return `In Classes XI-XII (intermediate), ${focusLabel} becomes a foundation for Political Science, Economics, History and Geography, where the same evidence is analysed in wider contexts.`;
+  }
+  if (subject === 'English') {
+    return `In Classes XI-XII (intermediate), ${focusLabel} becomes a foundation for precise reading, writing, grammar and style in longer texts and formal answers.`;
+  }
+  return `In Classes XI-XII (intermediate), ${focusLabel} becomes a foundation for the next stage of this subject.`;
+}
+
+function buildAdditionalNotes({ focusLabel, chapter, chapterName, formula }) {
+  const subject = subjectLabel(chapter);
+  const required = `**Why it is required:** ${focusLabel} is part of the Class X ${subject} syllabus in "${chapterName}" and is required to ${formula ? 'choose the correct relation, show the substitution and justify the answer in board questions' : 'explain the idea, apply it to a case and justify the answer in board questions'}.`;
+  const thinking = '**How it helps:** It builds beyond-the-textbook thinking: a student can change one condition or value, predict the effect and check why the method still works; a teacher can turn that change into a stretch question that tests reasoning instead of memory.';
+  const foundation = `**Foundation for +1/+2 (intermediate):** ${intermediateBridge({ chapter, focusLabel })} This is a foundation link; it does not add any extra topic to the Class X exam syllabus.`;
+  return [required, thinking, foundation].join(' ');
+}
+
+function appendAdditionalNotes(answer, notes) {
+  const base = String(answer ?? '').trim();
+  if (!notes) return base;
+  if (/##\s+Additional notes/i.test(base)) return base;
+  return `${base}\n\n## Additional notes\n\n${notes}`;
+}
+
 function buildMisconceptionLine({ misconception, formula, focusLabel }) {
   const pieces = [];
   if (misconception) pieces.push(sentence(misconception));
@@ -309,7 +393,9 @@ function buildMisconceptionLine({ misconception, formula, focusLabel }) {
     pieces.push(`Also check the condition: ${sentence(formula.note)}`);
   }
   if (!pieces.length) {
-    pieces.push(`The common slip is to use the wrong measure for ${focusLabel}: check whether the question wants a curved surface, a total surface, or a volume, and keep the units consistent.`);
+    pieces.push(isSolidGeometry({ focusLabel, formula })
+      ? `The common slip is to use the wrong measure for ${focusLabel}: check whether the question wants a curved surface, a total surface, or a volume, and keep the units consistent.`
+      : `The common slip is to skip the defining condition or misapply the rule for ${focusLabel}: state what the question asks, write the relation, and check the final answer against it.`);
   }
   return pieces.join(' ');
 }
@@ -337,7 +423,8 @@ function buildCheckYourself({ focusLabel, analysis, formula }) {
     return `Explain in your own words why the rule for ${focusLabel} has this form, then solve one small numerical example to prove your explanation works.`;
   }
   if (analysis.intent === 'how' || analysis.intent === 'exam') {
-    return `Take one new question on ${focusLabel}, write the given values, choose the formula, and solve it. Then check whether the question needed CSA or TSA and whether your unit is correct.`;
+    const geometry = isSolidGeometry({ focusLabel, formula });
+    return `Take one new question on ${focusLabel}, write the given values, choose the formula, and solve it. ${geometry ? 'Then check whether the question needed CSA or TSA and whether your unit is correct.' : 'Then check that your final statement answers the question and that any unit is correct.'}`;
   }
   return `Close the notes and explain ${focusLabel} in three sentences: what it means, why the method works, and where it is used. Then solve one small example.`;
 }
@@ -460,9 +547,9 @@ function teacherAnswer({ focusLabel, chapterName, facts, analysis }) {
   }
   lines.push(`## Reasoning and marking points`);
   lines.push(`1. **State** the relevant definition or formula${formulaLine ? `: ${formulaLine}` : ' clearly.'}`);
-  lines.push(`2. **Identify** the given values and the unknown in ${focusLabel}; convert lengths to the same unit.`);
+  lines.push(`2. **Identify** the given values and the unknown in ${focusLabel}; keep units consistent.`);
   lines.push(`3. **Apply** the rule step by step, showing the substitution rather than jumping to the answer.`);
-  lines.push(`4. **Conclude** with a final statement and correct unit; award method marks for the visible sequence, not only the final number.`);
+  lines.push(`4. **Conclude** with a final statement and correct unit when one applies; award method marks for the visible sequence, not only the final number.`);
   if (marks) lines.push(`For a ${marks}-mark question, use the mark split shown: setup/formula, working, and final answer.`);
   if (misconception) {
     lines.push(`## Misconception clinic`);
@@ -499,16 +586,21 @@ function parentAnswer({ focusLabel, chapterName, facts }) {
   lines.push(`## Simple example`);
   lines.push(`${analogy} ${worked?.problem ? `A chapter problem starts: ${sentence(clean(worked.problem).slice(0, 180))}` : 'Ask your child to connect the idea to one everyday object or situation they know.'}`);
   lines.push(`## How to help at home`);
+  const geometry = isSolidGeometry({ focusLabel, formula });
   const help = formula
     ? [
         `Ask your child to name what each symbol in ${formula.name} means before substituting numbers.`,
-        `Ask them to say whether the question needs a curved surface, a total surface, or a volume, and why.`,
-        `Check that every length uses the same unit and that the final answer has the right unit.`,
+        geometry
+          ? 'Ask them to say whether the question needs a curved surface, a total surface, or a volume, and why.'
+          : `Ask them to explain in their own words when the rule for ${focusLabel} applies and why.`,
+        geometry
+          ? 'Check that every length uses the same unit and that the final answer has the right unit.'
+          : 'Check that each step follows from the one before and that the final statement answers the question.',
       ]
     : [
         `Ask for a one-minute explanation without looking at the book.`,
         `Ask them to point out the rule they used and why it fits.`,
-        `If they make a mistake, ask them to check the condition and units before correcting the answer.`,
+        `If they make a mistake, ask them to check the condition and the final answer before correcting it.`,
       ];
   lines.push(...help.map((item) => `- ${item}`));
   lines.push(`## What to ask`);
@@ -554,8 +646,9 @@ export function synthesizeOutcome({
   primary = null,
   okfTopics = [],
   aidSpec = null,
+  analysis: presetAnalysis = null,
 } = {}) {
-  const analysis = analyzeTutorQuestion({
+  const analysis = presetAnalysis || analyzeTutorQuestion({
     question,
     persona,
     prior,
@@ -605,11 +698,13 @@ export function synthesizeOutcome({
     checkYourself: buildCheckYourself({ focusLabel, analysis, formula }),
     examFraming: buildExamFraming({ focusLabel, analysis, formula, worked }),
   };
+  const additionalNotes = buildAdditionalNotes({ focusLabel, chapter, chapterName, formula });
   const output = activePersona === 'teacher'
     ? teacherAnswer({ focusLabel, chapterName, facts, analysis })
     : activePersona === 'parent'
       ? parentAnswer({ focusLabel, chapterName, facts })
       : studentAnswer({ focusLabel, chapterName, facts, analysis });
+  const answerWithNotes = appendAdditionalNotes(output, additionalNotes);
   const expandedExplanation = buildExpandedExplanation({ focusLabel, formula, formulaParts, concept, worked, analysis });
   const followUpStepByStep = analysis.followUp || followUp
     ? buildFollowUpSteps({ focusLabel, steps })
@@ -617,7 +712,8 @@ export function synthesizeOutcome({
   const trace = reasoningTrace({ focusLabel, chapterName, formula, worked, evidence, persona: activePersona, analysis });
 
   return {
-    answer: output,
+    answer: answerWithNotes,
+    additionalNotes,
     simpleExplanation: simpleSummary({ focusLabel, formula, formulaParts, concept, analysis }),
     stepByStep: steps,
     keyPoints: facts.keyPoints,

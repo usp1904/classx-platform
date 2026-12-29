@@ -18,6 +18,7 @@ test('outcome golden set passes every chapter and persona with no copy-paste dri
   assert.equal(result.groundedRate, 1);
   assert.equal(result.noCopyRate, 1);
   assert.equal(result.evidenceRate, 1);
+  assert.equal(result.additionalNotesRate, 1);
   assert.equal(result.diversityRate, 1);
   assert.equal(result.byPersona.student.total, 67);
   assert.equal(result.byPersona.teacher.total, 67);
@@ -29,6 +30,7 @@ test('outcome golden set passes every chapter and persona with no copy-paste dri
     assert.equal(entry.noCopy, true);
     assert.equal(entry.evidenceOk, true);
     assert.equal(entry.traceOk, true);
+    assert.equal(entry.additionalNotesOk, true);
   }
 });
 
@@ -39,4 +41,5 @@ test('outcome eval caches metrics and exposes a health snapshot', async () => {
   assert.equal(outcomeEvalSnapshot().ok, true);
   assert.ok(OUTCOME_DRIFT_FLOORS.passRate >= 0.9);
   assert.ok(OUTCOME_DRIFT_FLOORS.diversityRate >= 0.9);
+  assert.ok(OUTCOME_DRIFT_FLOORS.additionalNotesRate >= 0.9);
 });

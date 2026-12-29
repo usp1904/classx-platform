@@ -3,8 +3,10 @@
 
 import { resolveProvider, tutorTemperature } from '../ai.js';
 import { sanitizePromptInput } from '../security.js';
+import { verifyGroundedText } from '../grounding-verifier.js';
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+const answerText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 const REQUEST_TIMEOUT_MS = 18000;
 const FAILURE_THRESHOLD = 2;
 const COOLDOWN_MS = 30000;
@@ -52,6 +54,14 @@ function personaHeadingGuidance(persona) {
   return 'Write for a student: Big idea; Why it works; How to use it; Worked example; Common mistake; Exam framing; Check yourself. Be direct, warm and concrete.';
 }
 
+function depthGuidance(depth) {
+  if (depth === 'eli5') return 'Use very simple words, short sentences and a concrete everyday comparison. Avoid unexplained jargon.';
+  if (depth === 'competitive') return 'Add an efficient shortcut, cancellation or ratio insight useful for competitive exams, while keeping the board method correct.';
+  if (depth === 'simple') return 'Slow down and explain each step in plain language before using technical terms.';
+  if (depth === 'board') return 'Match the CBSE marking scheme: visible formula/definition, substitution or reasoning, and a clear final answer.';
+  return 'Keep the depth standard Class X: precise, complete and exam-ready.';
+}
+
 export function buildAidProviderMessages({
   question,
   persona = 'student',
@@ -72,13 +82,16 @@ export function buildAidProviderMessages({
     'Ground every curriculum claim in the provided authored facts and evidence passages. Never invent textbook page numbers, school names, board circulars, statistics, citations, or formulas. If evidence is thin, stay with the verified formula/concept and say what the notes support.',
     'Adapt the depth and structure for the persona: student, teacher, or parent. Keep the learner-facing answer polished; do not paste raw passages, source labels like [S1], or internal analysis into the answer.',
     personaHeadingGuidance(persona),
-    'Return ONLY a JSON object with keys: answer, simpleExplanation, stepByStep (array of strings), keyPoints (array of strings), example, whyItMatters, followUps (array of up to 3 strings). No markdown fences around the JSON.',
+    depthGuidance(analysis.depth),
+    'Keep the main answer strictly within the CBSE Class X syllabus for the named chapter; do not use higher-class methods there.',
+    'The additionalNotes field must briefly state why the focus is required in the Class X syllabus, how it builds beyond-the-textbook thinking for students or teachers, and how it prepares a strong +1/+2 (intermediate) foundation. Mark the forward link as foundation only, not an extra Class X exam requirement.',
+    'Return ONLY a JSON object with keys: answer, additionalNotes, simpleExplanation, stepByStep (array of strings), keyPoints (array of strings), example, whyItMatters, followUps (array of up to 3 strings). Put any Additional Notes section only in additionalNotes, not inside answer. No markdown fences around the JSON.',
   ].join(' ');
 
   const factLines = [
     `Chapter: ${clean(chapterName) || 'Class X chapter'}`,
     `Focus: ${focusLabel}`,
-    `Intent: ${clean(analysis.intent || 'explain')}${analysis.marks ? `; requested marks: ${analysis.marks}` : ''}`,
+    `Intent: ${clean(analysis.intent || 'explain')}; depth: ${clean(analysis.depth || 'standard')}${analysis.marks ? `; requested marks: ${analysis.marks}` : ''}`,
     formula ? `Formula row: ${clean(formula.name)}: ${clean(formula.formula)}${formula.note ? ` | condition: ${clean(formula.note)}` : ''}` : '',
     formulaParts.length ? `Relevant formula parts: ${formulaParts.map(clean).join('; ')}` : '',
     worked ? `Matched worked example: ${clean(worked.problem)}${worked.finalAnswer ? ` | final answer: ${clean(worked.finalAnswer)}` : ''}` : '',
@@ -128,6 +141,83 @@ function stringList(value, fallback = []) {
   const source = Array.isArray(value) ? value : [];
   const list = source.map(clean).filter(Boolean);
   return list.length ? list : fallback;
+}
+
+function providerGroundingChunks({ evidence = [], baseAnswer = {} } = {}) {
+  const chunks = (Array.isArray(evidence) ? evidence : [])
+    .filter((item) => clean(item?.text))
+    .map((item, index) => ({
+      id: item.chunkId || `evidence-${index + 1}`,
+      title: clean(item.title),
+      text: clean(item.text),
+    }));
+  const baseText = [
+    baseAnswer.answer,
+    baseAnswer.additionalNotes,
+    baseAnswer.simpleExplanation,
+    ...(Array.isArray(baseAnswer.stepByStep) ? baseAnswer.stepByStep : []),
+    ...(Array.isArray(baseAnswer.keyPoints) ? baseAnswer.keyPoints : []),
+    baseAnswer.example,
+    baseAnswer.whyItMatters,
+  ].map(clean).filter(Boolean).join('\n');
+  if (baseText) chunks.push({ id: 'deterministic-grounded-answer', title: 'Authored grounded answer', text: baseText });
+  return chunks;
+}
+
+function aggregateProviderValidation(parts) {
+  return {
+    ok: parts.every((part) => part.droppedClaims === 0),
+    checkedClaims: parts.reduce((sum, part) => sum + part.checkedClaims, 0),
+    supportedClaims: parts.reduce((sum, part) => sum + part.supportedClaims, 0),
+    droppedClaims: parts.reduce((sum, part) => sum + part.droppedClaims, 0),
+    invalidCitations: [...new Set(parts.flatMap((part) => part.invalidCitations || []))],
+    droppedByReason: parts.reduce((counts, part) => {
+      for (const [reason, count] of Object.entries(part.droppedByReason || {})) {
+        counts[reason] = (counts[reason] || 0) + count;
+      }
+      return counts;
+    }, {}),
+    fields: parts.map((part) => ({ field: part.field, droppedClaims: part.droppedClaims })),
+  };
+}
+
+function verifyProviderParsed(parsed = {}, { evidence = [], baseAnswer = {} } = {}) {
+  const groundingChunks = providerGroundingChunks({ evidence, baseAnswer });
+  const parts = [];
+  const field = (name, value, preserve = false) => {
+    const input = preserve ? answerText(value) : clean(value);
+    const result = verifyGroundedText(input, { groundingChunks, minMatchedTerms: 2 });
+    parts.push({ field: name, ...result.validation });
+    return result.text;
+  };
+  const listField = (name, value) => {
+    const input = Array.isArray(value) ? value : [];
+    return input
+      .map((item, index) => field(`${name}[${index}]`, item))
+      .filter(Boolean);
+  };
+
+  const answer = field('answer', parsed.answer, true);
+  const additionalNotes = field('additionalNotes', parsed.additionalNotes, true);
+  const simpleExplanation = field('simpleExplanation', parsed.simpleExplanation);
+  const example = field('example', parsed.example);
+  const whyItMatters = field('whyItMatters', parsed.whyItMatters);
+  const stepByStep = listField('stepByStep', parsed.stepByStep);
+  const keyPoints = listField('keyPoints', parsed.keyPoints);
+  const validation = aggregateProviderValidation(parts);
+  return {
+    parsed: {
+      ...parsed,
+      answer,
+      additionalNotes,
+      simpleExplanation,
+      example,
+      whyItMatters,
+      stepByStep,
+      keyPoints,
+    },
+    validation,
+  };
 }
 
 export async function askAidProvider({
@@ -187,15 +277,19 @@ export async function askAidProvider({
     const payload = await response.json();
     const content = payload?.choices?.[0]?.message?.content;
     const parsed = parseProviderJson(content);
-    const answerText = clean(parsed?.answer);
-    if (!answerText) throw new Error('provider response missing answer');
+    if (!clean(parsed?.answer)) throw new Error('provider response missing answer');
+    const grounded = verifyProviderParsed(parsed, { evidence, baseAnswer });
+    if (!clean(grounded.parsed.answer)) {
+      throw new Error('provider answer failed grounding verification: no supported claims remained');
+    }
     clearTimeout(timeout);
     recordSuccess();
     return {
       ok: true,
       attempted: true,
-      parsed,
-      provider: { mode: provider.provider, model: provider.model },
+      parsed: grounded.parsed,
+      validation: grounded.validation,
+      provider: { mode: provider.provider, model: provider.model, validation: grounded.validation },
       trace,
     };
   } catch (error) {
@@ -212,12 +306,26 @@ export async function askAidProvider({
   }
 }
 
+function stripAdditionalNotes(value) {
+  return answerText(value).replace(/\n+##\s+Additional notes\b[\s\S]*$/i, '').trim();
+}
+
+function appendAdditionalNotes(value, notes) {
+  const core = stripAdditionalNotes(value);
+  const body = answerText(notes);
+  if (!body) return core;
+  return core ? `${core}\n\n## Additional notes\n\n${body}` : `## Additional notes\n\n${body}`;
+}
+
 export function mergeAidProviderAnswer(baseAnswer = {}, providerResult = {}) {
   const parsed = providerResult?.parsed || {};
+  const coreAnswer = stripAdditionalNotes(parsed.answer) || stripAdditionalNotes(baseAnswer.answer);
+  const additionalNotes = answerText(parsed.additionalNotes) || answerText(baseAnswer.additionalNotes);
   const merged = {
     ...baseAnswer,
     mode: 'provider-expert',
-    answer: clean(parsed.answer) || baseAnswer.answer,
+    answer: appendAdditionalNotes(coreAnswer, additionalNotes),
+    additionalNotes,
     simpleExplanation: clean(parsed.simpleExplanation) || baseAnswer.simpleExplanation,
     stepByStep: stringList(parsed.stepByStep, baseAnswer.stepByStep || []),
     keyPoints: stringList(parsed.keyPoints, baseAnswer.keyPoints || []),

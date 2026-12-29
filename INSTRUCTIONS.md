@@ -612,6 +612,7 @@ To eliminate ambiguity and prevent agent rework, all deliverables are categorize
 
 Goal: every authored chapter ships real notes + mark-weighted exam questions, and the tutor/learning-aid surfaces respect the requested mark weight. This is the current primary delivery track.
 
+- [x] `[COMPLETED LOCALLY — 2026-12-28]` **Subject-wise solved notes repair (Mathematics → Science → Social Science → English)**: `scripts/build-notes-solutions.mjs` regenerates all 67 notes packs with every worked example/exercise as specific solved Q&A plus model-paper practice sets; `scripts/generate-maths-exercise-solutions.mjs` delegates to it; `web/src/types.ts` + `web/src/screens/Chapter.tsx` render student/teacher views and final answers; sync matcher root cause (`resources-and-development` hijacked by substring `development`) fixed; `tests/notes-completeness.test.js` passes 2/2 and schema/sync 7/7. Commit/push/Render pending (SPEC-34, §7ab).
 - [x] `[COMPLETED]` **Notes + Exam-Question Pipeline (B)**: `source/notes/<subject>/<chapter>.json` packs; `scripts/sync-content.mjs` `readNotes()` merges `notes` + `exam_questions` into generated lessons; `web/src/types.ts` `ChapterNotes`/`NoteSection`/`ExamQuestion`/`ExamAnswerStep`; `web/src/screens/Chapter.tsx` Notes tab renders overview, sections, formula sheet, and mark-weighted Q&A. Gate: `tests/notes-schema.test.js`.
 - [x] `[COMPLETED]` **Tutor Mark-Weighting**: `server/lib/agentic-rag.js` `MARK_VERB_RULES` + `parseTargetMarks()`; board answers emit one grounded step per mark; SI-unit conclusion only for numericals (`isNumericalQuestion`); authored `exam_questions` matched by mark and exact question. Gate: `tests/tutor-mark-weight.test.js`, `tests/tutor-exam-questions.test.js`.
 - [x] `[COMPLETED]` **Grounded Learning Aids**: `server/lib/learning-aids.js` reads `real_life_example` (was `real_life_application`), maps all concepts in cause/effect, grounds memory hooks in `key_points`, and leads exam notes with authored exam Q&A. Gate: `tests/learning-aids-value.test.js`.
@@ -1232,3 +1233,63 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 - Uncommitted work remains pending explicit commit/push approval; Render live smoke and Docker parity remain unchanged/pending.
 
 **Checkpoint map:** Objective -> completed; repo inspection -> completed; SPEC-32 -> implemented (uncommitted); content schema/seed -> completed; deterministic tutor -> completed; mastery/prerequisites -> completed; learning aids reuse -> completed; existing-UI wiring -> completed; 50-question golden eval -> 50/50 completed; routing/OKF/cache extension -> completed; targeted gates -> pass; full suite/build -> pending; docs -> updated.
+
+## 7ab. Session Update - Tutor framing/routing fixes + subject-wise solved notes checkpoint (2026-12-28)
+
+**Objective:** (1) Stop grounded tutor false refusals caused by question-framing words and preserve explicit chapter routes; (2) repair chapter notes subject-by-subject (Mathematics → Science → Social Science → English) so every worked example/exercise has a specific, visible solution for students and teachers, using the owner's shared Byju's URLs only as quality benchmarks and authoring original content.
+
+**Completed — tutor/routing (uncommitted):**
+- `server/lib/agentic-rag.js`: added `QUESTION_FRAMING_TERMS` (`clear`, `statement`, `proof`, `outline`, etc.) and excluded them from `STOP_WORDS` / `ANSWERABILITY_GENERIC_TERMS` and scoring so they no longer count as missing evidence.
+- `server/lib/question-routing.js`: extended stopword set with framing terms; fixed dead alias key `the-human-eye-and-the-colourful-world` → `human-eye-and-colourful-world`; added `bpt` alias for `triangles`; explicit subject/chapter context continues to win over incidental keywords.
+- Python parity: `backend/rag/analyzer.py` (`QUESTION_FRAMING_TERMS` unioned into `STOP_WORDS`) and `backend/rag/grader.py` (same exclusions in answerability coverage).
+- Red-first regressions added: BPT theorem query in `tests/agentic-rag-answerability.test.js`; rainbow/selected-chapter preservation in `tests/tutor-routing-okf.test.js`; `test_b3_framing_words_do_not_block_grounded_answerability` in `tests/test_agentic_rag.py`.
+- Validation: JS targeted `node --test tests/agentic-rag-answerability.test.js tests/tutor-routing-okf.test.js` → **11/11 pass**; Python `python -m pytest tests/test_agentic_rag.py -q` → **30/30 pass** (206.02s). Full JS suite, typecheck, check, build and Render smoke pending.
+
+**Completed — notes audit (no content/UI edits yet):**
+- Recovered the 10 reference URLs from the earlier owner session (Maths 2, Science 4, Social Science 4) as benchmarks only; no third-party text ingested/copied.
+- `source/notes/{mathematics,science,social,english}` contains 67 packs. Lessons live in `source/lessons/{mathematics,science,social,english}` (Social folder is `social`).
+- Source lessons already contain specific work: Mathematics 16 files (15 chapters; 58 worked examples, 280 exercise problems/49 groups), Science 15 files (75 worked examples, 270 exercise problems/41 groups), Social 22 files and English 15 files sampled with specific solutions; audit found no missing exercise solutions and zero generic boilerplate in source lesson exercises.
+- Defect root causes confirmed: `scripts/generate-maths-exercise-solutions.mjs` generated generic filler (e.g., 57 hits in `triangles` notes); `web/src/screens/Chapter.tsx` Notes tab renders overview/sections/formula/exam questions but omits `section.problems` and `practiceSets`; `web/src/types.ts` `NoteSection` lacks those fields; Science/Social/English notes lack full problem-by-problem Q&A.
+- Planned approach: preserve authored concept sections; add deterministic notes-solution builder from source lesson worked/exercise data; extend `NoteSection` schema and Notes UI to render solved problems/practice sets with student answers + teacher explanation/marking points; add red tests for zero boilerplate and complete problem coverage before regenerating Mathematics, then repeat Science, Social Science, English and run `npm run sync`, `npm test`, `npm run typecheck`, `npm run check`, `npm run build`.
+
+**Completed — notes repair implementation (2026-12-28):**
+- Added `scripts/build-notes-solutions.mjs`: preserves authored sections, removes prior generated sections, derives solved `problems` from each source lesson's `worked_examples` and `exercises`, derives `practiceSets` from `model_papers`, ensures section depth/key_points/memory_hook; regenerated all 67 packs across Mathematics, Science, Social Science, English.
+- Replaced `scripts/generate-maths-exercise-solutions.mjs` with a wrapper that calls `updateSubjectNotes('mathematics')`, removing generic filler generation.
+- Extended `web/src/types.ts` (`NoteProblem`, `NotePracticeSet`, `NoteSection.problems`/`practiceSets`); updated `web/src/screens/Chapter.tsx` (`NoteProblemList`, student/teacher Notes toggle, steps/answers/marks, teacher callouts for board/exam/speed/shortcut guidance) and `web/src/courses-chapter.css`.
+- Added red-first `tests/notes-completeness.test.js`: all 67 generated chapter notes cover every source worked example/exercise with nonempty steps/final answer, exercise answers match, no banned filler, section depth/memory hook/key points, and UI schema contract.
+- Diagnosed and fixed root cause of Social `resources-and-development` containing Development worked examples: `scripts/sync-content.mjs` loop used `lessons.find((l) => matchLesson([l], chapter.name))`, letting substring `development` match before exact Geography match; now calls `matchLesson(lessons, chapter.name)` once. `npm run sync` regenerated correct Social lessons; `resources-and-development` now Geography/`we-geo-*`.
+- Updated `tests/workflows-and-docs.test.mjs` to keep `render-keepalive.yml` while still forbidding duplicate per-target deploy workflows (20/20 pass).
+
+**Validation:** `tests/notes-completeness.test.js` 2/2 pass; `tests/notes-schema.test.js` + `tests/sync.test.js` 7/7 pass; `tests/workflows-and-docs.test.mjs` 20/20 pass; `tests/nav-la-video-regressions.test.js` 10/10 pass alone (known parallel-start timeout); `npm run typecheck` 0; `npm run check` ok (4/67/3079 + 14 supplements); `npm run build` succeeded (2m43s; existing >500 kB chunk warnings); `npm run sync` ok (4/67/67/3079); full `npm test` **585/585 pass** (399,557ms). Python `tests/test_agentic_rag.py` 30/30 passed earlier; unchanged by notes work.
+
+**Ongoing / not yet verified:**
+- E2E/browser QA and Docker parity not run for this changeset; final commit/push/Render smoke pending explicit approval/retry.
+- Uncommitted files include notes implementation/tests, generated `source/notes/**` and `server/data/{curriculum,questions,lessons/**}`, `scripts/sync-content.mjs`, `scripts/build-notes-solutions.mjs`, `scripts/generate-maths-exercise-solutions.mjs`, UI (`types.ts`, `Chapter.tsx`, `courses-chapter.css`), `tests/notes-completeness.test.js`, `tests/workflows-and-docs.test.mjs`, prior tutor/routing files, `SPEC.md`/`INSTRUCTIONS.md`; untracked `.markdown-collab/`, `.mcp.json` are not staged.
+- Latest pushed commit remains `8eac9c2`; Render live smoke/keepalive schedule confirmation, Cloudflare account setup, stale local Docker, and CI deploy issues remain pending/blocked as recorded in `SPEC.md` §16.
+
+**Checkpoint map:** Objective -> tutor/routing fixed + notes repair complete locally; tutor/routing RED → GREEN -> pass (JS 11/11, Python 30/30); docs `SPEC-33`/`SPEC-34` + this section -> updated; notes audit -> completed; notes tests/implementation -> completed; sync/typecheck/check/build -> pass; full JS suite -> 585/585 pass; E2E/Docker -> pending; commit/push/Render smoke -> pending explicit approval/retry.
+
+## 7ac. Session Update - Syllabus-scoped explanations + Additional Notes + hardening (2026-12-29)
+
+**Objective:** Stop artificially short Ask Tutor/Learning Aids answers, keep core explanations within the CBSE Class X syllabus, and add required Additional Notes covering why the topic is required, beyond-the-textbook thinking, and +1/+2 (intermediate) foundation without adding extra Class X exam topics. Keep original quality above the owner-cited benchmark references without copying wording or names.
+
+**Completed:**
+- `server/lib/agents/outcome-synthesizer.js`: added `subjectLabel`, `intermediateBridge`, `buildAdditionalNotes` and `appendAdditionalNotes`; every deterministic outcome now carries `additionalNotes` and one `## Additional notes` section with **Why it is required**, **How it helps**, and **Foundation for +1/+2 (intermediate)** plus the explicit scope guard.
+- `server/lib/agents/aid-compose.js`: passes `additionalNotes` into the composed answer.
+- `server/lib/agents/aid-provider.js`: provider schema/prompt now requires separate `additionalNotes`, forbids higher-class methods in the core answer, preserves answer line structure, grounds provider notes, and falls back to deterministic notes when missing/unsupported; merge keeps one notes section.
+- `server/lib/agents/outcome-eval.js`: 201-case golden evaluation now checks `additionalNotesOk` and exposes `additionalNotesRate` with drift floor 0.95; all 201 cases pass.
+- `web/src/types.ts`: optional `additionalNotes` on `LearningAidAnswer`; existing rich-text answer rendering displays the section once.
+- `tests/learning-aids-grounding-hardening.test.js`: added provider Additional Notes/prompt scope test and strengthened the representative rubric to 250 words plus notes/scope checks; `tests/outcome-eval.test.js`: asserts notes rate/field.
+- `SPEC.md` v2.5 added `SPEC-35` (requirements, acceptance evidence, traceability, history); `AGENTS.md` Last verified updated; this section logs the update.
+
+**Validation:**
+- Targeted: `tests/learning-aids-grounding-hardening.test.js`, `tests/outcome-eval.test.js`, `tests/learning-aids-expert-tutor.test.js`, `tests/learning-aids-quality.test.js` -> **21/21 pass**.
+- Broader: all `tests/learning-aids-*.test.js`, notes schema/completeness, workflows/docs, platform, originality guardrail -> **122/122 pass**.
+- `npm run typecheck` -> exit 0; `npm run check` -> ok (4 subjects, 67 chapters, 3079 questions, 14 supplement packs).
+- `npm run build` -> succeeded (57.22s; existing >500 kB chunk warnings only); `server/public/index.html` rebuilt.
+- HTTP smoke on isolated `:8798`: `/api/learning-aids/ask` returned `ok=true`, `mode=grounded-metadata`, answer heading + Additional Notes with all three parts; checkpoint stages `received -> metadata_aligned -> retrieved -> composed -> completed`; `/` 200; `/api/health` ok (67 chapters/3079 questions). Server stopped after smoke.
+- Full `npm test` -> **591/596 pass**; same five unrelated pre-existing failures: `agentic-rag-citations` B6 fallback alignment, `agentic-rag-router` T1-04 beaker keyword, `agentic-rag-router` T3-01 intent mode, `retrieval-relax` synonym chapter, `tutor` no-match refusal. No new failures.
+
+**Sync checkpoint:** Local work complete. `SPEC.md`, `AGENTS.md`, `INSTRUCTIONS.md`, code/tests and generated notes are ready for commit; Docker/Git/Render sync status will be recorded in the final closure entry after `npm run verify:sync:docker` and live smoke.
+
+**Checkpoint map:** Objective -> implemented; deterministic + provider notes -> completed; 201-case eval -> 201/201; targeted 21/21 -> pass; broader 122/122 -> pass; typecheck/check/build -> pass; HTTP smoke -> pass; full suite -> 591/596 (5 pre-existing unrelated); docs -> `SPEC-35`/§7ac; commit/push/Docker/Render -> pending gates below.

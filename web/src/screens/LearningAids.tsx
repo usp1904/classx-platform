@@ -16,7 +16,7 @@ import { ChapterSwitcher } from '../components/ChapterSwitcher';
 import { RichText } from '../components/RichText';
 import { api } from '../api';
 import { useApp } from '../lib/store';
-import type { LearningAidsData } from '../types';
+import type { LearningAidsData, LearningAidAnswer } from '../types';
 
 const GROUP_LABELS: Record<string, { label: string; icon: any; color: string; desc: string }> = {
   overview: { label: 'Chapter Overview', icon: BookOpen, color: 'text-[#1B4332]', desc: 'High-level architectural picture and core motivation' },
@@ -491,6 +491,8 @@ function AidAskBox({
     okfTopics?: Array<{ id: string; name: string }>;
     evidence?: Array<{ chunkId?: string; title?: string; type?: string; chapter?: string; page?: number | null; book?: string; text: string }>;
     agentTrace?: { observe: string[]; think: string[]; act: string[] };
+    traceability?: LearningAidAnswer['traceability'];
+    provider?: LearningAidAnswer['provider'];
   } | null>(null);
   const [error, setError] = useState('');
 
@@ -540,6 +542,8 @@ function AidAskBox({
         okfTopics: res.okfTopics,
         evidence: res.evidence,
         agentTrace: res.agentTrace,
+        traceability: res.traceability,
+        provider: res.provider,
       });
       setHistory([...prior, { role: 'user', content: q }, { role: 'assistant', content: text }]);
       setQuestion('');
@@ -656,6 +660,49 @@ function AidAskBox({
               {answer.sources.map((s) => s.title + (s.page ? ' (p. ' + s.page + ')' : '')).join(' ? ')}
             </p>
           ) : null}
+          {answer.traceability && (
+            <details className="rounded-lg border border-[#E4E2DD] bg-white p-2">
+              <summary className="cursor-pointer text-[11px] font-medium text-[#52525B]">
+                Traceability ({answer.traceability.syllabus.topics.length} topics, {answer.traceability.alignedSources.length} sources)
+              </summary>
+              <div className="mt-2 space-y-1 text-[11px] text-[#52525B]">
+                {answer.traceability.syllabus.topics.length > 0 && (
+                  <p><strong className="text-[#18181B]">Syllabus:</strong> {answer.traceability.syllabus.topics.map((topic) => topic.name).join('; ')}</p>
+                )}
+                {answer.traceability.textbook.pages.length > 0 && (
+                  <p><strong className="text-[#18181B]">Textbook pages:</strong> {answer.traceability.textbook.pages.join(', ')}</p>
+                )}
+                {answer.traceability.sourceReferences.length > 0 && (
+                  <div>
+                    <p className="font-medium text-[#18181B]">Reference books:</p>
+                    <ul className="list-disc pl-4 space-y-0.5">
+                      {answer.traceability.sourceReferences.map((ref) => (
+                        <li key={ref.id}>{ref.title}{ref.chapter ? ` - ${ref.chapter}` : ''}{ref.pages ? ` (${ref.pages})` : ''}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {answer.traceability.webReferences.length > 0 && (
+                  <div>
+                    <p className="font-medium text-[#18181B]">Official links:</p>
+                    <ul className="list-disc pl-4 space-y-0.5">
+                      {answer.traceability.webReferences.map((ref) => (
+                        <li key={ref.url}>
+                          <a className="underline break-all" href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {answer.provider?.validation && (
+                  <p>
+                    <strong className="text-[#18181B]">Provider grounding:</strong>{' '}
+                    {answer.provider.validation.checkedClaims - answer.provider.validation.droppedClaims}/{answer.provider.validation.checkedClaims} claims kept
+                  </p>
+                )}
+              </div>
+            </details>
+          )}
           {answer.evidence?.length ? (
             <details className="rounded-lg border border-[#E4E2DD] bg-white p-2">
               <summary className="cursor-pointer text-[11px] font-medium text-[#52525B]">

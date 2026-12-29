@@ -24,6 +24,7 @@ export const OUTCOME_DRIFT_FLOORS = {
   noCopyRate: 0.95,
   evidenceRate: 0.95,
   diversityRate: 0.95,
+  additionalNotesRate: 0.95,
 };
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -90,8 +91,16 @@ function evaluateCase({ subject, chapter, lesson, conceptName, persona }) {
   const evidenceOk = evidence.some((item) => clean(item?.text).includes(SOURCE_MARKER));
   const trace = result.agentTrace || {};
   const traceOk = [trace.observe, trace.think, trace.act].every((part) => Array.isArray(part) && part.length > 0);
+  const additionalNotes = clean(result.additionalNotes);
+  const additionalNotesOk = Boolean(additionalNotes)
+    && /##\s+Additional notes/i.test(result.answer)
+    && /why it is required/i.test(additionalNotes)
+    && /how it helps/i.test(additionalNotes)
+    && /beyond-the-textbook/i.test(additionalNotes)
+    && /\+\d\/\+\d/.test(additionalNotes)
+    && /foundation link/i.test(additionalNotes);
   const textOk = answerWords >= rule.minWords && !answer.includes('[object Object]') && !/\bNaN\b/.test(answer);
-  const passed = textOk && headingsOk && grounded && noCopy && evidenceOk && traceOk;
+  const passed = textOk && headingsOk && grounded && noCopy && evidenceOk && traceOk && additionalNotesOk;
 
   return {
     subjectId: subject.id,
@@ -105,6 +114,7 @@ function evaluateCase({ subject, chapter, lesson, conceptName, persona }) {
     noCopy,
     evidenceOk,
     traceOk,
+    additionalNotesOk,
     passed,
   };
 }
@@ -155,6 +165,7 @@ export function runOutcomeGoldenSet() {
   const noCopyRate = cases.length ? round(cases.filter((entry) => entry.noCopy).length / cases.length) : 1;
   const evidenceRate = cases.length ? round(cases.filter((entry) => entry.evidenceOk).length / cases.length) : 1;
   const traceRate = cases.length ? round(cases.filter((entry) => entry.traceOk).length / cases.length) : 1;
+  const additionalNotesRate = cases.length ? round(cases.filter((entry) => entry.additionalNotesOk).length / cases.length) : 1;
 
   const breached = [];
   if (passRate < OUTCOME_DRIFT_FLOORS.passRate) breached.push('passRate');
@@ -162,6 +173,7 @@ export function runOutcomeGoldenSet() {
   if (noCopyRate < OUTCOME_DRIFT_FLOORS.noCopyRate) breached.push('noCopyRate');
   if (evidenceRate < OUTCOME_DRIFT_FLOORS.evidenceRate) breached.push('evidenceRate');
   if (diversityRate < OUTCOME_DRIFT_FLOORS.diversityRate) breached.push('diversityRate');
+  if (additionalNotesRate < OUTCOME_DRIFT_FLOORS.additionalNotesRate) breached.push('additionalNotesRate');
 
   return {
     ok: passed === cases.length && breached.length === 0,
@@ -174,6 +186,7 @@ export function runOutcomeGoldenSet() {
     noCopyRate,
     evidenceRate,
     traceRate,
+    additionalNotesRate,
     diversityRate,
     drift: { floors: { ...OUTCOME_DRIFT_FLOORS }, breached },
     byPersona,
