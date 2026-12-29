@@ -924,6 +924,63 @@ def test_b3_run_pipeline_refuses_low_evidence(monkeypatch):
     assert result["graderVerdict"] == "INSUFFICIENT_EVIDENCE"
 
 
+def test_b3_framing_words_do_not_block_grounded_answerability():
+    from types import SimpleNamespace
+
+    from backend.rag.analyzer import extract_bm25_keywords
+    from backend.rag.grader import assess_answerability
+
+    query = "Explain the Basic Proportionality Theorem (Thales theorem) with a clear statement and proof outline."
+    keywords = extract_bm25_keywords(query, limit=10)
+    assert "proportionality" in keywords
+    for framing in ("clear", "statement", "proof", "outline"):
+        assert framing not in keywords
+
+    chunk = {
+        "id": "triangles-bpt",
+        "title": "Basic Proportionality Theorem",
+        "content": "Thales theorem states that a line parallel to one side of a triangle divides the other two sides proportionally.",
+        "chapterName": "Triangles",
+    }
+    result = assess_answerability([chunk], SimpleNamespace(bm25_keywords=keywords), query=query)
+    assert result["answerable"] is True, result
+    assert result["coverage"] >= 0.6
+
+
+def test_b3_typo_terms_match_grounded_chunk_without_lowering_gate():
+    from types import SimpleNamespace
+
+    from backend.rag.grader import assess_answerability
+
+    chunk = {
+        "id": "mathematics:triangles:concept:pythagoras",
+        "title": "Pythagoras Theorem and Its Converse",
+        "content": "Pythagoras theorem states that in a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.",
+        "chapterName": "Triangles",
+    }
+    result = assess_answerability(
+        [chunk],
+        SimpleNamespace(bm25_keywords=["pythagorus", "theorem"]),
+        query="pythagorus theorem",
+    )
+    assert result["answerable"] is True, result
+    assert result["coverage"] == 1
+
+    triangle_result = assess_answerability(
+        [chunk],
+        SimpleNamespace(bm25_keywords=["traingles"]),
+        query="Traingles",
+    )
+    assert triangle_result["answerable"] is True, triangle_result
+
+    unrelated = assess_answerability(
+        [chunk],
+        SimpleNamespace(bm25_keywords=["france"]),
+        query="capital of France",
+    )
+    assert unrelated["answerable"] is False
+
+
 # ============================================================================
 # Tier 5: B10 Persona Depth Floor
 # ============================================================================

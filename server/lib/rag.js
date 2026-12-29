@@ -1,6 +1,7 @@
 import { getLesson, getChapter, subjects, sources, supplements } from './data.js';
 import { textbookChunks } from './textbook-okf.js';
 import { okfIndex } from './okf-metadata.js';
+import { findClosestVocabularyTerm } from './fuzzy-match.js';
 import crypto from 'node:crypto';
 
 const STOP = new Set('a an and are as at be but by for from has have how in into is it its of on or that the their then there these this to was were what when where which who why will with you your'.split(' '));
@@ -660,6 +661,10 @@ export class HybridIndex {
     const base = tokenize(query);
     const expanded = new Set(base);
     for (const term of base) {
+      const match = findClosestVocabularyTerm(term, this.postings);
+      if (match) expanded.add(match);
+    }
+    for (const term of [...expanded]) {
       for (const [key, values] of SYNONYMS) {
         if (term === key || term.startsWith(key) || (term.length >= 4 && key.startsWith(term))) {
           for (const value of values) tokenize(value).forEach((t) => expanded.add(t));

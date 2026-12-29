@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analyzer import STOP_WORDS, extract_bm25_keywords
+from .fuzzy_match import term_matches as fuzzy_term_matches
 from .grader import assess_answerability, resolve_chapter_slug
 from .schema import AgentState, LayeredAnswer, PipelineStage
 
@@ -138,13 +139,7 @@ def _clean_snippet(raw: str, max_len: int = 260) -> str:
 
 
 def _term_matches(term: str, lower_text: str, collapsed_text: str) -> bool:
-    if term in lower_text:
-        return True
-    if len(term) >= 6:
-        compact = term.replace("-", "")
-        if len(compact) >= 6 and compact in collapsed_text:
-            return True
-    return False
+    return fuzzy_term_matches(term, lower_text, collapsed_text)
 
 
 def _compute_term_weights(corpus_texts: List[str], query_terms: set[str]) -> Dict[str, float]:

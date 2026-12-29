@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from .analyzer import extract_bm25_keywords
+from .analyzer import extract_bm25_keywords, QUESTION_FRAMING_TERMS
+from .fuzzy_match import term_matches as fuzzy_term_matches
 from .schema import AgentState, GraderResult, OKFFilters, PipelineStage
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -316,14 +317,8 @@ def _load_chapter_chunks(subject_id: str, chapter_id: str) -> List[Dict[str, Any
     return chunks
 
 
-def _term_matches(term: str, lower_text: str, collapsed_text: str) -> bool:
-    if term in lower_text:
-        return True
-    if len(term) >= 6:
-        compact = term.replace("-", "")
-        if len(compact) >= 6 and compact in collapsed_text:
-            return True
-    return False
+def _term_matches(term: str, lower_text: str, collapsed_text: str, tokens=None) -> bool:
+    return fuzzy_term_matches(term, lower_text, collapsed_text, tokens)
 
 
 class LocalOKFRetriever:
@@ -361,16 +356,17 @@ class LocalOKFRetriever:
         if not query_terms:
             return []
 
-        prep: List[Tuple[Dict[str, Any], str, str]] = []
+        prep: List[Tuple[Dict[str, Any], str, str, set[str]]] = []
         for chunk in candidates:
             haystack = f"{chunk.get('title', '')} {chunk.get('content', '')}".lower()
             collapsed = re.sub(r"[\s-]+", "", haystack)
-            prep.append((chunk, haystack, collapsed))
+            tokens = set(re.findall(r"[a-z0-9]+", haystack))
+            prep.append((chunk, haystack, collapsed, tokens))
 
         n_docs = len(prep)
         term_weights: Dict[str, float] = {}
         for kw in query_terms:
-            df = sum(1 for _, hay, col in prep if _term_matches(kw, hay, col))
+            df = sum(1 for _, hay, col, toks in prep if _term_matches(kw, hay, col, toks))
             base = 2.0 if (len(kw) >= 6 or "." in kw or any(ch.isdigit() for ch in kw)) else 1.0
             idf = math.log(1.0 + (n_docs + 1.0) / (df + 1.0))
             term_weights[kw] = base * (idf ** 2)
@@ -378,11 +374,11 @@ class LocalOKFRetriever:
         scored: List[Dict[str, Any]] = []
         target_chapter = resolve_chapter_slug(chapter_id)
         max_weight = sum(term_weights.values()) or 1.0
-        for chunk, haystack, collapsed in prep:
+        for chunk, haystack, collapsed, tokens in prep:
             weighted_hits = 0.0
             raw_hits = 0
             for kw in query_terms:
-                if _term_matches(kw, haystack, collapsed):
+                if _term_matches(kw, haystack, collapsed, tokens):
                     raw_hits += 1
                     weighted_hits += term_weights[kw]
             if raw_hits == 0 and not relaxed:
@@ -557,7 +553,7 @@ ANSWERABILITY_GENERIC_TERMS = {
     "it", "its", "like", "such", "given", "following",
     "physical", "condition", "conditions", "hold", "holds", "true", "false",
     "curve", "change", "changes",
-}
+} | QUESTION_FRAMING_TERMS
 
 
 def assess_answerability(
@@ -595,11 +591,12 @@ def assess_answerability(
             "",
             f"{chunk.get('title', '')} {chunk.get('content', '')} {chunk.get('chapterName', '')}".lower(),
         )
-        haystacks.append((chunk, text, re.sub(r"[\s-]+", "", text)))
+        tokens = set(re.findall(r"[a-z0-9]+", text))
+        haystacks.append((chunk, text, re.sub(r"[\s-]+", "", text), tokens))
 
     matched = set()
     for term in terms:
-        if any(_term_matches(term, lower, collapsed) for _chunk, lower, collapsed in haystacks):
+        if any(_term_matches(term, lower, collapsed, tokens) for _chunk, lower, collapsed, tokens in haystacks):
             matched.add(term)
 
     coverage = len(matched) / len(terms)
@@ -607,8 +604,8 @@ def assess_answerability(
 
     nearest = usable[0]
     best_overlap = -1
-    for chunk, lower, _collapsed in haystacks:
-        overlap = sum(1 for term in terms if _term_matches(term, lower, _collapsed))
+    for chunk, lower, _collapsed, tokens in haystacks:
+        overlap = sum(1 for term in terms if _term_matches(term, lower, _collapsed, tokens))
         if overlap > best_overlap:
             best_overlap = overlap
             nearest = chunk

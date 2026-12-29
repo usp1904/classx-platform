@@ -59,6 +59,27 @@ test('free-form tutor routing preserves selected chapter for matching questions 
   assert.equal(followUp.okf_filters.chapter_id, 'life-processes');
 });
 
+test('free-form tutor routing does not let framing words hijack the selected chapter', () => {
+  resetQuestionRoutingCache();
+  const route = routeQuestionToChapter('Explain the formation of a rainbow in simple terms.', {
+    subjectId: 'science',
+    chapterId: 'human-eye-and-colourful-world',
+  });
+  assert.equal(route.subjectId, 'science');
+  assert.equal(route.chapterId, 'human-eye-and-colourful-world');
+  assert.equal(route.switched, false);
+
+  const analysis = analyzeQuery({
+    question: 'Explain the formation of a rainbow in simple terms.',
+    subjectId: 'science',
+    chapterId: 'the-human-eye-and-the-colourful-world',
+  });
+  assert.equal(analysis.okf_filters.subject, 'science');
+  assert.equal(analysis.okf_filters.chapter_id, 'human-eye-and-colourful-world');
+  assert.equal(analysis.bm25_keywords.includes('simple'), false);
+  assert.equal(analysis.bm25_keywords.includes('terms'), false);
+});
+
 test('OKF metadata correlates syllabus topics with OKF v0.2 textbook manifest entries', () => {
   const stats = okfIndex.stats();
   assert.equal(OKF_VERSION, 'OKF-v0.2');

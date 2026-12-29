@@ -130,6 +130,34 @@ test('B3 Answerability: generic prompt words do not block a grounded Ohm law que
   assert.ok(result.coverage >= 0.6);
 });
 
+test('B3 Answerability: instruction wording does not block a grounded theorem query', async () => {
+  const prevPy = process.env.AGENTIC_RAG_PYTHON;
+  process.env.AGENTIC_RAG_PYTHON = 'false';
+
+  try {
+    const res = await runAgenticRag({
+      question: 'Explain the Basic Proportionality Theorem (Thales theorem) with a clear statement and proof outline.',
+      subjectId: 'mathematics',
+      chapterId: 'triangles',
+      intentMode: 'BOARD_EXAM',
+      mode: 'board',
+    });
+
+    assert.equal(res.ok, true, res.answer);
+    assert.ok(res.answerLayers, 'expected four-layer answer for grounded theorem query');
+    assert.ok(res.sources.length >= 1, 'expected at least one grounded citation');
+    assert.equal(res.answerability.answerable, true, JSON.stringify(res.answerability));
+    assert.ok(res.analysis.bm25_keywords.includes('proportionality'));
+    assert.equal(res.analysis.bm25_keywords.includes('clear'), false);
+    assert.equal(res.analysis.bm25_keywords.includes('statement'), false);
+    assert.equal(res.analysis.bm25_keywords.includes('proof'), false);
+    assert.equal(res.analysis.bm25_keywords.includes('outline'), false);
+  } finally {
+    if (prevPy === undefined) delete process.env.AGENTIC_RAG_PYTHON;
+    else process.env.AGENTIC_RAG_PYTHON = prevPy;
+  }
+});
+
 test('B3 Answerability: grounded in-syllabus query still answers with layers and citations', async () => {
   const prevPy = process.env.AGENTIC_RAG_PYTHON;
   process.env.AGENTIC_RAG_PYTHON = 'false';

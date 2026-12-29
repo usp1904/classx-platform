@@ -16,7 +16,8 @@ import { verifyGroundedLayers } from './grounding-verifier.js';
 import { recordRagMetric } from './rag-telemetry.js';
 import { runStore, emitHook, hashQuestion } from './agents/checkpoint-store.js';
 import { alignSyllabusContent } from './agents/syllabus-align.js';
-import { routeQuestionToChapter } from './question-routing.js';
+import { routeQuestionToChapter, normalizeQueryTypos } from './question-routing.js';
+import { isFuzzyTermMatch } from './fuzzy-match.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +33,21 @@ function resolveChapterSlug(chapterId) {
   return CHAPTER_ALIASES[slug] || slug;
 }
 
+const QUESTION_FRAMING_TERMS = new Set([
+  'determine', 'identify', 'choose', 'select', 'draw', 'label', 'mark',
+  'outline', 'summarize', 'summarise', 'illustrate', 'demonstrate', 'obtain',
+  'compute', 'express', 'verify', 'elaborate', 'tell', 'help', 'please',
+  'statement', 'proof', 'explanation', 'definition', 'meaning', 'meant',
+  'summary', 'overview', 'introduction', 'note', 'notes', 'point', 'points',
+  'example', 'examples', 'step', 'steps', 'answer', 'question', 'chapter',
+  'class', 'ncert', 'cbse', 'textbook', 'syllabus', 'board', 'exam',
+  'marks', 'mark', 'word', 'words', 'term', 'terms', 'language', 'format',
+  'formation', 'diagram', 'reason', 'reasons', 'according', 'activity', 'exercise',
+  'clear', 'clearly', 'brief', 'briefly', 'short', 'detailed', 'detail',
+  'details', 'simple', 'simply', 'easy', 'easily', 'concise', 'pointwise',
+  'stepwise', 'proper', 'properly', 'correct', 'correctly',
+]);
+
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'at', 'to', 'for', 'with', 'by',
   'is', 'are', 'was', 'were', 'what', 'why', 'how', 'when', 'where', 'who', 'which',
@@ -43,6 +59,7 @@ const STOP_WORDS = new Set([
   'happens', 'occur', 'occurs', 'observe', 'observed', 'write', 'name', 'give',
   'mention', 'differentiate', 'compare', 'define', 'derive', 'distinguish', 'list',
   'prove', 'justify', 'evaluate', 'analyze', 'analyse',
+  ...QUESTION_FRAMING_TERMS,
 ]);
 
 const COMPETITIVE_PATTERNS = [
@@ -271,7 +288,7 @@ const MULTI_HOP_RE = /\b(compare|contrast|difference between|relation between|re
 export function analyzeQuery(input) {
   const rawQuery = typeof input === 'string' ? input : (input?.question || '');
   const { sanitized, isBlocked } = sanitizePromptInput(rawQuery, { maxLength: 2000 });
-  const trimmed = sanitized.trim();
+  const cleaned = sanitized.trim();
 
   const invalidPayload = () => ({
     intent_mode: 'BOARD_EXAM',
@@ -289,9 +306,11 @@ export function analyzeQuery(input) {
     plan: { intent: 'BOARD_EXAM', chapters: [], needsGraph: false },
   });
 
-  if (isBlocked || !trimmed) {
+  if (isBlocked || !cleaned) {
     return invalidPayload();
   }
+
+  const trimmed = normalizeQueryTypos(cleaned);
 
   const rawTokens = trimmed
     .toLowerCase()
@@ -544,6 +563,7 @@ const ANSWERABILITY_GENERIC_TERMS = new Set([
   'it', 'its', 'like', 'such', 'given', 'following',
   'physical', 'condition', 'conditions', 'hold', 'holds', 'true', 'false',
   'curve', 'change', 'changes',
+  ...QUESTION_FRAMING_TERMS,
 ]);
 
 export function assessAnswerability({ analysis, chunks = [] } = {}) {
@@ -578,12 +598,17 @@ export function assessAnswerability({ analysis, chunks = [] } = {}) {
     const text = `${chunk.title || ''} ${chunk.text || chunk.content || ''} ${chunk.chapterName || ''}`
       .toLowerCase()
       .replace(/['’]/g, '');
-    return { chunk, lower: text, collapsed: text.replace(/[\s-]+/g, '') };
+    return {
+      chunk,
+      lower: text,
+      collapsed: text.replace(/[\s-]+/g, ''),
+      tokens: new Set(text.split(/[^a-z0-9]+/).filter(Boolean)),
+    };
   });
 
   const matched = new Set();
   for (const term of terms) {
-    if (haystacks.some(({ lower, collapsed }) => termMatches(term, lower, collapsed))) {
+    if (haystacks.some(({ lower, collapsed, tokens }) => termMatches(term, lower, collapsed, tokens))) {
       matched.add(term);
     }
   }
@@ -719,7 +744,7 @@ function cleanSnippet(raw, maxLen = 280) {
   return `${cut.replace(/[,;:]+$/, '')}.`;
 }
 
-function termMatches(term, lowerText, collapsedText) {
+function termMatches(term, lowerText, collapsedText, tokens = null) {
   const cleanTerm = String(term || '').toLowerCase().replace(/['’]/g, '');
   const lower = String(lowerText || '').replace(/['’]/g, '');
   const collapsed = String(collapsedText || '').replace(/['’]/g, '');
@@ -727,6 +752,11 @@ function termMatches(term, lowerText, collapsedText) {
   if (cleanTerm.length >= 6) {
     const compact = cleanTerm.replace(/-/g, '');
     if (compact.length >= 6 && collapsed.includes(compact)) return true;
+  }
+  if (tokens && cleanTerm.length >= 4) {
+    for (const token of tokens) {
+      if (isFuzzyTermMatch(cleanTerm, token)) return true;
+    }
   }
   return false;
 }
@@ -2174,7 +2204,7 @@ async function runAgenticRagCore({
       return { role: m.role === 'assistant' || m.role === 'tutor' ? 'assistant' : 'user', content };
     })
     .filter(Boolean);
-  const searchQuery = [cleanQuestion, analysis.hyde_passage ? analysis.bm25_keywords.join(' ') : '', chapter?.name, ...cleanHistory.map((m) => m.content)]
+  const searchQuery = [cleanQuestion, analysis.bm25_keywords.join(' '), chapter?.name, ...cleanHistory.map((m) => m.content)]
     .filter(Boolean)
     .join(' ');
 
@@ -2223,7 +2253,7 @@ async function runAgenticRagCore({
   if (process.env.AGENTIC_RAG_PYTHON !== 'false') {
     try {
       const pyResult = await queryPythonWorker({
-        query: cleanQuestion,
+        query: normalizeQueryTypos(cleanQuestion),
         subject_id: resolvedSubject,
         chapter_id: resolvedChapter,
         intent_mode: intentMode || analysis.intent_mode,

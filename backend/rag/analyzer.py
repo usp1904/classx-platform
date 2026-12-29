@@ -13,7 +13,22 @@ from .schema import AgentState, OKFFilters, PipelineStage, QueryAnalysis
 BASE_DIR = Path(__file__).resolve().parents[2]
 SYLLABUS_OKF_PATH = BASE_DIR / "source" / "syllabus" / "combined_syllabus_okf.json"
 
-STOP_WORDS = {
+QUESTION_FRAMING_TERMS = {
+    "determine", "identify", "choose", "select", "draw", "label", "mark",
+    "outline", "summarize", "summarise", "illustrate", "demonstrate", "obtain",
+    "compute", "express", "verify", "elaborate", "tell", "help", "please",
+    "statement", "proof", "explanation", "definition", "meaning", "meant",
+    "summary", "overview", "introduction", "note", "notes", "point", "points",
+    "example", "examples", "step", "steps", "answer", "question", "chapter",
+    "class", "ncert", "cbse", "textbook", "syllabus", "board", "exam",
+    "marks", "mark", "word", "words", "term", "terms", "language", "format",
+    "formation", "diagram", "reason", "reasons", "according", "activity", "exercise",
+    "clear", "clearly", "brief", "briefly", "short", "detailed", "detail",
+    "details", "simple", "simply", "easy", "easily", "concise", "pointwise",
+    "stepwise", "proper", "properly", "correct", "correctly",
+}
+
+STOP_WORDS = ({
     "a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "for", "with", "by",
     "is", "are", "was", "were", "what", "why", "how", "when", "where", "who", "which",
     "explain", "describe", "state", "find", "calculate", "solve", "show", "that",
@@ -24,7 +39,7 @@ STOP_WORDS = {
     "happens", "occur", "occurs", "observe", "observed", "write", "name", "give",
     "mention", "differentiate", "compare", "define", "derive", "distinguish", "list",
     "prove", "justify", "evaluate", "analyze", "analyse",
-}
+} | QUESTION_FRAMING_TERMS)
 
 _CHAPTER_ALIASES: Dict[str, str] = {
     "the-human-eye-and-the-colourful-world": "human-eye-and-colourful-world",

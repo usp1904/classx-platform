@@ -1,4 +1,5 @@
 import { subjects, getLesson } from './data.js';
+import { findClosestVocabularyTerm } from './fuzzy-match.js';
 
 const STOP = new Set([
   'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'at', 'to', 'for', 'with', 'by',
@@ -14,6 +15,15 @@ const STOP = new Set([
   'complete', 'learning', 'module', 'concept', 'concepts', 'principle', 'process',
   'happens', 'happen', 'added', 'add', 'activity', 'used', 'use', 'form', 'formed',
   'made', 'make', 'called', 'occurs', 'occur', 'type', 'types', 'main', 'important',
+  'clear', 'clearly', 'brief', 'briefly', 'short', 'detailed', 'detail', 'details',
+  'simple', 'simply', 'easy', 'easily', 'concise', 'pointwise', 'stepwise',
+  'statement', 'proof', 'outline', 'summary', 'overview', 'example', 'examples',
+  'explanation', 'definition', 'meaning', 'meant', 'note', 'notes', 'point', 'points',
+  'word', 'words', 'term', 'terms', 'language', 'format', 'formation', 'diagram',
+  'determine', 'identify', 'choose', 'select', 'draw', 'label', 'mark',
+  'summarize', 'summarise', 'illustrate', 'demonstrate', 'obtain', 'compute',
+  'express', 'verify', 'elaborate', 'according', 'ncert', 'textbook', 'syllabus',
+  'marks', 'exercise',
 ]);
 
 const MIN_ROUTE_SCORE = 3.2;
@@ -25,7 +35,7 @@ const CHAPTER_ALIASES = {
   'pair-of-linear-equations': ['linear equations', 'substitution method', 'elimination method', 'graphical method'],
   'quadratic-equations': ['quadratic formula', 'discriminant', 'roots of quadratic', 'factorisation'],
   'arithmetic-progressions': ['ap', 'nth term', 'sum of first n terms', 'common difference'],
-  'triangles': ['similar triangles', 'basic proportionality', 'thales theorem', 'similarity'],
+  'triangles': ['similar triangles', 'basic proportionality', 'thales theorem', 'bpt', 'similarity'],
   'coordinate-geometry': ['distance formula', 'section formula', 'midpoint formula', 'coordinate plane'],
   'introduction-to-trigonometry': ['trigonometric ratios', 'sin cos tan', 'trigonometry ratios', 'trigonometric identities'],
   'some-applications-of-trigonometry': ['height and distance', 'angle of elevation', 'angle of depression'],
@@ -39,7 +49,7 @@ const CHAPTER_ALIASES = {
   'how-do-organisms-reproduce': ['reproduction', 'fertilisation', 'pollination', 'puberty', 'contraception', 'menstruation'],
   'heredity-and-evolution': ['heredity', 'evolution', 'mendel', 'dihybrid', 'monohybrid', 'punnett square', 'natural selection'],
   'light-reflection-and-refraction': ['reflection', 'refraction', 'mirror', 'lens', 'convex lens', 'concave mirror', 'focal length'],
-  'the-human-eye-and-the-colourful-world': ['human eye', 'myopia', 'hypermetropia', 'presbyopia', 'scattering', 'rainbow'],
+  'human-eye-and-colourful-world': ['human eye', 'myopia', 'hypermetropia', 'presbyopia', 'scattering', 'rainbow'],
   'electricity': ['ohm law', 'resistance', 'electric current', 'potential difference', 'series circuit', 'parallel circuit', 'electric power'],
   'magnetic-effects-of-electric-current': ['magnetic field', 'solenoid', 'electric motor', 'electromagnetic induction', 'generator', 'fleming rule'],
   'chemical-reactions-and-equations': ['chemical reaction', 'balancing equation', 'oxidation', 'reduction', 'redox', 'corrosion', 'rancidity'],
@@ -99,6 +109,8 @@ function normalizeKey(text) {
 
 function buildIndex() {
   const docs = [];
+  const surfaceTokens = new Set();
+  const surfaceByStem = new Map();
   for (const subject of subjects || []) {
     for (const chapter of subject.chapters || []) {
       const lesson = getLesson(subject.id, chapter.id);
@@ -128,6 +140,13 @@ function buildIndex() {
       for (const [raw, weight] of fields) {
         const text = clean(raw);
         if (!text) continue;
+        for (const word of text.match(/[A-Za-z0-9]+/g) || []) {
+          const lowerWord = word.toLowerCase();
+          surfaceTokens.add(lowerWord);
+          const wordStem = stem(lowerWord);
+          const prior = surfaceByStem.get(wordStem);
+          if (!prior || weight > prior.weight) surfaceByStem.set(wordStem, { form: lowerWord, weight });
+        }
         const phrase = normalizeKey(text);
         if (phrase && phrase.includes(' ')) phrases.push({ phrase, weight });
         for (const token of tokenize(text)) {
@@ -136,10 +155,16 @@ function buildIndex() {
           weights.set(token, Math.min(MAX_TOKEN_WEIGHT, updated));
         }
       }
+      const titleKeys = new Set(
+        [chapter.name, String(chapter.id || '').replace(/-/g, ' ')]
+          .map((value) => normalizeKey(value))
+          .filter(Boolean),
+      );
       docs.push({
         subjectId: subject.id,
         chapterId: chapter.id,
         chapterName: chapter.name,
+        titleKeys,
         weights,
         phrases: [...new Map(phrases.map((entry) => [entry.phrase, entry])).values()],
       });
@@ -155,7 +180,17 @@ function buildIndex() {
   for (const doc of docs) {
     doc.weights = new Map([...doc.weights].map(([token, weight]) => [token, weight * (idf.get(token) || 1)]));
   }
-  return { docs, byKey: new Map(docs.map((doc) => [`${doc.subjectId}:${doc.chapterId}`, doc])) };
+  const vocabulary = new Set();
+  for (const doc of docs) {
+    for (const token of doc.weights.keys()) vocabulary.add(token);
+  }
+  return {
+    docs,
+    byKey: new Map(docs.map((doc) => [`${doc.subjectId}:${doc.chapterId}`, doc])),
+    vocabulary,
+    surfaceTokens,
+    surfaceByStem,
+  };
 }
 
 function getRoutingIndex() {
@@ -165,8 +200,22 @@ function getRoutingIndex() {
 
 let cachedIndex = null;
 
-function scoreDoc(doc, query) {
-  const tokens = tokenize(query);
+export function normalizeQueryTypos(text) {
+  const value = clean(text);
+  if (!value) return '';
+  const index = getRoutingIndex();
+  return value.replace(/[A-Za-z]+/g, (word) => {
+    const lowerWord = word.toLowerCase();
+    if (index.surfaceTokens.has(lowerWord)) return word;
+    const wordStem = stem(lowerWord);
+    if (index.vocabulary.has(wordStem)) return word;
+    const match = findClosestVocabularyTerm(wordStem, index.vocabulary);
+    if (!match) return word;
+    return index.surfaceByStem.get(match)?.form || match;
+  });
+}
+
+function scoreDoc(doc, query, tokens = tokenize(query)) {
   if (!tokens.length) return { score: 0, matched: 0 };
   const querySet = new Set(tokens);
   let score = 0;
@@ -179,7 +228,9 @@ function scoreDoc(doc, query) {
     }
   }
   if (matched) score += (matched / querySet.size) * 2;
-  const normalizedQuery = ` ${normalizeKey(query)} `;
+  const queryKey = tokens.join(' ');
+  if (doc.titleKeys?.has(queryKey)) score += 12;
+  const normalizedQuery = ` ${queryKey} `;
   let phraseBonus = 0;
   for (const { phrase, weight } of doc.phrases) {
     if (phrase.length >= 4 && normalizedQuery.includes(` ${phrase} `)) {
@@ -206,11 +257,15 @@ export function routeQuestionToChapter(question, { subjectId, chapterId, history
   const priorText = priorUser ? clean(typeof priorUser === 'string' ? priorUser : priorUser.content || priorUser.text) : '';
   const isShortFollowUp = tokenize(rawQuestion).length <= 4 && FOLLOW_UP_RE.test(rawQuestion);
   const effectiveQuestion = isShortFollowUp && priorText ? `${priorText} ${rawQuestion}` : rawQuestion;
-  if (!tokenize(effectiveQuestion).length) return null;
+  const queryTokens = tokenize(effectiveQuestion);
+  if (!queryTokens.length) return null;
+  const canonicalTokens = queryTokens.map((token) => (
+    findClosestVocabularyTerm(token, index.vocabulary) || token
+  ));
 
   let best = null;
   for (const doc of index.docs) {
-    const scored = scoreDoc(doc, effectiveQuestion);
+    const scored = scoreDoc(doc, effectiveQuestion, canonicalTokens);
     if (!best || scored.score > best.score) best = { ...doc, ...scored };
   }
   if (!best || best.score < MIN_ROUTE_SCORE) return null;
@@ -220,7 +275,7 @@ export function routeQuestionToChapter(question, { subjectId, chapterId, history
     : null;
   if (subjectId && chapterId && !explicit) return null;
   if (explicit) {
-    const explicitScore = scoreDoc(explicit, effectiveQuestion).score;
+    const explicitScore = scoreDoc(explicit, effectiveQuestion, canonicalTokens).score;
     if (explicitScore >= MIN_ROUTE_SCORE && best.score < explicitScore * 1.15) {
       return {
         subjectId: explicit.subjectId,
