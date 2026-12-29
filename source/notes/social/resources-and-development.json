@@ -45,6 +45,414 @@
           "Contour ploughing, terraces, strip cropping, and shelter belts conserve soil."
         ],
         "memory_hook": "Alluvial feeds the plains, black grows cotton, and contour ploughing plus shelter belts keep soil from washing away."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Resources and Development - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Resources and Development. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Resource classification; Land-use interpretation; Soil types and crops; Soil erosion and conservation; Resource planning and sustainability.",
+        "key_points": [
+          "All 5 worked examples from Resources and Development are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Resources and Development: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-geo-1",
+            "kind": "worked_example",
+            "question": "Classify each of the following as potential, developed, stock or reserve: (i) solar energy in Rajasthan, (ii) iron ore being mined in Odisha, (iii) hydrogen present in water, (iv) river water identified for a hydel project but not yet tapped.",
+            "steps": [
+              "Step 1: Recall the definitions. Potential resources are known but not used; developed resources are surveyed and in use; stock cannot be used with present technology; reserves can be used with present technology but are not yet started.",
+              "Step 2: Solar energy in Rajasthan is abundant and known, but it is not fully harnessed, so it is a potential resource.",
+              "Step 3: Iron ore being mined in Odisha is surveyed and in use, so it is a developed resource.",
+              "Step 4: Hydrogen in water cannot be extracted economically with present technology on a large scale, so it is stock.",
+              "Step 5: River water identified for a hydel project is usable with present technology but the project has not started, so it is a reserve."
+            ],
+            "final_answer": "(i) Potential, (ii) Developed, (iii) Stock, (iv) Reserve.",
+            "topic": "Resource classification",
+            "title": "Classifying resources by development status",
+            "board_tip": "Do not confuse stock with reserve. Stock is a technology problem; reserve is a decision or investment problem."
+          },
+          {
+            "id": "we-geo-2",
+            "kind": "worked_example",
+            "question": "A district has a reporting area of 1000 sq km. Forest is 220 sq km, land not available for cultivation is 180 sq km, other uncultivated land is 120 sq km, fallow land is 80 sq km and net sown area is 400 sq km. Calculate the percentage of net sown area and comment on the land-use pattern.",
+            "steps": [
+              "Step 1: Check that the categories add up: 220 + 180 + 120 + 80 + 400 = 1000 sq km.",
+              "Step 2: Percentage of net sown area = (400 / 1000) x 100 = 40 per cent.",
+              "Step 3: Percentage of forest = (220 / 1000) x 100 = 22 per cent.",
+              "Step 4: The district has a large share of land not available for cultivation and other uncultivated land, which limits farming.",
+              "Step 5: Forest cover is below the desired one-third of the geographical area, so afforestation is needed."
+            ],
+            "final_answer": "Net sown area is 40 per cent and forest is 22 per cent; forest cover is below the desired one-third, so afforestation is needed.",
+            "topic": "Land-use interpretation",
+            "title": "Reading a land-use table",
+            "board_tip": "Always check that the parts add up to the reporting area before calculating percentages."
+          },
+          {
+            "id": "we-geo-3",
+            "kind": "worked_example",
+            "question": "A farmer in the Deccan plateau grows cotton without irrigation. Identify the soil, state three of its properties and explain why it suits cotton.",
+            "steps": [
+              "Step 1: The Deccan plateau is covered by lava-derived black soil, also called regur or black cotton soil.",
+              "Step 2: It is clayey and has high moisture-retaining capacity, so it stays damp after rain.",
+              "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+              "Step 4: Cotton needs a long frost-free season and enough moisture; the moisture-holding black soil supports the crop in the dry Deccan.",
+              "Step 5: The soil becomes sticky when wet and develops cracks when dry, which helps aeration."
+            ],
+            "final_answer": "Black or regur soil; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime, which suits cotton.",
+            "topic": "Soil types and crops",
+            "title": "Identifying black soil from clues",
+            "board_tip": "Black soil is not black because of humus. Its colour comes from iron compounds and lava parent material."
+          },
+          {
+            "id": "we-geo-4",
+            "kind": "worked_example",
+            "question": "Explain how gully erosion develops in the Chambal region and suggest four conservation measures.",
+            "steps": [
+              "Step 1: The Chambal region has soft, easily erodible soil and sloping land.",
+              "Step 2: Removal of vegetation and overgrazing leave the surface bare.",
+              "Step 3: Heavy monsoon runoff concentrates in small channels and deepens them into gullies.",
+              "Step 4: Repeated widening and deepening produce badlands and ravines.",
+              "Step 5: Conservation measures include check dams, afforestation, contour ploughing, controlled grazing and rock dams."
+            ],
+            "final_answer": "Bare sloping land with heavy runoff deepens channels into gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reduce the damage.",
+            "topic": "Soil erosion and conservation",
+            "title": "Gully erosion in the Chambal basin",
+            "board_tip": "Link each conservation measure to the process it interrupts: check dams slow water, trees hold soil, contour ploughing reduces slope velocity."
+          },
+          {
+            "id": "we-geo-5",
+            "kind": "worked_example",
+            "question": "Why is resource planning essential in a country like India? Explain with examples.",
+            "steps": [
+              "Step 1: Resources are unevenly distributed. Some regions have minerals, water or fertile soil while others do not.",
+              "Step 2: Without planning, rich regions may be over-exploited and poor regions may remain underdeveloped.",
+              "Step 3: Planning surveys resources, chooses suitable technology and links resource projects with national development plans.",
+              "Step 4: For example, bauxite in one region needs power, transport and trained workers before an aluminium industry can grow.",
+              "Step 5: Planning also protects resources for future use, which is the core of sustainable development."
+            ],
+            "final_answer": "Resource planning is essential because resources are unevenly distributed; it reduces regional imbalance, links resources with technology and infrastructure, and protects them for future use.",
+            "topic": "Resource planning and sustainability",
+            "title": "Why resource planning matters",
+            "board_tip": "A strong answer links distribution, technology, institutions and sustainability in that order."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Resource Basics - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Resource Basics in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-s-1, geo-ex-s-2, geo-ex-s-3, geo-ex-s-4, geo-ex-s-5, geo-ex-s-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Resource Basics are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Resource Basics, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-s-1",
+            "kind": "exercise",
+            "question": "Define a resource and give one example.",
+            "steps": [
+              "Step 1: A resource is anything available in the environment that can satisfy a human need.",
+              "Step 2: It must be technologically accessible, economically feasible and culturally acceptable.",
+              "Step 3: Example: solar energy used through solar panels, or water used for drinking and irrigation."
+            ],
+            "final_answer": "A resource is anything in the environment that satisfies a human need and is technologically accessible, economically feasible and culturally acceptable; example: solar energy.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-2",
+            "kind": "exercise",
+            "question": "Differentiate between renewable and non-renewable resources with one example each.",
+            "steps": [
+              "Step 1: Renewable resources can be replenished or renewed within a human lifetime, such as solar energy, wind and water.",
+              "Step 2: Non-renewable resources take millions of years to form and are exhausted once used, such as coal and petroleum.",
+              "Step 3: Renewable resources can be used repeatedly if managed well; non-renewable resources need conservation and substitution."
+            ],
+            "final_answer": "Renewable resources can be replenished (solar, wind, water); non-renewable resources are exhaustible (coal, petroleum).",
+            "marks": 3,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-3",
+            "kind": "exercise",
+            "question": "What is a stock? Give one example.",
+            "steps": [
+              "Step 1: Stock is material in the environment that can satisfy a human need but cannot be used because the required technology is not available.",
+              "Step 2: Example: hydrogen present in water cannot be extracted economically on a large scale with present technology."
+            ],
+            "final_answer": "Stock is a resource that cannot yet be used because the technology is unavailable; example: hydrogen in water.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-4",
+            "kind": "exercise",
+            "question": "Name two states where black soil is found.",
+            "steps": [
+              "Step 1: Black soil is found in the Deccan trap region.",
+              "Step 2: It covers parts of Maharashtra, Madhya Pradesh, Gujarat and Chhattisgarh.",
+              "Step 3: Any two of these states are acceptable."
+            ],
+            "final_answer": "Maharashtra and Madhya Pradesh, among other Deccan states.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-5",
+            "kind": "exercise",
+            "question": "What is net sown area?",
+            "steps": [
+              "Step 1: Net sown area is the land actually sown with crops.",
+              "Step 2: It is counted only once in a year even if more than one crop is grown on the same land.",
+              "Step 3: It is a key indicator of the extent of cultivation in a region."
+            ],
+            "final_answer": "Net sown area is the land actually sown with crops, counted once even if multiple crops are grown in a year.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-6",
+            "kind": "exercise",
+            "question": "State two causes of land degradation.",
+            "steps": [
+              "Step 1: Deforestation removes vegetation cover and exposes soil to erosion.",
+              "Step 2: Overgrazing removes grass cover and compacts the soil.",
+              "Step 3: Other causes include mining, over-irrigation and industrial effluents."
+            ],
+            "final_answer": "Deforestation and overgrazing, along with mining, over-irrigation and industrial pollution.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Land, Soil and Planning - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Land, Soil and Planning in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-m-1, geo-ex-m-2, geo-ex-m-3, geo-ex-m-4, geo-ex-m-5, geo-ex-m-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Land, Soil and Planning are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Land, Soil and Planning, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-m-1",
+            "kind": "exercise",
+            "question": "Distinguish between potential and developed resources.",
+            "steps": [
+              "Step 1: Potential resources are known to exist but are not being used at present.",
+              "Step 2: Their use may need better technology, investment or infrastructure.",
+              "Step 3: Developed resources have been surveyed, their quantity is known, and they are being used with available technology.",
+              "Step 4: Example: wind energy in a remote area is potential until turbines and transmission lines are installed; a working wind farm is a developed resource."
+            ],
+            "final_answer": "Potential resources are known but unused; developed resources are surveyed and in use with available technology.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-2",
+            "kind": "exercise",
+            "question": "Describe any three measures of soil conservation.",
+            "steps": [
+              "Step 1: Contour ploughing: ploughing along the contours of a slope slows runoff and reduces soil wash.",
+              "Step 2: Terrace farming: cutting step-like fields on hills reduces the speed of water and traps soil.",
+              "Step 3: Shelter belts: rows of trees reduce wind speed and protect fields from wind erosion.",
+              "Step 4: Other measures include check dams, strip cropping, mulching and crop rotation."
+            ],
+            "final_answer": "Contour ploughing, terrace farming and shelter belts, along with check dams and crop rotation, conserve soil.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-3",
+            "kind": "exercise",
+            "question": "Why is black soil called regur soil? Give three of its characteristics.",
+            "steps": [
+              "Step 1: Black soil is called regur soil because it is formed from lava in the Deccan trap region and is ideal for cotton.",
+              "Step 2: It is clayey and has high moisture-retaining capacity.",
+              "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+              "Step 4: It becomes sticky when wet and develops cracks when dry, which helps aeration."
+            ],
+            "final_answer": "It is lava-derived and cotton-friendly; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-4",
+            "kind": "exercise",
+            "question": "Explain India's land-use pattern and state why forest area should increase.",
+            "steps": [
+              "Step 1: India's reporting area is divided into forest land, land not available for cultivation, other uncultivated land, fallow land and net sown area.",
+              "Step 2: Net sown area is about 46 per cent of the reporting area.",
+              "Step 3: Forest cover is below the desired one-third of the geographical area.",
+              "Step 4: Forests protect soil and water, support biodiversity and moderate climate.",
+              "Step 5: Increasing forest cover therefore improves ecological stability and long-term productivity."
+            ],
+            "final_answer": "Net sown area is about 46 per cent and forest cover is below the desired one-third; forests check erosion, support biodiversity and regulate water.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-5",
+            "kind": "exercise",
+            "question": "Explain the statement: Resources are a function of human activities.",
+            "steps": [
+              "Step 1: A substance in nature becomes a resource only when people can use it.",
+              "Step 2: Technology converts potential into developed resources, for example solar panels turning sunlight into electricity.",
+              "Step 3: Institutions provide finance, transport, markets and rules that make resource use possible.",
+              "Step 4: Human skills and knowledge are therefore central to resource creation and management."
+            ],
+            "final_answer": "Resources become usable through human technology, capital and institutions, so they are a function of human activities.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-6",
+            "kind": "exercise",
+            "question": "Distinguish between sheet erosion and gully erosion.",
+            "steps": [
+              "Step 1: Sheet erosion removes a thin layer of topsoil over a wide area by flowing water.",
+              "Step 2: Gully erosion cuts deep channels where runoff concentrates.",
+              "Step 3: Sheet erosion is less visible but widespread; gully erosion is highly visible and can create badlands.",
+              "Step 4: Both are accelerated by loss of vegetation cover."
+            ],
+            "final_answer": "Sheet erosion removes a thin topsoil layer over a wide area; gully erosion cuts deep channels and can form ravines.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Case Studies and Evaluation - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Case Studies and Evaluation in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-c-1, geo-ex-c-2, geo-ex-c-3, geo-ex-c-4, geo-ex-c-5, geo-ex-c-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Case Studies and Evaluation are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Case Studies and Evaluation, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-c-1",
+            "kind": "exercise",
+            "question": "India has vast resources, yet many regions face scarcity. Explain with reference to distribution and resource planning.",
+            "steps": [
+              "Step 1: India has a large resource base, including minerals, water, forests and fertile land.",
+              "Step 2: These resources are unevenly distributed: some regions are rich in minerals, others in water or fertile soil.",
+              "Step 3: Regions without the needed resource face scarcity even when the country as a whole is resource-rich.",
+              "Step 4: Lack of technology, investment and infrastructure can keep potential resources unused.",
+              "Step 5: Resource planning can survey resources, build infrastructure, train people and link resource use with national development.",
+              "Step 6: Sustainable use prevents over-exploitation and protects resources for future generations."
+            ],
+            "final_answer": "Scarcity in a resource-rich country arises from uneven distribution and weak planning; surveys, infrastructure, technology, institutions and sustainable use reduce it.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-2",
+            "kind": "exercise",
+            "question": "Explain the formation of ravines in the Chambal basin and describe four measures to reclaim the land.",
+            "steps": [
+              "Step 1: The basin has soft, erodible soil and sloping land.",
+              "Step 2: Deforestation and overgrazing leave the surface bare.",
+              "Step 3: Heavy monsoon runoff concentrates in channels and deepens them into gullies.",
+              "Step 4: Repeated erosion widens the gullies into ravines and badlands.",
+              "Step 5: Check dams and rock dams slow water and trap silt.",
+              "Step 6: Afforestation, contour ploughing and controlled grazing stabilise the slopes and prevent further loss."
+            ],
+            "final_answer": "Bare sloping land with heavy runoff forms gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reclaim and protect the land.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-3",
+            "kind": "exercise",
+            "question": "Compare alluvial soil and laterite soil with respect to formation, properties and crops.",
+            "steps": [
+              "Step 1: Alluvial soil is deposited by rivers in plains and deltas; laterite soil forms in hot, wet areas through intense leaching.",
+              "Step 2: Alluvial soil is fertile, rich in potash, lime and phosphoric acid but poor in humus; laterite soil is acidic, low in nutrients and low in humus.",
+              "Step 3: Alluvial soil supports rice, wheat and sugarcane; laterite soil suits tea, coffee and cashew with fertiliser and irrigation.",
+              "Step 4: Alluvial soil is deep and productive; laterite soil needs careful management."
+            ],
+            "final_answer": "Alluvial soil is river-deposited, fertile and good for rice and wheat; laterite soil is leached, acidic and used for tea, coffee and cashew with fertiliser.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-4",
+            "kind": "exercise",
+            "question": "How does over-irrigation lead to land degradation? Suggest three remedies.",
+            "steps": [
+              "Step 1: Excess irrigation raises the water table.",
+              "Step 2: Capillary action brings salts to the surface, causing salinity and alkalinity.",
+              "Step 3: Waterlogging reduces air in the soil and harms roots.",
+              "Step 4: Remedies include efficient drip or sprinkler irrigation, proper drainage and growing salt-tolerant crops.",
+              "Step 5: Crop rotation and organic matter improve soil structure and reduce dependence on heavy irrigation."
+            ],
+            "final_answer": "Over-irrigation causes waterlogging and salinity; drip irrigation, drainage and salt-tolerant crops reduce the damage.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-5",
+            "kind": "exercise",
+            "question": "Describe the main steps of resource planning in India.",
+            "steps": [
+              "Step 1: Identification and inventory of resources through surveys, mapping and qualitative and quantitative estimation.",
+              "Step 2: Preparing a planning structure with appropriate technology, skills and infrastructure.",
+              "Step 3: Matching resource development plans with national development plans.",
+              "Step 4: Building institutional arrangements for implementation and monitoring.",
+              "Step 5: Developing human resources through education and training.",
+              "Step 6: Reviewing outcomes and adjusting plans for sustainability."
+            ],
+            "final_answer": "Inventory, planning structure, alignment with national plans, institutions and human resource development, followed by review.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-6",
+            "kind": "exercise",
+            "question": "Explain sustainable development and state the significance of the Rio Earth Summit and Agenda 21.",
+            "steps": [
+              "Step 1: Sustainable development means meeting present needs without compromising the ability of future generations to meet their own needs.",
+              "Step 2: It balances economic growth, social equity and environmental protection.",
+              "Step 3: The Rio Earth Summit of 1992 brought countries together to discuss environment and development.",
+              "Step 4: Agenda 21 is a global action plan for sustainable development adopted at the summit.",
+              "Step 5: It encourages local participation, resource conservation and integrated planning."
+            ],
+            "final_answer": "Sustainable development uses resources without harming future generations; the 1992 Rio Summit and Agenda 21 promoted global and local action for it.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          }
+        ]
       }
     ],
     "formula_sheet": [],

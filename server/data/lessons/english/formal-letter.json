@@ -519,6 +519,177 @@
           "Sixty-second seven-block check before closing"
         ],
         "memory_hook": "Check the frame in sixty seconds; format marks are free."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Formal Letter - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from Formal Letter. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Subject line; Evidence paragraph; Closing request. Read the question, cover the solution, and write your own line-by-line method first.",
+        "key_points": [
+          "All 3 worked examples from Formal Letter are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Formal Letter: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "formal-letter-we-1",
+            "kind": "worked_example",
+            "question": "Subject line for frequent power cuts in Ashok Nagar?",
+            "steps": [
+              "Name the problem as a noun phrase.",
+              "Add the place; use no verb sentence.",
+              "Format: Subject: Frequent power cuts in Ashok Nagar."
+            ],
+            "final_answer": "Subject: Frequent power cuts in Ashok Nagar.",
+            "topic": "Subject line"
+          },
+          {
+            "id": "formal-letter-we-2",
+            "kind": "worked_example",
+            "question": "Draft evidence lines for overflowing drains in Gandhi Market.",
+            "steps": [
+              "Specific 1: lanes blocked since a stated date; complaint receipt.",
+              "Specific 2: who is affected and where (bus stop, school gate).",
+              "Keep facts firm and courteous, no blame words."
+            ],
+            "final_answer": "Lanes 3–5 blocked since 12 June despite a complaint filed on 20 June; residents wade through sewage at the bus stop.",
+            "topic": "Evidence paragraph"
+          },
+          {
+            "id": "formal-letter-we-3",
+            "kind": "worked_example",
+            "question": "Close the drains letter requesting action.",
+            "steps": [
+              "Name the exact action (desilting + repair).",
+              "Add timeframe and an inspection request.",
+              "End courteously with thanks."
+            ],
+            "final_answer": "I request urgent desilting and repair of lanes 3–5 with an inspection this week; residents would be grateful for prompt action.",
+            "topic": "Closing request"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — Formal Letter (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — Formal Letter (mark-weighted) in Formal Letter, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: formal-letter-ex1-1, formal-letter-ex1-2, formal-letter-ex1-3, formal-letter-ex1-4, formal-letter-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — Formal Letter (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Formal Letter: for Practice — Formal Letter (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "formal-letter-ex1-1",
+            "kind": "exercise",
+            "question": "Which subscription pairs with the salutation \"Respected Sir\"?",
+            "steps": [
+              "Recall the pairing rule for student letters to officials."
+            ],
+            "final_answer": "\"Yours obediently\".",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — Formal Letter (mark-weighted)"
+          },
+          {
+            "id": "formal-letter-ex1-2",
+            "kind": "exercise",
+            "question": "Write a subject line for a letter about frequent power cuts in your locality.",
+            "steps": [
+              "Noun phrase naming the problem and place.",
+              "No verb sentence; format: Subject: Frequent power cuts in Ashok Nagar."
+            ],
+            "final_answer": "Subject: Frequent power cuts in Ashok Nagar.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — Formal Letter (mark-weighted)"
+          },
+          {
+            "id": "formal-letter-ex1-3",
+            "kind": "exercise",
+            "question": "Draft the opening paragraph of a letter to the Municipal Commissioner about overflowing drains.",
+            "steps": [
+              "Purpose sentence naming the problem and locality.",
+              "Duration and households affected with a specific detail.",
+              "Public-health effect stated factually."
+            ],
+            "final_answer": "I wish to draw your attention to overflowing drains in Gandhi Market lanes, a problem persisting since June and affecting nearly 200 households, with stagnant water breeding mosquitoes near the school gate.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — Formal Letter (mark-weighted)"
+          },
+          {
+            "id": "formal-letter-ex1-4",
+            "kind": "exercise",
+            "question": "Write the evidence paragraph of the same letter with two specific details.",
+            "steps": [
+              "Specific 1: lanes 3–5 blocked since 12 June; complaint filed 20 June (receipt no. given).",
+              "Specific 2: waterlogging forces residents to wade through knee-deep sewage near the bus stop."
+            ],
+            "final_answer": "Lanes 3 to 5 have remained blocked since 12 June despite a complaint filed on 20 June, and residents must wade through knee-deep sewage at the bus stop.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — Formal Letter (mark-weighted)"
+          },
+          {
+            "id": "formal-letter-ex1-5",
+            "kind": "exercise",
+            "question": "Write the closing paragraph requesting action, politely and specifically.",
+            "steps": [
+              "Specific action requested: desilting and repair of lanes 3–5.",
+              "Requested timeframe and inspection visit.",
+              "Courteous expectation sentence and thanks."
+            ],
+            "final_answer": "I request urgent desilting and repair of lanes 3 to 5 with an inspection this week; residents would be grateful for prompt action.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — Formal Letter (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — Formal Letter - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — Formal Letter in Formal Letter, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: formal-letter-ex2-1, formal-letter-ex2-2.",
+        "key_points": [
+          "All 2 problems from Extension — Formal Letter are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Formal Letter: for Extension — Formal Letter, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "formal-letter-ex2-1",
+            "kind": "exercise",
+            "question": "State the salutation-subscription pairing for a student letter beginning \"Respected Sir\".",
+            "steps": [
+              "Match the formal pair.",
+              "Respected Sir pairs with Yours obediently."
+            ],
+            "final_answer": "“Respected Sir” pairs with “Yours obediently”.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Extension — Formal Letter"
+          },
+          {
+            "id": "formal-letter-ex2-2",
+            "kind": "exercise",
+            "question": "Rewrite as an enquiry-letter middle paragraph: ask fees, dates and facilities in sequence.",
+            "steps": [
+              "Introduce the requirement first.",
+              "Sequence questions: fees, dates, facilities.",
+              "End the paragraph by requesting a reply by a stated date."
+            ],
+            "final_answer": "I seek admission details for my ward: please intimate the fee structure, session dates, transport and hostel facilities, and the last date for application.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Extension — Formal Letter"
+          }
+        ]
       }
     ]
   },

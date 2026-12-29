@@ -45,6 +45,178 @@
           "Closing line must echo the question wording"
         ],
         "memory_hook": "Text, incident, trait, evidence, verdict."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "First Flight - Prose - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from First Flight - Prose. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Lencho faith; Mandela freedom; Kisa Gotami lesson.",
+        "key_points": [
+          "All 3 worked examples from First Flight - Prose are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "First Flight - Prose: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "first-flight-prose-we-1",
+            "kind": "worked_example",
+            "question": "What does Lencho's \"I will believe it until I have the money\" show?",
+            "steps": [
+              "Reference: Lencho after hail destroys his crop.",
+              "Trait: unquestioning faith.",
+              "Evidence: he trusts the money will arrive via God."
+            ],
+            "final_answer": "Complete, unquestioning faith in God's help.",
+            "topic": "Lencho faith"
+          },
+          {
+            "id": "first-flight-prose-we-2",
+            "kind": "worked_example",
+            "question": "How does Mandela's definition of freedom change?",
+            "steps": [
+              "Early: personal escape from oppression.",
+              "Later: freedom chained to others' freedom.",
+              "Conclusion: responsible, shared freedom."
+            ],
+            "final_answer": "From personal freedom to responsible freedom extending to all.",
+            "topic": "Mandela freedom"
+          },
+          {
+            "id": "first-flight-prose-we-3",
+            "kind": "worked_example",
+            "question": "Mustard-seed condition — what lesson follows?",
+            "steps": [
+              "No house untouched by death exists.",
+              "Kisa Gotami accepts mortality as universal.",
+              "Grief turns to acceptance."
+            ],
+            "final_answer": "Death is universal; acceptance loosens grief.",
+            "topic": "Kisa Gotami lesson"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — First Flight - Prose (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — First Flight - Prose (mark-weighted) in First Flight - Prose, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: first-flight-prose-ex1-1, first-flight-prose-ex1-2, first-flight-prose-ex1-3, first-flight-prose-ex1-4, first-flight-prose-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — First Flight - Prose (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "First Flight - Prose: for Practice — First Flight - Prose (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "first-flight-prose-ex1-1",
+            "kind": "exercise",
+            "question": "How much money did Lencho ask God for in his letter after the hailstorm?",
+            "steps": [
+              "Recall the letter's request after crop loss."
+            ],
+            "final_answer": "One hundred pesos.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — First Flight - Prose (mark-weighted)"
+          },
+          {
+            "id": "first-flight-prose-ex1-2",
+            "kind": "exercise",
+            "question": "Why did Valli refuse to take the bus money from the conductor as a gift?",
+            "steps": [
+              "Age/self-respect: eight-year-old Valli insists on paying.",
+              "She had saved carefully and treats the ride as her own achievement."
+            ],
+            "final_answer": "Valli had saved for the fare herself and wanted the journey to be her own doing, not a gift.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — First Flight - Prose (mark-weighted)"
+          },
+          {
+            "id": "first-flight-prose-ex1-3",
+            "kind": "exercise",
+            "question": "How does Mandela define freedom differently from his early understanding?",
+            "steps": [
+              "Early: freedom as personal escape from oppression.",
+              "Later: freedom chained to others' freedom; responsible freedom.",
+              "Conclusion: he could not be free while his people were unfree."
+            ],
+            "final_answer": "Mandela moves from personal freedom to responsible freedom: no one is truly free while others are oppressed.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — First Flight - Prose (mark-weighted)"
+          },
+          {
+            "id": "first-flight-prose-ex1-4",
+            "kind": "exercise",
+            "question": "Extract: \"I start right away — I’ll believe it until I have the money.\" Reference to Lencho and state what the line shows about his faith.",
+            "steps": [
+              "Reference: Lencho writing/sealing his letter to God after the storm.",
+              "Trait: unquestioning faith — he trusts help will arrive.",
+              "Evidence phrase: \"I’ll believe it until I have the money.\""
+            ],
+            "final_answer": "Lencho, after losing his crop to hail, trusts God will send the money; the line shows complete, unquestioning faith.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — First Flight - Prose (mark-weighted)"
+          },
+          {
+            "id": "first-flight-prose-ex1-5",
+            "kind": "exercise",
+            "question": "Discuss how Kisa Gotami's story in The Sermon at Benares teaches acceptance of death.",
+            "steps": [
+              "Grief: she seeks a cure for her dead child house to house.",
+              "Buddha's condition: a handful of mustard from a house untouched by death.",
+              "Lesson: death is universal; grief loosened when she accepts this truth."
+            ],
+            "final_answer": "Denied a house untouched by death, Kisa Gotami accepts mortality as universal, and her grief turns to quiet acceptance.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — First Flight - Prose (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — First Flight - Prose - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — First Flight - Prose in First Flight - Prose, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: first-flight-prose-ex2-1, first-flight-prose-ex2-2.",
+        "key_points": [
+          "All 2 problems from Extension — First Flight - Prose are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "First Flight - Prose: for Extension — First Flight - Prose, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "first-flight-prose-ex2-1",
+            "kind": "exercise",
+            "question": "Why does Valli refuse the conductor's gifted money?",
+            "steps": [
+              "She saved the fare herself.",
+              "She wants the journey as her own achievement."
+            ],
+            "final_answer": "Valli had saved for the fare and wanted the ride to be her own doing, not a gift.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Extension — First Flight - Prose"
+          },
+          {
+            "id": "first-flight-prose-ex2-2",
+            "kind": "exercise",
+            "question": "Discuss how The Sermon at Benares teaches acceptance of death.",
+            "steps": [
+              "Grief: Kisa seeks a cure house to house.",
+              "Condition: mustard from a house untouched by death.",
+              "Lesson: mortality is universal; grief loosens with acceptance."
+            ],
+            "final_answer": "Denied a house untouched by death, Kisa accepts mortality as universal and her grief turns to quiet acceptance.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Extension — First Flight - Prose"
+          }
+        ]
       }
     ]
   },

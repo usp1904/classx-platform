@@ -45,6 +45,175 @@
           "Word limit protected; accuracy over volume"
         ],
         "memory_hook": "Overview, extremes, comparison, conclusion: tick all four."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Analytical Paragraph - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from Analytical Paragraph. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Trend sentence; Comparison sentence; Conclusion without invented cause.",
+        "key_points": [
+          "All 3 worked examples from Analytical Paragraph are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Analytical Paragraph: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "analytical-paragraph-we-1",
+            "kind": "worked_example",
+            "question": "Membership 300 (2022) → 520 (2024). One-sentence trend?",
+            "steps": [
+              "Direction: rose.",
+              "Period and endpoints: 300 in 2022 to 520 in 2024.",
+              "Join with unit retained."
+            ],
+            "final_answer": "Library membership rose steadily from 300 in 2022 to 520 in 2024.",
+            "topic": "Trend sentence"
+          },
+          {
+            "id": "analytical-paragraph-we-2",
+            "kind": "worked_example",
+            "question": "Online 65%, Bookshops 20% — one comparison.",
+            "steps": [
+              "Name larger category + figure.",
+              "Contrast with whereas + smaller figure.",
+              "Keep percent unit on both."
+            ],
+            "final_answer": "Online sales dominate at 65% of readers, whereas bookshops account for only 20%.",
+            "topic": "Comparison sentence"
+          },
+          {
+            "id": "analytical-paragraph-we-3",
+            "kind": "worked_example",
+            "question": "Plastic waste rises, recycling falls over five years — conclude.",
+            "steps": [
+              "Restate both trends.",
+              "Name the widening gap as implication.",
+              "Add no external cause."
+            ],
+            "final_answer": "Plastic waste rose steadily as recycling declined over five years, so the untreated share steadily widened.",
+            "topic": "Conclusion without invented cause"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — Analytical Paragraph (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — Analytical Paragraph (mark-weighted) in Analytical Paragraph, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: analytical-paragraph-ex1-1, analytical-paragraph-ex1-2, analytical-paragraph-ex1-3, analytical-paragraph-ex1-4, analytical-paragraph-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — Analytical Paragraph (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Analytical Paragraph: for Practice — Analytical Paragraph (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "analytical-paragraph-ex1-1",
+            "kind": "exercise",
+            "question": "A bar chart shows library membership rising from 300 in 2022 to 520 in 2024. State the overall trend in one sentence.",
+            "steps": [
+              "Direction plus period plus endpoints."
+            ],
+            "final_answer": "Library membership rose steadily from 300 in 2022 to 520 in 2024.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — Analytical Paragraph (mark-weighted)"
+          },
+          {
+            "id": "analytical-paragraph-ex1-2",
+            "kind": "exercise",
+            "question": "Rewrite with data: \"Book sales increased.\" (Chart: 40 units in 2022, 65 in 2024.)",
+            "steps": [
+              "Add both figures with the unit.",
+              "Add the period between them."
+            ],
+            "final_answer": "Book sales increased from 40 units in 2022 to 65 units in 2024.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — Analytical Paragraph (mark-weighted)"
+          },
+          {
+            "id": "analytical-paragraph-ex1-3",
+            "kind": "exercise",
+            "question": "Using the chart (Online 65%, Bookshops 20%, Libraries 15% of readers), write one comparison sentence.",
+            "steps": [
+              "Name the larger category with its figure.",
+              "Contrast with the smaller using whereas.",
+              "Give the smaller figure and its category."
+            ],
+            "final_answer": "Online sales dominate at 65% of readers, whereas bookshops account for only 20%.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — Analytical Paragraph (mark-weighted)"
+          },
+          {
+            "id": "analytical-paragraph-ex1-4",
+            "kind": "exercise",
+            "question": "Write the overview sentence for a pie chart on students' travel modes (Bus 45%, Cycle 30%, Walk 25%).",
+            "steps": [
+              "Subject of the chart: students' travel modes.",
+              "Main pattern: bus is the leading mode, walking the least."
+            ],
+            "final_answer": "The chart shows how students travel to school, with the bus as the leading mode and walking the least common.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — Analytical Paragraph (mark-weighted)"
+          },
+          {
+            "id": "analytical-paragraph-ex1-5",
+            "kind": "exercise",
+            "question": "Write the concluding sentence interpreting a chart where plastic waste rises while recycling falls over five years.",
+            "steps": [
+              "Restate both trends with implication wording.",
+              "Draw the supported conclusion (gap widening) without inventing a cause."
+            ],
+            "final_answer": "Plastic waste rose steadily as recycling declined over five years, so the untreated share of waste steadily widened.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — Analytical Paragraph (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — Analytical Paragraph - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — Analytical Paragraph in Analytical Paragraph, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: analytical-paragraph-ex2-1, analytical-paragraph-ex2-2.",
+        "key_points": [
+          "All 2 problems from Extension — Analytical Paragraph are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Analytical Paragraph: for Extension — Analytical Paragraph, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "analytical-paragraph-ex2-1",
+            "kind": "exercise",
+            "question": "Rewrite \"sales increased\" with chart data 40 units (2022) to 65 units (2024).",
+            "steps": [
+              "Attach both figures with units.",
+              "Attach the period."
+            ],
+            "final_answer": "Book sales increased from 40 units in 2022 to 65 units in 2024.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Extension — Analytical Paragraph"
+          },
+          {
+            "id": "analytical-paragraph-ex2-2",
+            "kind": "exercise",
+            "question": "Write an overview sentence for modes: Bus 45%, Cycle 30%, Walk 25%.",
+            "steps": [
+              "Name the chart subject.",
+              "State the main pattern: bus leading, walking least."
+            ],
+            "final_answer": "The chart shows how students travel to school, with the bus as the leading mode and walking the least common.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Extension — Analytical Paragraph"
+          }
+        ]
       }
     ]
   },

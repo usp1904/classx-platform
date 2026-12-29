@@ -1,511 +1,531 @@
 {
-  "subject": "Economics",
+  "subject": "Geography",
   "board_source": "CBSE_NCERT",
   "chapterNumber": 1,
-  "chapter": "Development",
-  "id": "resources-and-development",
+  "chapter": "Resources and Development",
   "lesson": 1,
-  "title": "Development - Complete Learning Module",
+  "id": "resources-and-development",
+  "title": "Resources and Development — Complete Learning Module",
   "schemaVersion": "2.0",
   "outcomes": [
-    "Explain development as a combination of income and non-income goals",
-    "Distinguish national income from per capita income",
-    "Calculate per capita income and interpret its limitations",
-    "Describe the three dimensions of the Human Development Index",
-    "Explain why public facilities are essential for human development",
-    "Define sustainable development and identify threats to sustainability",
-    "Compare development outcomes using income, health, and education",
-    "Solve board-style case and data questions on development indicators"
+    "Define a resource and explain the interdependence of nature, technology and institutions",
+    "Classify resources by origin, exhaustibility, ownership, development status and distribution",
+    "Explain why resource planning is essential in India and list its main steps",
+    "Interpret India's land-use pattern and identify causes of land degradation",
+    "Compare the major soil types of India and link each to suitable crops",
+    "Distinguish sheet, gully and wind erosion and apply soil conservation methods",
+    "Explain sustainable development with reference to the Rio Earth Summit and Agenda 21",
+    "Answer board-style case and data questions on resources, land and soil"
   ],
   "prerequisite_nodes": [
-    "SOCIAL_CLASS9_POVERTY_AS_A_CHALLENGE",
+    "SOCIAL_CLASS9_INDIA_PHYSICAL_ENVIRONMENT",
     "SOCIAL_CLASS8_RESOURCES",
-    "SOCIAL_CLASS7_ENVIRONMENT",
-    "MATH_CLASS7_RATIO_AND_PROPORTION"
+    "SCIENCE_CLASS7_SOIL",
+    "SCIENCE_CLASS8_LAND_AND_WATER"
   ],
   "concepts": [
     {
-      "id": "concept-1",
-      "name": "Meaning of Development",
-      "title": "Meaning of Development",
-      "explanation": "Development means a positive change that improves people's lives. It is not only about higher income. People also want regular work, better wages, education, health care, clean water, dignity, equality, freedom, and security. Because these goals differ from person to person, development cannot be reduced to a single number. A factory owner may want more profit, a worker may want higher wages and safety, and a village may want a school and a health centre. Development goals can therefore conflict, and decisions must balance competing interests.",
-      "purpose": "The concept widens development from economic growth to human welfare. It explains why governments, communities, and individuals often disagree about what counts as progress.",
-      "real_life_application": "A new highway may reduce travel time for commuters but displace families living along the route, so the same project creates benefits for some and losses for others.",
+      "id": "concept-resource-meaning",
+      "title": "Resource: Meaning and Classification",
+      "name": "Resource: Meaning and Classification",
+      "explanation": "A resource is anything available in our environment that can satisfy a human need. It must be technologically accessible, economically feasible and culturally acceptable. Resources are not fixed quantities: a substance becomes a resource only when people have the technology, capital and institutions to use it. Nature, technology and institutions therefore interact continuously to convert an environmental element into a usable resource.",
+      "purpose": "The idea of a resource explains why the same substance can be useless in one period and valuable in another. It also shows that resource use is a human decision, not a purely natural event.",
+      "real_life_application": "Petroleum was once a nuisance that ruined wells; today it is a major energy resource. Similarly, sunlight has always existed, but solar panels have turned it into electricity only in recent decades.",
       "key_points": [
-        "Development is a positive change in people's well-being.",
-        "Income is one goal, but health, education, dignity, and freedom also matter.",
-        "Different people can have different development goals.",
-        "Development goals may conflict with one another.",
-        "Development must be judged from the perspective of affected people.",
-        "Growth in output is not the same as improvement in welfare."
+        "A resource satisfies a human need and must be accessible, feasible and acceptable.",
+        "Nature, technology and institutions together determine whether something is a resource.",
+        "Resources can be classified by origin, exhaustibility, ownership, development status and distribution.",
+        "Human beings are themselves a resource because their skills and knowledge create value.",
+        "Resource use changes with time, technology and social priorities."
       ],
       "day_to_day_usage": [
-        "A family may prefer a nearby school to a higher-paying but distant job.",
-        "A worker may accept lower pay for safer working conditions.",
-        "A village may demand clean drinking water before a new road.",
-        "A city may restrict construction to protect a lake.",
-        "A student may value skill training as much as a certificate.",
-        "A community may oppose a project that displaces homes."
+        "A smartphone uses minerals, metals, plastics and human skills together",
+        "A village pond is a resource for drinking water, fishing and washing",
+        "Solar panels on a rooftop turn sunlight into household electricity",
+        "A forest becomes a resource for timber, honey, medicine and tourism",
+        "Waste paper recycled into notebooks shows that usefulness can be recovered"
       ]
     },
     {
-      "id": "concept-2",
-      "name": "Income and Other Goals",
-      "title": "Income and Other Goals",
-      "explanation": "Income is a major development goal because it allows people to buy food, shelter, education, and health care. However, people also seek non-income goals such as equal treatment, freedom, security, and respect. A person may earn well but work in unsafe conditions or face discrimination. A community may have high average income but poor public schools and polluted water. Development therefore requires both higher incomes and better living conditions. The quality of work, access to public services, and social equality are as important as the size of the pay packet.",
-      "purpose": "This concept explains why income alone is an incomplete measure and why policy must address working conditions, public services, and social justice.",
-      "real_life_application": "A high salary cannot compensate for toxic air, unsafe transport, or a lack of schools for children; people often trade income for a better quality of life.",
+      "id": "concept-natural-resources",
+      "title": "Natural Resources: Renewable, Non-renewable, Stock and Reserves",
+      "name": "Natural Resources: Renewable, Non-renewable, Stock and Reserves",
+      "explanation": "Natural resources are drawn from the physical environment. Renewable resources such as solar energy, wind, water and forests can be replenished or renewed within a human lifetime if used carefully. Non-renewable resources such as coal, petroleum and minerals take millions of years to form and are exhausted once used. Development status adds another layer: potential resources are known but not yet used, developed resources are surveyed and in use, stock is material that existing technology cannot yet use, and reserves are the part of stock that can be used with present technology but has not been started.",
+      "purpose": "This classification helps planners decide what can be used repeatedly, what must be conserved, and what needs new technology before it can be tapped.",
+      "real_life_application": "A state may know it has wind potential but lack transmission lines; the wind is a potential resource until turbines and grids are installed. Groundwater is renewable but can still be exhausted if extraction exceeds recharge.",
       "key_points": [
-        "Income helps people meet basic needs.",
-        "Non-income goals include dignity, safety, equality, and freedom.",
-        "High income can coexist with poor working conditions.",
-        "Public services and social equality are part of development.",
-        "People may sacrifice income for a better quality of life.",
-        "Development policy must consider both income and non-income goals."
+        "Renewable resources can be replenished; non-renewable resources cannot be replaced quickly.",
+        "Potential resources are not yet used; developed resources are surveyed and in use.",
+        "Stock is material that technology cannot yet use; reserves are usable with current technology but untapped.",
+        "Ownership categories are individual, community, national and international.",
+        "Biotic resources come from living things; abiotic resources are non-living.",
+        "Ubiquitous resources occur everywhere; localised resources occur in specific places."
       ],
       "day_to_day_usage": [
-        "Choosing a job with shorter hours over a slightly better-paid one.",
-        "Demanding safe drinking water in a high-income neighbourhood.",
-        "Preferring a school with a safe environment to a distant elite school.",
-        "Supporting equal pay for equal work.",
-        "Asking for public transport instead of more parking.",
-        "Valuing leisure and family time alongside earnings."
+        "Rooftop solar uses a renewable resource that is available every sunny day",
+        "LPG cylinders use a non-renewable fossil fuel",
+        "A village grazing ground is a community resource",
+        "Ocean resources beyond national jurisdiction are international resources",
+        "Air and sunlight are ubiquitous; copper and iron ore are localised"
       ]
     },
     {
-      "id": "concept-3",
-      "name": "Per Capita Income and Its Limits",
-      "title": "Per Capita Income and Its Limits",
-      "explanation": "National income is the total income earned by a country's residents in a year. Per capita income is national income divided by population. It is used to compare the average income of people across countries and over time. The World Bank classifies countries by per capita income. However, an average can hide inequality: a few very rich people can raise the average while most people remain poor. Per capita income also ignores health, education, unpaid work, environmental damage, and income distribution. It is therefore a useful but incomplete indicator of development.",
-      "purpose": "The concept teaches how averages are calculated and why they can mislead. It prepares students to interpret development data critically.",
-      "real_life_application": "Two colonies can have the same average income, but in one the income is shared evenly while in the other a single rich household dominates the average.",
+      "id": "concept-resource-planning",
+      "title": "Resource Planning in India",
+      "name": "Resource Planning in India",
+      "explanation": "Resource planning is the organised survey, assessment and planned use of resources. India needs it because resources are unevenly distributed: some regions have rich minerals or water while others lack them. Planning involves identification and inventory through surveys and mapping, creating a planning structure with appropriate technology and skills, matching resource plans with national development plans, and building institutions that can implement and monitor the plan. Human resource development is part of the process because technology and institutions need trained people.",
+      "purpose": "Without planning, rich regions may be over-exploited while poor regions remain underdeveloped. Planning aims to reduce regional imbalance and to use resources within sustainable limits.",
+      "real_life_application": "A state that has bauxite but no power supply cannot run an aluminium plant. Planning links the mineral, the power project, the transport network and the trained workforce.",
       "key_points": [
-        "National income is the total income of residents in a year.",
-        "Per capita income = national income divided by population.",
-        "It is an average, not a measure of every person's income.",
-        "Averages hide inequality and poverty.",
-        "It ignores health, education, and environmental quality.",
-        "World Bank income classifications use per capita income."
+        "Resources are unevenly distributed across India.",
+        "Step 1: identification and inventory through survey, mapping and estimation.",
+        "Step 2: a planning structure with suitable technology, skill and infrastructure.",
+        "Step 3: matching resource development with national development plans.",
+        "Step 4: institutional arrangements for implementation and monitoring.",
+        "Human resource development supports every step of the plan."
       ],
       "day_to_day_usage": [
-        "Reading news about average income per person.",
-        "Comparing salaries across countries.",
-        "Understanding why a high average can coexist with slums.",
-        "Judging a scheme by its effect on the poorest, not just the average.",
-        "Questioning claims based only on GDP per person.",
-        "Checking whether growth reaches all districts."
+        "A district plan for drinking water links tube wells, tanks and pipelines",
+        "Industrial corridors connect mines, power plants, roads and ports",
+        "Crop planning matches soil, rainfall and irrigation availability",
+        "Urban master plans reserve land for housing, parks and transport",
+        "Skill-training programmes prepare workers for local industries"
       ]
     },
     {
-      "id": "concept-4",
-      "name": "Human Development Index",
-      "title": "Human Development Index",
-      "explanation": "The Human Development Index (HDI) is a composite measure published by the United Nations Development Programme. It combines three dimensions: a long and healthy life, measured by life expectancy at birth; knowledge, measured by schooling; and a decent standard of living, measured by per capita income. The HDI ranges from 0 to 1, and countries are grouped into very high, high, medium, and low human development. Unlike per capita income alone, HDI gives weight to health and education. It still does not capture inequality, gender gaps, or environmental sustainability fully, so additional indicators are used.",
-      "purpose": "HDI provides a broader comparison of development than income alone. It shows that a country can have modest income but good health and education, or high income but poor human outcomes.",
-      "real_life_application": "A country with lower average income but widespread schooling and health care can rank higher on human development than a richer country with unequal access.",
+      "id": "concept-land-use",
+      "title": "Land Use Pattern and Land Degradation",
+      "name": "Land Use Pattern and Land Degradation",
+      "explanation": "Land is used for forests, agriculture, pastures, settlements, industry, transport and recreation. India's reporting area is divided into forest land, land not available for cultivation, other uncultivated land, fallow land and net sown area. Net sown area is the land actually sown with crops and is counted only once even if more than one crop is grown in a year. Roughly 46 per cent of India's reporting area is net sown area, while forest cover is much smaller than the desired one-third of the geographical area. Land degradation is the decline in land quality caused by deforestation, overgrazing, mining, over-irrigation, industrial effluents and unscientific farming.",
+      "purpose": "Land-use data show how a country balances food production, forests, housing and industry. Recognising degradation helps planners protect soil and productivity before the damage becomes irreversible.",
+      "real_life_application": "A housing colony built on farmland reduces net sown area. Over-irrigation in a canal command area can raise the water table and leave salt on the surface, making the field less productive.",
       "key_points": [
-        "HDI is published by UNDP.",
-        "It has three dimensions: health, education, and standard of living.",
-        "Life expectancy measures the health dimension.",
-        "Schooling measures the education dimension.",
-        "Per capita income measures the standard of living.",
-        "HDI does not fully capture inequality or sustainability."
+        "Land use categories include forest, land not available for cultivation, other uncultivated land, fallow land and net sown area.",
+        "Net sown area is about 46 per cent of the reporting area in India.",
+        "Forest cover is below the desired one-third of the geographical area.",
+        "Deforestation, overgrazing, mining, over-irrigation and industrial effluents cause degradation.",
+        "Afforestation, shelter belts, check dams, contour ploughing and crop rotation conserve land.",
+        "Land is a fixed resource, so competing uses must be planned."
       ],
       "day_to_day_usage": [
-        "Comparing states on health and education, not just income.",
-        "Reading the Human Development Report.",
-        "Evaluating a district's schools and hospitals.",
-        "Understanding why health spending matters.",
-        "Discussing gender gaps in education.",
-        "Assessing progress beyond GDP."
+        "A city expanding into farmland changes the local land-use pattern",
+        "Canal irrigation can waterlog fields and bring salts to the surface",
+        "Mining leaves pits and spoil heaps that are hard to farm again",
+        "Planting trees along field edges reduces wind damage",
+        "Rotating crops helps maintain soil fertility"
       ]
     },
     {
-      "id": "concept-5",
-      "name": "Public Facilities and Human Development",
-      "title": "Public Facilities and Human Development",
-      "explanation": "Public facilities are goods and services provided or supported by the government because markets alone may not supply them adequately. They include schools, hospitals, drinking water, sanitation, public transport, electricity, and law and order. These facilities improve health and education, reduce inequality, and raise productivity. Private provision can be expensive and may exclude poor households. Public facilities also create benefits for society as a whole, such as immunisation that protects everyone. Their quality and reach are therefore central to human development.",
-      "purpose": "The concept explains why governments provide essential services and why public spending on health and education is a development investment, not just welfare.",
-      "real_life_application": "A public health centre, a government school, and a municipal water supply can improve life chances even when private incomes are low.",
+      "id": "concept-soil-types",
+      "title": "Major Soil Types of India",
+      "name": "Major Soil Types of India",
+      "explanation": "Soil forms from the weathering of rocks and is shaped by climate, vegetation, relief, parent material and time. India has alluvial, black, red and yellow, laterite, arid, forest and mountain soils. Alluvial soil is deposited by rivers and is rich in potash, phosphoric acid and lime but poor in humus. Black soil, also called regur, forms from lava and is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime. Red soil develops on crystalline igneous and metamorphic rocks and is often low in humus. Laterite soil forms in hot, wet areas where heavy leaching removes nutrients. Arid soil is sandy and saline, while forest and mountain soils vary with slope and vegetation.",
+      "purpose": "Soil type decides which crops can be grown, how much irrigation is needed and what fertiliser must be added. Soil conservation and land-use planning both depend on knowing the local soil.",
+      "real_life_application": "Cotton is grown on black soil in the Deccan because the soil holds moisture. Tea and coffee do well on well-drained laterite slopes. Paddy and wheat dominate the alluvial northern plains.",
       "key_points": [
-        "Public facilities are provided or supported by the government.",
-        "They include health, education, water, sanitation, and transport.",
-        "Markets may underprovide facilities with broad social benefits.",
-        "Public provision reduces inequality of access.",
-        "Poor public facilities can hold back human development.",
-        "Public facilities raise productivity and well-being."
+        "Alluvial soil: river-deposited, fertile, rich in potash, lime and phosphoric acid, poor in humus.",
+        "Black or regur soil: lava-derived, clayey, moisture-retentive, ideal for cotton.",
+        "Red and yellow soil: crystalline rock origin, low humus, often iron-rich.",
+        "Laterite soil: heavy leaching, acidic, low fertility, suitable for tea, coffee and cashew.",
+        "Arid soil: sandy, saline, low humus, found in dry Rajasthan.",
+        "Forest and mountain soils: thin, slope-dependent, rich in humus in valleys."
       ],
       "day_to_day_usage": [
-        "Using a government school or primary health centre.",
-        "Drinking water supplied by a municipal authority.",
-        "Travelling on a public bus.",
-        "Using public toilets and sanitation services.",
-        "Benefiting from street lighting and policing.",
-        "Receiving a free vaccination at a public camp."
+        "A gardener adds compost to red soil because it is low in humus",
+        "Cotton farmers in Maharashtra value the moisture-holding black soil",
+        "Tea estates in Kerala and Tamil Nadu use well-drained laterite slopes",
+        "Farmers in the Ganga plain grow rice and wheat on alluvial soil",
+        "Desert farmers use organic matter and irrigation to improve sandy arid soil"
       ]
     },
     {
-      "id": "concept-6",
-      "name": "Sustainable Development",
-      "title": "Sustainable Development",
-      "explanation": "Sustainable development means meeting the needs of the present without compromising the ability of future generations to meet their own needs. It requires careful use of renewable resources such as groundwater, forests, and soil, and reduced dependence on non-renewable resources such as coal and petroleum. Overuse can cause groundwater depletion, deforestation, soil erosion, and pollution. Sustainability also involves equity within the present generation, because the poor often suffer most from environmental damage. Practical steps include efficient use, recycling, renewable energy, and environmental regulation.",
-      "purpose": "The concept links development to resource limits and intergenerational justice. It explains why short-term growth can destroy the resource base on which future development depends.",
-      "real_life_application": "If a city extracts more groundwater than rain recharges, the water table falls and future residents face shortages, even if current residents enjoy abundant supply.",
+      "id": "concept-soil-erosion",
+      "title": "Soil Erosion and Soil Conservation",
+      "name": "Soil Erosion and Soil Conservation",
+      "explanation": "Soil erosion is the removal of the top fertile layer by water or wind. Sheet erosion removes a thin layer over a wide area; gully erosion cuts deep channels and can create badlands or ravines; wind erosion blows away loose dry soil. Deforestation, overgrazing, mining, construction and faulty farming accelerate erosion. Conservation methods include contour ploughing along slopes, terrace farming on hills, strip cropping, shelter belts, check dams, rock dams, mulching, crop rotation, afforestation and controlled grazing.",
+      "purpose": "The topsoil contains most organic matter and nutrients. Once it is lost, productivity falls sharply and recovery takes many years, so prevention is far cheaper than repair.",
+      "real_life_application": "Farmers on sloping land plough along the contour rather than up and down the slope. In the Chambal basin, check dams and afforestation are used to slow runoff and heal ravines.",
       "key_points": [
-        "Sustainable development meets present needs without harming future generations.",
-        "Renewable resources must be used within their rate of renewal.",
-        "Non-renewable resources are exhaustible and must be conserved.",
-        "Pollution and habitat loss impose costs on society.",
-        "Environmental damage often hurts the poor most.",
-        "Efficiency, recycling, and renewable energy support sustainability."
+        "Sheet erosion removes a thin layer; gully erosion cuts channels; wind erosion moves loose soil.",
+        "Deforestation, overgrazing and faulty farming accelerate erosion.",
+        "Contour ploughing and terrace farming slow runoff on slopes.",
+        "Strip cropping and shelter belts reduce wind erosion.",
+        "Check dams and rock dams trap soil and water in gullies.",
+        "Crop rotation, mulching and afforestation maintain soil cover."
       ],
       "day_to_day_usage": [
-        "Saving water during household use.",
-        "Segregating waste for recycling.",
-        "Using public transport or cycling.",
-        "Switching off unused lights and fans.",
-        "Avoiding single-use plastic where possible.",
-        "Planting and protecting trees."
+        "Contour ploughing on a hillside field reduces soil wash",
+        "A check dam in a gully traps silt and recharges groundwater",
+        "A shelter belt of trees protects crops from wind",
+        "Mulch on a vegetable bed keeps soil moist and reduces erosion",
+        "Rotating cereals with pulses improves soil nitrogen"
       ]
     }
   ],
+  "theorems": [],
   "worked_examples": [
     {
-      "id": "we-dev-1",
-      "title": "Calculating Per Capita Income",
-      "topic": "National income and population",
-      "problem": "A country has a national income of Rs 80,000 crore and a population of 4 crore. Calculate its per capita income. If another country has a national income of Rs 60,000 crore and a population of 2 crore, which has the higher per capita income?",
+      "id": "we-geo-1",
+      "title": "Classifying resources by development status",
+      "topic": "Resource classification",
+      "problem": "Classify each of the following as potential, developed, stock or reserve: (i) solar energy in Rajasthan, (ii) iron ore being mined in Odisha, (iii) hydrogen present in water, (iv) river water identified for a hydel project but not yet tapped.",
       "solution": [
-        "Step 1: Per capita income = national income divided by population.",
-        "Step 2: Country A: 80,000 crore / 4 crore = Rs 20,000 per person.",
-        "Step 3: Country B: 60,000 crore / 2 crore = Rs 30,000 per person.",
-        "Step 4: Country B has the higher per capita income even though its total national income is lower.",
-        "Step 5: The comparison shows why population size must be considered when comparing incomes."
+        "Step 1: Recall the definitions. Potential resources are known but not used; developed resources are surveyed and in use; stock cannot be used with present technology; reserves can be used with present technology but are not yet started.",
+        "Step 2: Solar energy in Rajasthan is abundant and known, but it is not fully harnessed, so it is a potential resource.",
+        "Step 3: Iron ore being mined in Odisha is surveyed and in use, so it is a developed resource.",
+        "Step 4: Hydrogen in water cannot be extracted economically with present technology on a large scale, so it is stock.",
+        "Step 5: River water identified for a hydel project is usable with present technology but the project has not started, so it is a reserve."
       ],
-      "board_mode": "Write the formula, then show each division with units. State the final comparison in a complete sentence.",
-      "answer": "Country A has Rs 20,000 per person; Country B has Rs 30,000 per person, so Country B has the higher per capita income.",
-      "board_tip": "Keep the units consistent. Convert both incomes and populations to the same unit before dividing."
+      "board_mode": [
+        "State the four definitions in one line each.",
+        "Apply the test of technology and actual use to every item.",
+        "(i) Potential — known, not fully used.",
+        "(ii) Developed — surveyed and in use.",
+        "(iii) Stock — technology not available.",
+        "(iv) Reserve — technology available, use not started."
+      ],
+      "answer": "(i) Potential, (ii) Developed, (iii) Stock, (iv) Reserve.",
+      "board_tip": "Do not confuse stock with reserve. Stock is a technology problem; reserve is a decision or investment problem."
     },
     {
-      "id": "we-dev-2",
-      "title": "How an Average Hides Inequality",
-      "topic": "Limitations of per capita income",
-      "problem": "Country A has four citizens with annual incomes of Rs 10,000 each. Country B has four citizens with incomes of Rs 2,000, Rs 2,000, Rs 2,000, and Rs 34,000. Both have the same average income. Explain what the average hides.",
+      "id": "we-geo-2",
+      "title": "Reading a land-use table",
+      "topic": "Land-use interpretation",
+      "problem": "A district has a reporting area of 1000 sq km. Forest is 220 sq km, land not available for cultivation is 180 sq km, other uncultivated land is 120 sq km, fallow land is 80 sq km and net sown area is 400 sq km. Calculate the percentage of net sown area and comment on the land-use pattern.",
       "solution": [
-        "Step 1: Country A total income = 10,000 + 10,000 + 10,000 + 10,000 = Rs 40,000.",
-        "Step 2: Country A average = 40,000 / 4 = Rs 10,000.",
-        "Step 3: Country B total income = 2,000 + 2,000 + 2,000 + 34,000 = Rs 40,000.",
-        "Step 4: Country B average = 40,000 / 4 = Rs 10,000.",
-        "Step 5: The averages are equal, but in Country B three people earn only Rs 2,000 while one earns Rs 34,000.",
-        "Step 6: Per capita income therefore hides inequality and cannot show how income is distributed."
+        "Step 1: Check that the categories add up: 220 + 180 + 120 + 80 + 400 = 1000 sq km.",
+        "Step 2: Percentage of net sown area = (400 / 1000) x 100 = 40 per cent.",
+        "Step 3: Percentage of forest = (220 / 1000) x 100 = 22 per cent.",
+        "Step 4: The district has a large share of land not available for cultivation and other uncultivated land, which limits farming.",
+        "Step 5: Forest cover is below the desired one-third of the geographical area, so afforestation is needed."
       ],
-      "board_mode": "Show both totals and both averages. Then write one sentence explaining the distribution difference.",
-      "answer": "Both averages are Rs 10,000, but Country B is highly unequal: three people earn Rs 2,000 and one earns Rs 34,000.",
-      "board_tip": "Use the word 'average' carefully. Averages describe a typical value only when the distribution is not highly unequal."
+      "board_mode": [
+        "Write the formula: percentage = (part / whole) x 100.",
+        "Net sown area = 400 / 1000 x 100 = 40 per cent.",
+        "Forest = 220 / 1000 x 100 = 22 per cent.",
+        "Comment on the shares of cultivated, uncultivated and forest land.",
+        "Recommend afforestation and land reclamation where suitable."
+      ],
+      "answer": "Net sown area is 40 per cent and forest is 22 per cent; forest cover is below the desired one-third, so afforestation is needed.",
+      "board_tip": "Always check that the parts add up to the reporting area before calculating percentages."
     },
     {
-      "id": "we-dev-3",
-      "title": "Comparing Human Development",
-      "topic": "HDI dimensions",
-      "problem": "Country X has life expectancy of 70 years, average schooling of 8 years, and per capita income of $5,000. Country Y has life expectancy of 60 years, average schooling of 5 years, and per capita income of $8,000. Which country is likely to have higher human development, and why?",
+      "id": "we-geo-3",
+      "title": "Identifying black soil from clues",
+      "topic": "Soil types and crops",
+      "problem": "A farmer in the Deccan plateau grows cotton without irrigation. Identify the soil, state three of its properties and explain why it suits cotton.",
       "solution": [
-        "Step 1: HDI combines health, education, and standard of living.",
-        "Step 2: Country X is ahead on health (70 years versus 60 years) and education (8 years versus 5 years).",
-        "Step 3: Country Y is ahead on income ($8,000 versus $5,000).",
-        "Step 4: HDI gives weight to all three dimensions, so better health and education can outweigh a moderate income gap.",
-        "Step 5: Country X is therefore likely to have higher human development, though the exact HDI depends on the index formula.",
-        "Step 6: The comparison shows why income alone is not enough."
+        "Step 1: The Deccan plateau is covered by lava-derived black soil, also called regur or black cotton soil.",
+        "Step 2: It is clayey and has high moisture-retaining capacity, so it stays damp after rain.",
+        "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+        "Step 4: Cotton needs a long frost-free season and enough moisture; the moisture-holding black soil supports the crop in the dry Deccan.",
+        "Step 5: The soil becomes sticky when wet and develops cracks when dry, which helps aeration."
       ],
-      "board_mode": "Draw a three-row table for health, education, and income. Mark which country leads in each row, then give a reasoned conclusion.",
-      "answer": "Country X is likely to have higher human development because its health and education outcomes are much better, despite lower income.",
-      "board_tip": "Do not declare a winner from income alone. HDI requires a balanced comparison across all three dimensions."
+      "board_mode": [
+        "Identify the region and link it to lava-derived soil.",
+        "Name the soil: black or regur soil.",
+        "Give three properties: clayey, moisture-retentive, rich in calcium carbonate and magnesium.",
+        "Link the properties to cotton's water and nutrient needs."
+      ],
+      "answer": "Black or regur soil; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime, which suits cotton.",
+      "board_tip": "Black soil is not black because of humus. Its colour comes from iron compounds and lava parent material."
     },
     {
-      "id": "we-dev-4",
-      "title": "Groundwater Deficit and Sustainability",
-      "topic": "Sustainable use of renewable resources",
-      "problem": "A district extracts 120 units of groundwater each year while natural recharge is only 100 units. Calculate the annual deficit and the cumulative deficit over 10 years. Suggest two measures to make use sustainable.",
+      "id": "we-geo-4",
+      "title": "Gully erosion in the Chambal basin",
+      "topic": "Soil erosion and conservation",
+      "problem": "Explain how gully erosion develops in the Chambal region and suggest four conservation measures.",
       "solution": [
-        "Step 1: Annual deficit = extraction - recharge = 120 - 100 = 20 units.",
-        "Step 2: Cumulative deficit over 10 years = 20 x 10 = 200 units.",
-        "Step 3: A renewable resource is being used faster than it is renewed, so the water table will fall.",
-        "Step 4: Measure 1: recharge groundwater through rainwater harvesting and check dams.",
-        "Step 5: Measure 2: reduce demand through efficient irrigation, crop choice, and water-saving fixtures.",
-        "Step 6: Regulation of extraction and pricing can also help, but equity for small farmers must be considered."
+        "Step 1: The Chambal region has soft, easily erodible soil and sloping land.",
+        "Step 2: Removal of vegetation and overgrazing leave the surface bare.",
+        "Step 3: Heavy monsoon runoff concentrates in small channels and deepens them into gullies.",
+        "Step 4: Repeated widening and deepening produce badlands and ravines.",
+        "Step 5: Conservation measures include check dams, afforestation, contour ploughing, controlled grazing and rock dams."
       ],
-      "board_mode": "Show the annual deficit, then multiply by 10. Write the two measures as separate numbered points.",
-      "answer": "The annual deficit is 20 units and the 10-year deficit is 200 units; use rainwater harvesting and efficient irrigation to restore balance.",
-      "board_tip": "State the renewal condition clearly: sustainable use requires extraction to stay within recharge."
+      "board_mode": [
+        "State the physical conditions: soft soil, slope, heavy runoff.",
+        "State the human causes: deforestation and overgrazing.",
+        "Explain the process: channel deepening into gullies and ravines.",
+        "Give four measures: check dams, afforestation, contour ploughing, controlled grazing."
+      ],
+      "answer": "Bare sloping land with heavy runoff deepens channels into gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reduce the damage.",
+      "board_tip": "Link each conservation measure to the process it interrupts: check dams slow water, trees hold soil, contour ploughing reduces slope velocity."
     },
     {
-      "id": "we-dev-5",
-      "title": "Public Spending and Human Development",
-      "topic": "Public facilities",
-      "problem": "Two villages have the same total income of Rs 50 lakh. Village A spends 10% of its budget on health and education, while Village B spends 20%. Calculate the spending in each village and explain the likely difference in human development.",
+      "id": "we-geo-5",
+      "title": "Why resource planning matters",
+      "topic": "Resource planning and sustainability",
+      "problem": "Why is resource planning essential in a country like India? Explain with examples.",
       "solution": [
-        "Step 1: Village A spending = 10% of Rs 50 lakh = 0.10 x 50,00,000 = Rs 5,00,000.",
-        "Step 2: Village B spending = 20% of Rs 50 lakh = 0.20 x 50,00,000 = Rs 10,00,000.",
-        "Step 3: Village B spends Rs 5,00,000 more on health and education.",
-        "Step 4: Higher public spending can improve schools, clinics, and sanitation, raising health and education outcomes.",
-        "Step 5: Village B is therefore likely to have better human development even though both villages have the same income.",
-        "Step 6: Public facilities convert income into capabilities, so their provision matters alongside income."
+        "Step 1: Resources are unevenly distributed. Some regions have minerals, water or fertile soil while others do not.",
+        "Step 2: Without planning, rich regions may be over-exploited and poor regions may remain underdeveloped.",
+        "Step 3: Planning surveys resources, chooses suitable technology and links resource projects with national development plans.",
+        "Step 4: For example, bauxite in one region needs power, transport and trained workers before an aluminium industry can grow.",
+        "Step 5: Planning also protects resources for future use, which is the core of sustainable development."
       ],
-      "board_mode": "Calculate both amounts in one line each. Then link the higher spending to specific facilities such as schools and clinics.",
-      "answer": "Village A spends Rs 5,00,000 and Village B spends Rs 10,00,000; Village B is likely to have better human development.",
-      "board_tip": "Do not assume that equal income means equal development. Public spending changes access to health and education."
+      "board_mode": [
+        "Give the reason: uneven distribution of resources.",
+        "Explain the risk: over-use in some regions and under-use in others.",
+        "List the planning steps: inventory, technology, national plan, institutions.",
+        "Add one example linking a resource to infrastructure and skills.",
+        "Conclude with sustainable use for future generations."
+      ],
+      "answer": "Resource planning is essential because resources are unevenly distributed; it reduces regional imbalance, links resources with technology and infrastructure, and protects them for future use.",
+      "board_tip": "A strong answer links distribution, technology, institutions and sustainability in that order."
     }
   ],
   "exercises": {
-    "exercise_1_1": {
-      "title": "NCERT Exercise 1.1 - Meaning and Measurement of Development",
-      "objective": "Explain development goals and calculate per capita income",
+    "simple": {
+      "title": "NCERT Practice — Resource Basics",
+      "objective": "Define and classify resources and recall basic land and soil facts",
       "problems": [
         {
-          "id": "dev-ex1-1",
-          "question": "Define development.",
+          "id": "geo-ex-s-1",
+          "question": "Define a resource and give one example.",
           "difficulty": "simple",
-          "marks": 2,
           "solution": [
-            "Step 1: Development is a positive change that improves people's well-being.",
-            "Step 2: It includes higher income as well as better health, education, dignity, and security.",
-            "Step 3: It is judged by the lives people are able to lead."
+            "Step 1: A resource is anything available in the environment that can satisfy a human need.",
+            "Step 2: It must be technologically accessible, economically feasible and culturally acceptable.",
+            "Step 3: Example: solar energy used through solar panels, or water used for drinking and irrigation."
           ],
-          "final_answer": "Development is a positive change in people's well-being, covering income and non-income goals."
+          "final_answer": "A resource is anything in the environment that satisfies a human need and is technologically accessible, economically feasible and culturally acceptable; example: solar energy.",
+          "marks": 2
         },
         {
-          "id": "dev-ex1-2",
-          "question": "What is per capita income?",
+          "id": "geo-ex-s-2",
+          "question": "Differentiate between renewable and non-renewable resources with one example each.",
           "difficulty": "simple",
-          "marks": 2,
           "solution": [
-            "Step 1: National income is the total income of a country's residents in a year.",
-            "Step 2: Per capita income divides national income by population.",
-            "Step 3: It gives average income per person."
+            "Step 1: Renewable resources can be replenished or renewed within a human lifetime, such as solar energy, wind and water.",
+            "Step 2: Non-renewable resources take millions of years to form and are exhausted once used, such as coal and petroleum.",
+            "Step 3: Renewable resources can be used repeatedly if managed well; non-renewable resources need conservation and substitution."
           ],
-          "final_answer": "Per capita income is national income divided by population."
+          "final_answer": "Renewable resources can be replenished (solar, wind, water); non-renewable resources are exhaustible (coal, petroleum).",
+          "marks": 3
         },
         {
-          "id": "dev-ex1-3",
-          "question": "Name three non-income goals of development.",
+          "id": "geo-ex-s-3",
+          "question": "What is a stock? Give one example.",
           "difficulty": "simple",
-          "marks": 2,
           "solution": [
-            "Step 1: People want equal treatment and dignity.",
-            "Step 2: They want security and freedom.",
-            "Step 3: They also want health, education, and a clean environment."
+            "Step 1: Stock is material in the environment that can satisfy a human need but cannot be used because the required technology is not available.",
+            "Step 2: Example: hydrogen present in water cannot be extracted economically on a large scale with present technology."
           ],
-          "final_answer": "Examples include equality, freedom, security, dignity, health, and education."
+          "final_answer": "Stock is a resource that cannot yet be used because the technology is unavailable; example: hydrogen in water.",
+          "marks": 2
         },
         {
-          "id": "dev-ex1-4",
-          "question": "Why do different people have different development goals?",
-          "difficulty": "medium",
-          "marks": 3,
+          "id": "geo-ex-s-4",
+          "question": "Name two states where black soil is found.",
+          "difficulty": "simple",
           "solution": [
-            "Step 1: People occupy different social and economic positions.",
-            "Step 2: A worker may want higher wages and safety, while an owner may want more profit.",
-            "Step 3: A farmer may want irrigation, while a city resident may want public transport.",
-            "Step 4: Because interests differ, development goals can conflict."
+            "Step 1: Black soil is found in the Deccan trap region.",
+            "Step 2: It covers parts of Maharashtra, Madhya Pradesh, Gujarat and Chhattisgarh.",
+            "Step 3: Any two of these states are acceptable."
           ],
-          "final_answer": "Goals differ because people's needs, occupations, and interests differ, and they may conflict."
+          "final_answer": "Maharashtra and Madhya Pradesh, among other Deccan states.",
+          "marks": 1
         },
         {
-          "id": "dev-ex1-5",
-          "question": "A country has a national income of Rs 60,000 crore and a population of 3 crore. Calculate its per capita income.",
-          "difficulty": "medium",
-          "marks": 3,
+          "id": "geo-ex-s-5",
+          "question": "What is net sown area?",
+          "difficulty": "simple",
           "solution": [
-            "Step 1: Per capita income = national income / population.",
-            "Step 2: 60,000 crore / 3 crore = 20,000.",
-            "Step 3: The per capita income is Rs 20,000 per person per year."
+            "Step 1: Net sown area is the land actually sown with crops.",
+            "Step 2: It is counted only once in a year even if more than one crop is grown on the same land.",
+            "Step 3: It is a key indicator of the extent of cultivation in a region."
           ],
-          "final_answer": "Rs 20,000 per person per year."
+          "final_answer": "Net sown area is the land actually sown with crops, counted once even if multiple crops are grown in a year.",
+          "marks": 2
         },
         {
-          "id": "dev-ex1-6",
-          "question": "State three limitations of per capita income as a measure of development.",
-          "difficulty": "medium",
-          "marks": 3,
+          "id": "geo-ex-s-6",
+          "question": "State two causes of land degradation.",
+          "difficulty": "simple",
           "solution": [
-            "Step 1: It is an average and hides inequality in income distribution.",
-            "Step 2: It ignores health, education, and environmental quality.",
-            "Step 3: It does not value unpaid work or capture social security and dignity.",
-            "Step 4: It can rise even when the poor do not benefit."
+            "Step 1: Deforestation removes vegetation cover and exposes soil to erosion.",
+            "Step 2: Overgrazing removes grass cover and compacts the soil.",
+            "Step 3: Other causes include mining, over-irrigation and industrial effluents."
           ],
-          "final_answer": "It hides inequality, ignores health and education, and misses unpaid work and environmental costs."
+          "final_answer": "Deforestation and overgrazing, along with mining, over-irrigation and industrial pollution.",
+          "marks": 2
         }
       ]
     },
-    "exercise_1_2": {
-      "title": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability",
-      "objective": "Apply HDI, public facilities, and sustainable development concepts",
+    "medium": {
+      "title": "NCERT Practice — Land, Soil and Planning",
+      "objective": "Apply resource classification and explain land and soil processes",
       "problems": [
         {
-          "id": "dev-ex2-1",
-          "question": "What does the Human Development Index measure?",
-          "difficulty": "simple",
-          "marks": 2,
-          "solution": [
-            "Step 1: HDI measures human development across three dimensions.",
-            "Step 2: The dimensions are health, education, and standard of living.",
-            "Step 3: It is published by the United Nations Development Programme."
-          ],
-          "final_answer": "HDI measures health, education, and standard of living."
-        },
-        {
-          "id": "dev-ex2-2",
-          "question": "Define sustainable development.",
-          "difficulty": "simple",
-          "marks": 2,
-          "solution": [
-            "Step 1: Sustainable development meets present needs.",
-            "Step 2: It does not compromise the ability of future generations to meet their needs.",
-            "Step 3: It requires careful use of resources and protection of the environment."
-          ],
-          "final_answer": "Development that meets present needs without harming future generations' ability to meet theirs."
-        },
-        {
-          "id": "dev-ex2-3",
-          "question": "Explain the three components of HDI.",
+          "id": "geo-ex-m-1",
+          "question": "Distinguish between potential and developed resources.",
           "difficulty": "medium",
-          "marks": 3,
           "solution": [
-            "Step 1: Health is measured by life expectancy at birth.",
-            "Step 2: Education is measured by years of schooling.",
-            "Step 3: Standard of living is measured by per capita income.",
-            "Step 4: The three are combined into an index between 0 and 1."
+            "Step 1: Potential resources are known to exist but are not being used at present.",
+            "Step 2: Their use may need better technology, investment or infrastructure.",
+            "Step 3: Developed resources have been surveyed, their quantity is known, and they are being used with available technology.",
+            "Step 4: Example: wind energy in a remote area is potential until turbines and transmission lines are installed; a working wind farm is a developed resource."
           ],
-          "final_answer": "HDI combines life expectancy, schooling, and per capita income."
+          "final_answer": "Potential resources are known but unused; developed resources are surveyed and in use with available technology.",
+          "marks": 3
         },
         {
-          "id": "dev-ex2-4",
-          "question": "Why are public facilities important for development?",
+          "id": "geo-ex-m-2",
+          "question": "Describe any three measures of soil conservation.",
           "difficulty": "medium",
-          "marks": 3,
           "solution": [
-            "Step 1: Public facilities such as schools and hospitals improve health and education.",
-            "Step 2: They reduce inequality because poor households can access essential services.",
-            "Step 3: They create benefits for society as a whole, such as immunisation and sanitation.",
-            "Step 4: Markets may not provide these facilities adequately because private providers may exclude the poor."
+            "Step 1: Contour ploughing: ploughing along the contours of a slope slows runoff and reduces soil wash.",
+            "Step 2: Terrace farming: cutting step-like fields on hills reduces the speed of water and traps soil.",
+            "Step 3: Shelter belts: rows of trees reduce wind speed and protect fields from wind erosion.",
+            "Step 4: Other measures include check dams, strip cropping, mulching and crop rotation."
           ],
-          "final_answer": "They improve health and education, reduce inequality, and provide society-wide benefits that markets may underprovide."
+          "final_answer": "Contour ploughing, terrace farming and shelter belts, along with check dams and crop rotation, conserve soil.",
+          "marks": 3
         },
         {
-          "id": "dev-ex2-5",
-          "question": "Country A has national income of Rs 40,000 crore and population 2 crore. Country B has national income of Rs 60,000 crore and population 5 crore. Calculate both per capita incomes and comment on whether income alone can compare their development.",
-          "difficulty": "complex",
-          "marks": 5,
+          "id": "geo-ex-m-3",
+          "question": "Why is black soil called regur soil? Give three of its characteristics.",
+          "difficulty": "medium",
           "solution": [
-            "Step 1: Country A per capita income = 40,000 / 2 = Rs 20,000.",
-            "Step 2: Country B per capita income = 60,000 / 5 = Rs 12,000.",
-            "Step 3: Country A has the higher per capita income.",
-            "Step 4: Income alone cannot compare development because it ignores health, education, and inequality.",
-            "Step 5: A country with lower income but better public services may have higher human development."
+            "Step 1: Black soil is called regur soil because it is formed from lava in the Deccan trap region and is ideal for cotton.",
+            "Step 2: It is clayey and has high moisture-retaining capacity.",
+            "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+            "Step 4: It becomes sticky when wet and develops cracks when dry, which helps aeration."
           ],
-          "final_answer": "Country A: Rs 20,000; Country B: Rs 12,000. Income alone is insufficient because health, education, and distribution also matter."
+          "final_answer": "It is lava-derived and cotton-friendly; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime.",
+          "marks": 3
         },
         {
-          "id": "dev-ex2-6",
-          "question": "A district extracts 150 units of groundwater each year while recharge is 120 units. Calculate the annual and five-year deficits and suggest two corrective measures.",
-          "difficulty": "complex",
-          "marks": 5,
+          "id": "geo-ex-m-4",
+          "question": "Explain India's land-use pattern and state why forest area should increase.",
+          "difficulty": "medium",
           "solution": [
-            "Step 1: Annual deficit = 150 - 120 = 30 units.",
-            "Step 2: Five-year deficit = 30 x 5 = 150 units.",
-            "Step 3: Extraction exceeds recharge, so the water table will fall.",
-            "Step 4: Measure 1: rainwater harvesting and recharge pits.",
-            "Step 5: Measure 2: efficient irrigation and regulation of extraction.",
-            "Step 6: Crop choices and public awareness can reduce demand further."
+            "Step 1: India's reporting area is divided into forest land, land not available for cultivation, other uncultivated land, fallow land and net sown area.",
+            "Step 2: Net sown area is about 46 per cent of the reporting area.",
+            "Step 3: Forest cover is below the desired one-third of the geographical area.",
+            "Step 4: Forests protect soil and water, support biodiversity and moderate climate.",
+            "Step 5: Increasing forest cover therefore improves ecological stability and long-term productivity."
           ],
-          "final_answer": "Annual deficit 30 units; five-year deficit 150 units; use rainwater harvesting and efficient irrigation."
+          "final_answer": "Net sown area is about 46 per cent and forest cover is below the desired one-third; forests check erosion, support biodiversity and regulate water.",
+          "marks": 5
+        },
+        {
+          "id": "geo-ex-m-5",
+          "question": "Explain the statement: Resources are a function of human activities.",
+          "difficulty": "medium",
+          "solution": [
+            "Step 1: A substance in nature becomes a resource only when people can use it.",
+            "Step 2: Technology converts potential into developed resources, for example solar panels turning sunlight into electricity.",
+            "Step 3: Institutions provide finance, transport, markets and rules that make resource use possible.",
+            "Step 4: Human skills and knowledge are therefore central to resource creation and management."
+          ],
+          "final_answer": "Resources become usable through human technology, capital and institutions, so they are a function of human activities.",
+          "marks": 3
+        },
+        {
+          "id": "geo-ex-m-6",
+          "question": "Distinguish between sheet erosion and gully erosion.",
+          "difficulty": "medium",
+          "solution": [
+            "Step 1: Sheet erosion removes a thin layer of topsoil over a wide area by flowing water.",
+            "Step 2: Gully erosion cuts deep channels where runoff concentrates.",
+            "Step 3: Sheet erosion is less visible but widespread; gully erosion is highly visible and can create badlands.",
+            "Step 4: Both are accelerated by loss of vegetation cover."
+          ],
+          "final_answer": "Sheet erosion removes a thin topsoil layer over a wide area; gully erosion cuts deep channels and can form ravines.",
+          "marks": 3
         }
       ]
     },
-    "exercise_1_3": {
-      "title": "NCERT Exercise 1.3 - Evaluating Development Outcomes",
-      "objective": "Evaluate claims about income, human development, and sustainability",
+    "complex": {
+      "title": "NCERT Practice — Case Studies and Evaluation",
+      "objective": "Evaluate resource planning, land degradation and sustainable development",
       "problems": [
         {
-          "id": "dev-ex3-1",
-          "question": "What is life expectancy?",
-          "difficulty": "simple",
-          "marks": 2,
-          "solution": [
-            "Step 1: Life expectancy is the average number of years a person is expected to live.",
-            "Step 2: It is calculated from mortality conditions at birth.",
-            "Step 3: It is used as an indicator of health in HDI."
-          ],
-          "final_answer": "Life expectancy is the average number of years a person is expected to live."
-        },
-        {
-          "id": "dev-ex3-2",
-          "question": "Explain a conflict between two development goals with an example.",
-          "difficulty": "medium",
-          "marks": 3,
-          "solution": [
-            "Step 1: A dam can provide irrigation and electricity, which are development goals.",
-            "Step 2: It can also displace families and damage forests, which harms other development goals.",
-            "Step 3: The same project creates benefits for some and losses for others.",
-            "Step 4: Resettlement, compensation, and environmental safeguards are needed to balance the goals."
-          ],
-          "final_answer": "A dam may raise irrigation and power but displace people and damage forests, so goals conflict."
-        },
-        {
-          "id": "dev-ex3-3",
-          "question": "\"Higher per capita income always means higher development.\" Evaluate this statement.",
+          "id": "geo-ex-c-1",
+          "question": "India has vast resources, yet many regions face scarcity. Explain with reference to distribution and resource planning.",
           "difficulty": "complex",
-          "marks": 5,
           "solution": [
-            "Step 1: Higher income can improve access to food, housing, and services.",
-            "Step 2: But per capita income is an average and can hide inequality.",
-            "Step 3: It ignores health, education, safety, and environmental quality.",
-            "Step 4: A high-income country may have poor public services or severe pollution.",
-            "Step 5: Development should be judged by human outcomes as well as income, so the statement is not always true."
+            "Step 1: India has a large resource base, including minerals, water, forests and fertile land.",
+            "Step 2: These resources are unevenly distributed: some regions are rich in minerals, others in water or fertile soil.",
+            "Step 3: Regions without the needed resource face scarcity even when the country as a whole is resource-rich.",
+            "Step 4: Lack of technology, investment and infrastructure can keep potential resources unused.",
+            "Step 5: Resource planning can survey resources, build infrastructure, train people and link resource use with national development.",
+            "Step 6: Sustainable use prevents over-exploitation and protects resources for future generations."
           ],
-          "final_answer": "Not always; income is important but averages can hide inequality and ignore health, education, and environment."
+          "final_answer": "Scarcity in a resource-rich country arises from uneven distribution and weak planning; surveys, infrastructure, technology, institutions and sustainable use reduce it.",
+          "marks": 5
         },
         {
-          "id": "dev-ex3-4",
-          "question": "A state has high average income but poor government schools and hospitals. Explain why it may still have low human development.",
+          "id": "geo-ex-c-2",
+          "question": "Explain the formation of ravines in the Chambal basin and describe four measures to reclaim the land.",
           "difficulty": "complex",
-          "marks": 5,
           "solution": [
-            "Step 1: High average income does not guarantee that public services are good.",
-            "Step 2: Poor schools reduce literacy and skills, lowering the education dimension of HDI.",
-            "Step 3: Poor hospitals raise mortality and reduce life expectancy, lowering the health dimension.",
-            "Step 4: If income is unequally distributed, many households cannot buy private substitutes.",
-            "Step 5: Human development therefore depends on public provision and distribution, not income alone."
+            "Step 1: The basin has soft, erodible soil and sloping land.",
+            "Step 2: Deforestation and overgrazing leave the surface bare.",
+            "Step 3: Heavy monsoon runoff concentrates in channels and deepens them into gullies.",
+            "Step 4: Repeated erosion widens the gullies into ravines and badlands.",
+            "Step 5: Check dams and rock dams slow water and trap silt.",
+            "Step 6: Afforestation, contour ploughing and controlled grazing stabilise the slopes and prevent further loss."
           ],
-          "final_answer": "Because human development depends on health and education, which poor public services fail to deliver."
+          "final_answer": "Bare sloping land with heavy runoff forms gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reclaim and protect the land.",
+          "marks": 5
         },
         {
-          "id": "dev-ex3-5",
-          "question": "Country X has per capita income $4,000, life expectancy 72 years, and schooling 9 years. Country Y has per capita income $7,000, life expectancy 61 years, and schooling 5 years. Which is likely to have higher human development and why?",
+          "id": "geo-ex-c-3",
+          "question": "Compare alluvial soil and laterite soil with respect to formation, properties and crops.",
           "difficulty": "complex",
-          "marks": 5,
           "solution": [
-            "Step 1: Country Y has higher income by $3,000 per person.",
-            "Step 2: Country X has a health advantage of 11 years of life expectancy.",
-            "Step 3: Country X has an education advantage of 4 years of schooling.",
-            "Step 4: HDI weights health and education alongside income.",
-            "Step 5: Country X is likely to have higher human development because its health and education advantages are large."
+            "Step 1: Alluvial soil is deposited by rivers in plains and deltas; laterite soil forms in hot, wet areas through intense leaching.",
+            "Step 2: Alluvial soil is fertile, rich in potash, lime and phosphoric acid but poor in humus; laterite soil is acidic, low in nutrients and low in humus.",
+            "Step 3: Alluvial soil supports rice, wheat and sugarcane; laterite soil suits tea, coffee and cashew with fertiliser and irrigation.",
+            "Step 4: Alluvial soil is deep and productive; laterite soil needs careful management."
           ],
-          "final_answer": "Country X is likely higher because its health and education outcomes outweigh Country Y's income advantage."
+          "final_answer": "Alluvial soil is river-deposited, fertile and good for rice and wheat; laterite soil is leached, acidic and used for tea, coffee and cashew with fertiliser.",
+          "marks": 5
         },
         {
-          "id": "dev-ex3-6",
-          "question": "A city uses 200 units of water per day while recharge is 150 units. Calculate the daily and annual deficits and suggest two policies for sustainable water use.",
+          "id": "geo-ex-c-4",
+          "question": "How does over-irrigation lead to land degradation? Suggest three remedies.",
           "difficulty": "complex",
-          "marks": 5,
           "solution": [
-            "Step 1: Daily deficit = 200 - 150 = 50 units.",
-            "Step 2: Annual deficit = 50 x 365 = 18,250 units.",
-            "Step 3: The city is using water faster than it is renewed.",
-            "Step 4: Policy 1: rainwater harvesting and recharge of aquifers.",
-            "Step 5: Policy 2: reduce demand through leak repair, efficient fixtures, and water pricing.",
-            "Step 6: Recycling treated water for non-drinking uses can also reduce pressure."
+            "Step 1: Excess irrigation raises the water table.",
+            "Step 2: Capillary action brings salts to the surface, causing salinity and alkalinity.",
+            "Step 3: Waterlogging reduces air in the soil and harms roots.",
+            "Step 4: Remedies include efficient drip or sprinkler irrigation, proper drainage and growing salt-tolerant crops.",
+            "Step 5: Crop rotation and organic matter improve soil structure and reduce dependence on heavy irrigation."
           ],
-          "final_answer": "Daily deficit 50 units; annual deficit 18,250 units; use rainwater harvesting and demand management."
+          "final_answer": "Over-irrigation causes waterlogging and salinity; drip irrigation, drainage and salt-tolerant crops reduce the damage.",
+          "marks": 5
+        },
+        {
+          "id": "geo-ex-c-5",
+          "question": "Describe the main steps of resource planning in India.",
+          "difficulty": "complex",
+          "solution": [
+            "Step 1: Identification and inventory of resources through surveys, mapping and qualitative and quantitative estimation.",
+            "Step 2: Preparing a planning structure with appropriate technology, skills and infrastructure.",
+            "Step 3: Matching resource development plans with national development plans.",
+            "Step 4: Building institutional arrangements for implementation and monitoring.",
+            "Step 5: Developing human resources through education and training.",
+            "Step 6: Reviewing outcomes and adjusting plans for sustainability."
+          ],
+          "final_answer": "Inventory, planning structure, alignment with national plans, institutions and human resource development, followed by review.",
+          "marks": 5
+        },
+        {
+          "id": "geo-ex-c-6",
+          "question": "Explain sustainable development and state the significance of the Rio Earth Summit and Agenda 21.",
+          "difficulty": "complex",
+          "solution": [
+            "Step 1: Sustainable development means meeting present needs without compromising the ability of future generations to meet their own needs.",
+            "Step 2: It balances economic growth, social equity and environmental protection.",
+            "Step 3: The Rio Earth Summit of 1992 brought countries together to discuss environment and development.",
+            "Step 4: Agenda 21 is a global action plan for sustainable development adopted at the summit.",
+            "Step 5: It encourages local participation, resource conservation and integrated planning."
+          ],
+          "final_answer": "Sustainable development uses resources without harming future generations; the 1992 Rio Summit and Agenda 21 promoted global and local action for it.",
+          "marks": 5
         }
       ]
     }
@@ -513,633 +533,628 @@
   "quizzes": {
     "simple": [
       {
-        "id": "q-dev-s-1",
-        "question": "Development means:",
+        "id": "q-geo-s-1",
+        "question": "Which of the following is a renewable resource?",
         "options": [
-          "Improvement in people's well-being",
-          "Only an increase in exports",
-          "Only growth of factories",
-          "Only a rise in population"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "Development includes income and non-income improvements in people's lives.",
-          "wrong_options": {
-            "1": "Exports are only one part of the economy.",
-            "2": "Factories are a means, not the whole meaning.",
-            "3": "Population growth is not development by itself."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-2",
-        "question": "Per capita income is:",
-        "options": [
-          "National income divided by population",
-          "Population divided by national income",
-          "Total exports minus imports",
-          "Total savings of households"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "It divides total national income by the number of people.",
-          "wrong_options": {
-            "1": "This reverses the formula.",
-            "2": "That is the trade balance.",
-            "3": "Savings are only one part of income."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-3",
-        "question": "Which is a non-income goal of development?",
-        "options": [
-          "Dignity and equality",
-          "Higher exports",
-          "More factory output",
-          "Larger bank balances"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "Dignity and equality are social goals beyond income.",
-          "wrong_options": {
-            "1": "Exports are an economic measure.",
-            "2": "Factory output is production.",
-            "3": "Bank balances are income or wealth."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-4",
-        "question": "HDI measures development using:",
-        "options": [
-          "Health, education, and income",
-          "Only income",
-          "Only education",
-          "Only life expectancy"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "HDI combines life expectancy, schooling, and per capita income.",
-          "wrong_options": {
-            "1": "Income alone is not HDI.",
-            "2": "Education is only one dimension.",
-            "3": "Health is only one dimension."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-5",
-        "question": "Sustainable development cares about:",
-        "options": [
-          "Future generations",
-          "Only present profits",
-          "Only urban areas",
-          "Only exports"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "It meets present needs without compromising future generations.",
-          "wrong_options": {
-            "1": "Short-term profit can undermine sustainability.",
-            "2": "It applies to all areas and people.",
-            "3": "Exports are not the defining concern."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-6",
-        "question": "A public facility is:",
-        "options": [
-          "A government-supported school or hospital",
-          "A private luxury car",
-          "A personal savings account",
-          "A family business"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "Public facilities are essential services provided or supported by the government.",
-          "wrong_options": {
-            "1": "A private car is a consumer good.",
-            "2": "A savings account is a private financial asset.",
-            "3": "A family business is private."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-7",
-        "question": "An average income can hide:",
-        "options": [
-          "Inequality in income distribution",
-          "The country's population",
-          "The year of measurement",
-          "The currency used"
-        ],
-        "correct": 0,
-        "explanation": {
-          "correct": "A few very high incomes can raise the average while most people remain poor.",
-          "wrong_options": {
-            "1": "Population is used in the calculation.",
-            "2": "The year is usually stated.",
-            "3": "The currency can be converted."
-          }
-        }
-      },
-      {
-        "id": "q-dev-s-8",
-        "question": "Which resource is renewable?",
-        "options": [
-          "Groundwater",
           "Coal",
+          "Solar energy",
           "Petroleum",
           "Natural gas"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": {
-          "correct": "Groundwater is renewed by rainfall and recharge, though it can be depleted by overuse.",
+          "correct": "Solar energy is continuously replenished by the Sun, so it is renewable.",
           "wrong_options": {
-            "1": "Coal is non-renewable.",
-            "2": "Petroleum is non-renewable.",
-            "3": "Natural gas is non-renewable."
+            "0": "Coal is a fossil fuel and is non-renewable.",
+            "2": "Petroleum is a fossil fuel and is non-renewable.",
+            "3": "Natural gas is a fossil fuel and is non-renewable."
           }
         }
       },
       {
-        "id": "q-dev-s-9",
-        "question": "Life expectancy is an indicator of:",
+        "id": "q-geo-s-2",
+        "question": "Black soil is most suitable for which crop?",
         "options": [
-          "Health",
-          "Trade",
-          "Industrial output",
-          "Bank credit"
+          "Cotton",
+          "Tea",
+          "Rice",
+          "Jute"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "It measures how long people are expected to live, reflecting health conditions.",
+          "correct": "Black or regur soil is clayey and moisture-retentive, which suits cotton.",
           "wrong_options": {
-            "1": "Trade is measured by exports and imports.",
-            "2": "Industrial output is a production measure.",
-            "3": "Credit is a financial measure."
+            "1": "Tea prefers well-drained laterite slopes.",
+            "2": "Rice needs abundant water and is grown mainly on alluvial soil.",
+            "3": "Jute grows on alluvial soil in humid regions."
           }
         }
       },
       {
-        "id": "q-dev-s-10",
-        "question": "Which organization publishes the Human Development Report?",
+        "id": "q-geo-s-3",
+        "question": "Which soil is formed by intense leaching in areas of heavy rainfall?",
         "options": [
-          "UNDP",
-          "WTO",
-          "IMF only",
-          "World Bank only"
+          "Laterite soil",
+          "Alluvial soil",
+          "Black soil",
+          "Arid soil"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "The United Nations Development Programme publishes the Human Development Report.",
+          "correct": "Heavy rain leaches nutrients from laterite soil, leaving it acidic and low in fertility.",
           "wrong_options": {
-            "1": "WTO deals with trade rules.",
-            "2": "The IMF focuses on macroeconomic and financial stability.",
-            "3": "The World Bank publishes other development data, but HDR is UNDP."
+            "1": "Alluvial soil is deposited by rivers, not formed by leaching.",
+            "2": "Black soil forms from lava.",
+            "3": "Arid soil forms in dry regions with little leaching."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-4",
+        "question": "Net sown area refers to land:",
+        "options": [
+          "Used for growing crops",
+          "Covered by forests",
+          "Used for grazing",
+          "Occupied by buildings"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "Net sown area is the land actually sown with crops, counted once even if multiple crops are grown.",
+          "wrong_options": {
+            "1": "Forest land is a separate land-use category.",
+            "2": "Grazing land is part of other uncultivated land.",
+            "3": "Built-up land is not available for cultivation."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-5",
+        "question": "Which of the following is a non-renewable resource?",
+        "options": [
+          "Wind",
+          "Coal",
+          "Solar energy",
+          "Water"
+        ],
+        "correct": 1,
+        "explanation": {
+          "correct": "Coal takes millions of years to form and is exhausted once used.",
+          "wrong_options": {
+            "0": "Wind is continuously replenished.",
+            "2": "Solar energy is continuously available.",
+            "3": "Water is renewable when managed sustainably."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-6",
+        "question": "Contour ploughing is used mainly to:",
+        "options": [
+          "Reduce soil erosion on slopes",
+          "Increase soil salinity",
+          "Remove humus",
+          "Speed up leaching"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "Ploughing along contours slows runoff and reduces soil wash on slopes.",
+          "wrong_options": {
+            "1": "It does not increase salinity.",
+            "2": "It helps retain organic matter rather than remove it.",
+            "3": "Leaching is a soil-forming process, not the aim of contour ploughing."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-7",
+        "question": "Which state is known for laterite soil?",
+        "options": [
+          "Kerala",
+          "Punjab",
+          "Haryana",
+          "Uttar Pradesh"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "Kerala's heavy rainfall and high temperature produce laterite soil.",
+          "wrong_options": {
+            "1": "Punjab is dominated by alluvial soil.",
+            "2": "Haryana is dominated by alluvial soil.",
+            "3": "Uttar Pradesh is dominated by alluvial soil."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-8",
+        "question": "A village pond is an example of:",
+        "options": [
+          "Community resource",
+          "Individual resource",
+          "National resource",
+          "International resource"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "A village pond is used by the whole community, so it is a community resource.",
+          "wrong_options": {
+            "1": "An individual resource is privately owned, such as a house.",
+            "2": "National resources include roads and railways.",
+            "3": "International resources lie beyond national jurisdiction."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-9",
+        "question": "Which of the following is an abiotic resource?",
+        "options": [
+          "Minerals",
+          "Forests",
+          "Fish",
+          "Cattle"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "Minerals are non-living, so they are abiotic resources.",
+          "wrong_options": {
+            "1": "Forests are biotic.",
+            "2": "Fish are biotic.",
+            "3": "Cattle are biotic."
+          }
+        }
+      },
+      {
+        "id": "q-geo-s-10",
+        "question": "Which soil covers the northern plains of India?",
+        "options": [
+          "Alluvial soil",
+          "Laterite soil",
+          "Red soil",
+          "Arid soil"
+        ],
+        "correct": 0,
+        "explanation": {
+          "correct": "Rivers deposit alluvial soil across the northern plains.",
+          "wrong_options": {
+            "1": "Laterite soil is typical of hot, wet regions.",
+            "2": "Red soil is common on crystalline rocks in peninsular India.",
+            "3": "Arid soil is found in dry western regions."
           }
         }
       }
     ],
     "medium": [
       {
-        "id": "q-dev-m-1",
-        "question": "Why can two countries with the same per capita income have different development levels?",
+        "id": "q-geo-m-1",
+        "question": "Which pair is correctly matched?",
         "options": [
-          "They may differ in health, education, and inequality",
-          "They must have the same population",
-          "They must have the same exports",
-          "Income is the only measure"
+          "Potential resource — solar energy in Rajasthan",
+          "Stock — iron ore being mined",
+          "Reserve — hydrogen in water",
+          "Developed — untapped wind energy"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Development also depends on public services, distribution, and human outcomes.",
+          "correct": "Solar energy in Rajasthan is abundant and known but not fully used, so it is potential.",
           "wrong_options": {
-            "1": "Population can differ; the average already divides by it.",
-            "2": "Exports are not the only difference.",
-            "3": "Income is not the only measure."
+            "1": "Iron ore being mined is a developed resource.",
+            "2": "Hydrogen in water is stock because technology is not available.",
+            "3": "Untapped wind energy is potential, not developed."
           }
         }
       },
       {
-        "id": "q-dev-m-2",
-        "question": "National income is Rs 90,000 crore and population is 3 crore. Per capita income is:",
+        "id": "q-geo-m-2",
+        "question": "The difference between stock and reserve is that a reserve:",
         "options": [
-          "Rs 30,000",
-          "Rs 27,000",
-          "Rs 3,000",
-          "Rs 90,000"
+          "Can be used with existing technology but is not yet started",
+          "Is always renewable",
+          "Is found only in oceans",
+          "Cannot be used at all"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "90,000 / 3 = 30,000.",
+          "correct": "A reserve is part of stock that can be used with present technology but has not been tapped.",
           "wrong_options": {
-            "1": "This is not the result of the division.",
-            "2": "This divides by 30 instead of 3.",
-            "3": "This is total income, not per person."
+            "1": "Reserves can be renewable or non-renewable.",
+            "2": "Reserves are not limited to oceans.",
+            "3": "Stock cannot be used at all; reserves can be used."
           }
         }
       },
       {
-        "id": "q-dev-m-3",
-        "question": "Which pair correctly matches an HDI dimension with its indicator?",
+        "id": "q-geo-m-3",
+        "question": "Ravines in the Chambal basin are the result of:",
         "options": [
-          "Health - life expectancy",
-          "Health - exports",
-          "Education - inflation",
-          "Income - literacy"
+          "Gully erosion",
+          "Sheet erosion",
+          "Wind erosion",
+          "Leaching"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Life expectancy is the health indicator in HDI.",
+          "correct": "Concentrated runoff cuts deep gullies that widen into ravines.",
           "wrong_options": {
-            "1": "Exports are a trade measure.",
-            "2": "Inflation is a price measure.",
-            "3": "Literacy is an education indicator, not income."
+            "1": "Sheet erosion removes a thin layer rather than deep channels.",
+            "2": "Wind erosion is dominant in dry sandy regions.",
+            "3": "Leaching removes dissolved nutrients, not land in channels."
           }
         }
       },
       {
-        "id": "q-dev-m-4",
-        "question": "Public facilities reduce inequality mainly by:",
+        "id": "q-geo-m-4",
+        "question": "Shelter belts are planted mainly to:",
         "options": [
-          "Giving everyone access to essential services",
-          "Raising only private profits",
-          "Increasing exports",
-          "Reducing population"
+          "Check wind erosion",
+          "Increase rainfall",
+          "Increase soil salinity",
+          "Encourage leaching"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Schools, hospitals, and water supply improve access for poor households.",
+          "correct": "Rows of trees reduce wind speed and protect soil and crops.",
           "wrong_options": {
-            "1": "Private profit is not the aim of public facilities.",
-            "2": "Exports are unrelated to the main mechanism.",
-            "3": "Population reduction is not the purpose."
+            "1": "They do not reliably increase rainfall.",
+            "2": "They help reduce salinity by lowering wind evaporation.",
+            "3": "They do not encourage leaching."
           }
         }
       },
       {
-        "id": "q-dev-m-5",
-        "question": "A development project that benefits one group and harms another shows that:",
+        "id": "q-geo-m-5",
+        "question": "Land not available for cultivation includes:",
         "options": [
-          "Development goals can conflict",
-          "All goals are identical",
-          "Income is irrelevant",
-          "Sustainability is impossible"
+          "Barren and waste land",
+          "Net sown area",
+          "Fallow land",
+          "Pasture land"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Different people can gain or lose from the same project.",
+          "correct": "Barren and waste land, and land occupied by buildings, roads and industry, are not available for cultivation.",
           "wrong_options": {
-            "1": "Goals are not always identical.",
-            "2": "Income still matters, but it is not the only issue.",
-            "3": "Conflict does not make sustainability impossible."
+            "1": "Net sown area is cultivated land.",
+            "2": "Fallow land is temporarily uncultivated but can be cultivated.",
+            "3": "Pasture land is part of other uncultivated land."
           }
         }
       },
       {
-        "id": "q-dev-m-6",
-        "question": "Extracting groundwater faster than it recharges is:",
+        "id": "q-geo-m-6",
+        "question": "Which of the following is NOT a cause of land degradation?",
         "options": [
-          "Unsustainable",
-          "Sustainable",
-          "Income equality",
-          "Human development"
+          "Crop rotation",
+          "Overgrazing",
+          "Mining",
+          "Over-irrigation"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Use exceeds renewal, so the resource will be depleted.",
+          "correct": "Crop rotation improves soil fertility and is not a cause of degradation.",
           "wrong_options": {
-            "1": "Sustainable use stays within recharge.",
-            "2": "This is a resource issue, not equality.",
-            "3": "It undermines long-term development."
+            "1": "Overgrazing removes vegetation cover.",
+            "2": "Mining destroys land and leaves spoil heaps.",
+            "3": "Over-irrigation causes waterlogging and salinity."
           }
         }
       },
       {
-        "id": "q-dev-m-7",
-        "question": "Which statement about HDI is correct?",
+        "id": "q-geo-m-7",
+        "question": "Alluvial soil is relatively poor in:",
         "options": [
-          "It gives weight to health and education as well as income",
-          "It uses only income",
-          "It measures only pollution",
-          "It is published by the WTO"
+          "Humus",
+          "Potash",
+          "Lime",
+          "Phosphoric acid"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "HDI is a composite index of health, education, and income.",
+          "correct": "Alluvial soil is rich in potash, lime and phosphoric acid but poor in humus.",
           "wrong_options": {
-            "1": "Income is only one dimension.",
-            "2": "Pollution is not an HDI dimension.",
-            "3": "HDI is published by UNDP."
+            "1": "Alluvial soil is rich in potash.",
+            "2": "Alluvial soil is rich in lime.",
+            "3": "Alluvial soil is rich in phosphoric acid."
           }
         }
       },
       {
-        "id": "q-dev-m-8",
-        "question": "Why is per capita income not a complete measure of development?",
+        "id": "q-geo-m-8",
+        "question": "Black soil is formed from:",
         "options": [
-          "It ignores distribution, health, and education",
-          "It is impossible to calculate",
-          "It always falls over time",
-          "It measures only exports"
+          "Lava",
+          "River deposits",
+          "Leached rock",
+          "Wind-blown sand"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "It is an average and does not capture human or environmental outcomes.",
+          "correct": "Black soil forms from the weathering of lava in the Deccan trap region.",
           "wrong_options": {
-            "1": "It can be calculated from income and population.",
-            "2": "It can rise or fall.",
-            "3": "It covers total income, not only exports."
+            "1": "River deposits form alluvial soil.",
+            "2": "Leaching is associated with laterite soil.",
+            "3": "Wind-blown sand is associated with arid soil."
           }
         }
       },
       {
-        "id": "q-dev-m-9",
-        "question": "A country with high income but short life expectancy likely has:",
+        "id": "q-geo-m-9",
+        "question": "Roads and railways are examples of:",
         "options": [
-          "Weak health outcomes despite high income",
-          "No income problem",
-          "Perfect human development",
-          "No inequality"
+          "National resources",
+          "Individual resources",
+          "Community resources",
+          "International resources"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "High income does not guarantee good health services or healthy living conditions.",
+          "correct": "Roads and railways are owned and used by the nation as a whole.",
           "wrong_options": {
-            "1": "Income may be high, but health is poor.",
-            "2": "HDI would reflect the health weakness.",
-            "3": "High income can coexist with inequality."
+            "1": "Individual resources are privately owned.",
+            "2": "Community resources belong to a local community.",
+            "3": "International resources lie beyond national jurisdiction."
           }
         }
       },
       {
-        "id": "q-dev-m-10",
-        "question": "The Brundtland definition of sustainable development refers to:",
+        "id": "q-geo-m-10",
+        "question": "Which practice is NOT a soil conservation method?",
         "options": [
-          "Present needs without compromising future generations",
-          "Maximum present production",
-          "Only renewable energy",
-          "Only recycling"
+          "Shifting cultivation",
+          "Contour ploughing",
+          "Terrace farming",
+          "Strip cropping"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "It balances present needs with the ability of future generations to meet theirs.",
+          "correct": "Shifting cultivation removes vegetation and can accelerate erosion.",
           "wrong_options": {
-            "1": "Maximum present production can be unsustainable.",
-            "2": "Renewable energy is one means, not the whole definition.",
-            "3": "Recycling is one practice, not the definition."
+            "1": "Contour ploughing reduces runoff.",
+            "2": "Terrace farming reduces slope erosion.",
+            "3": "Strip cropping reduces erosion between crop strips."
           }
         }
       }
     ],
     "complex": [
       {
-        "id": "q-dev-x-1",
-        "question": "Country A has incomes 5, 5, 5, 5 and Country B has incomes 1, 1, 1, 17. Both average 5. Which is more unequal?",
+        "id": "q-geo-x-1",
+        "question": "Which is the correct order of resource planning steps?",
         "options": [
-          "Country B",
-          "Country A",
-          "Both are equal",
-          "Cannot be compared"
+          "Identification and inventory → planning structure → matching with national plans → institutional setup",
+          "Institutional setup → identification → planning → national plans",
+          "Matching with national plans → identification → institutions → planning",
+          "Planning structure → institutions → identification → national plans"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Country B has three people at 1 and one at 17, so its distribution is far more unequal.",
+          "correct": "Planning begins with knowing what exists, then builds a structure, aligns with national plans and creates institutions.",
           "wrong_options": {
-            "1": "Country A has equal incomes.",
-            "2": "The averages are equal, but distributions differ.",
-            "3": "The distributions can be compared."
+            "1": "Institutions come after inventory and planning.",
+            "2": "Inventory must come before matching with national plans.",
+            "3": "Identification must come before planning structure."
           }
         }
       },
       {
-        "id": "q-dev-x-2",
-        "question": "A country's national income is Rs 1,20,000 crore and population is 4 crore. Per capita income is:",
+        "id": "q-geo-x-2",
+        "question": "If net sown area is 400 sq km out of a 1000 sq km reporting area, the percentage is:",
         "options": [
-          "Rs 30,000",
-          "Rs 40,000",
-          "Rs 3,000",
-          "Rs 48,000"
+          "40 per cent",
+          "46 per cent",
+          "60 per cent",
+          "22 per cent"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "1,20,000 / 4 = 30,000.",
+          "correct": "400 divided by 1000 multiplied by 100 equals 40 per cent.",
           "wrong_options": {
-            "1": "This would require income of 1,60,000 crore.",
-            "2": "This divides by 40.",
-            "3": "This is not the correct division."
+            "1": "46 per cent is a national average, not this district's value.",
+            "2": "60 per cent would be 600 sq km.",
+            "3": "22 per cent would be 220 sq km."
           }
         }
       },
       {
-        "id": "q-dev-x-3",
-        "question": "Which set of indicators best represents HDI?",
+        "id": "q-geo-x-3",
+        "question": "Which soil is best for tea?",
         "options": [
-          "Life expectancy, schooling, per capita income",
-          "Exports, imports, tariff",
-          "Population, area, rainfall",
-          "Coal, steel, cement"
+          "Laterite soil",
+          "Alluvial soil",
+          "Black soil",
+          "Arid soil"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "These are the health, education, and income dimensions of HDI.",
+          "correct": "Tea needs well-drained, slightly acidic soil, which laterite slopes provide.",
           "wrong_options": {
-            "1": "These are trade indicators.",
-            "2": "These are geographic and demographic indicators.",
-            "3": "These are industrial output indicators."
+            "1": "Alluvial soil is better for rice and wheat.",
+            "2": "Black soil is better for cotton.",
+            "3": "Arid soil is too dry and sandy for tea."
           }
         }
       },
       {
-        "id": "q-dev-x-4",
-        "question": "A district extracts 180 units and recharge is 140 units. The annual deficit is:",
+        "id": "q-geo-x-4",
+        "question": "Laterite soil needs fertilisers because:",
         "options": [
-          "40 units",
-          "140 units",
-          "180 units",
-          "320 units"
+          "Nutrients are leached away",
+          "It is rich in humus",
+          "It is formed from lava",
+          "It holds too much moisture"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "180 - 140 = 40 units.",
+          "correct": "Heavy rainfall leaches nutrients, leaving laterite soil acidic and infertile.",
           "wrong_options": {
-            "1": "This is the recharge, not the deficit.",
-            "2": "This is extraction.",
-            "3": "This adds the two values."
+            "1": "Laterite soil is low in humus.",
+            "2": "Lava origin describes black soil.",
+            "3": "Laterite soil is generally well-drained, not waterlogged."
           }
         }
       },
       {
-        "id": "q-dev-x-5",
-        "question": "Which policy best promotes sustainable groundwater use?",
+        "id": "q-geo-x-5",
+        "question": "Ravine formation is best explained by:",
         "options": [
-          "Rainwater harvesting and efficient irrigation",
-          "Free electricity for unlimited pumping",
-          "Deeper wells for every farmer",
-          "Removing all regulation"
+          "Deforestation and overgrazing on sloping land with heavy runoff",
+          "Excessive irrigation",
+          "Wind deposition",
+          "Volcanic activity"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Recharge and efficiency bring extraction closer to renewal.",
+          "correct": "Loss of vegetation on slopes lets heavy runoff cut and widen gullies into ravines.",
           "wrong_options": {
-            "1": "Free power can encourage over-extraction.",
-            "2": "Deeper wells can accelerate depletion.",
-            "3": "Removing regulation worsens the tragedy of the commons."
+            "1": "Excessive irrigation causes waterlogging and salinity.",
+            "2": "Wind deposition forms dunes, not ravines.",
+            "3": "Volcanic activity forms lava plateaus, not ravines."
           }
         }
       },
       {
-        "id": "q-dev-x-6",
-        "question": "Country X has income $5,000, life expectancy 75, schooling 10. Country Y has income $9,000, life expectancy 62, schooling 6. Which is likely higher on HDI?",
+        "id": "q-geo-x-6",
+        "question": "Which is the best example of sustainable development?",
         "options": [
-          "Country X",
-          "Country Y",
-          "They must be equal",
-          "Cannot be assessed at all"
+          "Using resources within their regeneration capacity",
+          "Using all resources as fast as possible",
+          "Stopping all resource use",
+          "Exporting all resources"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Country X's large health and education advantages likely outweigh Country Y's income lead.",
+          "correct": "Sustainable development uses resources without reducing the ability of future generations to use them.",
           "wrong_options": {
-            "1": "Country Y's income lead is offset by weaker health and education.",
-            "2": "Their indicators differ, so they need not be equal.",
-            "3": "A reasoned comparison can be made."
+            "1": "Rapid use can exhaust resources.",
+            "2": "Stopping all use is not development.",
+            "3": "Exporting all resources ignores local needs and future use."
           }
         }
       },
       {
-        "id": "q-dev-x-7",
-        "question": "A dam project increases irrigation but displaces villages. The best development response is to:",
+        "id": "q-geo-x-7",
+        "question": "The Rio Earth Summit was held in:",
         "options": [
-          "Plan resettlement, compensation, and environmental safeguards",
-          "Ignore the displaced people",
-          "Stop all irrigation",
-          "Build without any assessment"
+          "1992",
+          "1972",
+          "1987",
+          "2002"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Balancing benefits and losses requires safeguards and fair resettlement.",
+          "correct": "The United Nations Conference on Environment and Development was held in Rio de Janeiro in 1992.",
           "wrong_options": {
-            "1": "Ignoring losses violates development goals.",
-            "2": "Irrigation benefits need not be abandoned.",
-            "3": "No assessment can worsen harm."
+            "1": "1972 was the Stockholm conference.",
+            "2": "1987 was the Brundtland Report year.",
+            "3": "2002 was the Johannesburg summit."
           }
         }
       },
       {
-        "id": "q-dev-x-8",
-        "question": "Which statement about GDP and development is most accurate?",
+        "id": "q-geo-x-8",
+        "question": "Agenda 21 is associated with:",
         "options": [
-          "GDP growth can occur without improving well-being",
-          "GDP growth always reduces inequality",
-          "GDP measures health directly",
-          "GDP includes unpaid household work"
+          "Sustainable development",
+          "Green Revolution",
+          "White Revolution",
+          "Land reforms"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Growth may bypass the poor or damage the environment, so it is not the same as development.",
+          "correct": "Agenda 21 is a global action plan for sustainable development adopted at the 1992 Rio Summit.",
           "wrong_options": {
-            "1": "Growth can widen inequality.",
-            "2": "GDP does not measure health outcomes.",
-            "3": "Unpaid household work is generally excluded."
+            "1": "The Green Revolution concerned foodgrain technology.",
+            "2": "The White Revolution concerned milk production.",
+            "3": "Land reforms concerned land ownership and tenancy."
           }
         }
       },
       {
-        "id": "q-dev-x-9",
-        "question": "A village has high average income but no public school or clinic. This shows:",
+        "id": "q-geo-x-9",
+        "question": "On steep hills, the most suitable soil conservation method is:",
         "options": [
-          "Income alone does not ensure human development",
-          "Development is impossible",
-          "Public facilities are unnecessary",
-          "Inequality does not matter"
+          "Terrace farming",
+          "Flood irrigation",
+          "Deep ploughing down the slope",
+          "Removing all vegetation"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "Human development depends on public services and capabilities, not income alone.",
+          "correct": "Terraces cut the slope into steps and slow runoff, reducing erosion.",
           "wrong_options": {
-            "1": "Development is possible with better public provision.",
-            "2": "Public facilities are central to human development.",
-            "3": "Inequality affects access to services."
+            "1": "Flood irrigation can increase runoff and erosion.",
+            "2": "Ploughing down the slope speeds up erosion.",
+            "3": "Removing vegetation exposes soil to erosion."
           }
         }
       },
       {
-        "id": "q-dev-x-10",
-        "question": "The annual water deficit is 50 units. Over 4 years the cumulative deficit is:",
+        "id": "q-geo-x-10",
+        "question": "Which statement is FALSE?",
         "options": [
-          "200 units",
-          "54 units",
-          "100 units",
-          "50 units"
+          "All resources are evenly distributed across India",
+          "Resources can be natural or human",
+          "Technology changes the value of resources",
+          "Resources must be used sustainably"
         ],
         "correct": 0,
         "explanation": {
-          "correct": "50 x 4 = 200 units.",
+          "correct": "Resources are unevenly distributed, which is why resource planning is needed.",
           "wrong_options": {
-            "1": "This adds 4 to 50.",
-            "2": "This is 2 years, not 4.",
-            "3": "This is one year."
+            "1": "This is true: resources can be natural or human.",
+            "2": "This is true: technology can turn potential into developed resources.",
+            "3": "This is true: sustainable use protects future availability."
           }
         }
       }
     ]
   },
   "concept_maps": {
-    "title": "Development - Concept Map",
+    "title": "Resources and Development — Concept Map",
     "nodes": [
       {
         "id": "n1",
-        "label": "Development",
-        "group": "core"
+        "label": "Resources",
+        "group": "foundation"
       },
       {
         "id": "n2",
-        "label": "Income Goals",
-        "group": "goal"
+        "label": "Natural Resources",
+        "group": "type"
       },
       {
         "id": "n3",
-        "label": "Non-income Goals",
-        "group": "goal"
+        "label": "Human Resources",
+        "group": "type"
       },
       {
         "id": "n4",
-        "label": "Per Capita Income",
-        "group": "measure"
+        "label": "Renewable",
+        "group": "exhaustibility"
       },
       {
         "id": "n5",
-        "label": "Human Development Index",
-        "group": "measure"
+        "label": "Non-renewable",
+        "group": "exhaustibility"
       },
       {
         "id": "n6",
-        "label": "Health",
-        "group": "dimension"
+        "label": "Land Use",
+        "group": "resource-base"
       },
       {
         "id": "n7",
-        "label": "Education",
-        "group": "dimension"
+        "label": "Soil Types",
+        "group": "resource-base"
       },
       {
         "id": "n8",
-        "label": "Public Facilities",
-        "group": "policy"
+        "label": "Soil Erosion",
+        "group": "process"
       },
       {
         "id": "n9",
-        "label": "Sustainability",
-        "group": "principle"
-      },
-      {
-        "id": "n10",
-        "label": "Future Generations",
-        "group": "principle"
+        "label": "Conservation",
+        "group": "response"
       }
     ],
     "edges": [
@@ -1156,119 +1171,127 @@
         "n4"
       ],
       [
-        "n4",
+        "n2",
         "n5"
       ],
       [
-        "n5",
+        "n1",
         "n6"
       ],
       [
-        "n5",
+        "n6",
         "n7"
       ],
       [
-        "n1",
+        "n7",
         "n8"
       ],
       [
         "n8",
-        "n6"
-      ],
-      [
-        "n8",
-        "n7"
-      ],
-      [
-        "n1",
         "n9"
       ],
       [
-        "n9",
-        "n10"
+        "n6",
+        "n9"
       ],
       [
-        "n3",
+        "n2",
+        "n6"
+      ],
+      [
+        "n6",
         "n8"
       ]
     ]
   },
   "mind_maps": {
-    "title": "Development - Mind Map",
+    "title": "Resources and Development — Complete Mind Map",
     "type": "hierarchical",
-    "root": "Development",
+    "root": "Resources and Development",
     "branches": [
       {
-        "concept": "Meaning of Development",
+        "concept": "Resource Classification",
         "sub_nodes": [
-          "Positive change in well-being",
-          "Income and non-income goals",
-          "Different goals for different people",
-          "Goals can conflict"
+          "Natural and human resources",
+          "Renewable and non-renewable",
+          "Potential, developed, stock and reserves",
+          "Individual, community, national and international",
+          "Biotic and abiotic",
+          "Ubiquitous and localised"
         ],
-        "connections": "Development is judged by people's lives, not output alone"
+        "connections": "Every resource question starts by naming the classification basis"
       },
       {
-        "concept": "Income Measures",
+        "concept": "Resource Planning",
         "sub_nodes": [
-          "National income",
-          "Per capita income = income / population",
-          "World Bank income classification",
-          "Averages hide inequality"
+          "Identification and inventory",
+          "Planning structure with technology and skills",
+          "Matching with national development plans",
+          "Institutional setup",
+          "Human resource development",
+          "Sustainable use"
         ],
-        "connections": "Useful but incomplete"
+        "connections": "Planning links uneven distribution to national development"
       },
       {
-        "concept": "Human Development Index",
+        "concept": "Land Use",
         "sub_nodes": [
-          "Published by UNDP",
-          "Health: life expectancy",
-          "Education: years of schooling",
-          "Income: per capita income"
+          "Forest land",
+          "Land not available for cultivation",
+          "Other uncultivated land",
+          "Fallow land",
+          "Net sown area",
+          "Land degradation and reclamation"
         ],
-        "connections": "Broader than income alone"
+        "connections": "Land is fixed, so competing uses must be balanced"
       },
       {
-        "concept": "Public Facilities",
+        "concept": "Soil Types",
         "sub_nodes": [
-          "Schools and hospitals",
-          "Water, sanitation, transport",
-          "Reduce inequality",
-          "Society-wide benefits"
+          "Alluvial: plains, rice and wheat",
+          "Black or regur: lava, cotton",
+          "Red and yellow: crystalline rocks",
+          "Laterite: leaching, tea and coffee",
+          "Arid: sandy and saline",
+          "Forest and mountain: slope-dependent"
         ],
-        "connections": "Convert income into capabilities"
+        "connections": "Soil type decides crops, irrigation and fertiliser needs"
       },
       {
-        "concept": "Sustainability",
+        "concept": "Soil Erosion",
         "sub_nodes": [
-          "Renewable resources within recharge",
-          "Conserve non-renewable resources",
-          "Control pollution",
-          "Protect future generations"
+          "Sheet erosion",
+          "Gully erosion and ravines",
+          "Wind erosion",
+          "Deforestation and overgrazing",
+          "Mining and construction",
+          "Faulty farming"
         ],
-        "connections": "Present needs must not destroy future options"
+        "connections": "Erosion removes the fertile topsoil and cuts productivity"
       },
       {
-        "concept": "Measuring Development",
+        "concept": "Conservation and Sustainability",
         "sub_nodes": [
-          "Income plus health and education",
-          "Distribution matters",
-          "Unpaid work is excluded",
-          "Environmental costs matter"
+          "Contour ploughing and terracing",
+          "Strip cropping and shelter belts",
+          "Check dams and rock dams",
+          "Crop rotation and mulching",
+          "Afforestation and controlled grazing",
+          "Rio Summit and Agenda 21"
         ],
-        "connections": "Use multiple indicators, not one number"
+        "connections": "Conservation protects soil and land for future generations"
       }
     ]
   },
   "common_misconceptions": [
-    "Development means only higher income - FALSE: health, education, dignity, equality, and freedom are also goals.",
-    "A higher average income means everyone is better off - FALSE: the average can hide severe inequality.",
-    "HDI uses only income - FALSE: HDI combines health, education, and income.",
-    "Economic growth and development are the same - FALSE: growth can occur without improvements in well-being.",
-    "All development goals agree with one another - FALSE: projects can benefit some people and harm others.",
-    "Sustainable development means stopping growth - FALSE: it means meeting needs without destroying the resource base for the future.",
-    "Public facilities benefit only the poor - FALSE: immunisation, sanitation, and education create society-wide benefits.",
-    "Per capita income shows how income is distributed - FALSE: it is an average and says nothing about distribution."
+    "All natural resources are renewable — FALSE: coal, petroleum and minerals are non-renewable and are exhausted once used.",
+    "Black soil is black because it is rich in humus — FALSE: its colour comes mainly from iron compounds and its lava parent material.",
+    "Laterite soil is fertile everywhere — FALSE: heavy leaching makes it acidic and nutrient-poor, so it needs fertiliser and careful management.",
+    "Soil erosion is caused only by water — FALSE: wind also erodes loose, dry topsoil, especially in arid and semi-arid regions.",
+    "Contour ploughing increases soil erosion — FALSE: ploughing along contours slows runoff and reduces erosion on slopes.",
+    "Resources are evenly distributed across India — FALSE: resources are unevenly distributed, which is why resource planning is needed.",
+    "Stock and reserve mean the same thing — FALSE: stock cannot be used with present technology; reserves can be used but have not yet been tapped.",
+    "Sustainable development means stopping all resource use — FALSE: it means using resources within regeneration limits so future generations are not harmed."
   ],
   "notes": {
     "overview": "Resources and Development explains what resources are, how they are classified, and how India plans and conserves its land and soil. It covers the classification of resources (renewable and non-renewable, biotic and abiotic, individual and community, national and international, potential and developed), resource planning, land use patterns, land degradation, soil types, and soil conservation. Sustainable use of resources means meeting present needs without harming future generations.",
@@ -1316,6 +1339,414 @@
           "Contour ploughing, terraces, strip cropping, and shelter belts conserve soil."
         ],
         "memory_hook": "Alluvial feeds the plains, black grows cotton, and contour ploughing plus shelter belts keep soil from washing away."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Resources and Development - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Resources and Development. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Resource classification; Land-use interpretation; Soil types and crops; Soil erosion and conservation; Resource planning and sustainability.",
+        "key_points": [
+          "All 5 worked examples from Resources and Development are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Resources and Development: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-geo-1",
+            "kind": "worked_example",
+            "question": "Classify each of the following as potential, developed, stock or reserve: (i) solar energy in Rajasthan, (ii) iron ore being mined in Odisha, (iii) hydrogen present in water, (iv) river water identified for a hydel project but not yet tapped.",
+            "steps": [
+              "Step 1: Recall the definitions. Potential resources are known but not used; developed resources are surveyed and in use; stock cannot be used with present technology; reserves can be used with present technology but are not yet started.",
+              "Step 2: Solar energy in Rajasthan is abundant and known, but it is not fully harnessed, so it is a potential resource.",
+              "Step 3: Iron ore being mined in Odisha is surveyed and in use, so it is a developed resource.",
+              "Step 4: Hydrogen in water cannot be extracted economically with present technology on a large scale, so it is stock.",
+              "Step 5: River water identified for a hydel project is usable with present technology but the project has not started, so it is a reserve."
+            ],
+            "final_answer": "(i) Potential, (ii) Developed, (iii) Stock, (iv) Reserve.",
+            "topic": "Resource classification",
+            "title": "Classifying resources by development status",
+            "board_tip": "Do not confuse stock with reserve. Stock is a technology problem; reserve is a decision or investment problem."
+          },
+          {
+            "id": "we-geo-2",
+            "kind": "worked_example",
+            "question": "A district has a reporting area of 1000 sq km. Forest is 220 sq km, land not available for cultivation is 180 sq km, other uncultivated land is 120 sq km, fallow land is 80 sq km and net sown area is 400 sq km. Calculate the percentage of net sown area and comment on the land-use pattern.",
+            "steps": [
+              "Step 1: Check that the categories add up: 220 + 180 + 120 + 80 + 400 = 1000 sq km.",
+              "Step 2: Percentage of net sown area = (400 / 1000) x 100 = 40 per cent.",
+              "Step 3: Percentage of forest = (220 / 1000) x 100 = 22 per cent.",
+              "Step 4: The district has a large share of land not available for cultivation and other uncultivated land, which limits farming.",
+              "Step 5: Forest cover is below the desired one-third of the geographical area, so afforestation is needed."
+            ],
+            "final_answer": "Net sown area is 40 per cent and forest is 22 per cent; forest cover is below the desired one-third, so afforestation is needed.",
+            "topic": "Land-use interpretation",
+            "title": "Reading a land-use table",
+            "board_tip": "Always check that the parts add up to the reporting area before calculating percentages."
+          },
+          {
+            "id": "we-geo-3",
+            "kind": "worked_example",
+            "question": "A farmer in the Deccan plateau grows cotton without irrigation. Identify the soil, state three of its properties and explain why it suits cotton.",
+            "steps": [
+              "Step 1: The Deccan plateau is covered by lava-derived black soil, also called regur or black cotton soil.",
+              "Step 2: It is clayey and has high moisture-retaining capacity, so it stays damp after rain.",
+              "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+              "Step 4: Cotton needs a long frost-free season and enough moisture; the moisture-holding black soil supports the crop in the dry Deccan.",
+              "Step 5: The soil becomes sticky when wet and develops cracks when dry, which helps aeration."
+            ],
+            "final_answer": "Black or regur soil; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime, which suits cotton.",
+            "topic": "Soil types and crops",
+            "title": "Identifying black soil from clues",
+            "board_tip": "Black soil is not black because of humus. Its colour comes from iron compounds and lava parent material."
+          },
+          {
+            "id": "we-geo-4",
+            "kind": "worked_example",
+            "question": "Explain how gully erosion develops in the Chambal region and suggest four conservation measures.",
+            "steps": [
+              "Step 1: The Chambal region has soft, easily erodible soil and sloping land.",
+              "Step 2: Removal of vegetation and overgrazing leave the surface bare.",
+              "Step 3: Heavy monsoon runoff concentrates in small channels and deepens them into gullies.",
+              "Step 4: Repeated widening and deepening produce badlands and ravines.",
+              "Step 5: Conservation measures include check dams, afforestation, contour ploughing, controlled grazing and rock dams."
+            ],
+            "final_answer": "Bare sloping land with heavy runoff deepens channels into gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reduce the damage.",
+            "topic": "Soil erosion and conservation",
+            "title": "Gully erosion in the Chambal basin",
+            "board_tip": "Link each conservation measure to the process it interrupts: check dams slow water, trees hold soil, contour ploughing reduces slope velocity."
+          },
+          {
+            "id": "we-geo-5",
+            "kind": "worked_example",
+            "question": "Why is resource planning essential in a country like India? Explain with examples.",
+            "steps": [
+              "Step 1: Resources are unevenly distributed. Some regions have minerals, water or fertile soil while others do not.",
+              "Step 2: Without planning, rich regions may be over-exploited and poor regions may remain underdeveloped.",
+              "Step 3: Planning surveys resources, chooses suitable technology and links resource projects with national development plans.",
+              "Step 4: For example, bauxite in one region needs power, transport and trained workers before an aluminium industry can grow.",
+              "Step 5: Planning also protects resources for future use, which is the core of sustainable development."
+            ],
+            "final_answer": "Resource planning is essential because resources are unevenly distributed; it reduces regional imbalance, links resources with technology and infrastructure, and protects them for future use.",
+            "topic": "Resource planning and sustainability",
+            "title": "Why resource planning matters",
+            "board_tip": "A strong answer links distribution, technology, institutions and sustainability in that order."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Resource Basics - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Resource Basics in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-s-1, geo-ex-s-2, geo-ex-s-3, geo-ex-s-4, geo-ex-s-5, geo-ex-s-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Resource Basics are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Resource Basics, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-s-1",
+            "kind": "exercise",
+            "question": "Define a resource and give one example.",
+            "steps": [
+              "Step 1: A resource is anything available in the environment that can satisfy a human need.",
+              "Step 2: It must be technologically accessible, economically feasible and culturally acceptable.",
+              "Step 3: Example: solar energy used through solar panels, or water used for drinking and irrigation."
+            ],
+            "final_answer": "A resource is anything in the environment that satisfies a human need and is technologically accessible, economically feasible and culturally acceptable; example: solar energy.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-2",
+            "kind": "exercise",
+            "question": "Differentiate between renewable and non-renewable resources with one example each.",
+            "steps": [
+              "Step 1: Renewable resources can be replenished or renewed within a human lifetime, such as solar energy, wind and water.",
+              "Step 2: Non-renewable resources take millions of years to form and are exhausted once used, such as coal and petroleum.",
+              "Step 3: Renewable resources can be used repeatedly if managed well; non-renewable resources need conservation and substitution."
+            ],
+            "final_answer": "Renewable resources can be replenished (solar, wind, water); non-renewable resources are exhaustible (coal, petroleum).",
+            "marks": 3,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-3",
+            "kind": "exercise",
+            "question": "What is a stock? Give one example.",
+            "steps": [
+              "Step 1: Stock is material in the environment that can satisfy a human need but cannot be used because the required technology is not available.",
+              "Step 2: Example: hydrogen present in water cannot be extracted economically on a large scale with present technology."
+            ],
+            "final_answer": "Stock is a resource that cannot yet be used because the technology is unavailable; example: hydrogen in water.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-4",
+            "kind": "exercise",
+            "question": "Name two states where black soil is found.",
+            "steps": [
+              "Step 1: Black soil is found in the Deccan trap region.",
+              "Step 2: It covers parts of Maharashtra, Madhya Pradesh, Gujarat and Chhattisgarh.",
+              "Step 3: Any two of these states are acceptable."
+            ],
+            "final_answer": "Maharashtra and Madhya Pradesh, among other Deccan states.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-5",
+            "kind": "exercise",
+            "question": "What is net sown area?",
+            "steps": [
+              "Step 1: Net sown area is the land actually sown with crops.",
+              "Step 2: It is counted only once in a year even if more than one crop is grown on the same land.",
+              "Step 3: It is a key indicator of the extent of cultivation in a region."
+            ],
+            "final_answer": "Net sown area is the land actually sown with crops, counted once even if multiple crops are grown in a year.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          },
+          {
+            "id": "geo-ex-s-6",
+            "kind": "exercise",
+            "question": "State two causes of land degradation.",
+            "steps": [
+              "Step 1: Deforestation removes vegetation cover and exposes soil to erosion.",
+              "Step 2: Overgrazing removes grass cover and compacts the soil.",
+              "Step 3: Other causes include mining, over-irrigation and industrial effluents."
+            ],
+            "final_answer": "Deforestation and overgrazing, along with mining, over-irrigation and industrial pollution.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Practice — Resource Basics"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Land, Soil and Planning - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Land, Soil and Planning in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-m-1, geo-ex-m-2, geo-ex-m-3, geo-ex-m-4, geo-ex-m-5, geo-ex-m-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Land, Soil and Planning are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Land, Soil and Planning, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-m-1",
+            "kind": "exercise",
+            "question": "Distinguish between potential and developed resources.",
+            "steps": [
+              "Step 1: Potential resources are known to exist but are not being used at present.",
+              "Step 2: Their use may need better technology, investment or infrastructure.",
+              "Step 3: Developed resources have been surveyed, their quantity is known, and they are being used with available technology.",
+              "Step 4: Example: wind energy in a remote area is potential until turbines and transmission lines are installed; a working wind farm is a developed resource."
+            ],
+            "final_answer": "Potential resources are known but unused; developed resources are surveyed and in use with available technology.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-2",
+            "kind": "exercise",
+            "question": "Describe any three measures of soil conservation.",
+            "steps": [
+              "Step 1: Contour ploughing: ploughing along the contours of a slope slows runoff and reduces soil wash.",
+              "Step 2: Terrace farming: cutting step-like fields on hills reduces the speed of water and traps soil.",
+              "Step 3: Shelter belts: rows of trees reduce wind speed and protect fields from wind erosion.",
+              "Step 4: Other measures include check dams, strip cropping, mulching and crop rotation."
+            ],
+            "final_answer": "Contour ploughing, terrace farming and shelter belts, along with check dams and crop rotation, conserve soil.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-3",
+            "kind": "exercise",
+            "question": "Why is black soil called regur soil? Give three of its characteristics.",
+            "steps": [
+              "Step 1: Black soil is called regur soil because it is formed from lava in the Deccan trap region and is ideal for cotton.",
+              "Step 2: It is clayey and has high moisture-retaining capacity.",
+              "Step 3: It is rich in calcium carbonate, magnesium, potash and lime.",
+              "Step 4: It becomes sticky when wet and develops cracks when dry, which helps aeration."
+            ],
+            "final_answer": "It is lava-derived and cotton-friendly; it is clayey, moisture-retentive and rich in calcium carbonate, magnesium, potash and lime.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-4",
+            "kind": "exercise",
+            "question": "Explain India's land-use pattern and state why forest area should increase.",
+            "steps": [
+              "Step 1: India's reporting area is divided into forest land, land not available for cultivation, other uncultivated land, fallow land and net sown area.",
+              "Step 2: Net sown area is about 46 per cent of the reporting area.",
+              "Step 3: Forest cover is below the desired one-third of the geographical area.",
+              "Step 4: Forests protect soil and water, support biodiversity and moderate climate.",
+              "Step 5: Increasing forest cover therefore improves ecological stability and long-term productivity."
+            ],
+            "final_answer": "Net sown area is about 46 per cent and forest cover is below the desired one-third; forests check erosion, support biodiversity and regulate water.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-5",
+            "kind": "exercise",
+            "question": "Explain the statement: Resources are a function of human activities.",
+            "steps": [
+              "Step 1: A substance in nature becomes a resource only when people can use it.",
+              "Step 2: Technology converts potential into developed resources, for example solar panels turning sunlight into electricity.",
+              "Step 3: Institutions provide finance, transport, markets and rules that make resource use possible.",
+              "Step 4: Human skills and knowledge are therefore central to resource creation and management."
+            ],
+            "final_answer": "Resources become usable through human technology, capital and institutions, so they are a function of human activities.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          },
+          {
+            "id": "geo-ex-m-6",
+            "kind": "exercise",
+            "question": "Distinguish between sheet erosion and gully erosion.",
+            "steps": [
+              "Step 1: Sheet erosion removes a thin layer of topsoil over a wide area by flowing water.",
+              "Step 2: Gully erosion cuts deep channels where runoff concentrates.",
+              "Step 3: Sheet erosion is less visible but widespread; gully erosion is highly visible and can create badlands.",
+              "Step 4: Both are accelerated by loss of vegetation cover."
+            ],
+            "final_answer": "Sheet erosion removes a thin topsoil layer over a wide area; gully erosion cuts deep channels and can form ravines.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Practice — Land, Soil and Planning"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Practice — Case Studies and Evaluation - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Practice — Case Studies and Evaluation in Resources and Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: geo-ex-c-1, geo-ex-c-2, geo-ex-c-3, geo-ex-c-4, geo-ex-c-5, geo-ex-c-6.",
+        "key_points": [
+          "All 6 problems from NCERT Practice — Case Studies and Evaluation are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Resources and Development: for NCERT Practice — Case Studies and Evaluation, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "geo-ex-c-1",
+            "kind": "exercise",
+            "question": "India has vast resources, yet many regions face scarcity. Explain with reference to distribution and resource planning.",
+            "steps": [
+              "Step 1: India has a large resource base, including minerals, water, forests and fertile land.",
+              "Step 2: These resources are unevenly distributed: some regions are rich in minerals, others in water or fertile soil.",
+              "Step 3: Regions without the needed resource face scarcity even when the country as a whole is resource-rich.",
+              "Step 4: Lack of technology, investment and infrastructure can keep potential resources unused.",
+              "Step 5: Resource planning can survey resources, build infrastructure, train people and link resource use with national development.",
+              "Step 6: Sustainable use prevents over-exploitation and protects resources for future generations."
+            ],
+            "final_answer": "Scarcity in a resource-rich country arises from uneven distribution and weak planning; surveys, infrastructure, technology, institutions and sustainable use reduce it.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-2",
+            "kind": "exercise",
+            "question": "Explain the formation of ravines in the Chambal basin and describe four measures to reclaim the land.",
+            "steps": [
+              "Step 1: The basin has soft, erodible soil and sloping land.",
+              "Step 2: Deforestation and overgrazing leave the surface bare.",
+              "Step 3: Heavy monsoon runoff concentrates in channels and deepens them into gullies.",
+              "Step 4: Repeated erosion widens the gullies into ravines and badlands.",
+              "Step 5: Check dams and rock dams slow water and trap silt.",
+              "Step 6: Afforestation, contour ploughing and controlled grazing stabilise the slopes and prevent further loss."
+            ],
+            "final_answer": "Bare sloping land with heavy runoff forms gullies and ravines; check dams, afforestation, contour ploughing and controlled grazing reclaim and protect the land.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-3",
+            "kind": "exercise",
+            "question": "Compare alluvial soil and laterite soil with respect to formation, properties and crops.",
+            "steps": [
+              "Step 1: Alluvial soil is deposited by rivers in plains and deltas; laterite soil forms in hot, wet areas through intense leaching.",
+              "Step 2: Alluvial soil is fertile, rich in potash, lime and phosphoric acid but poor in humus; laterite soil is acidic, low in nutrients and low in humus.",
+              "Step 3: Alluvial soil supports rice, wheat and sugarcane; laterite soil suits tea, coffee and cashew with fertiliser and irrigation.",
+              "Step 4: Alluvial soil is deep and productive; laterite soil needs careful management."
+            ],
+            "final_answer": "Alluvial soil is river-deposited, fertile and good for rice and wheat; laterite soil is leached, acidic and used for tea, coffee and cashew with fertiliser.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-4",
+            "kind": "exercise",
+            "question": "How does over-irrigation lead to land degradation? Suggest three remedies.",
+            "steps": [
+              "Step 1: Excess irrigation raises the water table.",
+              "Step 2: Capillary action brings salts to the surface, causing salinity and alkalinity.",
+              "Step 3: Waterlogging reduces air in the soil and harms roots.",
+              "Step 4: Remedies include efficient drip or sprinkler irrigation, proper drainage and growing salt-tolerant crops.",
+              "Step 5: Crop rotation and organic matter improve soil structure and reduce dependence on heavy irrigation."
+            ],
+            "final_answer": "Over-irrigation causes waterlogging and salinity; drip irrigation, drainage and salt-tolerant crops reduce the damage.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-5",
+            "kind": "exercise",
+            "question": "Describe the main steps of resource planning in India.",
+            "steps": [
+              "Step 1: Identification and inventory of resources through surveys, mapping and qualitative and quantitative estimation.",
+              "Step 2: Preparing a planning structure with appropriate technology, skills and infrastructure.",
+              "Step 3: Matching resource development plans with national development plans.",
+              "Step 4: Building institutional arrangements for implementation and monitoring.",
+              "Step 5: Developing human resources through education and training.",
+              "Step 6: Reviewing outcomes and adjusting plans for sustainability."
+            ],
+            "final_answer": "Inventory, planning structure, alignment with national plans, institutions and human resource development, followed by review.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          },
+          {
+            "id": "geo-ex-c-6",
+            "kind": "exercise",
+            "question": "Explain sustainable development and state the significance of the Rio Earth Summit and Agenda 21.",
+            "steps": [
+              "Step 1: Sustainable development means meeting present needs without compromising the ability of future generations to meet their own needs.",
+              "Step 2: It balances economic growth, social equity and environmental protection.",
+              "Step 3: The Rio Earth Summit of 1992 brought countries together to discuss environment and development.",
+              "Step 4: Agenda 21 is a global action plan for sustainable development adopted at the summit.",
+              "Step 5: It encourages local participation, resource conservation and integrated planning."
+            ],
+            "final_answer": "Sustainable development uses resources without harming future generations; the 1992 Rio Summit and Agenda 21 promoted global and local action for it.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Practice — Case Studies and Evaluation"
+          }
+        ]
       }
     ],
     "formula_sheet": [],

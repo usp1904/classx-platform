@@ -1318,6 +1318,419 @@
           "SHGs help poor women save and take collateral-free small loans."
         ],
         "memory_hook": "Formal = banks and rules; informal = moneylenders and high rates; SHGs help poor women borrow."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Money and Credit - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Money and Credit. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Barter and the need for money; Simple interest and terms of credit; Banks as intermediaries; Fractional reserve banking; Self-help groups.",
+        "key_points": [
+          "All 5 worked examples from Money and Credit are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Money and Credit: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-mc-1",
+            "kind": "worked_example",
+            "question": "A shoemaker wants rice, and a farmer wants shoes. Explain why barter may fail even though each has what the other wants. Then explain how money solves the problem.",
+            "steps": [
+              "Step 1: Barter requires a double coincidence of wants: the shoemaker must want the farmer's rice and the farmer must want the shoemaker's shoes.",
+              "Step 2: In this example the wants do match, so a direct exchange is possible.",
+              "Step 3: But if the farmer already has shoes, or wants shoes of a different size, the exchange fails.",
+              "Step 4: The shoemaker may also want rice from a different farmer who does not want shoes.",
+              "Step 5: With money, the shoemaker sells shoes for money and uses the money to buy rice from anyone who accepts it.",
+              "Step 6: Money therefore removes the need for a direct match of wants."
+            ],
+            "final_answer": "Barter needs both parties to want each other's goods; money lets a seller sell to one person and buy from another.",
+            "topic": "Barter and the need for money",
+            "title": "The Double Coincidence of Wants",
+            "board_tip": "Use a concrete pair of goods. Abstract explanations lose marks when the question asks for an example."
+          },
+          {
+            "id": "we-mc-2",
+            "kind": "worked_example",
+            "question": "A shopkeeper borrows Rs 20,000 for 2 years. A bank charges 12% simple interest per year, while a moneylender charges 24% per year. Calculate the interest and total repayment under each source, and the saving from the bank loan.",
+            "steps": [
+              "Step 1: Simple interest = (Principal x Rate x Time) / 100.",
+              "Step 2: Bank interest = (20,000 x 12 x 2) / 100 = Rs 4,800.",
+              "Step 3: Bank repayment = 20,000 + 4,800 = Rs 24,800.",
+              "Step 4: Moneylender interest = (20,000 x 24 x 2) / 100 = Rs 9,600.",
+              "Step 5: Moneylender repayment = 20,000 + 9,600 = Rs 29,600.",
+              "Step 6: Saving from the bank loan = 9,600 - 4,800 = Rs 4,800."
+            ],
+            "final_answer": "Bank interest Rs 4,800 (total Rs 24,800); moneylender interest Rs 9,600 (total Rs 29,600); saving Rs 4,800.",
+            "topic": "Simple interest and terms of credit",
+            "title": "Comparing Formal and Informal Interest",
+            "board_tip": "Keep the principal and time the same when comparing rates. State the formula before substituting values."
+          },
+          {
+            "id": "we-mc-3",
+            "kind": "worked_example",
+            "question": "A bank pays 4% interest on a deposit of Rs 50,000 for one year and lends the same amount at 10% for one year. Calculate the interest paid, interest earned, and gross margin before costs.",
+            "steps": [
+              "Step 1: Interest paid to depositor = (50,000 x 4 x 1) / 100 = Rs 2,000.",
+              "Step 2: Interest earned from borrower = (50,000 x 10 x 1) / 100 = Rs 5,000.",
+              "Step 3: Gross margin = 5,000 - 2,000 = Rs 3,000.",
+              "Step 4: The margin must cover salaries, rent, technology, and loan losses.",
+              "Step 5: The bank's profit is the margin minus these operating costs."
+            ],
+            "final_answer": "Interest paid Rs 2,000; interest earned Rs 5,000; gross margin Rs 3,000 before costs.",
+            "topic": "Banks as intermediaries",
+            "title": "Bank Spread and Gross Margin",
+            "board_tip": "Do not call the spread 'profit'. Operating costs and bad loans still have to be deducted."
+          },
+          {
+            "id": "we-mc-4",
+            "kind": "worked_example",
+            "question": "A bank receives a new deposit of Rs 1,000 and keeps 20% as reserves. Calculate the reserves, the amount lent, and the maximum total deposits that can be created if the process continues, using a money multiplier of 1 divided by the reserve ratio.",
+            "steps": [
+              "Step 1: Reserve ratio = 20% = 0.20.",
+              "Step 2: Reserves = 20% of Rs 1,000 = Rs 200.",
+              "Step 3: Amount lent = 1,000 - 200 = Rs 800.",
+              "Step 4: Money multiplier = 1 / 0.20 = 5.",
+              "Step 5: Maximum total deposits = 1,000 x 5 = Rs 5,000.",
+              "Step 6: The process assumes every loan returns to the banking system and banks hold exactly the required reserves."
+            ],
+            "final_answer": "Reserves Rs 200; loan Rs 800; maximum total deposits Rs 5,000 with a multiplier of 5.",
+            "topic": "Fractional reserve banking",
+            "title": "Credit Creation with a Reserve Ratio",
+            "board_tip": "Mention that the multiplier is a maximum. Leakages such as cash holdings reduce the actual expansion."
+          },
+          {
+            "id": "we-mc-5",
+            "kind": "worked_example",
+            "question": "An SHG has 20 women who save Rs 200 each per month. After 6 months, the group lends Rs 10,000 to a member at 12% simple interest for one year. Calculate the group's total savings after 6 months, the interest earned on the loan, and the amount repaid.",
+            "steps": [
+              "Step 1: Monthly savings = 20 x 200 = Rs 4,000.",
+              "Step 2: Savings after 6 months = 4,000 x 6 = Rs 24,000.",
+              "Step 3: Interest on the loan = (10,000 x 12 x 1) / 100 = Rs 1,200.",
+              "Step 4: Amount repaid = 10,000 + 1,200 = Rs 11,200.",
+              "Step 5: The interest adds to the group's funds and can support future loans.",
+              "Step 6: The group decides loan terms collectively, which builds trust and repayment discipline."
+            ],
+            "final_answer": "Savings after 6 months Rs 24,000; interest Rs 1,200; total repayment Rs 11,200.",
+            "topic": "Self-help groups",
+            "title": "SHG Savings and a Group Loan",
+            "board_tip": "Read whether the question asks for the group's savings or the member's repayment. They are different amounts."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.1 - Money and Barter - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.1 - Money and Barter in Money and Credit, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mc-ex1-1, mc-ex1-2, mc-ex1-3, mc-ex1-4, mc-ex1-5, mc-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.1 - Money and Barter are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Money and Credit: for NCERT Exercise 1.1 - Money and Barter, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mc-ex1-1",
+            "kind": "exercise",
+            "question": "Define money.",
+            "steps": [
+              "Step 1: Money is anything generally accepted as a medium of exchange.",
+              "Step 2: It also acts as a store of value, a unit of account, and a standard of deferred payment.",
+              "Step 3: Modern money includes currency and demand deposits."
+            ],
+            "final_answer": "Money is a generally accepted medium of exchange that also stores value and measures prices and debts.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          },
+          {
+            "id": "mc-ex1-2",
+            "kind": "exercise",
+            "question": "What is the double coincidence of wants?",
+            "steps": [
+              "Step 1: In barter, each person must want exactly what the other person offers.",
+              "Step 2: This mutual match of wants is called the double coincidence of wants.",
+              "Step 3: If the match fails, the exchange cannot take place."
+            ],
+            "final_answer": "It is the situation in barter where both parties want each other's goods.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          },
+          {
+            "id": "mc-ex1-3",
+            "kind": "exercise",
+            "question": "Name two modern forms of money.",
+            "steps": [
+              "Step 1: Currency consists of notes and coins.",
+              "Step 2: Demand deposits are money held in bank accounts.",
+              "Step 3: Both are accepted as means of payment."
+            ],
+            "final_answer": "Currency and demand deposits.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          },
+          {
+            "id": "mc-ex1-4",
+            "kind": "exercise",
+            "question": "Explain three functions of money.",
+            "steps": [
+              "Step 1: As a medium of exchange, money is accepted for goods and services.",
+              "Step 2: As a store of value, money can be saved for future use.",
+              "Step 3: As a unit of account, money measures prices and compares values.",
+              "Step 4: It also acts as a standard of deferred payment for loans."
+            ],
+            "final_answer": "Money serves as a medium of exchange, a store of value, a unit of account, and a standard of deferred payment.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          },
+          {
+            "id": "mc-ex1-5",
+            "kind": "exercise",
+            "question": "State three difficulties of the barter system.",
+            "steps": [
+              "Step 1: Barter requires a double coincidence of wants.",
+              "Step 2: It is difficult to store value in perishable goods.",
+              "Step 3: There is no common unit for comparing prices.",
+              "Step 4: It is hard to make deferred payments or loans."
+            ],
+            "final_answer": "Barter suffers from the double coincidence problem, difficult storage, no common measure of value, and problems in deferred payment.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          },
+          {
+            "id": "mc-ex1-6",
+            "kind": "exercise",
+            "question": "Why is currency accepted as money?",
+            "steps": [
+              "Step 1: Currency is issued by the Reserve Bank of India on behalf of the government.",
+              "Step 2: It is legal tender, so it must be accepted for payment.",
+              "Step 3: People have confidence that others will accept it.",
+              "Step 4: Its value is backed by the authority of the state rather than by the metal content."
+            ],
+            "final_answer": "Currency is legal tender issued by the RBI and backed by government authority, so people accept it.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Money and Barter"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.2 - Credit and Interest - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.2 - Credit and Interest in Money and Credit, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mc-ex2-1, mc-ex2-2, mc-ex2-3, mc-ex2-4, mc-ex2-5, mc-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.2 - Credit and Interest are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Money and Credit: for NCERT Exercise 1.2 - Credit and Interest, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mc-ex2-1",
+            "kind": "exercise",
+            "question": "What is credit?",
+            "steps": [
+              "Step 1: Credit is a loan that is repaid later.",
+              "Step 2: The borrower usually pays interest along with the principal.",
+              "Step 3: Credit can be used for production or consumption."
+            ],
+            "final_answer": "Credit is a loan repaid later, usually with interest.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          },
+          {
+            "id": "mc-ex2-2",
+            "kind": "exercise",
+            "question": "Name two formal sources of credit.",
+            "steps": [
+              "Step 1: Banks are formal sources regulated by the RBI.",
+              "Step 2: Cooperative societies are also formal sources.",
+              "Step 3: Formal sources usually charge lower interest than moneylenders."
+            ],
+            "final_answer": "Banks and cooperative societies.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          },
+          {
+            "id": "mc-ex2-3",
+            "kind": "exercise",
+            "question": "What are the terms of credit?",
+            "steps": [
+              "Step 1: The interest rate is the cost of borrowing.",
+              "Step 2: Collateral is the asset pledged as security.",
+              "Step 3: Documentation and the mode of repayment are also terms.",
+              "Step 4: The loan duration and instalment schedule matter too."
+            ],
+            "final_answer": "Terms of credit include interest rate, collateral, documentation, and the mode and duration of repayment.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          },
+          {
+            "id": "mc-ex2-4",
+            "kind": "exercise",
+            "question": "State three differences between formal and informal sources of credit.",
+            "steps": [
+              "Step 1: Formal sources are regulated by the RBI; informal sources are not.",
+              "Step 2: Formal loans usually carry lower interest; informal loans often carry very high interest.",
+              "Step 3: Formal loans require documents and collateral; informal loans may be flexible but risky.",
+              "Step 4: Formal sources include banks and cooperatives; informal sources include moneylenders and traders."
+            ],
+            "final_answer": "They differ in regulation, interest rates, and documentation requirements.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          },
+          {
+            "id": "mc-ex2-5",
+            "kind": "exercise",
+            "question": "A farmer borrows Rs 30,000 for 2 years. A bank charges 12% simple interest and a moneylender charges 24%. Calculate the interest under each and the difference.",
+            "steps": [
+              "Step 1: Simple interest = (P x R x T) / 100.",
+              "Step 2: Bank interest = (30,000 x 12 x 2) / 100 = Rs 7,200.",
+              "Step 3: Moneylender interest = (30,000 x 24 x 2) / 100 = Rs 14,400.",
+              "Step 4: Difference = 14,400 - 7,200 = Rs 7,200.",
+              "Step 5: The informal loan costs twice as much in interest."
+            ],
+            "final_answer": "Bank interest Rs 7,200; moneylender interest Rs 14,400; difference Rs 7,200.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          },
+          {
+            "id": "mc-ex2-6",
+            "kind": "exercise",
+            "question": "A farmer borrows at 36% annual interest to buy inputs. The crop fails and the loan is not repaid. Explain how a debt trap can arise and suggest two remedies.",
+            "steps": [
+              "Step 1: High interest makes the repayment amount grow faster than the farmer's income.",
+              "Step 2: If the crop fails, the farmer may borrow again to repay the first loan.",
+              "Step 3: Repeated borrowing at high interest can force the sale of land or assets, creating a debt trap.",
+              "Step 4: Remedy 1: expand formal credit at reasonable interest, including crop loans.",
+              "Step 5: Remedy 2: provide crop insurance and timely compensation for crop failure.",
+              "Step 6: Financial literacy and debt counselling can also help."
+            ],
+            "final_answer": "High interest plus crop failure forces repeated borrowing and asset loss; remedies include formal credit, insurance, and counselling.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - Credit and Interest"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion in Money and Credit, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mc-ex3-1, mc-ex3-2, mc-ex3-3, mc-ex3-4, mc-ex3-5, mc-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Money and Credit: for NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mc-ex3-1",
+            "kind": "exercise",
+            "question": "What is a self-help group?",
+            "steps": [
+              "Step 1: An SHG is a small group that saves regularly.",
+              "Step 2: Members lend to one another on agreed terms.",
+              "Step 3: Most SHGs have 15 to 20 members, often women."
+            ],
+            "final_answer": "An SHG is a small group that pools savings and lends to its members.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          },
+          {
+            "id": "mc-ex3-2",
+            "kind": "exercise",
+            "question": "How do banks create credit?",
+            "steps": [
+              "Step 1: Banks keep a fraction of deposits as reserves.",
+              "Step 2: They lend the remaining amount to borrowers.",
+              "Step 3: When borrowers spend the loan, the money returns as new deposits.",
+              "Step 4: A part of these new deposits is lent again, so total credit expands."
+            ],
+            "final_answer": "Banks keep fractional reserves and lend the rest; returned loans become new deposits and support further lending.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          },
+          {
+            "id": "mc-ex3-3",
+            "kind": "exercise",
+            "question": "A bank receives a deposit of Rs 2,000 and keeps 10% as reserves. Calculate reserves, loans, the money multiplier, and maximum total deposits.",
+            "steps": [
+              "Step 1: Reserve ratio = 10% = 0.10.",
+              "Step 2: Reserves = 0.10 x 2,000 = Rs 200.",
+              "Step 3: Loans = 2,000 - 200 = Rs 1,800.",
+              "Step 4: Money multiplier = 1 / 0.10 = 10.",
+              "Step 5: Maximum total deposits = 2,000 x 10 = Rs 20,000.",
+              "Step 6: Actual deposits may be lower because of cash withdrawals and excess reserves."
+            ],
+            "final_answer": "Reserves Rs 200; loans Rs 1,800; multiplier 10; maximum deposits Rs 20,000.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          },
+          {
+            "id": "mc-ex3-4",
+            "kind": "exercise",
+            "question": "\"All credit is bad.\" Evaluate this statement.",
+            "steps": [
+              "Step 1: Credit can be productive when it funds seeds, machinery, or stock and raises income.",
+              "Step 2: It can be harmful when the interest is very high or the purpose is unproductive.",
+              "Step 3: A borrower can fall into a debt trap if income is uncertain and repayment is rigid.",
+              "Step 4: Whether credit is good or bad depends on its terms, purpose, and risk.",
+              "Step 5: The statement is therefore too absolute."
+            ],
+            "final_answer": "False; credit can support production and growth, but high-cost or risky credit can cause debt traps.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          },
+          {
+            "id": "mc-ex3-5",
+            "kind": "exercise",
+            "question": "An SHG has 15 women who save Rs 300 each per month. After 8 months it lends Rs 20,000 at 12% simple interest for one year. Calculate the group's savings after 8 months, the interest, and the repayment amount.",
+            "steps": [
+              "Step 1: Monthly savings = 15 x 300 = Rs 4,500.",
+              "Step 2: Savings after 8 months = 4,500 x 8 = Rs 36,000.",
+              "Step 3: Interest = (20,000 x 12 x 1) / 100 = Rs 2,400.",
+              "Step 4: Repayment = 20,000 + 2,400 = Rs 22,400.",
+              "Step 5: The interest strengthens the group's fund for future loans."
+            ],
+            "final_answer": "Savings Rs 36,000; interest Rs 2,400; repayment Rs 22,400.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          },
+          {
+            "id": "mc-ex3-6",
+            "kind": "exercise",
+            "question": "A small shop needs Rs 40,000 for stock. A bank offers 12% for one year with collateral; a moneylender offers 30% with no paperwork. Compare the interest and advise the shopkeeper.",
+            "steps": [
+              "Step 1: Bank interest = (40,000 x 12 x 1) / 100 = Rs 4,800.",
+              "Step 2: Moneylender interest = (40,000 x 30 x 1) / 100 = Rs 12,000.",
+              "Step 3: The moneylender costs Rs 7,200 more in interest.",
+              "Step 4: The bank is cheaper and regulated, but requires collateral and documents.",
+              "Step 5: If the shop can meet the bank's conditions, it should prefer the bank loan.",
+              "Step 6: If not, an SHG or cooperative may offer a safer alternative than a high-cost moneylender."
+            ],
+            "final_answer": "Bank interest Rs 4,800 versus moneylender Rs 12,000; prefer formal credit if eligible, otherwise seek an SHG or cooperative.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Banks, SHGs, and Financial Inclusion"
+          }
+        ]
       }
     ],
     "formula_sheet": [],

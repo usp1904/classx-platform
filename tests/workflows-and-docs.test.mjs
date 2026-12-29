@@ -84,7 +84,12 @@ test('3. Duplicate per-target deploy workflows are removed', () => {
   const files = fs.readdirSync(WORKFLOWS_DIR).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'));
   assert.ok(!files.includes('deploy-gh-pages.yml'), 'Standalone GitHub Pages workflow must be removed');
   assert.ok(!files.includes('deploy-cloudflare.yml'), 'Standalone Cloudflare workflow must be removed');
-  assert.deepEqual(files, ['deploy.yml'], 'Only the consolidated deploy.yml workflow must remain');
+  assert.deepEqual(
+    files.filter((file) => file.includes('deploy')),
+    ['deploy.yml'],
+    'Only the consolidated deploy.yml workflow must remain',
+  );
+  assert.ok(files.includes('render-keepalive.yml'), 'Render keepalive workflow must remain');
 });
 
 // ============================================================================

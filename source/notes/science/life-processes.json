@@ -73,6 +73,548 @@
           "Dialysis performs kidney function when kidneys fail."
         ],
         "memory_hook": "A nephron is a sieve with a refund counter: filter first, then reabsorb what the body still needs."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Life Processes - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Life Processes. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Photosynthesis as an autotrophic process; Digestion of starch, protein, and fat along the alimentary canal; Aerobic versus anaerobic respiration; Path of blood through the human heart and double circulation; Urine formation in a nephron and the principle of dialysis.",
+        "key_points": [
+          "All 5 worked examples from Life Processes are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Life Processes: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-bio-1",
+            "kind": "worked_example",
+            "question": "Write the overall equation for photosynthesis, name the site and pigment involved, and state why the process is essential for heterotrophs.",
+            "steps": [
+              "Step 1: Write the overall equation: 6CO2 + 6H2O → C6H12O6 + 6O2 in the presence of chlorophyll and sunlight.",
+              "Step 2: Name the site: photosynthesis occurs in chloroplasts, mainly in the palisade cells of leaves.",
+              "Step 3: State the role of chlorophyll: it absorbs light energy and transfers it to the photosynthetic reactions.",
+              "Step 4: Explain the light-dependent stage: light energy splits water, releasing oxygen and providing energy carriers for the next stage.",
+              "Step 5: Explain the light-independent stage: carbon dioxide is fixed into carbohydrate using the energy carried from the light stage.",
+              "Step 6: Link stomata to the process: stomata allow carbon dioxide to enter and oxygen to leave the leaf.",
+              "Step 7: Conclude for heterotrophs: photosynthesis stores solar energy as chemical energy in glucose, and this food and the released oxygen support all heterotrophic life.",
+              "Step 8: Check the equation: C 6 = 6, H 12 = 12, and O 18 = 18 on both sides."
+            ],
+            "final_answer": "Step 8: Check the equation: C 6 = 6, H 12 = 12, and O 18 = 18 on both sides.",
+            "topic": "Photosynthesis as an autotrophic process",
+            "speed_mode": "Remember 6–6–1–6: six carbon dioxide plus six water give one glucose plus six oxygen. Then link chloroplast, chlorophyll, stomata, and stored food.",
+            "competitive_shortcut": "The oxygen released in photosynthesis comes from water, not from carbon dioxide — a standard one-mark trap."
+          },
+          {
+            "id": "we-bio-2",
+            "kind": "worked_example",
+            "question": "Trace the digestion of starch, protein, and fat from the mouth to the small intestine, naming the enzyme, its source, and the product formed.",
+            "steps": [
+              "Step 1: In the mouth, salivary amylase (ptyalin) begins starch digestion, converting starch into maltose.",
+              "Step 2: Food passes down the oesophagus by peristalsis; no chemical digestion occurs there.",
+              "Step 3: In the stomach, gastric glands release hydrochloric acid and pepsinogen, which becomes active pepsin in the acidic medium.",
+              "Step 4: Pepsin digests proteins into peptones; starch digestion pauses because amylase is inactivated by acid.",
+              "Step 5: In the small intestine, pancreatic juice supplies pancreatic amylase, trypsin, and lipase.",
+              "Step 6: Trypsin digests proteins and peptones into peptides and amino acids, while lipase digests fats into fatty acids and glycerol.",
+              "Step 7: Bile from the liver, stored in the gall bladder, emulsifies fats into small droplets and neutralises stomach acid.",
+              "Step 8: Intestinal juice enzymes complete digestion, and the products are absorbed through villi into blood or lymph."
+            ],
+            "final_answer": "Step 8: Intestinal juice enzymes complete digestion, and the products are absorbed through villi into blood or lymph.",
+            "topic": "Digestion of starch, protein, and fat along the alimentary canal",
+            "speed_mode": "Follow the food: mouth for starch, stomach for protein, small intestine for all three. Match each enzyme to its substrate.",
+            "competitive_shortcut": "Bile is not an enzyme; it emulsifies fat and neutralises acid. Pepsin needs acid, while trypsin needs an alkaline medium."
+          },
+          {
+            "id": "we-bio-3",
+            "kind": "worked_example",
+            "question": "Compare aerobic and anaerobic respiration in human muscle and in yeast, including the overall equations, products, and energy release.",
+            "steps": [
+              "Step 1: Define respiration: the breakdown of glucose in cells to release energy as ATP.",
+              "Step 2: Write aerobic respiration: C6H12O6 + 6O2 → 6CO2 + 6H2O + energy. It occurs mainly in mitochondria.",
+              "Step 3: Write anaerobic respiration in muscle: C6H12O6 → 2C3H6O3 (lactic acid) + energy. It occurs in the cytoplasm.",
+              "Step 4: Write anaerobic respiration in yeast: C6H12O6 → 2C2H5OH + 2CO2 + energy.",
+              "Step 5: Compare energy release: aerobic respiration releases much more energy per glucose molecule than anaerobic respiration.",
+              "Step 6: Explain muscle fatigue: lactic acid accumulates during vigorous exercise and is later removed when oxygen supply is restored.",
+              "Step 7: Give one use of fermentation: yeast is used in bread-making, idli batter, and brewing.",
+              "Step 8: Correct the common error: anaerobic respiration does release some energy, though less than aerobic respiration."
+            ],
+            "final_answer": "Step 8: Correct the common error: anaerobic respiration does release some energy, though less than aerobic respiration.",
+            "topic": "Aerobic versus anaerobic respiration",
+            "speed_mode": "Aerobic = oxygen + mitochondria + carbon dioxide + water. Anaerobic = no oxygen + cytoplasm + lactic acid in muscle or ethanol and carbon dioxide in yeast.",
+            "competitive_shortcut": "Do not quote an exact ATP number such as 38 as an NCERT fact; the syllabus states only that aerobic respiration releases more energy."
+          },
+          {
+            "id": "we-bio-4",
+            "kind": "worked_example",
+            "question": "Describe the path of blood through the human heart and explain why the process is called double circulation.",
+            "steps": [
+              "Step 1: Deoxygenated blood from the body enters the right atrium through the vena cava.",
+              "Step 2: The right atrium contracts and blood passes through the tricuspid valve into the right ventricle.",
+              "Step 3: The right ventricle contracts and sends blood through the pulmonary artery to the lungs.",
+              "Step 4: In the alveoli, carbon dioxide leaves the blood and oxygen enters, so the blood becomes oxygenated.",
+              "Step 5: Oxygenated blood returns through the pulmonary veins to the left atrium.",
+              "Step 6: The left atrium contracts and blood passes through the bicuspid valve into the left ventricle.",
+              "Step 7: The thick-walled left ventricle contracts and pumps blood through the aorta to the body.",
+              "Step 8: Body tissues use oxygen and produce carbon dioxide, and deoxygenated blood returns to the right atrium.",
+              "Step 9: The two circuits are pulmonary (heart–lungs–heart) and systemic (heart–body–heart).",
+              "Step 10: Because blood passes through the heart twice in one complete circuit, the process is called double circulation."
+            ],
+            "final_answer": "Step 10: Because blood passes through the heart twice in one complete circuit, the process is called double circulation.",
+            "topic": "Path of blood through the human heart and double circulation",
+            "speed_mode": "Right side sends deoxygenated blood to the lungs; left side sends oxygenated blood to the body. Valves prevent backflow.",
+            "competitive_shortcut": "The pulmonary artery carries deoxygenated blood and the pulmonary vein carries oxygenated blood — the reverse of other vessels."
+          },
+          {
+            "id": "we-bio-5",
+            "kind": "worked_example",
+            "question": "Explain how a nephron forms urine and how dialysis removes wastes when the kidneys fail.",
+            "steps": [
+              "Step 1: Blood enters the glomerulus under pressure, and filtration occurs through the glomerular capillaries into Bowman's capsule.",
+              "Step 2: The filtrate contains water, glucose, amino acids, salts, and urea; blood cells and large proteins remain in the blood.",
+              "Step 3: As the filtrate passes along the tubule, selective reabsorption returns glucose, amino acids, most water, and needed salts to the blood.",
+              "Step 4: Some wastes are secreted from the blood into the tubule.",
+              "Step 5: The remaining fluid is urine, containing water, urea, excess salts, and other wastes.",
+              "Step 6: Urine passes through the collecting duct to the ureter, urinary bladder, and urethra.",
+              "Step 7: In dialysis, blood flows through tubing separated from dialysate by a selectively permeable membrane.",
+              "Step 8: Small waste molecules such as urea diffuse out of the blood along a concentration gradient, while useful cells and proteins remain.",
+              "Step 9: Dialysate composition is controlled so that needed substances are not lost, and the session is repeated because wastes build up again."
+            ],
+            "final_answer": "Step 9: Dialysate composition is controlled so that needed substances are not lost, and the session is repeated because wastes build up again.",
+            "topic": "Urine formation in a nephron and the principle of dialysis",
+            "speed_mode": "Filtration → reabsorption → secretion → urine. Dialysis mimics filtration by using a concentration gradient across a membrane.",
+            "competitive_shortcut": "Glucose in urine is a warning sign of diabetes because glucose is normally filtered and then completely reabsorbed."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise — Nutrition and Respiration - All problems solved",
+        "body": "This exercise section solves all 9 problems from NCERT Exercise — Nutrition and Respiration in Life Processes, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: bio-ex1-1, bio-ex1-2, bio-ex1-3, bio-ex1-4, bio-ex1-5, bio-ex1-6, bio-ex1-7, bio-ex1-8, bio-ex1-9.",
+        "key_points": [
+          "All 9 problems from NCERT Exercise — Nutrition and Respiration are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Life Processes: for NCERT Exercise — Nutrition and Respiration, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "bio-ex1-1",
+            "kind": "exercise",
+            "question": "Define photosynthesis and state the raw materials used by a green plant.",
+            "steps": [
+              "Step 1: Photosynthesis is the process by which green plants prepare food using light energy.",
+              "Step 2: The raw materials are carbon dioxide and water, with chlorophyll and sunlight.",
+              "Step 3: The products are glucose and oxygen."
+            ],
+            "final_answer": "Photosynthesis is the light-driven synthesis of glucose from carbon dioxide and water in chlorophyll-containing cells, releasing oxygen.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-2",
+            "kind": "exercise",
+            "question": "Name the enzyme present in saliva and state its function.",
+            "steps": [
+              "Step 1: The enzyme present in saliva is salivary amylase, also called ptyalin.",
+              "Step 2: It acts on starch and breaks it into maltose.",
+              "Step 3: This begins the chemical digestion of starch in the mouth."
+            ],
+            "final_answer": "Salivary amylase (ptyalin) digests starch into maltose in the mouth.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-3",
+            "kind": "exercise",
+            "question": "Why is the inner lining of the stomach not digested by its own acid and pepsin?",
+            "steps": [
+              "Step 1: The stomach lining secretes a layer of mucus.",
+              "Step 2: Mucus protects the lining from hydrochloric acid and from pepsin.",
+              "Step 3: Pepsin is also secreted as inactive pepsinogen and becomes active only in the acidic lumen.",
+              "Step 4: These features prevent self-digestion of the stomach wall."
+            ],
+            "final_answer": "Mucus protects the stomach lining, and pepsin is secreted in an inactive form that is activated only in the stomach cavity.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-4",
+            "kind": "exercise",
+            "question": "Explain the role of bile in digestion.",
+            "steps": [
+              "Step 1: Bile is produced by the liver and stored in the gall bladder.",
+              "Step 2: It emulsifies large fat droplets into many small droplets, increasing the surface area for lipase.",
+              "Step 3: Bile is alkaline and neutralises acidic food coming from the stomach.",
+              "Step 4: It provides the alkaline medium needed by pancreatic and intestinal enzymes."
+            ],
+            "final_answer": "Bile emulsifies fats, neutralises stomach acid, and provides an alkaline medium for intestinal enzymes.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-5",
+            "kind": "exercise",
+            "question": "Differentiate between autotrophic and heterotrophic nutrition with one example of each.",
+            "steps": [
+              "Step 1: Autotrophic nutrition is the mode in which the organism makes its own food from simple inorganic substances.",
+              "Step 2: It requires chlorophyll, sunlight, carbon dioxide, and water; an example is a green plant.",
+              "Step 3: Heterotrophic nutrition is the mode in which the organism depends on ready-made food.",
+              "Step 4: It may involve ingestion, absorption, or parasitism; examples are humans, fungi, and Cuscuta."
+            ],
+            "final_answer": "Autotrophs make food by photosynthesis (e.g. green plants); heterotrophs use ready-made food (e.g. humans, fungi, Cuscuta).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-6",
+            "kind": "exercise",
+            "question": "Write the equation for anaerobic respiration in yeast and state one industrial use of the process.",
+            "steps": [
+              "Step 1: Yeast breaks down glucose without oxygen.",
+              "Step 2: The products are ethanol, carbon dioxide, and energy.",
+              "Step 3: C6H12O6 → 2C2H5OH + 2CO2 + energy.",
+              "Step 4: The carbon dioxide released makes bread dough rise; the process is also used in brewing."
+            ],
+            "final_answer": "C6H12O6 → 2C2H5OH + 2CO2 + energy; used in bread-making and brewing.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-7",
+            "kind": "exercise",
+            "question": "Describe the path of food through the human alimentary canal and name the main enzyme acting in each region.",
+            "steps": [
+              "Step 1: Food enters the mouth, where teeth grind it and salivary amylase digests starch into maltose.",
+              "Step 2: It passes through the oesophagus by peristalsis into the stomach.",
+              "Step 3: In the stomach, hydrochloric acid provides an acidic medium and pepsin digests proteins into peptones.",
+              "Step 4: In the small intestine, pancreatic amylase digests starch, trypsin digests proteins, and lipase digests fats.",
+              "Step 5: Bile emulsifies fats and neutralises acid, while intestinal juice enzymes complete the breakdown.",
+              "Step 6: Digested food is absorbed through villi; unabsorbed material passes to the large intestine for water absorption.",
+              "Step 7: Waste is stored in the rectum and removed through the anus."
+            ],
+            "final_answer": "Mouth (amylase) → oesophagus → stomach (pepsin) → small intestine (amylase, trypsin, lipase) → large intestine → rectum and anus.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-8",
+            "kind": "exercise",
+            "question": "A patient has damaged villi in the small intestine. Predict two effects on the body and justify each.",
+            "steps": [
+              "Step 1: Villi provide a large surface area for absorption of digested food.",
+              "Step 2: If villi are damaged, the surface area decreases and absorption of glucose and amino acids falls.",
+              "Step 3: Reduced absorption of nutrients can cause weakness, weight loss, and poor growth.",
+              "Step 4: Fat absorption may also fall because villi contain lymph vessels that absorb fatty acids and glycerol.",
+              "Step 5: The person may therefore show malnutrition even if the diet is adequate."
+            ],
+            "final_answer": "Nutrient absorption falls, causing weakness and weight loss; fat absorption through lymph vessels is also reduced, leading to malnutrition.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          },
+          {
+            "id": "bio-ex1-9",
+            "kind": "exercise",
+            "question": "Why does a sprinter develop muscle cramps? Explain using aerobic and anaerobic respiration.",
+            "steps": [
+              "Step 1: During a sprint, muscles need energy faster than the blood can supply oxygen.",
+              "Step 2: Aerobic respiration cannot meet the demand, so muscles also respire anaerobically.",
+              "Step 3: Anaerobic respiration in muscle converts glucose into lactic acid and releases some energy.",
+              "Step 4: Lactic acid accumulates in the muscle and causes fatigue and cramps.",
+              "Step 5: After the sprint, continued breathing supplies oxygen that helps remove the lactic acid."
+            ],
+            "final_answer": "Oxygen supply lags behind demand, so muscles respire anaerobically and lactic acid builds up, causing fatigue and cramps.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise — Nutrition and Respiration"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise — Transport and Excretion - All problems solved",
+        "body": "This exercise section solves all 9 problems from NCERT Exercise — Transport and Excretion in Life Processes, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: bio-ex2-1, bio-ex2-2, bio-ex2-3, bio-ex2-4, bio-ex2-5, bio-ex2-6, bio-ex2-7, bio-ex2-8, bio-ex2-9.",
+        "key_points": [
+          "All 9 problems from NCERT Exercise — Transport and Excretion are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Life Processes: for NCERT Exercise — Transport and Excretion, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "bio-ex2-1",
+            "kind": "exercise",
+            "question": "Name the tissue that transports water in plants and the tissue that transports food.",
+            "steps": [
+              "Step 1: Water and minerals are transported by xylem.",
+              "Step 2: Soluble food is transported by phloem."
+            ],
+            "final_answer": "Xylem transports water and minerals; phloem transports food.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-2",
+            "kind": "exercise",
+            "question": "What is transpiration? State one advantage of transpiration to a plant.",
+            "steps": [
+              "Step 1: Transpiration is the loss of water vapour from the aerial parts of a plant, mainly through stomata.",
+              "Step 2: It creates a transpiration pull that helps water move upward in the xylem.",
+              "Step 3: It also cools the leaf surface."
+            ],
+            "final_answer": "Transpiration is water loss as vapour through stomata; it drives upward water movement and cools the leaf.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-3",
+            "kind": "exercise",
+            "question": "Why are valves present in veins but not in arteries?",
+            "steps": [
+              "Step 1: Blood in arteries flows at high pressure from the heart, so backflow is unlikely.",
+              "Step 2: Blood in veins flows at low pressure towards the heart.",
+              "Step 3: Valves in veins prevent the backflow of blood.",
+              "Step 4: Arteries have thick elastic walls that withstand pressure and help maintain flow."
+            ],
+            "final_answer": "Veins carry blood at low pressure and need valves to prevent backflow; arteries carry high-pressure blood in thick elastic walls.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-4",
+            "kind": "exercise",
+            "question": "Explain double circulation and state its advantage.",
+            "steps": [
+              "Step 1: In double circulation, blood passes through the heart twice in one complete circuit.",
+              "Step 2: The pulmonary circuit carries blood from the right side of the heart to the lungs and back to the left side.",
+              "Step 3: The systemic circuit carries blood from the left side of the heart to the body and back to the right side.",
+              "Step 4: This separation maintains pressure and keeps oxygenated and deoxygenated blood apart, improving oxygen supply to tissues."
+            ],
+            "final_answer": "Double circulation means two circuits through the heart; it keeps oxygenated and deoxygenated blood separate and maintains blood pressure.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-5",
+            "kind": "exercise",
+            "question": "How does water reach the leaves of a tall tree?",
+            "steps": [
+              "Step 1: Root hairs absorb water from the soil by osmosis.",
+              "Step 2: Root pressure pushes water into the xylem.",
+              "Step 3: Transpiration from leaves creates a suction called transpiration pull.",
+              "Step 4: The continuous water column in xylem is pulled upward, helped by cohesion between water molecules."
+            ],
+            "final_answer": "Root pressure and transpiration pull move water upward through the xylem to the leaves.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-6",
+            "kind": "exercise",
+            "question": "Describe the role of the kidney in excretion.",
+            "steps": [
+              "Step 1: Kidneys filter blood through millions of nephrons.",
+              "Step 2: Useful substances such as glucose, amino acids, and most water are reabsorbed.",
+              "Step 3: Wastes such as urea and excess salts remain in the filtrate and form urine.",
+              "Step 4: Urine passes through the ureters to the bladder and is removed through the urethra."
+            ],
+            "final_answer": "The kidney filters blood, reabsorbs useful substances, and excretes urea and excess salts as urine.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-7",
+            "kind": "exercise",
+            "question": "Compare xylem and phloem transport in three points.",
+            "steps": [
+              "Step 1: Xylem transports water and minerals; phloem transports soluble organic food.",
+              "Step 2: Xylem movement is mainly upward from roots to leaves; phloem movement can be upward or downward.",
+              "Step 3: Xylem transport is driven mainly by transpiration pull and root pressure; phloem transport uses energy.",
+              "Step 4: Xylem consists of dead conducting vessels and tracheids; phloem contains living sieve tubes and companion cells.",
+              "Step 5: Xylem water is not redistributed for storage, while phloem delivers food to growing parts and storage organs."
+            ],
+            "final_answer": "Xylem: water and minerals, mostly upward, passive, dead cells. Phloem: food, both directions, energy-driven, living cells.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-8",
+            "kind": "exercise",
+            "question": "Explain how a nephron forms urine.",
+            "steps": [
+              "Step 1: Blood enters the glomerulus under pressure and is filtered into Bowman's capsule.",
+              "Step 2: The filtrate contains water, glucose, amino acids, salts, and urea; cells and large proteins stay in the blood.",
+              "Step 3: As the filtrate passes along the tubule, glucose, amino acids, most water, and needed salts are reabsorbed.",
+              "Step 4: Some wastes are secreted into the tubule from the surrounding blood vessels.",
+              "Step 5: The remaining fluid is urine, which passes to the collecting duct and then to the ureter."
+            ],
+            "final_answer": "Urine forms by glomerular filtration, selective tubular reabsorption, and tubular secretion; the remaining fluid is urine.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise — Transport and Excretion"
+          },
+          {
+            "id": "bio-ex2-9",
+            "kind": "exercise",
+            "question": "Why is dialysis repeated and why is it not a cure for kidney failure?",
+            "steps": [
+              "Step 1: Dialysis removes wastes such as urea from the blood by diffusion across a selectively permeable membrane.",
+              "Step 2: It also helps remove excess water and salts, but it does not restore the damaged kidney.",
+              "Step 3: Wastes continue to build up in the body, so dialysis must be repeated regularly.",
+              "Step 4: A healthy kidney also performs regulatory and hormonal functions that a dialysis machine does not fully replace.",
+              "Step 5: Therefore dialysis is a life-support treatment, not a permanent cure."
+            ],
+            "final_answer": "Dialysis must be repeated because wastes keep accumulating, and it does not restore kidney function or fully replace its regulatory roles.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise — Transport and Excretion"
+          }
+        ]
+      },
+      {
+        "id": "additional_practice",
+        "generatedBy": "notes-solutions",
+        "title": "Additional Practice - Life Processes (solved)",
+        "body": "This additional-practice section collects solved model-paper questions for Life Processes. Questions are grouped by level and retain the authored steps and final answers. Attempt each set under timed conditions, then check the complete working and revise any step that differs. Teachers can use the same sets for board-style practice and marking discussions. Every question is derived from the chapter's authored lesson data. Sets included: Life Processes - Simple level; Life Processes - Medium level; Life Processes - Complex level. Write the known values, choose the relation, and keep every intermediate equation visible for full marks.",
+        "key_points": [
+          "Solved practice sets cover 6 model-paper questions.",
+          "Each question keeps its authored steps and final answer.",
+          "Use the sets for timed board-style revision."
+        ],
+        "memory_hook": "Life Processes: practise timed, show every step, and check the final answer against the worked solution.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Life Processes - Simple level",
+            "level": "simple",
+            "body": "Solved simple-level model-paper questions for Life Processes. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-bio-s-1",
+                "question": "Name the two main modes of nutrition and give one example of each.",
+                "steps": [
+                  "Nutrition is the process of taking in and using food.",
+                  "Autotrophic nutrition: the organism makes its own food by photosynthesis; example, a green plant.",
+                  "Heterotrophic nutrition: the organism depends on ready-made food; example, a human or Cuscuta.",
+                  "Some heterotrophs ingest food, some absorb it, and some are parasitic."
+                ],
+                "final_answer": "Autotrophic nutrition (e.g. green plants) and heterotrophic nutrition (e.g. humans, fungi, or Cuscuta).",
+                "hints": [
+                  "Think of organisms that make food and organisms that obtain ready-made food."
+                ]
+              },
+              {
+                "id": "mp-bio-s-2",
+                "question": "What is the function of stomata in a leaf?",
+                "steps": [
+                  "Stomata are tiny pores on the leaf surface.",
+                  "They allow carbon dioxide to enter for photosynthesis.",
+                  "They allow oxygen produced in photosynthesis to leave.",
+                  "They also allow water vapour to escape during transpiration.",
+                  "Guard cells open and close the stomatal pore."
+                ],
+                "final_answer": "Stomata allow carbon dioxide to enter and oxygen and water vapour to leave the leaf.",
+                "hints": [
+                  "Link the pore to gas exchange and water loss."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Life Processes - Medium level",
+            "level": "medium",
+            "body": "Solved medium-level model-paper questions for Life Processes. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-bio-m-1",
+                "question": "Explain the roles of the liver and pancreas in the digestion of fats and proteins.",
+                "steps": [
+                  "The liver produces bile, which is stored in the gall bladder.",
+                  "Bile emulsifies large fat droplets and provides an alkaline medium.",
+                  "The pancreas secretes pancreatic juice into the small intestine.",
+                  "Trypsin from pancreatic juice digests proteins into peptides and amino acids.",
+                  "Lipase from pancreatic juice digests fats into fatty acids and glycerol."
+                ],
+                "final_answer": "The liver makes bile, which emulsifies fats and neutralises acid; the pancreas supplies trypsin for proteins and lipase for fats.",
+                "hints": [
+                  "Separate the liver's bile from the pancreas's enzymes."
+                ]
+              },
+              {
+                "id": "mp-bio-m-2",
+                "question": "Distinguish between xylem and phloem transport in three points.",
+                "steps": [
+                  "Xylem transports water and dissolved minerals; phloem transports soluble organic food.",
+                  "Xylem movement is mainly upward from roots to leaves; phloem movement can be upward or downward.",
+                  "Xylem transport is driven by transpiration pull and root pressure; phloem transport requires energy.",
+                  "Xylem conducting cells are dead; phloem sieve tubes are living and are assisted by companion cells."
+                ],
+                "final_answer": "Xylem carries water and minerals upward passively in dead cells; phloem carries food in both directions using energy in living cells.",
+                "hints": [
+                  "Compare substance, direction, and living status of the conducting tissue."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Life Processes - Complex level",
+            "level": "complex",
+            "body": "Solved complex-level model-paper questions for Life Processes. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-bio-c-1",
+                "question": "A urine report shows glucose. Explain how glucose is normally handled by the nephron and what the finding may indicate.",
+                "steps": [
+                  "Blood is filtered at the glomerulus, and glucose enters Bowman's capsule because it is small.",
+                  "As the filtrate passes along the tubule, glucose is reabsorbed into the blood.",
+                  "Normally, all filtered glucose is reabsorbed, so urine contains no glucose.",
+                  "If blood glucose is very high, the tubules cannot reabsorb all of it.",
+                  "Glucose then appears in urine, which is commonly checked as a sign of diabetes mellitus.",
+                  "A doctor confirms the cause with blood tests; a urine report alone is not a diagnosis."
+                ],
+                "final_answer": "Glucose is filtered at the glomerulus and reabsorbed in the tubule; glucose in urine suggests blood glucose has exceeded the reabsorption capacity, often a sign of diabetes mellitus.",
+                "hints": [
+                  "Remember that glucose is filtered first and reabsorbed second.",
+                  "Link the finding to the kidney's reabsorption limit."
+                ]
+              },
+              {
+                "id": "mp-bio-c-2",
+                "question": "Explain how alveoli, villi, and nephrons are all examples of the surface-area-to-volume principle.",
+                "steps": [
+                  "As an organism grows, its volume increases faster than its surface area.",
+                  "Diffusion alone therefore cannot supply the whole body, so specialised exchange surfaces are needed.",
+                  "Alveoli are millions of tiny air sacs with thin walls and a rich capillary network for gas exchange.",
+                  "Villi and microvilli fold the intestinal lining to increase absorption area.",
+                  "Nephrons provide millions of filtering units with long tubules for reabsorption.",
+                  "In each case, a large thin surface serves a small volume, increasing the rate of exchange."
+                ],
+                "final_answer": "Each structure is thin, folded, and richly supplied with blood, giving a large exchange area for a small volume.",
+                "hints": [
+                  "Name the surface, the substance exchanged, and the folding or multiplicity that increases area."
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

@@ -45,6 +45,424 @@
           "National Consumers' Day is observed on 24 December under the Consumer Protection Act."
         ],
         "memory_hook": "Check dates, labels, bills, and ISI/Agmark marks; Consumer Day is 24 December."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Consumer Rights - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Consumer Rights. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Consumer rights case analysis; Maximum retail price; Redressal and evidence; Quality certification; Consumer court procedure.",
+        "key_points": [
+          "All 5 worked examples from Consumer Rights are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Consumer Rights: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-cr-1",
+            "kind": "worked_example",
+            "question": "A consumer buys a new smartphone. The battery overheats within a week, the seller refuses to replace it, and the advertisement had claimed a battery life that the phone does not deliver. Identify the consumer rights that are affected and the remedy available.",
+            "steps": [
+              "Step 1: The overheating battery is a safety hazard, so the right to safety is affected.",
+              "Step 2: The false claim about battery life violates the right to information.",
+              "Step 3: The seller's refusal to replace the phone affects the right to be heard and the right to seek redressal.",
+              "Step 4: The consumer should keep the bill, warranty card, advertisement, and photographs of the defect.",
+              "Step 5: The consumer can ask for repair, replacement, or refund and may claim compensation.",
+              "Step 6: If the seller refuses, the consumer can file a complaint with the appropriate consumer commission."
+            ],
+            "final_answer": "Rights to safety, information, being heard, and redressal are affected; remedies include repair, replacement, refund, and compensation.",
+            "topic": "Consumer rights case analysis",
+            "title": "Identifying Violated Consumer Rights",
+            "board_tip": "Do not list all six rights mechanically. Match only the rights that the facts actually violate."
+          },
+          {
+            "id": "we-cr-2",
+            "kind": "worked_example",
+            "question": "A shop sells a product with a printed MRP of Rs 1,200 for Rs 1,350. Calculate the excess charged and the percentage overcharge.",
+            "steps": [
+              "Step 1: Excess = selling price - MRP = 1,350 - 1,200 = Rs 150.",
+              "Step 2: Percentage overcharge = (excess / MRP) x 100.",
+              "Step 3: Percentage overcharge = (150 / 1,200) x 100 = 12.5%.",
+              "Step 4: Charging above the MRP is an unfair trade practice.",
+              "Step 5: The consumer can demand the excess amount back and complain to the seller or consumer commission.",
+              "Step 6: The bill is important evidence of the price charged."
+            ],
+            "final_answer": "Excess Rs 150, which is 12.5% above the MRP; the consumer can claim a refund of the excess.",
+            "topic": "Maximum retail price",
+            "title": "Overcharging Above MRP",
+            "board_tip": "Calculate the percentage on the MRP, not on the selling price."
+          },
+          {
+            "id": "we-cr-3",
+            "kind": "worked_example",
+            "question": "A consumer buys packaged food on 10 January 2025. The packet shows an expiry date of 31 December 2024. The consumer falls ill after eating it. Explain the rights violated, the evidence needed, and the deadline for filing a complaint.",
+            "steps": [
+              "Step 1: Selling expired food violates the right to safety and the right to information.",
+              "Step 2: The consumer should keep the packet, the bill, and any medical records.",
+              "Step 3: Photographs of the expiry date and the packet can support the complaint.",
+              "Step 4: A complaint should be filed within two years from the date the cause of action arose.",
+              "Step 5: The cause of action arose on 10 January 2025, so the complaint should be filed by 10 January 2027.",
+              "Step 6: The consumer can seek compensation for medical costs and harm, along with a refund."
+            ],
+            "final_answer": "Rights to safety and information are violated; keep the packet, bill, and medical records; file by 10 January 2027 and claim refund plus compensation.",
+            "topic": "Redressal and evidence",
+            "title": "Expired Food and the Limitation Period",
+            "board_tip": "Count the two-year period from the cause of action, not from the date of manufacture."
+          },
+          {
+            "id": "we-cr-4",
+            "kind": "worked_example",
+            "question": "Match each product with the most appropriate standardisation mark: (a) an electric iron, (b) a jar of honey, (c) a gold necklace, (d) a packet of biscuits.",
+            "steps": [
+              "Step 1: The electric iron is an industrial electrical product, so the ISI mark applies.",
+              "Step 2: Honey is an agricultural product, so the AGMARK applies.",
+              "Step 3: Gold jewellery is certified for purity by hallmarking.",
+              "Step 4: Packaged biscuits are food, so the FSSAI mark applies.",
+              "Step 5: These marks indicate that the product meets specified standards.",
+              "Step 6: The consumer should still check the expiry date and read the label."
+            ],
+            "final_answer": "Electric iron - ISI; honey - AGMARK; gold necklace - Hallmark; biscuits - FSSAI.",
+            "topic": "Quality certification",
+            "title": "Matching Products to Standardisation Marks",
+            "board_tip": "Do not use one mark for every product. Each mark covers a different category."
+          },
+          {
+            "id": "we-cr-5",
+            "kind": "worked_example",
+            "question": "A consumer buys a washing machine for Rs 35,000. It stops working within the warranty period, and the seller refuses to repair or replace it. Outline the steps the consumer should take.",
+            "steps": [
+              "Step 1: Read the warranty terms and keep the bill, warranty card, and service records.",
+              "Step 2: Make a written complaint to the seller and retain a copy.",
+              "Step 3: Contact the manufacturer's customer service and record the complaint number.",
+              "Step 4: If the issue is not resolved, file a complaint with the appropriate consumer commission based on the claim value.",
+              "Step 5: Attach the bill, warranty, correspondence, and photographs or service reports.",
+              "Step 6: The commission may order repair, replacement, refund, or compensation; mediation may be attempted first.",
+              "Step 7: If dissatisfied with the order, the consumer can appeal to the next higher commission."
+            ],
+            "final_answer": "Keep documents, complain in writing to seller and manufacturer, then file before the appropriate commission with evidence; seek repair, replacement, refund, or compensation.",
+            "topic": "Consumer court procedure",
+            "title": "Filing a Consumer Complaint",
+            "board_tip": "A complaint without a bill or warranty is weak. Mention evidence at every stage."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.1 - Consumers and Their Rights - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.1 - Consumers and Their Rights in Consumer Rights, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: cr-ex1-1, cr-ex1-2, cr-ex1-3, cr-ex1-4, cr-ex1-5, cr-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.1 - Consumers and Their Rights are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Consumer Rights: for NCERT Exercise 1.1 - Consumers and Their Rights, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "cr-ex1-1",
+            "kind": "exercise",
+            "question": "Who is a consumer?",
+            "steps": [
+              "Step 1: A consumer is a person who buys goods or services.",
+              "Step 2: The purchase must be for personal use.",
+              "Step 3: Goods bought for resale or production are not consumer purchases in this sense."
+            ],
+            "final_answer": "A consumer is a person who buys goods or services for personal use, not for resale or production.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          },
+          {
+            "id": "cr-ex1-2",
+            "kind": "exercise",
+            "question": "Name any two consumer rights.",
+            "steps": [
+              "Step 1: The right to safety protects against hazardous goods.",
+              "Step 2: The right to information covers price, quality, and expiry details.",
+              "Step 3: Other rights include choice, being heard, redressal, and education."
+            ],
+            "final_answer": "The right to safety and the right to information are two consumer rights.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          },
+          {
+            "id": "cr-ex1-3",
+            "kind": "exercise",
+            "question": "What is adulteration?",
+            "steps": [
+              "Step 1: Adulteration means adding inferior or harmful substances to a product.",
+              "Step 2: It reduces quality and can harm health.",
+              "Step 3: It is a form of consumer exploitation."
+            ],
+            "final_answer": "Adulteration is the addition of inferior or harmful substances to a product.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          },
+          {
+            "id": "cr-ex1-4",
+            "kind": "exercise",
+            "question": "Explain the right to information with examples.",
+            "steps": [
+              "Step 1: The right to information allows consumers to know the price, quality, quantity, and purity of goods.",
+              "Step 2: It includes the date of manufacture and expiry.",
+              "Step 3: Labels should show ingredients and instructions.",
+              "Step 4: A consumer can use this information to compare products and avoid harm."
+            ],
+            "final_answer": "The right to information lets consumers know price, quality, quantity, purity, ingredients, and expiry details.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          },
+          {
+            "id": "cr-ex1-5",
+            "kind": "exercise",
+            "question": "Explain the right to choose.",
+            "steps": [
+              "Step 1: The right to choose means consumers can select from a variety of products.",
+              "Step 2: It requires competitive markets with different brands and prices.",
+              "Step 3: Sellers should not force a particular product on a buyer.",
+              "Step 4: Choice allows consumers to compare quality and price."
+            ],
+            "final_answer": "The right to choose gives consumers access to alternatives at competitive prices without coercion.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          },
+          {
+            "id": "cr-ex1-6",
+            "kind": "exercise",
+            "question": "Why is a consumer movement needed?",
+            "steps": [
+              "Step 1: Consumers often lack information and bargaining power.",
+              "Step 2: Sellers may use unfair practices such as adulteration or false claims.",
+              "Step 3: A consumer movement spreads awareness and demands legal protection.",
+              "Step 4: It helps consumers organise, complain, and influence policy."
+            ],
+            "final_answer": "It spreads awareness, strengthens bargaining power, and pressures government and businesses to protect consumers.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Consumers and Their Rights"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.2 - COPRA, Courts, and Standards - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.2 - COPRA, Courts, and Standards in Consumer Rights, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: cr-ex2-1, cr-ex2-2, cr-ex2-3, cr-ex2-4, cr-ex2-5, cr-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.2 - COPRA, Courts, and Standards are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Consumer Rights: for NCERT Exercise 1.2 - COPRA, Courts, and Standards, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "cr-ex2-1",
+            "kind": "exercise",
+            "question": "What is COPRA?",
+            "steps": [
+              "Step 1: COPRA is the Consumer Protection Act, 1986.",
+              "Step 2: It defined consumer rights and created a redressal system.",
+              "Step 3: It was replaced and strengthened by the Consumer Protection Act, 2019."
+            ],
+            "final_answer": "COPRA is the Consumer Protection Act, 1986, which established consumer rights and redressal machinery.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          },
+          {
+            "id": "cr-ex2-2",
+            "kind": "exercise",
+            "question": "Name three standardisation marks used in India.",
+            "steps": [
+              "Step 1: ISI is used for many industrial products.",
+              "Step 2: AGMARK is used for agricultural products.",
+              "Step 3: Hallmark is used for gold jewellery.",
+              "Step 4: FSSAI is used for food products."
+            ],
+            "final_answer": "ISI, AGMARK, Hallmark, and FSSAI are standardisation marks.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          },
+          {
+            "id": "cr-ex2-3",
+            "kind": "exercise",
+            "question": "Describe the three-tier consumer court system.",
+            "steps": [
+              "Step 1: District consumer commissions hear cases of lower value.",
+              "Step 2: State commissions hear larger claims and appeals from district commissions.",
+              "Step 3: The National Commission hears the largest claims and appeals from state commissions.",
+              "Step 4: Pecuniary limits are notified from time to time."
+            ],
+            "final_answer": "Consumer commissions operate at district, state, and national levels, with jurisdiction based on claim value.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          },
+          {
+            "id": "cr-ex2-4",
+            "kind": "exercise",
+            "question": "State four responsibilities of a consumer.",
+            "steps": [
+              "Step 1: Check quality, quantity, and expiry date.",
+              "Step 2: Ask for and keep a bill.",
+              "Step 3: Read labels and instructions.",
+              "Step 4: Complain promptly with evidence when a product is defective.",
+              "Step 5: Avoid waste and irresponsible consumption."
+            ],
+            "final_answer": "Consumers should check products, keep bills, read labels, complain with evidence, and consume responsibly.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          },
+          {
+            "id": "cr-ex2-5",
+            "kind": "exercise",
+            "question": "A product has an MRP of Rs 2,500 but is sold for Rs 2,800. Calculate the excess and the percentage overcharge.",
+            "steps": [
+              "Step 1: Excess = 2,800 - 2,500 = Rs 300.",
+              "Step 2: Percentage overcharge = (300 / 2,500) x 100.",
+              "Step 3: Percentage overcharge = 12%.",
+              "Step 4: Selling above MRP is an unfair trade practice.",
+              "Step 5: The consumer can demand a refund of Rs 300 and complain if refused."
+            ],
+            "final_answer": "Excess Rs 300, which is 12% above MRP; the consumer can claim a refund.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          },
+          {
+            "id": "cr-ex2-6",
+            "kind": "exercise",
+            "question": "A consumer buys a defective fan within warranty and the seller refuses to replace it. Explain the steps the consumer should take and the rights involved.",
+            "steps": [
+              "Step 1: The right to safety and the right to redressal are involved.",
+              "Step 2: Keep the bill, warranty card, and evidence of the defect.",
+              "Step 3: Make a written complaint to the seller and manufacturer.",
+              "Step 4: If unresolved, file a complaint with the appropriate consumer commission.",
+              "Step 5: Seek repair, replacement, refund, or compensation.",
+              "Step 6: The consumer can appeal to a higher commission if dissatisfied with the order."
+            ],
+            "final_answer": "Keep evidence, complain in writing, then approach the appropriate commission; seek repair, replacement, refund, or compensation.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - COPRA, Courts, and Standards"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.3 - Case Studies and Evaluation - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.3 - Case Studies and Evaluation in Consumer Rights, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: cr-ex3-1, cr-ex3-2, cr-ex3-3, cr-ex3-4, cr-ex3-5, cr-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.3 - Case Studies and Evaluation are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Consumer Rights: for NCERT Exercise 1.3 - Case Studies and Evaluation, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "cr-ex3-1",
+            "kind": "exercise",
+            "question": "What is the right to seek redressal?",
+            "steps": [
+              "Step 1: The right to seek redressal allows a consumer to complain about unfair practices.",
+              "Step 2: The consumer can ask for repair, replacement, refund, or compensation.",
+              "Step 3: Consumer commissions provide a formal forum for redressal."
+            ],
+            "final_answer": "It is the right to complain and obtain repair, replacement, refund, or compensation for harm.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          },
+          {
+            "id": "cr-ex3-2",
+            "kind": "exercise",
+            "question": "State three features of the Consumer Protection Act, 2019.",
+            "steps": [
+              "Step 1: It covers both goods and services, including e-commerce.",
+              "Step 2: It provides for product liability and action against misleading advertisements.",
+              "Step 3: It established the Central Consumer Protection Authority.",
+              "Step 4: It strengthens the three-tier redressal system."
+            ],
+            "final_answer": "The 2019 Act covers e-commerce, provides product liability, and established the CCPA.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          },
+          {
+            "id": "cr-ex3-3",
+            "kind": "exercise",
+            "question": "\"Consumer rights are enough; consumer responsibilities do not matter.\" Evaluate this statement.",
+            "steps": [
+              "Step 1: Rights give legal protection against unfair practices.",
+              "Step 2: But rights are effective only if consumers check products and keep evidence.",
+              "Step 3: A consumer without a bill may struggle to prove a purchase.",
+              "Step 4: Responsible consumption also reduces waste and harm.",
+              "Step 5: Rights and responsibilities are complementary, so the statement is false."
+            ],
+            "final_answer": "False; rights need responsible consumer behaviour and evidence to be effective.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          },
+          {
+            "id": "cr-ex3-4",
+            "kind": "exercise",
+            "question": "A consumer buys expired food on 5 March 2025 and falls ill. Explain the rights violated, the evidence needed, and the deadline for a complaint.",
+            "steps": [
+              "Step 1: Selling expired food violates the right to safety and the right to information.",
+              "Step 2: Keep the packet, bill, and medical records.",
+              "Step 3: Photograph the expiry date and the packet.",
+              "Step 4: The complaint should be filed within two years of the cause of action.",
+              "Step 5: The deadline is 5 March 2027.",
+              "Step 6: The consumer can seek a refund and compensation for medical costs."
+            ],
+            "final_answer": "Rights to safety and information are violated; keep packet, bill, and medical records; file by 5 March 2027.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          },
+          {
+            "id": "cr-ex3-5",
+            "kind": "exercise",
+            "question": "Match the product with the mark and explain why the mark helps: (a) electric heater, (b) packaged flour, (c) gold chain, (d) honey.",
+            "steps": [
+              "Step 1: Electric heater - ISI mark, certifying safety and quality standards.",
+              "Step 2: Packaged flour - FSSAI mark, certifying food safety compliance.",
+              "Step 3: Gold chain - Hallmark, certifying gold purity.",
+              "Step 4: Honey - AGMARK, certifying agricultural grade and quality.",
+              "Step 5: The marks reduce information problems and help consumers choose safer products.",
+              "Step 6: Consumers should still check expiry dates and labels."
+            ],
+            "final_answer": "Heater - ISI; flour - FSSAI; gold chain - Hallmark; honey - AGMARK; marks certify safety, purity, or grade.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          },
+          {
+            "id": "cr-ex3-6",
+            "kind": "exercise",
+            "question": "A consumer buys a defective mobile phone from an online marketplace. The seller ignores complaints. Explain the rights involved and the steps for redressal.",
+            "steps": [
+              "Step 1: The right to safety, information, being heard, and redressal are involved.",
+              "Step 2: Keep the order details, payment proof, product photographs, and chat records.",
+              "Step 3: Complain to the marketplace and the seller in writing.",
+              "Step 4: Use the platform's grievance officer and the national consumer helpline if needed.",
+              "Step 5: File a complaint with the appropriate consumer commission under the 2019 Act.",
+              "Step 6: Seek repair, replacement, refund, or compensation."
+            ],
+            "final_answer": "Keep order and payment evidence, complain to seller and platform, then file before the appropriate commission; seek repair, replacement, refund, or compensation.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Case Studies and Evaluation"
+          }
+        ]
       }
     ],
     "formula_sheet": [],

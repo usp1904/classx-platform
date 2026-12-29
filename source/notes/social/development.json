@@ -45,6 +45,417 @@
           "Sustainable development meets present needs without harming future generations."
         ],
         "memory_hook": "HDI = income + education + health; Kerala shows literacy and health matter as much as money."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Development - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Development. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: National income and population; Limitations of per capita income; HDI dimensions; Sustainable use of renewable resources; Public facilities.",
+        "key_points": [
+          "All 5 worked examples from Development are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Development: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-dev-1",
+            "kind": "worked_example",
+            "question": "A country has a national income of Rs 80,000 crore and a population of 4 crore. Calculate its per capita income. If another country has a national income of Rs 60,000 crore and a population of 2 crore, which has the higher per capita income?",
+            "steps": [
+              "Step 1: Per capita income = national income divided by population.",
+              "Step 2: Country A: 80,000 crore / 4 crore = Rs 20,000 per person.",
+              "Step 3: Country B: 60,000 crore / 2 crore = Rs 30,000 per person.",
+              "Step 4: Country B has the higher per capita income even though its total national income is lower.",
+              "Step 5: The comparison shows why population size must be considered when comparing incomes."
+            ],
+            "final_answer": "Country A has Rs 20,000 per person; Country B has Rs 30,000 per person, so Country B has the higher per capita income.",
+            "topic": "National income and population",
+            "title": "Calculating Per Capita Income",
+            "board_tip": "Keep the units consistent. Convert both incomes and populations to the same unit before dividing."
+          },
+          {
+            "id": "we-dev-2",
+            "kind": "worked_example",
+            "question": "Country A has four citizens with annual incomes of Rs 10,000 each. Country B has four citizens with incomes of Rs 2,000, Rs 2,000, Rs 2,000, and Rs 34,000. Both have the same average income. Explain what the average hides.",
+            "steps": [
+              "Step 1: Country A total income = 10,000 + 10,000 + 10,000 + 10,000 = Rs 40,000.",
+              "Step 2: Country A average = 40,000 / 4 = Rs 10,000.",
+              "Step 3: Country B total income = 2,000 + 2,000 + 2,000 + 34,000 = Rs 40,000.",
+              "Step 4: Country B average = 40,000 / 4 = Rs 10,000.",
+              "Step 5: The averages are equal, but in Country B three people earn only Rs 2,000 while one earns Rs 34,000.",
+              "Step 6: Per capita income therefore hides inequality and cannot show how income is distributed."
+            ],
+            "final_answer": "Both averages are Rs 10,000, but Country B is highly unequal: three people earn Rs 2,000 and one earns Rs 34,000.",
+            "topic": "Limitations of per capita income",
+            "title": "How an Average Hides Inequality",
+            "board_tip": "Use the word 'average' carefully. Averages describe a typical value only when the distribution is not highly unequal."
+          },
+          {
+            "id": "we-dev-3",
+            "kind": "worked_example",
+            "question": "Country X has life expectancy of 70 years, average schooling of 8 years, and per capita income of $5,000. Country Y has life expectancy of 60 years, average schooling of 5 years, and per capita income of $8,000. Which country is likely to have higher human development, and why?",
+            "steps": [
+              "Step 1: HDI combines health, education, and standard of living.",
+              "Step 2: Country X is ahead on health (70 years versus 60 years) and education (8 years versus 5 years).",
+              "Step 3: Country Y is ahead on income ($8,000 versus $5,000).",
+              "Step 4: HDI gives weight to all three dimensions, so better health and education can outweigh a moderate income gap.",
+              "Step 5: Country X is therefore likely to have higher human development, though the exact HDI depends on the index formula.",
+              "Step 6: The comparison shows why income alone is not enough."
+            ],
+            "final_answer": "Country X is likely to have higher human development because its health and education outcomes are much better, despite lower income.",
+            "topic": "HDI dimensions",
+            "title": "Comparing Human Development",
+            "board_tip": "Do not declare a winner from income alone. HDI requires a balanced comparison across all three dimensions."
+          },
+          {
+            "id": "we-dev-4",
+            "kind": "worked_example",
+            "question": "A district extracts 120 units of groundwater each year while natural recharge is only 100 units. Calculate the annual deficit and the cumulative deficit over 10 years. Suggest two measures to make use sustainable.",
+            "steps": [
+              "Step 1: Annual deficit = extraction - recharge = 120 - 100 = 20 units.",
+              "Step 2: Cumulative deficit over 10 years = 20 x 10 = 200 units.",
+              "Step 3: A renewable resource is being used faster than it is renewed, so the water table will fall.",
+              "Step 4: Measure 1: recharge groundwater through rainwater harvesting and check dams.",
+              "Step 5: Measure 2: reduce demand through efficient irrigation, crop choice, and water-saving fixtures.",
+              "Step 6: Regulation of extraction and pricing can also help, but equity for small farmers must be considered."
+            ],
+            "final_answer": "The annual deficit is 20 units and the 10-year deficit is 200 units; use rainwater harvesting and efficient irrigation to restore balance.",
+            "topic": "Sustainable use of renewable resources",
+            "title": "Groundwater Deficit and Sustainability",
+            "board_tip": "State the renewal condition clearly: sustainable use requires extraction to stay within recharge."
+          },
+          {
+            "id": "we-dev-5",
+            "kind": "worked_example",
+            "question": "Two villages have the same total income of Rs 50 lakh. Village A spends 10% of its budget on health and education, while Village B spends 20%. Calculate the spending in each village and explain the likely difference in human development.",
+            "steps": [
+              "Step 1: Village A spending = 10% of Rs 50 lakh = 0.10 x 50,00,000 = Rs 5,00,000.",
+              "Step 2: Village B spending = 20% of Rs 50 lakh = 0.20 x 50,00,000 = Rs 10,00,000.",
+              "Step 3: Village B spends Rs 5,00,000 more on health and education.",
+              "Step 4: Higher public spending can improve schools, clinics, and sanitation, raising health and education outcomes.",
+              "Step 5: Village B is therefore likely to have better human development even though both villages have the same income.",
+              "Step 6: Public facilities convert income into capabilities, so their provision matters alongside income."
+            ],
+            "final_answer": "Village A spends Rs 5,00,000 and Village B spends Rs 10,00,000; Village B is likely to have better human development.",
+            "topic": "Public facilities",
+            "title": "Public Spending and Human Development",
+            "board_tip": "Do not assume that equal income means equal development. Public spending changes access to health and education."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.1 - Meaning and Measurement of Development - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.1 - Meaning and Measurement of Development in Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: dev-ex1-1, dev-ex1-2, dev-ex1-3, dev-ex1-4, dev-ex1-5, dev-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.1 - Meaning and Measurement of Development are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Development: for NCERT Exercise 1.1 - Meaning and Measurement of Development, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "dev-ex1-1",
+            "kind": "exercise",
+            "question": "Define development.",
+            "steps": [
+              "Step 1: Development is a positive change that improves people's well-being.",
+              "Step 2: It includes higher income as well as better health, education, dignity, and security.",
+              "Step 3: It is judged by the lives people are able to lead."
+            ],
+            "final_answer": "Development is a positive change in people's well-being, covering income and non-income goals.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          },
+          {
+            "id": "dev-ex1-2",
+            "kind": "exercise",
+            "question": "What is per capita income?",
+            "steps": [
+              "Step 1: National income is the total income of a country's residents in a year.",
+              "Step 2: Per capita income divides national income by population.",
+              "Step 3: It gives average income per person."
+            ],
+            "final_answer": "Per capita income is national income divided by population.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          },
+          {
+            "id": "dev-ex1-3",
+            "kind": "exercise",
+            "question": "Name three non-income goals of development.",
+            "steps": [
+              "Step 1: People want equal treatment and dignity.",
+              "Step 2: They want security and freedom.",
+              "Step 3: They also want health, education, and a clean environment."
+            ],
+            "final_answer": "Examples include equality, freedom, security, dignity, health, and education.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          },
+          {
+            "id": "dev-ex1-4",
+            "kind": "exercise",
+            "question": "Why do different people have different development goals?",
+            "steps": [
+              "Step 1: People occupy different social and economic positions.",
+              "Step 2: A worker may want higher wages and safety, while an owner may want more profit.",
+              "Step 3: A farmer may want irrigation, while a city resident may want public transport.",
+              "Step 4: Because interests differ, development goals can conflict."
+            ],
+            "final_answer": "Goals differ because people's needs, occupations, and interests differ, and they may conflict.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          },
+          {
+            "id": "dev-ex1-5",
+            "kind": "exercise",
+            "question": "A country has a national income of Rs 60,000 crore and a population of 3 crore. Calculate its per capita income.",
+            "steps": [
+              "Step 1: Per capita income = national income / population.",
+              "Step 2: 60,000 crore / 3 crore = 20,000.",
+              "Step 3: The per capita income is Rs 20,000 per person per year."
+            ],
+            "final_answer": "Rs 20,000 per person per year.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          },
+          {
+            "id": "dev-ex1-6",
+            "kind": "exercise",
+            "question": "State three limitations of per capita income as a measure of development.",
+            "steps": [
+              "Step 1: It is an average and hides inequality in income distribution.",
+              "Step 2: It ignores health, education, and environmental quality.",
+              "Step 3: It does not value unpaid work or capture social security and dignity.",
+              "Step 4: It can rise even when the poor do not benefit."
+            ],
+            "final_answer": "It hides inequality, ignores health and education, and misses unpaid work and environmental costs.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Meaning and Measurement of Development"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability in Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: dev-ex2-1, dev-ex2-2, dev-ex2-3, dev-ex2-4, dev-ex2-5, dev-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Development: for NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "dev-ex2-1",
+            "kind": "exercise",
+            "question": "What does the Human Development Index measure?",
+            "steps": [
+              "Step 1: HDI measures human development across three dimensions.",
+              "Step 2: The dimensions are health, education, and standard of living.",
+              "Step 3: It is published by the United Nations Development Programme."
+            ],
+            "final_answer": "HDI measures health, education, and standard of living.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          },
+          {
+            "id": "dev-ex2-2",
+            "kind": "exercise",
+            "question": "Define sustainable development.",
+            "steps": [
+              "Step 1: Sustainable development meets present needs.",
+              "Step 2: It does not compromise the ability of future generations to meet their needs.",
+              "Step 3: It requires careful use of resources and protection of the environment."
+            ],
+            "final_answer": "Development that meets present needs without harming future generations' ability to meet theirs.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          },
+          {
+            "id": "dev-ex2-3",
+            "kind": "exercise",
+            "question": "Explain the three components of HDI.",
+            "steps": [
+              "Step 1: Health is measured by life expectancy at birth.",
+              "Step 2: Education is measured by years of schooling.",
+              "Step 3: Standard of living is measured by per capita income.",
+              "Step 4: The three are combined into an index between 0 and 1."
+            ],
+            "final_answer": "HDI combines life expectancy, schooling, and per capita income.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          },
+          {
+            "id": "dev-ex2-4",
+            "kind": "exercise",
+            "question": "Why are public facilities important for development?",
+            "steps": [
+              "Step 1: Public facilities such as schools and hospitals improve health and education.",
+              "Step 2: They reduce inequality because poor households can access essential services.",
+              "Step 3: They create benefits for society as a whole, such as immunisation and sanitation.",
+              "Step 4: Markets may not provide these facilities adequately because private providers may exclude the poor."
+            ],
+            "final_answer": "They improve health and education, reduce inequality, and provide society-wide benefits that markets may underprovide.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          },
+          {
+            "id": "dev-ex2-5",
+            "kind": "exercise",
+            "question": "Country A has national income of Rs 40,000 crore and population 2 crore. Country B has national income of Rs 60,000 crore and population 5 crore. Calculate both per capita incomes and comment on whether income alone can compare their development.",
+            "steps": [
+              "Step 1: Country A per capita income = 40,000 / 2 = Rs 20,000.",
+              "Step 2: Country B per capita income = 60,000 / 5 = Rs 12,000.",
+              "Step 3: Country A has the higher per capita income.",
+              "Step 4: Income alone cannot compare development because it ignores health, education, and inequality.",
+              "Step 5: A country with lower income but better public services may have higher human development."
+            ],
+            "final_answer": "Country A: Rs 20,000; Country B: Rs 12,000. Income alone is insufficient because health, education, and distribution also matter.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          },
+          {
+            "id": "dev-ex2-6",
+            "kind": "exercise",
+            "question": "A district extracts 150 units of groundwater each year while recharge is 120 units. Calculate the annual and five-year deficits and suggest two corrective measures.",
+            "steps": [
+              "Step 1: Annual deficit = 150 - 120 = 30 units.",
+              "Step 2: Five-year deficit = 30 x 5 = 150 units.",
+              "Step 3: Extraction exceeds recharge, so the water table will fall.",
+              "Step 4: Measure 1: rainwater harvesting and recharge pits.",
+              "Step 5: Measure 2: efficient irrigation and regulation of extraction.",
+              "Step 6: Crop choices and public awareness can reduce demand further."
+            ],
+            "final_answer": "Annual deficit 30 units; five-year deficit 150 units; use rainwater harvesting and efficient irrigation.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - HDI, Public Facilities, and Sustainability"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.3 - Evaluating Development Outcomes - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.3 - Evaluating Development Outcomes in Development, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: dev-ex3-1, dev-ex3-2, dev-ex3-3, dev-ex3-4, dev-ex3-5, dev-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.3 - Evaluating Development Outcomes are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Development: for NCERT Exercise 1.3 - Evaluating Development Outcomes, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "dev-ex3-1",
+            "kind": "exercise",
+            "question": "What is life expectancy?",
+            "steps": [
+              "Step 1: Life expectancy is the average number of years a person is expected to live.",
+              "Step 2: It is calculated from mortality conditions at birth.",
+              "Step 3: It is used as an indicator of health in HDI."
+            ],
+            "final_answer": "Life expectancy is the average number of years a person is expected to live.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          },
+          {
+            "id": "dev-ex3-2",
+            "kind": "exercise",
+            "question": "Explain a conflict between two development goals with an example.",
+            "steps": [
+              "Step 1: A dam can provide irrigation and electricity, which are development goals.",
+              "Step 2: It can also displace families and damage forests, which harms other development goals.",
+              "Step 3: The same project creates benefits for some and losses for others.",
+              "Step 4: Resettlement, compensation, and environmental safeguards are needed to balance the goals."
+            ],
+            "final_answer": "A dam may raise irrigation and power but displace people and damage forests, so goals conflict.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          },
+          {
+            "id": "dev-ex3-3",
+            "kind": "exercise",
+            "question": "\"Higher per capita income always means higher development.\" Evaluate this statement.",
+            "steps": [
+              "Step 1: Higher income can improve access to food, housing, and services.",
+              "Step 2: But per capita income is an average and can hide inequality.",
+              "Step 3: It ignores health, education, safety, and environmental quality.",
+              "Step 4: A high-income country may have poor public services or severe pollution.",
+              "Step 5: Development should be judged by human outcomes as well as income, so the statement is not always true."
+            ],
+            "final_answer": "Not always; income is important but averages can hide inequality and ignore health, education, and environment.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          },
+          {
+            "id": "dev-ex3-4",
+            "kind": "exercise",
+            "question": "A state has high average income but poor government schools and hospitals. Explain why it may still have low human development.",
+            "steps": [
+              "Step 1: High average income does not guarantee that public services are good.",
+              "Step 2: Poor schools reduce literacy and skills, lowering the education dimension of HDI.",
+              "Step 3: Poor hospitals raise mortality and reduce life expectancy, lowering the health dimension.",
+              "Step 4: If income is unequally distributed, many households cannot buy private substitutes.",
+              "Step 5: Human development therefore depends on public provision and distribution, not income alone."
+            ],
+            "final_answer": "Because human development depends on health and education, which poor public services fail to deliver.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          },
+          {
+            "id": "dev-ex3-5",
+            "kind": "exercise",
+            "question": "Country X has per capita income $4,000, life expectancy 72 years, and schooling 9 years. Country Y has per capita income $7,000, life expectancy 61 years, and schooling 5 years. Which is likely to have higher human development and why?",
+            "steps": [
+              "Step 1: Country Y has higher income by $3,000 per person.",
+              "Step 2: Country X has a health advantage of 11 years of life expectancy.",
+              "Step 3: Country X has an education advantage of 4 years of schooling.",
+              "Step 4: HDI weights health and education alongside income.",
+              "Step 5: Country X is likely to have higher human development because its health and education advantages are large."
+            ],
+            "final_answer": "Country X is likely higher because its health and education outcomes outweigh Country Y's income advantage.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          },
+          {
+            "id": "dev-ex3-6",
+            "kind": "exercise",
+            "question": "A city uses 200 units of water per day while recharge is 150 units. Calculate the daily and annual deficits and suggest two policies for sustainable water use.",
+            "steps": [
+              "Step 1: Daily deficit = 200 - 150 = 50 units.",
+              "Step 2: Annual deficit = 50 x 365 = 18,250 units.",
+              "Step 3: The city is using water faster than it is renewed.",
+              "Step 4: Policy 1: rainwater harvesting and recharge of aquifers.",
+              "Step 5: Policy 2: reduce demand through leak repair, efficient fixtures, and water pricing.",
+              "Step 6: Recycling treated water for non-drinking uses can also reduce pressure."
+            ],
+            "final_answer": "Daily deficit 50 units; annual deficit 18,250 units; use rainwater harvesting and demand management.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Evaluating Development Outcomes"
+          }
+        ]
       }
     ],
     "formula_sheet": [

@@ -1478,6 +1478,536 @@
           "Rancidity is oxidation of fats; prevent with antioxidants and airtight storage."
         ],
         "memory_hook": "Both enemies are oxidation: rust eats metal, rancidity eats food. Fight both with a barrier."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Chemical Reactions and Equations - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Chemical Reactions and Equations. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Balancing by inspection; Decomposition of lead(II) nitrate; Classifying reactions; Oxidation and reduction; Writing and balancing a reaction from words.",
+        "key_points": [
+          "All 5 worked examples from Chemical Reactions and Equations are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Chemical Reactions and Equations: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-chem-1",
+            "kind": "worked_example",
+            "question": "Balance the equation: Fe + H2O → Fe3O4 + H2.",
+            "steps": [
+              "Step 1: Count atoms on each side. Left: Fe = 1, H = 2, O = 1. Right: Fe = 3, H = 2, O = 4.",
+              "Step 2: Balance oxygen by writing 4 before H2O: Fe + 4H2O → Fe3O4 + H2.",
+              "Step 3: Balance iron by writing 3 before Fe: 3Fe + 4H2O → Fe3O4 + H2.",
+              "Step 4: Count hydrogen: left = 4 × 2 = 8, right = 2. Write 4 before H2.",
+              "Step 5: Final equation: 3Fe + 4H2O → Fe3O4 + 4H2.",
+              "Check: Fe 3 = 3, O 4 = 4, H 8 = 8. Balanced."
+            ],
+            "final_answer": "Check: Fe 3 = 3, O 4 = 4, H 8 = 8. Balanced.",
+            "topic": "Balancing by inspection",
+            "speed_mode": "Balance the heaviest complex compound last but multiply the simpler molecules first. Track O, then H, then Fe.",
+            "competitive_shortcut": "Use oxidation-number or atom-balance equations instead of hit-and-trial when many products are present."
+          },
+          {
+            "id": "we-chem-2",
+            "kind": "worked_example",
+            "question": "Write the balanced equation for the thermal decomposition of lead(II) nitrate and name the brown gas produced.",
+            "steps": [
+              "Step 1: Write the skeletal equation: Pb(NO3)2 → PbO + NO2 + O2.",
+              "Step 2: Start with two formula units so nitrate groups come in fours: 2Pb(NO3)2 → PbO + NO2 + O2.",
+              "Step 3: Balance lead and nitrogen: 2Pb(NO3)2 → 2PbO + 4NO2 + O2.",
+              "Step 4: Count oxygen: left = 2 × 6 = 12; right = 2 (PbO) + 8 (NO2) + 2 (O2) = 12. Balanced.",
+              "Step 5: Check: Pb 2 = 2, N 4 = 4, O 12 = 12.",
+              "Step 6: The brown gas is nitrogen dioxide (NO2)."
+            ],
+            "final_answer": "Step 6: The brown gas is nitrogen dioxide (NO2).",
+            "topic": "Decomposition of lead(II) nitrate",
+            "speed_mode": "Balance N first because nitrate groups come in pairs in the reactant. Then fix oxygen with O2.",
+            "competitive_shortcut": "Lead nitrate decomposition is a standard example of a thermal decomposition that produces a brown gas, a yellow residue, and oxygen."
+          },
+          {
+            "id": "we-chem-3",
+            "kind": "worked_example",
+            "question": "Classify each reaction and justify your answer: (i) CaO + H2O → Ca(OH)2, (ii) 2H2O → 2H2 + O2, (iii) Zn + CuSO4 → ZnSO4 + Cu, (iv) Na2SO4 + BaCl2 → BaSO4 + 2NaCl.",
+            "steps": [
+              "Step 1: (i) Two reactants form one product, so it is a combination reaction. It is also exothermic because the container becomes hot.",
+              "Step 2: (ii) One compound breaks into two elements using electricity, so it is a decomposition reaction (electrolytic decomposition).",
+              "Step 3: (iii) Zinc, more reactive than copper, displaces copper from copper sulphate, so it is a displacement reaction.",
+              "Step 4: (iv) Sodium and barium exchange partners, producing a white precipitate of barium sulphate, so it is a double displacement (precipitation) reaction.",
+              "Step 5: Always justify with the structural change, not just the product names."
+            ],
+            "final_answer": "Step 5: Always justify with the structural change, not just the product names.",
+            "topic": "Classifying reactions",
+            "speed_mode": "Count reactants and products first. Many reactants → one product means combination; one reactant → many products means decomposition.",
+            "competitive_shortcut": "A reaction can belong to more than one class. CaO + H2O is both combination and exothermic; Zn + CuSO4 is both displacement and redox."
+          },
+          {
+            "id": "we-chem-4",
+            "kind": "worked_example",
+            "question": "In the reaction MnO2 + 4HCl → MnCl2 + Cl2 + 2H2O, identify the substance oxidised, the substance reduced, the oxidising agent, and the reducing agent.",
+            "steps": [
+              "Step 1: Assign oxidation states. Mn in MnO2 is +4; Mn in MnCl2 is +2. Mn is reduced.",
+              "Step 2: Cl in HCl is −1; Cl in Cl2 is 0. Chlorine is oxidised.",
+              "Step 3: MnO2 gains electrons, so MnO2 is the oxidising agent.",
+              "Step 4: HCl loses electrons, so HCl is the reducing agent.",
+              "Step 5: Oxidation and reduction occur together, so this is a redox reaction."
+            ],
+            "final_answer": "Step 5: Oxidation and reduction occur together, so this is a redox reaction.",
+            "topic": "Oxidation and reduction",
+            "speed_mode": "Follow the electrons. The species that gains electrons is reduced and acts as the oxidising agent.",
+            "competitive_shortcut": "Remember: oxidising agent is itself reduced; reducing agent is itself oxidised."
+          },
+          {
+            "id": "we-chem-5",
+            "kind": "worked_example",
+            "question": "When magnesium ribbon burns in air, it forms magnesium oxide. Write the word equation, the skeletal equation, and the balanced equation. State the reaction type.",
+            "steps": [
+              "Step 1: Word equation: magnesium + oxygen → magnesium oxide.",
+              "Step 2: Skeletal equation: Mg + O2 → MgO.",
+              "Step 3: Oxygen occurs as O2, so write 2 before MgO: Mg + O2 → 2MgO.",
+              "Step 4: Balance magnesium by writing 2 before Mg: 2Mg + O2 → 2MgO.",
+              "Step 5: State symbols: 2Mg(s) + O2(g) → 2MgO(s).",
+              "Step 6: Two reactants form one product, so it is a combination reaction. It is also oxidation of magnesium."
+            ],
+            "final_answer": "Step 6: Two reactants form one product, so it is a combination reaction. It is also oxidation of magnesium.",
+            "topic": "Writing and balancing a reaction from words",
+            "speed_mode": "Write the word equation first; it prevents formula mistakes. Then balance O, then the metal.",
+            "competitive_shortcut": "Magnesium burning with a dazzling white flame is a standard observation; the white ash is MgO."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.1 — Writing and Balancing Equations - All problems solved",
+        "body": "This exercise section solves all 12 problems from NCERT Exercise 1.1 — Writing and Balancing Equations in Chemical Reactions and Equations, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: chem-ex1-1, chem-ex1-2, chem-ex1-3, chem-ex1-4, chem-ex1-5, chem-ex1-6, chem-ex1-7, chem-ex1-8, chem-ex1-9, chem-ex1-10, chem-ex1-11, chem-ex1-12.",
+        "key_points": [
+          "All 12 problems from NCERT Exercise 1.1 — Writing and Balancing Equations are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Chemical Reactions and Equations: for NCERT Exercise 1.1 — Writing and Balancing Equations, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "chem-ex1-1",
+            "kind": "exercise",
+            "question": "Why should a magnesium ribbon be cleaned with sandpaper before burning in air?",
+            "steps": [
+              "Step 1: Magnesium is a reactive metal and reacts with moist air to form a thin layer of magnesium oxide (MgO).",
+              "Step 2: This white oxide layer prevents the underlying magnesium from coming into contact with oxygen.",
+              "Step 3: Rubbing with sandpaper removes the oxide layer and exposes fresh magnesium.",
+              "Step 4: Fresh magnesium then burns readily in air with a dazzling white flame."
+            ],
+            "final_answer": "Sandpaper removes the unreactive MgO layer so that fresh magnesium can react with oxygen.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-2",
+            "kind": "exercise",
+            "question": "Write the balanced chemical equation for the reaction of iron with steam.",
+            "steps": [
+              "Step 1: Skeletal equation: Fe + H2O → Fe3O4 + H2.",
+              "Step 2: Balance oxygen by writing 4 before H2O: Fe + 4H2O → Fe3O4 + H2.",
+              "Step 3: Balance iron by writing 3 before Fe: 3Fe + 4H2O → Fe3O4 + H2.",
+              "Step 4: Balance hydrogen by writing 4 before H2: 3Fe + 4H2O → Fe3O4 + 4H2.",
+              "Step 5: Verify: Fe 3 = 3, O 4 = 4, H 8 = 8."
+            ],
+            "final_answer": "3Fe(s) + 4H2O(g) → Fe3O4(s) + 4H2(g)",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-3",
+            "kind": "exercise",
+            "question": "Balance the equation: Ca(OH)2 + CO2 → CaCO3 + H2O.",
+            "steps": [
+              "Step 1: Count atoms: left Ca 1, O 4, H 2, C 1; right Ca 1, C 1, O 4, H 2.",
+              "Step 2: Every element already has the same count on both sides.",
+              "Step 3: Therefore the skeletal equation is already balanced.",
+              "Step 4: Ca(OH)2(aq) + CO2(g) → CaCO3(s) + H2O(l)."
+            ],
+            "final_answer": "Ca(OH)2(aq) + CO2(g) → CaCO3(s) + H2O(l) — already balanced.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-4",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the decomposition of lead(II) nitrate on heating.",
+            "steps": [
+              "Step 1: Skeletal equation: Pb(NO3)2 → PbO + NO2 + O2.",
+              "Step 2: Two nitrate groups supply 4 nitrogen atoms, so write 4 before NO2: Pb(NO3)2 → PbO + 4NO2 + O2.",
+              "Step 3: Balance lead and oxygen by writing coefficients 2, 2, 4, 1.",
+              "Step 4: Balanced equation: 2Pb(NO3)2 → 2PbO + 4NO2 + O2.",
+              "Step 5: Verify: Pb 2 = 2, N 4 = 4, O 12 = 2 + 8 + 2."
+            ],
+            "final_answer": "2Pb(NO3)2(s) → 2PbO(s) + 4NO2(g) + O2(g)",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-5",
+            "kind": "exercise",
+            "question": "Classify each reaction and give one reason: (a) Zn + 2HCl → ZnCl2 + H2, (b) CaCO3 → CaO + CO2, (c) Fe + CuSO4 → FeSO4 + Cu, (d) Na2SO4 + BaCl2 → BaSO4 + 2NaCl.",
+            "steps": [
+              "Step 1: (a) Zinc displaces hydrogen from hydrochloric acid because zinc is more reactive than hydrogen. It is a displacement reaction.",
+              "Step 2: (b) One compound breaks into two products on heating. It is a thermal decomposition reaction.",
+              "Step 3: (c) Iron displaces copper from copper sulphate because iron is more reactive. It is a displacement reaction.",
+              "Step 4: (d) Sodium sulphate and barium chloride exchange ions to form insoluble barium sulphate. It is a double displacement (precipitation) reaction."
+            ],
+            "final_answer": "(a) displacement, (b) thermal decomposition, (c) displacement, (d) double displacement/precipitation.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-6",
+            "kind": "exercise",
+            "question": "Write balanced equations for: (i) calcium oxide reacting with water, (ii) heating potassium chlorate with manganese dioxide catalyst, (iii) zinc reacting with dilute sulphuric acid.",
+            "steps": [
+              "Step 1: (i) CaO + H2O → Ca(OH)2. Atoms: Ca 1, O 2, H 2 on both sides. It is already balanced and is exothermic.",
+              "Step 2: (ii) KClO3 → KCl + O2. Balance oxygen with 3O2 and chlorine with 2KClO3: 2KClO3 → 2KCl + 3O2.",
+              "Step 3: (iii) Zn + H2SO4 → ZnSO4 + H2. Zn 1, H 2, SO4 1 on both sides; it is already balanced.",
+              "Step 4: Include state symbols where useful: CaO(s) + H2O(l) → Ca(OH)2(aq); 2KClO3(s) → 2KCl(s) + 3O2(g)."
+            ],
+            "final_answer": "(i) CaO + H2O → Ca(OH)2; (ii) 2KClO3 → 2KCl + 3O2; (iii) Zn + H2SO4 → ZnSO4 + H2.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-7",
+            "kind": "exercise",
+            "question": "Explain why (i) packets of chips are flushed with nitrogen, (ii) silver articles turn black on exposure to air, and (iii) copper vessels develop a green coating in moist air.",
+            "steps": [
+              "Step 1: (i) Nitrogen is inert. It replaces oxygen inside the packet, preventing the oxidation of fats and oils that causes rancidity.",
+              "Step 2: (ii) Silver reacts with hydrogen sulphide present in air to form black silver sulphide: 2Ag + H2S → Ag2S + H2.",
+              "Step 3: (iii) Copper reacts with carbon dioxide, oxygen, and moisture to form basic copper carbonate, which is green: 2Cu + CO2 + O2 + H2O → CuCO3·Cu(OH)2.",
+              "Step 4: These are all examples of corrosion, prevented by coatings, dry storage, or alloying."
+            ],
+            "final_answer": "Nitrogen prevents oxidation; silver forms black Ag2S; copper forms green basic copper carbonate.",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-8",
+            "kind": "exercise",
+            "question": "In the reaction ZnO + C → Zn + CO, identify the oxidising agent, the reducing agent, and the substance oxidised.",
+            "steps": [
+              "Step 1: Zinc in ZnO has oxidation state +2; in Zn it is 0. ZnO is reduced.",
+              "Step 2: Carbon in C is 0; in CO it is +2. Carbon is oxidised.",
+              "Step 3: The substance reduced acts as the oxidising agent, so ZnO is the oxidising agent.",
+              "Step 4: The substance oxidised acts as the reducing agent, so carbon is the reducing agent.",
+              "Step 5: This is a redox reaction because oxidation and reduction occur together."
+            ],
+            "final_answer": "Oxidising agent: ZnO; reducing agent: carbon; substance oxidised: carbon (to CO).",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-9",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the thermite reaction and state one industrial use.",
+            "steps": [
+              "Step 1: Skeletal equation: Fe2O3 + Al → Al2O3 + Fe.",
+              "Step 2: Oxygen is balanced with 2Al2O3 and 2Fe2O3: 2Fe2O3 + Al → 2Al2O3 + Fe.",
+              "Step 3: Balance aluminium with 4Al and iron with 4Fe.",
+              "Step 4: Balanced equation: Fe2O3 + 2Al → Al2O3 + 2Fe.",
+              "Step 5: The reaction is highly exothermic and is used to weld railway tracks and cracked metal parts."
+            ],
+            "final_answer": "Fe2O3(s) + 2Al(s) → Al2O3(s) + 2Fe(l); used in thermite welding of railway tracks.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-10",
+            "kind": "exercise",
+            "question": "A shiny brown element X on heating in air becomes black. Name X and the black compound. Write the balanced equation.",
+            "steps": [
+              "Step 1: A shiny brown element that turns black on heating is copper.",
+              "Step 2: Copper reacts with oxygen to form black copper(II) oxide.",
+              "Step 3: Skeletal equation: Cu + O2 → CuO.",
+              "Step 4: Balance oxygen: 2Cu + O2 → 2CuO.",
+              "Step 5: Verify Cu 2 = 2 and O 2 = 2."
+            ],
+            "final_answer": "X is copper; the black compound is copper(II) oxide; 2Cu(s) + O2(g) → 2CuO(s).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-11",
+            "kind": "exercise",
+            "question": "Why does lime water turn milky when carbon dioxide is passed through it? Write the equation. What happens when excess CO2 is passed?",
+            "steps": [
+              "Step 1: Carbon dioxide reacts with calcium hydroxide (lime water) to form insoluble calcium carbonate.",
+              "Step 2: Ca(OH)2(aq) + CO2(g) → CaCO3(s) + H2O(l).",
+              "Step 3: Fine CaCO3 particles suspended in water make the solution appear milky.",
+              "Step 4: With excess CO2, soluble calcium bicarbonate forms and the milkiness disappears: CaCO3 + CO2 + H2O → Ca(HCO3)2.",
+              "Step 5: This is a standard test for carbon dioxide."
+            ],
+            "final_answer": "Ca(OH)2 + CO2 → CaCO3 + H2O; excess CO2 dissolves the precipitate as Ca(HCO3)2, clearing the milkiness.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          },
+          {
+            "id": "chem-ex1-12",
+            "kind": "exercise",
+            "question": "Balance the combustion of propane: C3H8 + O2 → CO2 + H2O. Then calculate the number of oxygen molecules needed for one molecule of propane.",
+            "steps": [
+              "Step 1: Balance carbon: C3H8 → 3CO2.",
+              "Step 2: Balance hydrogen: C3H8 → 4H2O.",
+              "Step 3: Count oxygen on the right: 3 × 2 + 4 × 1 = 10 oxygen atoms.",
+              "Step 4: Write 5O2 on the left: C3H8 + 5O2 → 3CO2 + 4H2O.",
+              "Step 5: One molecule of propane therefore needs five molecules of oxygen."
+            ],
+            "final_answer": "C3H8 + 5O2 → 3CO2 + 4H2O; five O2 molecules per propane molecule.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.1 — Writing and Balancing Equations"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions in Chemical Reactions and Equations, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: chem-ex2-1, chem-ex2-2, chem-ex2-3, chem-ex2-4, chem-ex2-5, chem-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Chemical Reactions and Equations: for NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "chem-ex2-1",
+            "kind": "exercise",
+            "question": "Why is respiration considered an exothermic reaction? Write the overall equation.",
+            "steps": [
+              "Step 1: During respiration, glucose is oxidised in cells to carbon dioxide and water.",
+              "Step 2: The reaction releases energy in the form of ATP and heat.",
+              "Step 3: Because energy is released, respiration is exothermic.",
+              "Step 4: C6H12O6 + 6O2 → 6CO2 + 6H2O + energy."
+            ],
+            "final_answer": "Respiration releases energy; C6H12O6 + 6O2 → 6CO2 + 6H2O + energy.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          },
+          {
+            "id": "chem-ex2-2",
+            "kind": "exercise",
+            "question": "Why do we apply paint on iron articles?",
+            "steps": [
+              "Step 1: Iron rusts when it comes into contact with oxygen and moisture.",
+              "Step 2: Paint forms a physical barrier between the iron surface and air and water.",
+              "Step 3: Without oxygen and moisture, the corrosion reaction cannot proceed.",
+              "Step 4: Painting therefore prevents rusting and also improves appearance."
+            ],
+            "final_answer": "Paint blocks contact with oxygen and moisture, preventing rusting.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          },
+          {
+            "id": "chem-ex2-3",
+            "kind": "exercise",
+            "question": "What is rancidity? List three methods to prevent it.",
+            "steps": [
+              "Step 1: Rancidity is the oxidation of fats and oils in food, producing an unpleasant smell and taste.",
+              "Step 2: Method 1: Store food in airtight containers to limit oxygen contact.",
+              "Step 3: Method 2: Refrigerate food to slow down oxidation.",
+              "Step 4: Method 3: Add antioxidants or flush packets with nitrogen.",
+              "Step 5: Avoid exposing oils to sunlight and heat, which accelerate oxidation."
+            ],
+            "final_answer": "Rancidity is fat oxidation; prevent it with airtight storage, refrigeration, antioxidants, and nitrogen flushing.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          },
+          {
+            "id": "chem-ex2-4",
+            "kind": "exercise",
+            "question": "Explain why silver chloride turns grey when exposed to sunlight. Write the equation.",
+            "steps": [
+              "Step 1: Silver chloride is a white solid that decomposes in sunlight.",
+              "Step 2: Light supplies the energy needed to break the Ag–Cl bond.",
+              "Step 3: Silver metal, which is grey, is deposited and chlorine gas is released.",
+              "Step 4: 2AgCl(s) → 2Ag(s) + Cl2(g).",
+              "Step 5: This photolytic decomposition is used in black-and-white photography."
+            ],
+            "final_answer": "Sunlight decomposes AgCl to grey silver and chlorine: 2AgCl → 2Ag + Cl2.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          },
+          {
+            "id": "chem-ex2-5",
+            "kind": "exercise",
+            "question": "A metal X reacts with dilute hydrochloric acid to give a gas Y that burns with a pop sound. Identify X and Y if X is a common laboratory metal, and write the equation.",
+            "steps": [
+              "Step 1: A gas that burns with a pop sound is hydrogen.",
+              "Step 2: Zinc is a common laboratory metal that reacts with dilute hydrochloric acid to release hydrogen.",
+              "Step 3: Zn + 2HCl → ZnCl2 + H2.",
+              "Step 4: The salt formed is zinc chloride, which remains in solution."
+            ],
+            "final_answer": "X = zinc, Y = hydrogen; Zn + 2HCl → ZnCl2 + H2.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          },
+          {
+            "id": "chem-ex2-6",
+            "kind": "exercise",
+            "question": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
+            "steps": [
+              "Step 1: Iron is more reactive than copper and displaces copper from copper sulphate.",
+              "Step 2: Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s).",
+              "Step 3: The blue colour of copper sulphate fades as copper ions are removed from solution.",
+              "Step 4: A reddish-brown coating of copper deposits on the nail.",
+              "Step 5: The resulting iron sulphate solution is pale green."
+            ],
+            "final_answer": "Iron displaces copper, so blue CuSO4 fades and a reddish-brown copper coating forms.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 — Oxidation, Reduction, and Everyday Reactions"
+          }
+        ]
+      },
+      {
+        "id": "additional_practice",
+        "generatedBy": "notes-solutions",
+        "title": "Additional Practice - Chemical Reactions and Equations (solved)",
+        "body": "This additional-practice section collects solved model-paper questions for Chemical Reactions and Equations. Questions are grouped by level and retain the authored steps and final answers. Attempt each set under timed conditions, then check the complete working and revise any step that differs. Teachers can use the same sets for board-style practice and marking discussions. Every question is derived from the chapter's authored lesson data. Sets included: Chemical Reactions and Equations - Simple level; Chemical Reactions and Equations - Medium level; Chemical Reactions and Equations - Complex level. Write the known values, choose the relation, and keep every intermediate equation visible for full marks.",
+        "key_points": [
+          "Solved practice sets cover 6 model-paper questions.",
+          "Each question keeps its authored steps and final answer.",
+          "Use the sets for timed board-style revision."
+        ],
+        "memory_hook": "Chemical Reactions and Equations: practise timed, show every step, and check the final answer against the worked solution.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Chemical Reactions and Equations - Simple level",
+            "level": "simple",
+            "body": "Solved simple-level model-paper questions for Chemical Reactions and Equations. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-chem-s-1",
+                "question": "Write the balanced equation for the reaction between hydrogen and chlorine to form hydrogen chloride, and name the reaction type.",
+                "steps": [
+                  "Write the skeletal equation: H2 + Cl2 → HCl.",
+                  "Balance chlorine with 2HCl: H2 + Cl2 → 2HCl.",
+                  "Hydrogen is now balanced: 2 atoms on each side.",
+                  "Two reactants combine to form one product, so it is a combination reaction."
+                ],
+                "final_answer": "H2(g) + Cl2(g) → 2HCl(g); combination reaction.",
+                "hints": [
+                  "Balance the product first, then check both elements."
+                ]
+              },
+              {
+                "id": "mp-chem-s-2",
+                "question": "State two observations that show a chemical reaction has taken place when dilute sulphuric acid is added to zinc granules.",
+                "steps": [
+                  "Zinc reacts with dilute sulphuric acid: Zn + H2SO4 → ZnSO4 + H2.",
+                  "Effervescence is observed because hydrogen gas escapes.",
+                  "The reaction is exothermic, so the test tube becomes warm.",
+                  "Zinc dissolves gradually and zinc sulphate forms in solution."
+                ],
+                "final_answer": "Bubbles of hydrogen gas evolve and the mixture becomes warm (exothermic).",
+                "hints": [
+                  "Look for a gas and a temperature change."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Chemical Reactions and Equations - Medium level",
+            "level": "medium",
+            "body": "Solved medium-level model-paper questions for Chemical Reactions and Equations. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-chem-m-1",
+                "question": "Balance: Fe2O3 + CO → Fe + CO2. Identify the substance oxidised and the substance reduced.",
+                "steps": [
+                  "Balance oxygen by writing 3CO2 and 2Fe: Fe2O3 + 3CO → 2Fe + 3CO2.",
+                  "Check iron: 2 Fe on both sides.",
+                  "Check carbon: 3 C on both sides.",
+                  "Carbon in CO goes from +2 to +4, so CO is oxidised.",
+                  "Iron in Fe2O3 goes from +3 to 0, so Fe2O3 is reduced."
+                ],
+                "final_answer": "Fe2O3 + 3CO → 2Fe + 3CO2; CO is oxidised, Fe2O3 is reduced.",
+                "hints": [
+                  "Balance oxygen and carbon together, then check iron."
+                ]
+              },
+              {
+                "id": "mp-chem-m-2",
+                "question": "Explain why a store of potato chips is flushed with nitrogen before sealing.",
+                "steps": [
+                  "Chips contain fats and oils that oxidise on exposure to oxygen.",
+                  "Oxidation produces unpleasant-smelling compounds, making the food rancid.",
+                  "Nitrogen does not react with food components.",
+                  "Flushing the packet with nitrogen displaces oxygen and slows rancidity."
+                ],
+                "final_answer": "Nitrogen is inert and removes oxygen, preventing oxidation of fats that causes rancidity.",
+                "hints": [
+                  "Connect the gas to the oxidation of fats."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Chemical Reactions and Equations - Complex level",
+            "level": "complex",
+            "body": "Solved complex-level model-paper questions for Chemical Reactions and Equations. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-chem-c-1",
+                "question": "In the reaction 2KClO3 → 2KCl + 3O2 (MnO2 catalyst), identify the reaction type, the role of MnO2, and the oxidation state change of chlorine.",
+                "steps": [
+                  "One compound breaks into two products on heating, so it is a decomposition reaction.",
+                  "MnO2 speeds up the reaction without being consumed, so it is a catalyst.",
+                  "In KClO3, chlorine has oxidation state +5: (+1) + x + 3(−2) = 0 gives x = +5.",
+                  "In KCl, chlorine has oxidation state −1.",
+                  "Chlorine is reduced from +5 to −1 while oxygen is oxidised from −2 to 0."
+                ],
+                "final_answer": "Thermal decomposition; MnO2 is a catalyst; chlorine stays at +5 in KClO3 and −1 in KCl, so it is reduced.",
+                "hints": [
+                  "Use the oxidation-state rules for the chlorate ion."
+                ]
+              },
+              {
+                "id": "mp-chem-c-2",
+                "question": "A student adds zinc granules to copper sulphate solution and observes a reddish-brown deposit. Write the equation, explain the observation using the reactivity series, and state whether the reaction is redox.",
+                "steps": [
+                  "Zinc lies above copper in the reactivity series.",
+                  "Zinc atoms lose electrons and enter solution as Zn2+: Zn → Zn2+ + 2e−.",
+                  "Copper ions gain electrons and deposit as copper metal: Cu2+ + 2e− → Cu.",
+                  "The blue colour of CuSO4 fades and a reddish-brown copper deposit appears.",
+                  "Because oxidation and reduction occur together, the reaction is redox."
+                ],
+                "final_answer": "Zn + CuSO4 → ZnSO4 + Cu; zinc is more reactive than copper, so it displaces copper; the reaction is redox.",
+                "hints": [
+                  "Write the two half-reactions to show electron transfer."
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

@@ -514,7 +514,7 @@ function buildCurriculum() {
       const notePack = notesByChapter.get(chapter.id) || null;
       const lesson = !chapter.lessonId ? null : (spec.id === 'mathematics'
         ? lessons.find((l) => l.slug === chapter.lessonId)
-        : lessons.find((l) => matchLesson([l], chapter.name)));
+        : matchLesson(lessons, chapter.name));
       if (!lesson && !notePack) continue;
       const payload = {
         ...(lesson?.data || {}),

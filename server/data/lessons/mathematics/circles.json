@@ -1057,505 +1057,374 @@
         "memory_hook": "Radii, right angles, congruence: the tangent skeleton repeats."
       },
       {
-        "id": "exercise_exercise_10_1_solved",
-        "title": "Exercise 10.1 — Tangent Basics — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 10.1 — Tangent Basics of Circles. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 4 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Circles - Worked examples solved",
+        "body": "This worked-example section solves 4 authored examples from Circles. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Tangent Length Calculation; Two Tangents from a Point; Tangents and Pythagoras Combined; Tangents with Common External Point.",
         "key_points": [
-          "Identify the concept/theorem before writing any step",
-          "Write every step as a complete statement or equation with justification",
-          "Show marks per step and total them to match the question mark weight",
-          "Verify your final answer and watch for the common mistake"
+          "All 4 worked examples from Circles are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
+        "memory_hook": "Circles: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-1",
+            "kind": "worked_example",
+            "question": "Find the length of the tangent drawn from a point 25 cm away from the center of a circle of radius 7 cm.",
+            "steps": [
+              "Given: OP = 25 cm (distance from external point P to center O), radius r = 7 cm.",
+              "Step 1: Draw the figure. Let T be the point of tangency.",
+              "Step 2: OT ⟂ PT (Tangent-Radius theorem). Triangle OTP is right-angled at T.",
+              "Step 3: By Pythagoras: PT² = OP² - OT² = 25² - 7²",
+              "Step 4: PT² = 625 - 49 = 576",
+              "Step 5: PT = √576 = 24 cm",
+              "To Find: Length of tangent = 24 cm"
+            ],
+            "final_answer": "Length of tangent = 24 cm",
+            "topic": "Tangent Length Calculation",
+            "speed_mode": "Golden step: Always identify the right triangle first. The radius to the point of tangency and the distance from center to external point form the two sides; Pythagoras gives the tangent length.",
+            "competitive_shortcut": "For JEE, remember: tangent length = √(d² - r²) where d = distance of external point from center. This is a direct formula."
+          },
+          {
+            "id": "we-2",
+            "kind": "worked_example",
+            "question": "Two tangents TP and TQ are drawn from an external point T to a circle with center O. If ∠PTQ = 80°, find ∠POQ.",
+            "steps": [
+              "Given: ∠PTQ = 80°, TP and TQ are tangents from T.",
+              "Step 1: OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem).",
+              "Step 2: ∠OPT = 90° and ∠OQT = 90°.",
+              "Step 3: In quadrilateral OPTQ: sum of angles = 360°",
+              "Step 4: ∠POQ + 90° + 80° + 90° = 360°",
+              "Step 5: ∠POQ + 260° = 360°",
+              "Step 6: ∠POQ = 100°",
+              "To Find: ∠POQ = 100°"
+            ],
+            "final_answer": "∠POQ = 100°",
+            "topic": "Two Tangents from a Point",
+            "speed_mode": "Golden step: In any two-tangent problem, the quadrilateral formed by the two radii, the two tangents, and the external point has two right angles. The remaining two angles (at center and at external point) sum to 180°.",
+            "competitive_shortcut": "Direct formula: When two tangents from P make angle θ, the angle at center = 180° - θ. Here ∠POQ = 180° - 80° = 100°."
+          },
+          {
+            "id": "we-3",
+            "kind": "worked_example",
+            "question": "A circle of radius 5 cm has a tangent from an external point P. If the tangent length is 12 cm, find the distance of P from the center.",
+            "steps": [
+              "Given: radius r = 5 cm, tangent length PT = 12 cm.",
+              "Step 1: OT ⟂ PT where T is point of tangency.",
+              "Step 2: By Pythagoras: OP² = OT² + PT² = 5² + 12²",
+              "Step 3: OP² = 25 + 144 = 169",
+              "Step 4: OP = √169 = 13 cm",
+              "To Find: Distance OP = 13 cm"
+            ],
+            "final_answer": "Distance OP = 13 cm",
+            "topic": "Tangents and Pythagoras Combined",
+            "speed_mode": "Golden step: This is a 5-12-13 Pythagorean triple — a common pattern. Memorize: (3,4,5), (5,12,13), (8,15,17), (7,24,25)."
+          },
+          {
+            "id": "we-4",
+            "kind": "worked_example",
+            "question": "A circle touches all sides of a quadrilateral ABCD. Prove that AB + CD = AD + BC.",
+            "steps": [
+              "Given: Circle touches sides AB, BC, CD, DA at points P, Q, R, S respectively.",
+              "Step 1: AP = AS (tangents from A to circle)",
+              "Step 2: BP = BQ (tangents from B)",
+              "Step 3: CQ = CR (tangents from C)",
+              "Step 4: DR = DS (tangents from D)",
+              "Step 5: Now: AB + CD = (AP + PB) + (CR + RD)",
+              "Step 6: = (AS + BQ) + (CQ + DS) (substituting from steps 1-4)",
+              "Step 7: = (AS + DS) + (BQ + CQ) = AD + BC",
+              "Hence proved."
+            ],
+            "final_answer": "Hence proved.",
+            "topic": "Tangents with Common External Point",
+            "speed_mode": "Golden step: When a circle touches all sides of a quadrilateral, tangents from each vertex are equal in pairs. This is a standard board exam 4-mark question."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_10_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Exercise 10.1 — Tangent Basics - All problems solved",
+        "body": "This exercise section solves all 4 problems from Exercise 10.1 — Tangent Basics in Circles, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: ex10.1-1, ex10.1-2, ex10.1-3, ex10.1-4.",
+        "key_points": [
+          "All 4 problems from Exercise 10.1 — Tangent Basics are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Circles: for Exercise 10.1 — Tangent Basics, write the given data and relation first, then every step before the answer.",
         "problems": [
           {
             "id": "ex10.1-1",
+            "kind": "exercise",
             "question": "How many tangents can a circle have?",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: A circle can have infinitely many tangents — one at each point on its circumference.",
-                "working": "A circle can have infinitely many tangents — one at each point on its circumference.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "A circle can have infinitely many tangents — one at each point on its circumference."
             ],
-            "finalAnswer": "Infinitely many",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Final answer: 7 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "Infinitely many",
+            "group": "Exercise 10.1 — Tangent Basics"
           },
           {
             "id": "ex10.1-2",
+            "kind": "exercise",
             "question": "Fill in the blanks: (i) A tangent to a circle intersects it in _____ point(s). (ii) A line intersecting a circle in two points is called a _____. (iii) A circle can have _____ parallel tangents at most. (iv) The common point of a tangent and the circle is called _____.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: (i) one",
-                "working": "(i) one",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: (ii) secant",
-                "working": "(ii) secant",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: (iii) two (one at each end of a diameter)",
-                "working": "(iii) two (one at each end of a diameter)",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: (iv) point of contact",
-                "working": "(iv) point of contact",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "(i) one",
+              "(ii) secant",
+              "(iii) two (one at each end of a diameter)",
+              "(iv) point of contact"
             ],
-            "finalAnswer": "(i) one (ii) secant (iii) two (iv) point of contact",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "(i) one (ii) secant (iii) two (iv) point of contact",
+            "group": "Exercise 10.1 — Tangent Basics"
           },
           {
             "id": "ex10.1-3",
+            "kind": "exercise",
             "question": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the center O at a point Q so that OQ = 13 cm. Find the length of PQ.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Numbers mentioned — 5, 13. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: OP ⟂ PQ (Tangent-Radius theorem), so triangle OPQ is right-angled at P.",
-                "working": "OP ⟂ PQ (Tangent-Radius theorem), so triangle OPQ is right-angled at P.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: OP = 5 cm (radius), OQ = 13 cm.",
-                "working": "OP = 5 cm (radius), OQ = 13 cm.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: By Pythagoras: PQ² = OQ² - OP² = 13² - 5² = 169 - 25 = 144",
-                "working": "By Pythagoras: PQ² = OQ² - OP² = 13² - 5² = 169 - 25 = 144",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: PQ = √144 = 12 cm",
-                "working": "PQ = √144 = 12 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: OP ⟂ PQ (Tangent-Radius theorem), so triangle OPQ is right-angled at P.",
+              "Step 2: OP = 5 cm (radius), OQ = 13 cm.",
+              "Step 3: By Pythagoras: PQ² = OQ² - OP² = 13² - 5² = 169 - 25 = 144",
+              "Step 4: PQ = √144 = 12 cm"
             ],
-            "finalAnswer": "PQ = 12 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "PQ = 12 cm",
+            "group": "Exercise 10.1 — Tangent Basics"
           },
           {
             "id": "ex10.1-4",
+            "kind": "exercise",
             "question": "Draw a circle and two lines parallel to a given line such that one is a tangent and the other is a secant to the circle.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Read the question statement carefully and write down every number, condition, and unit provided.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: Draw a circle with center O.",
-                "working": "Draw a circle with center O.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: Draw a line L₁ touching the circle at exactly one point — this is the tangent line.",
-                "working": "Draw a line L₁ touching the circle at exactly one point — this is the tangent line.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: Draw another line L₂ parallel to L₁ that cuts the circle at two points — this is the secant.",
-                "working": "Draw another line L₂ parallel to L₁ that cuts the circle at two points — this is the secant.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: Note: L₁ and L₂ are parallel to each other.",
-                "working": "Note: L₁ and L₂ are parallel to each other.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: Draw a circle with center O.",
+              "Step 2: Draw a line L₁ touching the circle at exactly one point — this is the tangent line.",
+              "Step 3: Draw another line L₂ parallel to L₁ that cuts the circle at two points — this is the secant.",
+              "Note: L₁ and L₂ are parallel to each other."
             ],
-            "finalAnswer": "Diagram: Two parallel lines — one tangent (touching at one point), one secant (cutting at two points).",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "Diagram: Two parallel lines — one tangent (touching at one point), one secant (cutting at two points).",
+            "group": "Exercise 10.1 — Tangent Basics"
           }
         ]
       },
       {
         "id": "exercise_exercise_10_2_solved",
-        "title": "Exercise 10.2 — Tangent Theorems — All problems solved (teacher-style)",
-        "body": "Teacher-style solutions for every problem in Exercise 10.2 — Tangent Theorems of Circles. Each problem is worked out exactly as a teacher explains in class: concept named first, Indian-context example, given/to-find, relevant formula, step-by-step working with justification and marks per step, verification, alternative method, common mistake, memory hook, and teacher tip. Work through each problem independently before reading the solution, then check your steps against the working shown. This section covers all 5 problems of the exercise and is the primary revision material for board-exam step marking. Solve each problem on paper first, then compare your method with the teacher's method shown here to secure full step marks.",
+        "generatedBy": "notes-solutions",
+        "title": "Exercise 10.2 — Tangent Theorems - All problems solved",
+        "body": "This exercise section solves all 5 problems from Exercise 10.2 — Tangent Theorems in Circles, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: ex10.2-1, ex10.2-2, ex10.2-3, ex10.2-4, ex10.2-5.",
         "key_points": [
-          "Identify the concept/theorem before writing any step",
-          "Write every step as a complete statement or equation with justification",
-          "Show marks per step and total them to match the question mark weight",
-          "Verify your final answer and watch for the common mistake"
+          "All 5 problems from Exercise 10.2 — Tangent Theorems are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
         ],
-        "memory_hook": "Concept first, then steps; every step earns its mark; verify before you finish.",
+        "memory_hook": "Circles: for Exercise 10.2 — Tangent Theorems, write the given data and relation first, then every step before the answer.",
         "problems": [
           {
             "id": "ex10.2-1",
+            "kind": "exercise",
             "question": "From a point Q, the length of the tangent to a circle of radius 5 cm is 12 cm. Find the distance of Q from the center.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Numbers mentioned — 5, 12. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: Let O be the center, T the point of tangency.",
-                "working": "Let O be the center, T the point of tangency.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: OT ⟂ QT, so triangle OTQ is right-angled at T.",
-                "working": "OT ⟂ QT, so triangle OTQ is right-angled at T.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: OT = 5 cm, QT = 12 cm.",
-                "working": "OT = 5 cm, QT = 12 cm.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: OQ² = OT² + QT² = 5² + 12² = 25 + 144 = 169",
-                "working": "OQ² = OT² + QT² = 5² + 12² = 25 + 144 = 169",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 5,
-                "statement": "Write: OQ = √169 = 13 cm",
-                "working": "OQ = √169 = 13 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: Let O be the center, T the point of tangency.",
+              "Step 2: OT ⟂ QT, so triangle OTQ is right-angled at T.",
+              "Step 3: OT = 5 cm, QT = 12 cm.",
+              "Step 4: OQ² = OT² + QT² = 5² + 12² = 25 + 144 = 169",
+              "Step 5: OQ = √169 = 13 cm"
             ],
-            "finalAnswer": "OQ = 13 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "OQ = 13 cm",
+            "group": "Exercise 10.2 — Tangent Theorems"
           },
           {
             "id": "ex10.2-2",
+            "kind": "exercise",
             "question": "Find the length of the tangent from a point 26 cm away from the center of a circle of radius 10 cm.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Numbers mentioned — 26, 10. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: Let O be center, P external point, T point of tangency.",
-                "working": "Let O be center, P external point, T point of tangency.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: OP = 26 cm, OT = 10 cm, OT ⟂ PT.",
-                "working": "OP = 26 cm, OT = 10 cm, OT ⟂ PT.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: PT² = OP² - OT² = 26² - 10² = 676 - 100 = 576",
-                "working": "PT² = OP² - OT² = 26² - 10² = 676 - 100 = 576",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: PT = √576 = 24 cm",
-                "working": "PT = √576 = 24 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: Let O be center, P external point, T point of tangency.",
+              "Step 2: OP = 26 cm, OT = 10 cm, OT ⟂ PT.",
+              "Step 3: PT² = OP² - OT² = 26² - 10² = 676 - 100 = 576",
+              "Step 4: PT = √576 = 24 cm"
             ],
-            "finalAnswer": "PT = 24 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "PT = 24 cm",
+            "group": "Exercise 10.2 — Tangent Theorems"
           },
           {
             "id": "ex10.2-3",
+            "kind": "exercise",
             "question": "The length of a tangent from a point A at distance 5 cm from the center is 4 cm. Find the radius.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "Think of this Circles problem like a daily calculation you already do — splitting items equally, comparing quantities, or measuring a distance — then apply the same logic here.",
-            "given": "Given: Numbers mentioned — 5, 4. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Write the standard formula or theorem for this Circles topic before substituting values.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: Let O be center, T point of tangency.",
-                "working": "Let O be center, T point of tangency.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: OA = 5 cm, AT = 4 cm, OT ⟂ AT.",
-                "working": "OA = 5 cm, AT = 4 cm, OT ⟂ AT.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: OT² = OA² - AT² = 5² - 4² = 25 - 16 = 9",
-                "working": "OT² = OA² - AT² = 5² - 4² = 25 - 16 = 9",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: OT = √9 = 3 cm",
-                "working": "OT = √9 = 3 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: Let O be center, T point of tangency.",
+              "Step 2: OA = 5 cm, AT = 4 cm, OT ⟂ AT.",
+              "Step 3: OT² = OA² - AT² = 5² - 4² = 25 - 16 = 9",
+              "Step 4: OT = √9 = 3 cm"
             ],
-            "finalAnswer": "Radius = 3 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "Radius = 3 cm",
+            "group": "Exercise 10.2 — Tangent Theorems"
           },
           {
             "id": "ex10.2-4",
+            "kind": "exercise",
             "question": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Numbers mentioned — 5, 3. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T.",
-                "working": "Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
-                "working": "OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius).",
-                "working": "In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius).",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
-                "working": "AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 5,
-                "statement": "Write: Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord).",
-                "working": "Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord).",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 6,
-                "statement": "Write: AB = 2 × AT = 8 cm",
-                "working": "AB = 2 × AT = 8 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: Let O be the common center. The chord AB of the larger circle touches the smaller circle at point T.",
+              "Step 2: OT ⟂ AB (Tangent-Radius theorem applied to smaller circle).",
+              "Step 3: In right triangle OTA: OA = 5 cm (larger radius), OT = 3 cm (smaller radius).",
+              "Step 4: AT² = OA² - OT² = 25 - 9 = 16 → AT = 4 cm.",
+              "Step 5: Since OT ⟂ AB, T is the midpoint of AB (perpendicular from center bisects chord).",
+              "Step 6: AB = 2 × AT = 8 cm"
             ],
-            "finalAnswer": "AB = 8 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Step 6: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "AB = 8 cm",
+            "group": "Exercise 10.2 — Tangent Theorems"
           },
           {
             "id": "ex10.2-5",
+            "kind": "exercise",
             "question": "In the figure, a circle touches all sides of a quadrilateral ABCD with sides AB = 6 cm, BC = 7 cm, CD = 4 cm. Find AD.",
-            "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-            "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-            "given": "Given: Numbers mentioned — 6, 7, 4. Write these exactly as they appear in your answer.",
-            "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-            "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
             "steps": [
-              {
-                "stepNumber": 1,
-                "statement": "Write: For a circle inscribed in a quadrilateral, tangents from each vertex are equal.",
-                "working": "For a circle inscribed in a quadrilateral, tangents from each vertex are equal.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 2,
-                "statement": "Write: Let the tangent lengths from vertices be: from A: AP = AS = a, from B: BP = BQ = b, from C: CQ = CR = c, from D: DR = DS = d.",
-                "working": "Let the tangent lengths from vertices be: from A: AP = AS = a, from B: BP = BQ = b, from C: CQ = CR = c, from D: DR = DS = d.",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 3,
-                "statement": "Write: AB = a + b = 6, BC = b + c = 7, CD = c + d = 4",
-                "working": "AB = a + b = 6, BC = b + c = 7, CD = c + d = 4",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 4,
-                "statement": "Write: AD = a + d = ?",
-                "working": "AD = a + d = ?",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 5,
-                "statement": "Write: We know: AB + CD = (a + b) + (c + d) = (a + d) + (b + c) = AD + BC",
-                "working": "We know: AB + CD = (a + b) + (c + d) = (a + d) + (b + c) = AD + BC",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              },
-              {
-                "stepNumber": 6,
-                "statement": "Write: So: AD = AB + CD - BC = 6 + 4 - 7 = 3 cm",
-                "working": "So: AD = AB + CD - BC = 6 + 4 - 7 = 3 cm",
-                "justification": "Each line must be a complete equation; the marking scheme awards marks for the equation chain, not just the final number.",
-                "examTip": "Keep LHS = RHS balanced on every line. Never skip an intermediate equation.",
-                "marks": 3
-              }
+              "Step 1: For a circle inscribed in a quadrilateral, tangents from each vertex are equal.",
+              "Step 2: Let the tangent lengths from vertices be: from A: AP = AS = a, from B: BP = BQ = b, from C: CQ = CR = c, from D: DR = DS = d.",
+              "Step 3: AB = a + b = 6, BC = b + c = 7, CD = c + d = 4",
+              "Step 4: AD = a + d = ?",
+              "Step 5: We know: AB + CD = (a + b) + (c + d) = (a + d) + (b + c) = AD + BC",
+              "Step 6: So: AD = AB + CD - BC = 6 + 4 - 7 = 3 cm"
             ],
-            "finalAnswer": "AD = 3 cm",
-            "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-            "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-            "marksBreakdown": "Step 1: 3 mark, Step 2: 3 mark, Step 3: 3 mark, Step 4: 3 mark, Step 5: 3 mark, Step 6: 3 mark, Final answer: 1 mark = Total 10 marks",
-            "commonPitfall": "Students often skip intermediate equations or jump straight to the final answer; board marking pays for every step shown.",
-            "memoryHook": "Remember: Identify the concept, write the formula, show every step.",
-            "teacherTip": "Board tip: Write each step as a complete equation with LHS = RHS; the marking scheme awards step marks, not just the final answer.",
-            "source": "NCERT exercise (solved in detail — Indian pedagogy, teacher-style)"
+            "final_answer": "AD = 3 cm",
+            "group": "Exercise 10.2 — Tangent Theorems"
+          }
+        ]
+      },
+      {
+        "id": "additional_practice",
+        "generatedBy": "notes-solutions",
+        "title": "Additional Practice - Circles (solved)",
+        "body": "This additional-practice section collects solved model-paper questions for Circles. Questions are grouped by level and retain the authored steps and final answers. Attempt each set under timed conditions, then check the complete working and revise any step that differs. Teachers can use the same sets for board-style practice and marking discussions. Every question is derived from the chapter's authored lesson data. Sets included: Circles - Simple level; Circles - Medium level; Circles - Complex level. Write the known values, choose the relation, and keep every intermediate equation visible for full marks.",
+        "key_points": [
+          "Solved practice sets cover 7 model-paper questions.",
+          "Each question keeps its authored steps and final answer.",
+          "Use the sets for timed board-style revision."
+        ],
+        "memory_hook": "Circles: practise timed, show every step, and check the final answer against the worked solution.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Circles - Simple level",
+            "level": "simple",
+            "body": "Solved simple-level model-paper questions for Circles. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "practice-1",
+                "question": "Find the length of the tangent drawn from a point 17 cm away from the center of a circle of radius 8 cm.",
+                "steps": [
+                  "Let O be centre, P external point, T point of tangency",
+                  "OT = 8 cm (radius), OP = 17 cm",
+                  "OT ⟂ PT (Tangent-Radius theorem)",
+                  "PT² = OP² - OT² = 17² - 8² = 289 - 64 = 225",
+                  "PT = √225 = 15 cm"
+                ],
+                "final_answer": "Tangent length = 15 cm",
+                "hints": [
+                  "The radius to the point of tangency is perpendicular to the tangent, forming a right triangle."
+                ]
+              },
+              {
+                "id": "practice-2",
+                "question": "A tangent PQ touches a circle at point Q. If O is the centre and ∠OPQ = 30°, find ∠POQ.",
+                "steps": [
+                  "OQ ⟂ PQ (Tangent-Radius theorem), so ∠OQP = 90°",
+                  "In ∆OPQ: ∠OPQ + ∠OQP + ∠POQ = 180°",
+                  "30° + 90° + ∠POQ = 180°",
+                  "∠POQ = 60°"
+                ],
+                "final_answer": "∠POQ = 60°",
+                "hints": [
+                  "Use the angle sum property of a triangle after applying the Tangent-Radius theorem."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Circles - Medium level",
+            "level": "medium",
+            "body": "Solved medium-level model-paper questions for Circles. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "practice-1",
+                "question": "Two tangents TP and TQ are drawn from an external point T to a circle with centre O. If ∠PTQ = 50°, find ∠POQ.",
+                "steps": [
+                  "OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem)",
+                  "∠OPT = ∠OQT = 90°",
+                  "In quadrilateral OPTQ: sum of angles = 360°",
+                  "∠POQ + 90° + 50° + 90° = 360°",
+                  "∠POQ = 360° - 230° = 130°"
+                ],
+                "final_answer": "∠POQ = 130°",
+                "hints": [
+                  "The quadrilateral formed by the centre, tangency points, and external point has two right angles."
+                ]
+              },
+              {
+                "id": "practice-2",
+                "question": "A circle touches all sides of a quadrilateral ABCD. If AB = 9 cm, BC = 8 cm, and CD = 5 cm, find AD.",
+                "steps": [
+                  "For a circle inscribed in a quadrilateral, AB + CD = AD + BC",
+                  "9 + 5 = AD + 8",
+                  "14 = AD + 8",
+                  "AD = 6 cm"
+                ],
+                "final_answer": "AD = 6 cm",
+                "hints": [
+                  "In a circumscribed quadrilateral, the sums of lengths of opposite sides are equal."
+                ]
+              },
+              {
+                "id": "practice-3",
+                "question": "Two concentric circles have radii 10 cm and 6 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+                "steps": [
+                  "Let O be the common centre, chord AB of larger touches smaller at T",
+                  "OT ⟂ AB and OT = 6 cm (radius of smaller)",
+                  "OA = 10 cm (radius of larger)",
+                  "AT² = OA² - OT² = 100 - 36 = 64, so AT = 8 cm",
+                  "Since OT ⟂ AB, T is midpoint of AB",
+                  "AB = 2 × AT = 16 cm"
+                ],
+                "final_answer": "Chord length = 16 cm",
+                "hints": [
+                  "The perpendicular from the centre to a chord bisects the chord."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Circles - Complex level",
+            "level": "complex",
+            "body": "Solved complex-level model-paper questions for Circles. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "practice-1",
+                "question": "From an external point P, a tangent PT of length 10 cm is drawn to a circle. If a secant PAB intersects the circle at A and B with PA = 5 cm, find AB.",
+                "steps": [
+                  "By Tangent-Secant Power Theorem: PT² = PA × PB",
+                  "10² = 5 × PB",
+                  "100 = 5 × PB → PB = 20 cm",
+                  "AB = PB - PA = 20 - 5 = 15 cm"
+                ],
+                "final_answer": "AB = 15 cm",
+                "hints": [
+                  "Apply the power of a point theorem: tangent length² = external part × whole secant."
+                ]
+              },
+              {
+                "id": "practice-2",
+                "question": "Two circles of radii 8 cm and 5 cm have their centres 15 cm apart. Find the length of the direct common tangent.",
+                "steps": [
+                  "Direct common tangent formula: L = √(d² - (r₁ - r₂)²)",
+                  "L = √(15² - (8-5)²)",
+                  "L = √(225 - 9) = √216 = 6√6 cm"
+                ],
+                "final_answer": "Length = 6√6 cm",
+                "hints": [
+                  "For direct common tangents, subtract the radii; for transverse, add them under the square root."
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1569,446 +1438,6 @@
           "Contact right angle is the anchor"
         ],
         "memory_hook": "Perpendicular, equal twins, double angle: pick by givens."
-      },
-      {
-        "id": "additional_practice",
-        "title": "Additional Practice — Model Papers & Previous Years (solved)",
-        "body": "Solved CBSE model-paper questions (simple, medium, complex levels) for this chapter, plus the corresponding mark-weight drawn from the official 2026-27 board blueprint. Each question carries full step-by-step working, a marks breakdown showing how step marks are awarded, an exam tip, verification, and the common pitfall to avoid. Use these sets for timed practice after finishing the chapter exercises; they mirror the board paper pattern, mark distribution, and question typology (MCQ, very short answer, short answer, long answer, case-based) so students learn to manage time and maximise marks under exam conditions with accuracy and confidence.",
-        "key_points": [
-          "Match each step to the marking scheme to secure step marks",
-          "Identify the concept before choosing a method",
-          "Practise under timed conditions to build board-exam speed"
-        ],
-        "memory_hook": "Model paper = board paper pattern; solve timed, check steps.",
-        "practiceSets": [
-          {
-            "id": "additional_practice_simple",
-            "title": "Additional Practice — Circles (Simple level, CBSE model paper)",
-            "body": "Solved CBSE model-paper questions from the simple level for Circles. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
-            "key_points": [
-              "Match each step to the marking scheme to secure step marks",
-              "Identify the concept before choosing a method",
-              "Practise under timed conditions to build board-exam speed"
-            ],
-            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
-            "questions": [
-              {
-                "id": "mp-simple-1",
-                "question": "Find the length of the tangent drawn from a point 17 cm away from the center of a circle of radius 8 cm.",
-                "marks": 5,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 17, 8. Write these exactly as they appear in your answer.",
-                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: Let O be centre, P external point, T point of tangency",
-                    "working": "Let O be centre, P external point, T point of tangency",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: OT = 8 cm (radius), OP = 17 cm",
-                    "working": "OT = 8 cm (radius), OP = 17 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: OT ⟂ PT (Tangent-Radius theorem)",
-                    "working": "OT ⟂ PT (Tangent-Radius theorem)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: PT² = OP² - OT² = 17² - 8² = 289 - 64 = 225",
-                    "working": "PT² = OP² - OT² = 17² - 8² = 289 - 64 = 225",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 5,
-                    "statement": "Write: PT = √225 = 15 cm",
-                    "working": "PT = √225 = 15 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "Tangent length = 15 cm",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              },
-              {
-                "id": "mp-simple-2",
-                "question": "A tangent PQ touches a circle at point Q. If O is the centre and ∠OPQ = 30°, find ∠POQ.",
-                "marks": 4,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 30. Write these exactly as they appear in your answer.",
-                "toFind": "To find: The value asked in the question — state it clearly before you begin working.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: OQ ⟂ PQ (Tangent-Radius theorem), so ∠OQP = 90°",
-                    "working": "OQ ⟂ PQ (Tangent-Radius theorem), so ∠OQP = 90°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: In ∆OPQ: ∠OPQ + ∠OQP + ∠POQ = 180°",
-                    "working": "In ∆OPQ: ∠OPQ + ∠OQP + ∠POQ = 180°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: 30° + 90° + ∠POQ = 180°",
-                    "working": "30° + 90° + ∠POQ = 180°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: ∠POQ = 60°",
-                    "working": "∠POQ = 60°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "∠POQ = 60°",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              }
-            ]
-          },
-          {
-            "id": "additional_practice_medium",
-            "title": "Additional Practice — Circles (Medium level, CBSE model paper)",
-            "body": "Solved CBSE model-paper questions from the medium level for Circles. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
-            "key_points": [
-              "Match each step to the marking scheme to secure step marks",
-              "Identify the concept before choosing a method",
-              "Practise under timed conditions to build board-exam speed"
-            ],
-            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
-            "questions": [
-              {
-                "id": "mp-medium-1",
-                "question": "Two tangents TP and TQ are drawn from an external point T to a circle with centre O. If ∠PTQ = 50°, find ∠POQ.",
-                "marks": 5,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 50. Write these exactly as they appear in your answer.",
-                "toFind": "To find: The value asked in the question — state it clearly before you begin working.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem)",
-                    "working": "OP ⟂ TP and OQ ⟂ TQ (Tangent-Radius theorem)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: ∠OPT = ∠OQT = 90°",
-                    "working": "∠OPT = ∠OQT = 90°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: In quadrilateral OPTQ: sum of angles = 360°",
-                    "working": "In quadrilateral OPTQ: sum of angles = 360°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: ∠POQ + 90° + 50° + 90° = 360°",
-                    "working": "∠POQ + 90° + 50° + 90° = 360°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 5,
-                    "statement": "Write: ∠POQ = 360° - 230° = 130°",
-                    "working": "∠POQ = 360° - 230° = 130°",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "∠POQ = 130°",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Final answer: 1 mark = Total 6 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              },
-              {
-                "id": "mp-medium-2",
-                "question": "A circle touches all sides of a quadrilateral ABCD. If AB = 9 cm, BC = 8 cm, and CD = 5 cm, find AD.",
-                "marks": 4,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 9, 8, 5. Write these exactly as they appear in your answer.",
-                "toFind": "To find: The value asked in the question — state it clearly before you begin working.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: For a circle inscribed in a quadrilateral, AB + CD = AD + BC",
-                    "working": "For a circle inscribed in a quadrilateral, AB + CD = AD + BC",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: 9 + 5 = AD + 8",
-                    "working": "9 + 5 = AD + 8",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: 14 = AD + 8",
-                    "working": "14 = AD + 8",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: AD = 6 cm",
-                    "working": "AD = 6 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "AD = 6 cm",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              },
-              {
-                "id": "mp-medium-3",
-                "question": "Two concentric circles have radii 10 cm and 6 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
-                "marks": 6,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 10, 6. Write these exactly as they appear in your answer.",
-                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: Let O be the common centre, chord AB of larger touches smaller at T",
-                    "working": "Let O be the common centre, chord AB of larger touches smaller at T",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: OT ⟂ AB and OT = 6 cm (radius of smaller)",
-                    "working": "OT ⟂ AB and OT = 6 cm (radius of smaller)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: OA = 10 cm (radius of larger)",
-                    "working": "OA = 10 cm (radius of larger)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: AT² = OA² - OT² = 100 - 36 = 64, so AT = 8 cm",
-                    "working": "AT² = OA² - OT² = 100 - 36 = 64, so AT = 8 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 5,
-                    "statement": "Write: Since OT ⟂ AB, T is midpoint of AB",
-                    "working": "Since OT ⟂ AB, T is midpoint of AB",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 6,
-                    "statement": "Write: AB = 2 × AT = 16 cm",
-                    "working": "AB = 2 × AT = 16 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "Chord length = 16 cm",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Step 5: 1 mark, Step 6: 1 mark, Final answer: 1 mark = Total 7 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              }
-            ]
-          },
-          {
-            "id": "additional_practice_complex",
-            "title": "Additional Practice — Circles (Complex level, CBSE model paper)",
-            "body": "Solved CBSE model-paper questions from the complex level for Circles. Each question carries concept explanation, Indian-context example, step-by-step working with marks breakdown, verification, and teacher tip. Use these for timed practice after finishing the chapter exercises; they mirror the official 2026-27 board paper pattern and mark distribution.",
-            "key_points": [
-              "Match each step to the marking scheme to secure step marks",
-              "Identify the concept before choosing a method",
-              "Practise under timed conditions to build board-exam speed"
-            ],
-            "memory_hook": "Model paper = board paper pattern; solve timed, check every step.",
-            "questions": [
-              {
-                "id": "mp-complex-1",
-                "question": "From an external point P, a tangent PT of length 10 cm is drawn to a circle. If a secant PAB intersects the circle at A and B with PA = 5 cm, find AB.",
-                "marks": 4,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 10, 5. Write these exactly as they appear in your answer.",
-                "toFind": "To find: The value asked in the question — state it clearly before you begin working.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: By Tangent-Secant Power Theorem: PT² = PA × PB",
-                    "working": "By Tangent-Secant Power Theorem: PT² = PA × PB",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: 10² = 5 × PB",
-                    "working": "10² = 5 × PB",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: 100 = 5 × PB → PB = 20 cm",
-                    "working": "100 = 5 × PB → PB = 20 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 4,
-                    "statement": "Write: AB = PB - PA = 20 - 5 = 15 cm",
-                    "working": "AB = PB - PA = 20 - 5 = 15 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "AB = 15 cm",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Alternative: Look for a Vedic-math or board-recognised shortcut only after you can solve by the standard method first.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Step 4: 1 mark, Final answer: 1 mark = Total 5 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              },
-              {
-                "id": "mp-complex-2",
-                "question": "Two circles of radii 8 cm and 5 cm have their centres 15 cm apart. Find the length of the direct common tangent.",
-                "marks": 3,
-                "conceptNote": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. From an external point, two tangents to a circle are equal in length.",
-                "indianContext": "The rim of a temple wheel or a cycle wheel is a circle; the tangent is like a road just touching the wheel at one point without crossing it.",
-                "given": "Given: Numbers mentioned — 8, 5, 15. Write these exactly as they appear in your answer.",
-                "toFind": "To find: Prove or show what the question asks; state the required result at the start.",
-                "formula": "Tangent ⟂ radius at point of contact; two tangents from an external point are equal.",
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "statement": "Write: Direct common tangent formula: L = √(d² - (r₁ - r₂)²)",
-                    "working": "Direct common tangent formula: L = √(d² - (r₁ - r₂)²)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 2,
-                    "statement": "Write: L = √(15² - (8-5)²)",
-                    "working": "L = √(15² - (8-5)²)",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  },
-                  {
-                    "stepNumber": 3,
-                    "statement": "Write: L = √(225 - 9) = √216 = 6√6 cm",
-                    "working": "L = √(225 - 9) = √216 = 6√6 cm",
-                    "justification": "Model papers follow the board marking scheme; reproduce each step exactly.",
-                    "examTip": "Write steps in the same order as the marking scheme to secure every step mark.",
-                    "marks": 1
-                  }
-                ],
-                "finalAnswer": "Length = 6√6 cm",
-                "verification": "Verification: Re-check the final answer against the question's demand (units, marks, and the exact value asked).",
-                "alternativeMethod": "Shortcut: To find a specific term, use aₙ directly instead of adding term by term; saves steps in long APs.",
-                "marksBreakdown": "Step 1: 1 mark, Step 2: 1 mark, Step 3: 1 mark, Final answer: 1 mark = Total 4 marks",
-                "commonPitfall": "Model-paper questions are often twisted versions of exercise questions; identify the underlying concept before solving.",
-                "memoryHook": "Concept first, then steps; verify before you write the final answer.",
-                "teacherTip": "Write the formula line first — examiners award the first mark for the correct formula.",
-                "source": "CBSE model paper (solved — Indian pedagogy)"
-              }
-            ]
-          }
-        ]
       }
     ],
     "formula_sheet": [

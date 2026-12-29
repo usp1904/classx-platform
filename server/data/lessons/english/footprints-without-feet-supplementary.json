@@ -520,6 +520,178 @@
           "Read-back: every sentence inside one story"
         ],
         "memory_hook": "Right story, right incident, right verdict."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Footprints without Feet - Supplementary - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from Footprints without Feet - Supplementary. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Ausable's wit; Hari Singh's return; Bholi liberation.",
+        "key_points": [
+          "All 3 worked examples from Footprints without Feet - Supplementary are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Footprints without Feet - Supplementary: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "footprints-without-feet-supplementary-we-1",
+            "kind": "worked_example",
+            "question": "How does Ausable outwit Max?",
+            "steps": [
+              "Invented police approaching.",
+              "Invented balcony escape.",
+              "Max flees by imagined routes."
+            ],
+            "final_answer": "Ausable invents police and a balcony; Max escapes by the imagined route.",
+            "topic": "Ausable's wit"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-we-2",
+            "kind": "worked_example",
+            "question": "Why does Hari Singh return to Anil?",
+            "steps": [
+              "Trust received from Anil.",
+              "Aspiration: education over one theft.",
+              "Return chooses the new life."
+            ],
+            "final_answer": "Trust and aspiration turn Hari from theft to education.",
+            "topic": "Hari Singh's return"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-we-3",
+            "kind": "worked_example",
+            "question": "Education as liberation in Bholi?",
+            "steps": [
+              "Mocked start: stammer, looks, dependency.",
+              "Teacher's belief builds confidence.",
+              "Refuses Bishamber's dowry demand."
+            ],
+            "final_answer": "Education gives Bholi self-respect to refuse an unjust marriage.",
+            "topic": "Bholi liberation"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — Footprints without Feet - Supplementary (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — Footprints without Feet - Supplementary (mark-weighted) in Footprints without Feet - Supplementary, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: footprints-without-feet-supplementary-ex1-1, footprints-without-feet-supplementary-ex1-2, footprints-without-feet-supplementary-ex1-3, footprints-without-feet-supplementary-ex1-4, footprints-without-feet-supplementary-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — Footprints without Feet - Supplementary (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Footprints without Feet - Supplementary: for Practice — Footprints without Feet - Supplementary (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "footprints-without-feet-supplementary-ex1-1",
+            "kind": "exercise",
+            "question": "Who narrates A Triumph of Surgery and what is his profession?",
+            "steps": [
+              "Recall the story's narrator type."
+            ],
+            "final_answer": "A veterinary surgeon (James Herriot) narrates.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — Footprints without Feet - Supplementary (mark-weighted)"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-ex1-2",
+            "kind": "exercise",
+            "question": "Why does Hari Singh return to Anil instead of escaping with the money?",
+            "steps": [
+              "Trust received: Anil trusted him despite knowing he was a thief.",
+              "Aspiration: he wants education and a respectable life, not one theft."
+            ],
+            "final_answer": "Anil's trust shames and steadies him; Hari chooses education and a new life over stolen money.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — Footprints without Feet - Supplementary (mark-weighted)"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-ex1-3",
+            "kind": "exercise",
+            "question": "How does Ausable outwit Max in The Midnight Visitor?",
+            "steps": [
+              "Calm invention: fictional police at the door.",
+              "Second invention: balcony escape route that does not exist.",
+              "Result: Max jumps/leaves believing both dangers real."
+            ],
+            "final_answer": "Ausable invents approaching police and a non-existent balcony; Max flees by the imagined route.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — Footprints without Feet - Supplementary (mark-weighted)"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-ex1-4",
+            "kind": "exercise",
+            "question": "Horace Danby is jailed for a theft he did not commit. Explain how, with reference to A Question of Trust.",
+            "steps": [
+              "Horace opens the safe for a young woman claiming to be the owner's family.",
+              "She empties the jewels using his knowledge; he leaves no useful evidence.",
+              "Police find his fingerprints and convict him for her theft."
+            ],
+            "final_answer": "The woman uses Horace's own expertise to rob the safe, then his fingerprints convict him for her crime.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — Footprints without Feet - Supplementary (mark-weighted)"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-ex1-5",
+            "kind": "exercise",
+            "question": "Discuss education as liberation with reference to Bholi.",
+            "steps": [
+              "Start: mocked for stammer and looks; confined expectation of dependency.",
+              "Teacher's belief and schooling change her speech and confidence.",
+              "Liberation proved: she refuses Bishamber's dowry demand at the wedding."
+            ],
+            "final_answer": "Bholi moves from mocked silence to educated self-respect, refusing an unjust marriage — education liberates her judgement.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — Footprints without Feet - Supplementary (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — Footprints without Feet - Supplementary - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — Footprints without Feet - Supplementary in Footprints without Feet - Supplementary, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: footprints-without-feet-supplementary-ex2-1, footprints-without-feet-supplementary-ex2-2.",
+        "key_points": [
+          "All 2 problems from Extension — Footprints without Feet - Supplementary are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Footprints without Feet - Supplementary: for Extension — Footprints without Feet - Supplementary, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "footprints-without-feet-supplementary-ex2-1",
+            "kind": "exercise",
+            "question": "How is Horace Danby jailed for a theft he did not commit?",
+            "steps": [
+              "Woman posing as owner's family gets safe opened.",
+              "She empties jewels using his expertise.",
+              "His fingerprints convict him for her crime."
+            ],
+            "final_answer": "The woman uses Horace's expertise to rob the safe; his fingerprints convict him for her theft.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Extension — Footprints without Feet - Supplementary"
+          },
+          {
+            "id": "footprints-without-feet-supplementary-ex2-2",
+            "kind": "exercise",
+            "question": "Who narrates A Triumph of Surgery and what is his profession?",
+            "steps": [
+              "Recall narrator type.",
+              "Veterinary surgeon narrator."
+            ],
+            "final_answer": "A veterinary surgeon narrates.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Extension — Footprints without Feet - Supplementary"
+          }
+        ]
       }
     ]
   },

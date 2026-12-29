@@ -1289,6 +1289,415 @@
           "Metal-bodied appliances must be earthed."
         ],
         "memory_hook": "Earth is the escape route, fuse is the weak link. If current goes where it should not, both exist to send it away or cut it off."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Electricity - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Electricity. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Electric current from charge and time; Ohm's law: current through a resistor; Resistance from resistivity, length, and area; Series and parallel equivalent resistance; Power and energy of a bulb.",
+        "key_points": [
+          "All 5 worked examples from Electricity are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Electricity: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-elec-1",
+            "kind": "worked_example",
+            "question": "A charge of 60 C flows through a conductor in 1 minute. Find the current.",
+            "steps": [
+              "Step 1: Use I = Q/t.",
+              "Step 2: Convert time to seconds: t = 1 minute = 60 s.",
+              "Step 3: I = 60 C / 60 s = 1 A.",
+              "Step 4: The current through the conductor is 1 ampere."
+            ],
+            "final_answer": "Current I = 1 A.",
+            "title": "Electric current from charge and time",
+            "board_tip": "Always convert time to seconds before substituting into I = Q/t.",
+            "exam_tip": "1 ampere means 1 coulomb of charge passes a point in 1 second."
+          },
+          {
+            "id": "we-elec-2",
+            "kind": "worked_example",
+            "question": "A potential difference of 6 V is applied across a resistor of resistance 3 ohm. Find the current through the resistor.",
+            "steps": [
+              "Step 1: Use Ohm's law V = IR.",
+              "Step 2: Rearrange to I = V/R.",
+              "Step 3: Substitute V = 6 V and R = 3 ohm.",
+              "Step 4: I = 6/3 = 2 A."
+            ],
+            "final_answer": "Current I = 2 A.",
+            "title": "Ohm's law: current through a resistor",
+            "board_tip": "Keep V in volts and R in ohms so that the current comes out in amperes.",
+            "exam_tip": "If V doubles at constant resistance, the current also doubles."
+          },
+          {
+            "id": "we-elec-3",
+            "kind": "worked_example",
+            "question": "A copper wire of length 2 m and area of cross-section 1 x 10^-6 m^2 has resistivity 1.7 x 10^-8 ohm metre. Find its resistance.",
+            "steps": [
+              "Step 1: Use R = rho L / A.",
+              "Step 2: Substitute rho = 1.7 x 10^-8 ohm m, L = 2 m, and A = 1 x 10^-6 m^2.",
+              "Step 3: R = (1.7 x 10^-8 x 2) / (1 x 10^-6).",
+              "Step 4: R = 3.4 x 10^-8 / 1 x 10^-6 = 3.4 x 10^-2 ohm.",
+              "Step 5: R = 0.034 ohm."
+            ],
+            "final_answer": "Resistance R = 0.034 ohm.",
+            "title": "Resistance from resistivity, length, and area",
+            "board_tip": "Watch the powers of ten when dividing numbers in scientific notation.",
+            "exam_tip": "A longer or thinner wire has more resistance; a thicker wire has less."
+          },
+          {
+            "id": "we-elec-4",
+            "kind": "worked_example",
+            "question": "Two resistors of 6 ohm and 3 ohm are connected first in series and then in parallel. Find the equivalent resistance in each case.",
+            "steps": [
+              "Step 1: In series, Req = R1 + R2 = 6 + 3 = 9 ohm.",
+              "Step 2: In parallel, 1/Req = 1/R1 + 1/R2 = 1/6 + 1/3.",
+              "Step 3: 1/Req = 1/6 + 2/6 = 3/6 = 1/2.",
+              "Step 4: Therefore Req = 2 ohm.",
+              "Step 5: The series value is larger than either resistor, while the parallel value is smaller than either."
+            ],
+            "final_answer": "Series: 9 ohm; parallel: 2 ohm.",
+            "title": "Series and parallel equivalent resistance",
+            "board_tip": "For two resistors in parallel, Req = (R1 x R2)/(R1 + R2) is a quick check.",
+            "exam_tip": "The parallel equivalent is always less than the smallest resistance in the combination."
+          },
+          {
+            "id": "we-elec-5",
+            "kind": "worked_example",
+            "question": "An electric bulb is rated 220 V, 100 W. Find the current through it, its resistance, and the energy consumed in 5 hours.",
+            "steps": [
+              "Step 1: Use P = VI, so I = P/V = 100/220 = 0.4545 A.",
+              "Step 2: Use R = V^2/P = (220 x 220)/100 = 484 ohm.",
+              "Step 3: Energy E = P x t with P = 100 W = 0.1 kW and t = 5 h.",
+              "Step 4: E = 0.1 x 5 = 0.5 kWh.",
+              "Step 5: In joules, E = 0.5 x 3.6 x 10^6 = 1.8 x 10^6 J."
+            ],
+            "final_answer": "I = 0.45 A; R = 484 ohm; energy = 0.5 kWh = 1.8 x 10^6 J.",
+            "title": "Power and energy of a bulb",
+            "board_tip": "Use kW with hours to get energy directly in kWh.",
+            "exam_tip": "The rated power is consumed only when the bulb is operated at its rated voltage."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Simple Practice - Current, Voltage, and Resistance - All problems solved",
+        "body": "This exercise section solves all 6 problems from Simple Practice - Current, Voltage, and Resistance in Electricity, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: elec-s-1, elec-s-2, elec-s-3, elec-s-4, elec-s-5, elec-s-6.",
+        "key_points": [
+          "All 6 problems from Simple Practice - Current, Voltage, and Resistance are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Electricity: for Simple Practice - Current, Voltage, and Resistance, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "elec-s-1",
+            "kind": "exercise",
+            "question": "Define electric current and state its SI unit.",
+            "steps": [
+              "Step 1: Electric current is the rate of flow of electric charge through a conductor.",
+              "Step 2: It is given by I = Q/t.",
+              "Step 3: The SI unit of current is the ampere (A), equal to one coulomb per second."
+            ],
+            "final_answer": "Current is the rate of flow of charge, I = Q/t, measured in amperes.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          },
+          {
+            "id": "elec-s-2",
+            "kind": "exercise",
+            "question": "A potential difference of 12 V is applied across a 4 ohm resistor. Find the current.",
+            "steps": [
+              "Step 1: Use Ohm's law V = IR.",
+              "Step 2: I = V/R = 12/4.",
+              "Step 3: I = 3 A."
+            ],
+            "final_answer": "Current I = 3 A.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          },
+          {
+            "id": "elec-s-3",
+            "kind": "exercise",
+            "question": "A current of 0.5 A flows through a 10 ohm resistor. Find the potential difference across it.",
+            "steps": [
+              "Step 1: Use V = IR.",
+              "Step 2: V = 0.5 x 10.",
+              "Step 3: V = 5 V."
+            ],
+            "final_answer": "Potential difference V = 5 V.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          },
+          {
+            "id": "elec-s-4",
+            "kind": "exercise",
+            "question": "Three resistors of 2 ohm, 3 ohm, and 5 ohm are connected in series. Find the equivalent resistance.",
+            "steps": [
+              "Step 1: In series, Req = R1 + R2 + R3.",
+              "Step 2: Req = 2 + 3 + 5.",
+              "Step 3: Req = 10 ohm."
+            ],
+            "final_answer": "Equivalent resistance = 10 ohm.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          },
+          {
+            "id": "elec-s-5",
+            "kind": "exercise",
+            "question": "Two resistors of 6 ohm and 3 ohm are connected in parallel. Find the equivalent resistance.",
+            "steps": [
+              "Step 1: Use 1/Req = 1/R1 + 1/R2.",
+              "Step 2: 1/Req = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2.",
+              "Step 3: Req = 2 ohm."
+            ],
+            "final_answer": "Equivalent resistance = 2 ohm.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          },
+          {
+            "id": "elec-s-6",
+            "kind": "exercise",
+            "question": "An appliance draws a current of 0.5 A at 220 V. Find its power.",
+            "steps": [
+              "Step 1: Use P = VI.",
+              "Step 2: P = 220 x 0.5.",
+              "Step 3: P = 110 W."
+            ],
+            "final_answer": "Power P = 110 W.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Current, Voltage, and Resistance"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Medium Practice - Circuits, Resistivity, and Energy - All problems solved",
+        "body": "This exercise section solves all 6 problems from Medium Practice - Circuits, Resistivity, and Energy in Electricity, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: elec-m-1, elec-m-2, elec-m-3, elec-m-4, elec-m-5, elec-m-6.",
+        "key_points": [
+          "All 6 problems from Medium Practice - Circuits, Resistivity, and Energy are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Electricity: for Medium Practice - Circuits, Resistivity, and Energy, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "elec-m-1",
+            "kind": "exercise",
+            "question": "A charge of 300 C flows through a wire in 5 minutes. Find the current.",
+            "steps": [
+              "Step 1: Convert time to seconds: t = 5 x 60 = 300 s.",
+              "Step 2: Use I = Q/t.",
+              "Step 3: I = 300/300 = 1 A."
+            ],
+            "final_answer": "Current I = 1 A.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          },
+          {
+            "id": "elec-m-2",
+            "kind": "exercise",
+            "question": "A wire of length 5 m and area of cross-section 1 x 10^-6 m^2 has resistivity 2 x 10^-8 ohm metre. Find its resistance.",
+            "steps": [
+              "Step 1: Use R = rho L / A.",
+              "Step 2: R = (2 x 10^-8 x 5) / (1 x 10^-6).",
+              "Step 3: R = 1 x 10^-7 / 1 x 10^-6.",
+              "Step 4: R = 0.1 ohm."
+            ],
+            "final_answer": "Resistance R = 0.1 ohm.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          },
+          {
+            "id": "elec-m-3",
+            "kind": "exercise",
+            "question": "A wire has resistance 4 ohm. Its length is doubled and its area of cross-section is halved. Find its new resistance.",
+            "steps": [
+              "Step 1: R = rho L / A.",
+              "Step 2: New length = 2L and new area = A/2.",
+              "Step 3: R' = rho (2L)/(A/2) = 4 rho L/A = 4R.",
+              "Step 4: R' = 4 x 4 = 16 ohm."
+            ],
+            "final_answer": "New resistance = 16 ohm.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          },
+          {
+            "id": "elec-m-4",
+            "kind": "exercise",
+            "question": "Resistors of 10 ohm and 20 ohm are connected in series across a 6 V battery. Find the current and the potential difference across each resistor.",
+            "steps": [
+              "Step 1: Req = 10 + 20 = 30 ohm.",
+              "Step 2: I = V/Req = 6/30 = 0.2 A.",
+              "Step 3: V across 10 ohm = I x 10 = 0.2 x 10 = 2 V.",
+              "Step 4: V across 20 ohm = I x 20 = 0.2 x 20 = 4 V.",
+              "Step 5: Check: 2 V + 4 V = 6 V."
+            ],
+            "final_answer": "I = 0.2 A; V across 10 ohm = 2 V; V across 20 ohm = 4 V.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          },
+          {
+            "id": "elec-m-5",
+            "kind": "exercise",
+            "question": "Resistors of 10 ohm and 15 ohm are connected in parallel across a 6 V battery. Find the equivalent resistance, total current, and branch currents.",
+            "steps": [
+              "Step 1: 1/Req = 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6.",
+              "Step 2: Req = 6 ohm.",
+              "Step 3: Total current I = V/Req = 6/6 = 1 A.",
+              "Step 4: Current through 10 ohm = 6/10 = 0.6 A.",
+              "Step 5: Current through 15 ohm = 6/15 = 0.4 A.",
+              "Step 6: Check: 0.6 + 0.4 = 1 A."
+            ],
+            "final_answer": "Req = 6 ohm; I = 1 A; branch currents = 0.6 A and 0.4 A.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          },
+          {
+            "id": "elec-m-6",
+            "kind": "exercise",
+            "question": "A 1500 W heater is used for 2 hours daily for 30 days. Find the energy consumed in kWh and the cost at 5 rupees per kWh.",
+            "steps": [
+              "Step 1: Convert power to kW: P = 1500 W = 1.5 kW.",
+              "Step 2: Daily energy = 1.5 x 2 = 3 kWh.",
+              "Step 3: Energy for 30 days = 3 x 30 = 90 kWh.",
+              "Step 4: Cost = 90 x 5 = 450 rupees."
+            ],
+            "final_answer": "Energy = 90 kWh; cost = 450 rupees.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Circuits, Resistivity, and Energy"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Complex Practice - Mixed Circuits and Board-Level Numericals - All problems solved",
+        "body": "This exercise section solves all 6 problems from Complex Practice - Mixed Circuits and Board-Level Numericals in Electricity, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: elec-c-1, elec-c-2, elec-c-3, elec-c-4, elec-c-5, elec-c-6.",
+        "key_points": [
+          "All 6 problems from Complex Practice - Mixed Circuits and Board-Level Numericals are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Electricity: for Complex Practice - Mixed Circuits and Board-Level Numericals, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "elec-c-1",
+            "kind": "exercise",
+            "question": "A 6 ohm resistor is connected in series with a parallel combination of 6 ohm and 3 ohm resistors. The combination is connected across a 16 V battery. Find the total current, the voltage across the parallel combination, and the current in each parallel branch.",
+            "steps": [
+              "Step 1: Parallel part: 1/Rp = 1/6 + 1/3 = 1/6 + 2/6 = 3/6, so Rp = 2 ohm.",
+              "Step 2: Total resistance Req = 6 + 2 = 8 ohm.",
+              "Step 3: Total current I = V/Req = 16/8 = 2 A.",
+              "Step 4: Voltage across the parallel part = I x Rp = 2 x 2 = 4 V.",
+              "Step 5: Current through 6 ohm branch = 4/6 = 0.667 A.",
+              "Step 6: Current through 3 ohm branch = 4/3 = 1.333 A.",
+              "Step 7: Check: 0.667 + 1.333 = 2 A."
+            ],
+            "final_answer": "I = 2 A; parallel voltage = 4 V; branch currents = 0.667 A and 1.333 A.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          },
+          {
+            "id": "elec-c-2",
+            "kind": "exercise",
+            "question": "A wire of resistance 10 ohm has length 1 m and area of cross-section 1 x 10^-6 m^2. Find the resistivity of the material.",
+            "steps": [
+              "Step 1: Rearrange R = rho L/A to rho = R A / L.",
+              "Step 2: rho = (10 x 1 x 10^-6) / 1.",
+              "Step 3: rho = 1 x 10^-5 ohm metre."
+            ],
+            "final_answer": "Resistivity rho = 1 x 10^-5 ohm metre.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          },
+          {
+            "id": "elec-c-3",
+            "kind": "exercise",
+            "question": "An electric iron rated 1 kW, 220 V is used for 30 minutes. Find the current, resistance, energy consumed in kWh, and cost at 6 rupees per kWh.",
+            "steps": [
+              "Step 1: I = P/V = 1000/220 = 4.545 A.",
+              "Step 2: R = V^2/P = (220 x 220)/1000 = 48.4 ohm.",
+              "Step 3: t = 30 min = 0.5 h; energy = 1 kW x 0.5 h = 0.5 kWh.",
+              "Step 4: Cost = 0.5 x 6 = 3 rupees."
+            ],
+            "final_answer": "I = 4.55 A; R = 48.4 ohm; energy = 0.5 kWh; cost = 3 rupees.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          },
+          {
+            "id": "elec-c-4",
+            "kind": "exercise",
+            "question": "Resistors of 2 ohm, 3 ohm, and 6 ohm are connected in parallel across a 6 V battery. Find the equivalent resistance, total current, and the current through each resistor.",
+            "steps": [
+              "Step 1: 1/Req = 1/2 + 1/3 + 1/6.",
+              "Step 2: 1/Req = 3/6 + 2/6 + 1/6 = 6/6 = 1.",
+              "Step 3: Req = 1 ohm.",
+              "Step 4: Total current I = V/Req = 6/1 = 6 A.",
+              "Step 5: Current through 2 ohm = 6/2 = 3 A.",
+              "Step 6: Current through 3 ohm = 6/3 = 2 A.",
+              "Step 7: Current through 6 ohm = 6/6 = 1 A.",
+              "Step 8: Check: 3 + 2 + 1 = 6 A."
+            ],
+            "final_answer": "Req = 1 ohm; I = 6 A; branch currents = 3 A, 2 A, and 1 A.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          },
+          {
+            "id": "elec-c-5",
+            "kind": "exercise",
+            "question": "A current of 5 A flows through a 20 ohm resistor for 30 s. Calculate the heat produced.",
+            "steps": [
+              "Step 1: Use Joule's law H = I^2 R t.",
+              "Step 2: H = (5)^2 x 20 x 30.",
+              "Step 3: H = 25 x 20 x 30.",
+              "Step 4: H = 15000 J."
+            ],
+            "final_answer": "Heat produced = 15000 J = 1.5 x 10^4 J.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          },
+          {
+            "id": "elec-c-6",
+            "kind": "exercise",
+            "question": "A 3.6 ohm resistor is connected in series with a parallel combination of 4 ohm and 6 ohm resistors across a 12 V battery. Find the total current, the voltage across the parallel combination, and the current in each parallel branch.",
+            "steps": [
+              "Step 1: Parallel part: 1/Rp = 1/4 + 1/6 = 3/12 + 2/12 = 5/12, so Rp = 12/5 = 2.4 ohm.",
+              "Step 2: Total resistance Req = 3.6 + 2.4 = 6 ohm.",
+              "Step 3: Total current I = 12/6 = 2 A.",
+              "Step 4: Voltage across the parallel part = I x Rp = 2 x 2.4 = 4.8 V.",
+              "Step 5: Current through 4 ohm = 4.8/4 = 1.2 A.",
+              "Step 6: Current through 6 ohm = 4.8/6 = 0.8 A.",
+              "Step 7: Check: 1.2 + 0.8 = 2 A."
+            ],
+            "final_answer": "I = 2 A; parallel voltage = 4.8 V; branch currents = 1.2 A and 0.8 A.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Mixed Circuits and Board-Level Numericals"
+          }
+        ]
       }
     ],
     "formula_sheet": [

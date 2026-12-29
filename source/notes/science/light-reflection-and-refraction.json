@@ -56,6 +56,419 @@
           "Convex lens corrects long-sightedness; concave lens corrects short-sightedness."
         ],
         "memory_hook": "Shave with concave (big face), drive with convex (wide road), read with convex (big print)."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Light - Reflection and Refraction - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Light - Reflection and Refraction. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Concave mirror: focal length and magnification; Convex mirror: image position and nature; Refractive index and speed of light in glass; Convex lens: image position and magnification; Power of two thin lenses in contact.",
+        "key_points": [
+          "All 5 worked examples from Light - Reflection and Refraction are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Light - Reflection and Refraction: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-light-1",
+            "kind": "worked_example",
+            "question": "An object is placed 10 cm in front of a concave mirror. A real image is formed 30 cm in front of the mirror. Find the focal length and the magnification.",
+            "steps": [
+              "Step 1: Use the Cartesian sign convention. The object is in front of the mirror, so u = -10 cm.",
+              "Step 2: A real image in front of the mirror means v = -30 cm.",
+              "Step 3: Apply the mirror formula 1/f = 1/v + 1/u = -1/30 - 1/10.",
+              "Step 4: Take a common denominator of 30: -1/30 - 3/30 = -4/30, so f = -7.5 cm.",
+              "Step 5: Magnification m = -v/u = -(-30)/(-10) = -3.",
+              "Step 6: Negative f confirms a concave mirror; negative m means the image is real, inverted, and 3 times magnified."
+            ],
+            "final_answer": "Focal length f = -7.5 cm (concave mirror); magnification m = -3, so the image is real, inverted, and 3 times larger.",
+            "title": "Concave mirror: focal length and magnification",
+            "board_tip": "Write the sign convention explicitly before substituting; most lost marks come from using u = +10 cm.",
+            "exam_tip": "Check the sign of f against the mirror type: concave negative, convex positive."
+          },
+          {
+            "id": "we-light-2",
+            "kind": "worked_example",
+            "question": "An object is placed 15 cm in front of a convex mirror of focal length 10 cm. Find the image distance and magnification.",
+            "steps": [
+              "Step 1: Object distance u = -15 cm and, for a convex mirror, f = +10 cm.",
+              "Step 2: Use 1/v = 1/f - 1/u = 1/10 + 1/15.",
+              "Step 3: Take a common denominator of 30: 3/30 + 2/30 = 5/30 = 1/6.",
+              "Step 4: Therefore v = +6 cm. The positive sign means the image is behind the mirror.",
+              "Step 5: m = -v/u = -6/(-15) = +0.4.",
+              "Step 6: A positive magnification less than 1 means a virtual, erect, diminished image."
+            ],
+            "final_answer": "Image distance v = +6 cm behind the mirror; m = +0.4, so the image is virtual, erect, and diminished.",
+            "title": "Convex mirror: image position and nature",
+            "board_tip": "For a convex mirror, v is always positive, so the image is always behind the mirror and virtual.",
+            "exam_tip": "A convex mirror never forms a real image of a real object."
+          },
+          {
+            "id": "we-light-3",
+            "kind": "worked_example",
+            "question": "A ray of light travels from air into glass. The refractive index of glass with respect to air is 1.5 and the speed of light in air is 3 x 10^8 m/s. Find the speed of light in glass and the refractive index of air with respect to glass.",
+            "steps": [
+              "Step 1: Absolute refractive index n = c/v, so v = c/n.",
+              "Step 2: v_glass = (3 x 10^8) / 1.5 = 2 x 10^8 m/s.",
+              "Step 3: The refractive index of air with respect to glass is n_air,glass = n_air / n_glass.",
+              "Step 4: Taking n_air = 1, n_air,glass = 1 / 1.5 = 0.67.",
+              "Step 5: Light slows down in glass, which is why it bends towards the normal."
+            ],
+            "final_answer": "Speed of light in glass = 2 x 10^8 m/s; refractive index of air with respect to glass = 0.67.",
+            "title": "Refractive index and speed of light in glass",
+            "board_tip": "Keep the ratio the right way round: n_21 = n2 / n1, not n1 / n2.",
+            "exam_tip": "The relative refractive index of a rarer medium with respect to a denser medium is less than 1."
+          },
+          {
+            "id": "we-light-4",
+            "kind": "worked_example",
+            "question": "An object is placed 30 cm in front of a convex lens of focal length 20 cm. Find the image distance, magnification, and nature of the image.",
+            "steps": [
+              "Step 1: Use the Cartesian sign convention: u = -30 cm and f = +20 cm.",
+              "Step 2: Apply 1/v = 1/f + 1/u = 1/20 - 1/30.",
+              "Step 3: Take a common denominator of 60: 3/60 - 2/60 = 1/60.",
+              "Step 4: Therefore v = +60 cm. The positive sign means the image is on the opposite side of the lens.",
+              "Step 5: m = v/u = 60/(-30) = -2.",
+              "Step 6: A negative magnification with positive v means a real, inverted image twice the size of the object."
+            ],
+            "final_answer": "Image distance v = +60 cm on the other side of the lens; m = -2, so the image is real, inverted, and 2 times magnified.",
+            "title": "Convex lens: image position and magnification",
+            "board_tip": "For a lens, use 1/v - 1/u = 1/f. Do not mix it with the mirror formula, which has a plus sign.",
+            "exam_tip": "A convex lens gives a real image when the object is beyond f and a virtual image when it is within f."
+          },
+          {
+            "id": "we-light-5",
+            "kind": "worked_example",
+            "question": "A convex lens of power +5 D is placed in contact with a concave lens of power -3 D. Find the power and focal length of the combination and state whether it converges or diverges.",
+            "steps": [
+              "Step 1: For thin lenses in contact, the powers add: P = P1 + P2.",
+              "Step 2: P = (+5 D) + (-3 D) = +2 D.",
+              "Step 3: Use P = 1/f with f in metres, so f = 1/P = 1/2 = 0.5 m.",
+              "Step 4: Convert to centimetres: f = 50 cm.",
+              "Step 5: A positive power means the combination behaves as a converging lens."
+            ],
+            "final_answer": "P = +2 D; f = +0.5 m = +50 cm; the combination is converging.",
+            "title": "Power of two thin lenses in contact",
+            "board_tip": "Powers add only when the lenses are in contact. If there is a gap, the simple addition rule does not apply.",
+            "exam_tip": "Always convert focal length to metres before using P = 1/f."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Simple Practice - Reflection and Refraction Basics - All problems solved",
+        "body": "This exercise section solves all 6 problems from Simple Practice - Reflection and Refraction Basics in Light - Reflection and Refraction, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: light-s-1, light-s-2, light-s-3, light-s-4, light-s-5, light-s-6.",
+        "key_points": [
+          "All 6 problems from Simple Practice - Reflection and Refraction Basics are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Light - Reflection and Refraction: for Simple Practice - Reflection and Refraction Basics, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "light-s-1",
+            "kind": "exercise",
+            "question": "State the two laws of reflection of light.",
+            "steps": [
+              "Step 1: The incident ray, the reflected ray, and the normal at the point of incidence all lie in the same plane.",
+              "Step 2: The angle of incidence is equal to the angle of reflection."
+            ],
+            "final_answer": "Both rays and the normal lie in one plane, and angle i = angle r.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          },
+          {
+            "id": "light-s-2",
+            "kind": "exercise",
+            "question": "Define the principal focus of a concave mirror.",
+            "steps": [
+              "Step 1: Consider rays parallel to the principal axis of a concave mirror.",
+              "Step 2: After reflection, these rays converge at a point on the principal axis.",
+              "Step 3: That point is called the principal focus of the concave mirror."
+            ],
+            "final_answer": "The principal focus is the point on the principal axis where rays parallel to the axis converge after reflection.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          },
+          {
+            "id": "light-s-3",
+            "kind": "exercise",
+            "question": "An object is placed 20 cm in front of a concave mirror of focal length 10 cm. Find the image distance and magnification.",
+            "steps": [
+              "Step 1: u = -20 cm and f = -10 cm.",
+              "Step 2: Use 1/v = 1/f - 1/u = -1/10 + 1/20.",
+              "Step 3: 1/v = -2/20 + 1/20 = -1/20, so v = -20 cm.",
+              "Step 4: m = -v/u = -(-20)/(-20) = -1."
+            ],
+            "final_answer": "v = -20 cm; m = -1, so the image is real, inverted, and the same size as the object.",
+            "marks": 3,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          },
+          {
+            "id": "light-s-4",
+            "kind": "exercise",
+            "question": "The refractive index of glass is 1.5. If the speed of light in air is 3 x 10^8 m/s, find the speed of light in glass.",
+            "steps": [
+              "Step 1: Use n = c/v, so v = c/n.",
+              "Step 2: v = (3 x 10^8) / 1.5.",
+              "Step 3: v = 2 x 10^8 m/s."
+            ],
+            "final_answer": "Speed of light in glass = 2 x 10^8 m/s.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          },
+          {
+            "id": "light-s-5",
+            "kind": "exercise",
+            "question": "An object is placed 15 cm in front of a convex lens of focal length 10 cm. Find the image distance and magnification.",
+            "steps": [
+              "Step 1: u = -15 cm and f = +10 cm.",
+              "Step 2: Use 1/v = 1/f + 1/u = 1/10 - 1/15.",
+              "Step 3: 1/v = 3/30 - 2/30 = 1/30, so v = +30 cm.",
+              "Step 4: m = v/u = 30/(-15) = -2."
+            ],
+            "final_answer": "v = +30 cm; m = -2, so the image is real, inverted, and 2 times magnified.",
+            "marks": 3,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          },
+          {
+            "id": "light-s-6",
+            "kind": "exercise",
+            "question": "Find the power of (i) a convex lens of focal length 50 cm and (ii) a concave lens of focal length 20 cm.",
+            "steps": [
+              "Step 1: Convert focal lengths to metres: f1 = 0.50 m and f2 = -0.20 m.",
+              "Step 2: For the convex lens, P1 = 1/f1 = 1/0.50 = +2 D.",
+              "Step 3: For the concave lens, P2 = 1/f2 = 1/(-0.20) = -5 D."
+            ],
+            "final_answer": "(i) +2 D; (ii) -5 D.",
+            "marks": 3,
+            "difficulty": "simple",
+            "group": "Simple Practice - Reflection and Refraction Basics"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Medium Practice - Mirror, Lens, and Refraction Numericals - All problems solved",
+        "body": "This exercise section solves all 6 problems from Medium Practice - Mirror, Lens, and Refraction Numericals in Light - Reflection and Refraction, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: light-m-1, light-m-2, light-m-3, light-m-4, light-m-5, light-m-6.",
+        "key_points": [
+          "All 6 problems from Medium Practice - Mirror, Lens, and Refraction Numericals are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Light - Reflection and Refraction: for Medium Practice - Mirror, Lens, and Refraction Numericals, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "light-m-1",
+            "kind": "exercise",
+            "question": "An object is placed 10 cm in front of a concave mirror of focal length 15 cm. Find the image distance, magnification, and nature of the image.",
+            "steps": [
+              "Step 1: u = -10 cm and f = -15 cm.",
+              "Step 2: Use 1/v = 1/f - 1/u = -1/15 + 1/10.",
+              "Step 3: 1/v = -2/30 + 3/30 = 1/30, so v = +30 cm.",
+              "Step 4: A positive v means the image is behind the mirror, so it is virtual.",
+              "Step 5: m = -v/u = -30/(-10) = +3, so the image is virtual, erect, and 3 times magnified."
+            ],
+            "final_answer": "v = +30 cm behind the mirror; m = +3; virtual, erect, magnified.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          },
+          {
+            "id": "light-m-2",
+            "kind": "exercise",
+            "question": "An object is placed 30 cm in front of a convex mirror of focal length 15 cm. Find the image distance and magnification.",
+            "steps": [
+              "Step 1: u = -30 cm and f = +15 cm.",
+              "Step 2: Use 1/v = 1/f - 1/u = 1/15 + 1/30.",
+              "Step 3: 1/v = 2/30 + 1/30 = 3/30 = 1/10, so v = +10 cm.",
+              "Step 4: m = -v/u = -10/(-30) = +1/3.",
+              "Step 5: The image is virtual, erect, and diminished."
+            ],
+            "final_answer": "v = +10 cm behind the mirror; m = +1/3; virtual, erect, diminished.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          },
+          {
+            "id": "light-m-3",
+            "kind": "exercise",
+            "question": "The refractive index of water is 4/3. A ray of light travelling in air strikes the water surface at an angle of incidence of 30 degrees. Find the angle of refraction and the speed of light in water. Take c = 3 x 10^8 m/s.",
+            "steps": [
+              "Step 1: Use Snell's law: n_air sin i = n_water sin r, with n_air = 1.",
+              "Step 2: sin r = sin 30 / (4/3) = (1/2) x (3/4) = 3/8 = 0.375.",
+              "Step 3: r = sin^-1(0.375), which is about 22 degrees.",
+              "Step 4: v = c/n = (3 x 10^8) / (4/3) = 2.25 x 10^8 m/s."
+            ],
+            "final_answer": "Angle of refraction is about 22 degrees; speed of light in water = 2.25 x 10^8 m/s.",
+            "marks": 4,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          },
+          {
+            "id": "light-m-4",
+            "kind": "exercise",
+            "question": "A convex lens of focal length 20 cm is placed in contact with a concave lens of focal length 25 cm. Find the power and focal length of the combination.",
+            "steps": [
+              "Step 1: P1 = 1/0.20 = +5 D and P2 = 1/(-0.25) = -4 D.",
+              "Step 2: P = P1 + P2 = +5 - 4 = +1 D.",
+              "Step 3: f = 1/P = 1/1 = +1 m = +100 cm.",
+              "Step 4: The positive power means the combination is converging."
+            ],
+            "final_answer": "P = +1 D; f = +100 cm; converging combination.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          },
+          {
+            "id": "light-m-5",
+            "kind": "exercise",
+            "question": "An object 5 cm tall is placed 25 cm in front of a concave mirror of focal length 20 cm. Find the image distance, magnification, and image height.",
+            "steps": [
+              "Step 1: u = -25 cm and f = -20 cm.",
+              "Step 2: 1/v = 1/f - 1/u = -1/20 + 1/25.",
+              "Step 3: 1/v = -5/100 + 4/100 = -1/100, so v = -100 cm.",
+              "Step 4: m = -v/u = -(-100)/(-25) = -4.",
+              "Step 5: h' = m x h = -4 x 5 = -20 cm.",
+              "Step 6: The negative sign means the image is real, inverted, and 20 cm tall."
+            ],
+            "final_answer": "v = -100 cm; m = -4; image height = -20 cm (real, inverted, 20 cm tall).",
+            "marks": 5,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          },
+          {
+            "id": "light-m-6",
+            "kind": "exercise",
+            "question": "Light travels in a medium at 2 x 10^8 m/s. Find the refractive index of the medium and identify whether it is closer to water or glass.",
+            "steps": [
+              "Step 1: n = c/v = (3 x 10^8) / (2 x 10^8).",
+              "Step 2: n = 1.5.",
+              "Step 3: Water has n = 1.33 and glass has n = 1.5, so the medium is glass."
+            ],
+            "final_answer": "n = 1.5; the medium is glass.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Medium Practice - Mirror, Lens, and Refraction Numericals"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Complex Practice - Multi-Step Board-Level Numericals - All problems solved",
+        "body": "This exercise section solves all 6 problems from Complex Practice - Multi-Step Board-Level Numericals in Light - Reflection and Refraction, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: light-c-1, light-c-2, light-c-3, light-c-4, light-c-5, light-c-6.",
+        "key_points": [
+          "All 6 problems from Complex Practice - Multi-Step Board-Level Numericals are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Light - Reflection and Refraction: for Complex Practice - Multi-Step Board-Level Numericals, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "light-c-1",
+            "kind": "exercise",
+            "question": "A concave mirror forms a real image 4 times the size of the object on a screen placed 60 cm from the mirror. Find the object distance and the focal length of the mirror.",
+            "steps": [
+              "Step 1: A real image is inverted, so m = -4.",
+              "Step 2: The image is on a screen in front of the mirror, so v = -60 cm.",
+              "Step 3: Use m = -v/u: -4 = -(-60)/u = 60/u, so u = -15 cm.",
+              "Step 4: Use 1/f = 1/v + 1/u = -1/60 - 1/15.",
+              "Step 5: 1/f = -1/60 - 4/60 = -5/60 = -1/12, so f = -12 cm."
+            ],
+            "final_answer": "Object distance u = -15 cm; focal length f = -12 cm (concave mirror).",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          },
+          {
+            "id": "light-c-2",
+            "kind": "exercise",
+            "question": "A convex lens forms a real image 3 times the size of the object at a distance of 45 cm from the lens. Find the object distance and the focal length of the lens.",
+            "steps": [
+              "Step 1: A real image is inverted, so m = -3.",
+              "Step 2: v = +45 cm because a real image from a convex lens is on the opposite side.",
+              "Step 3: m = v/u gives -3 = 45/u, so u = -15 cm.",
+              "Step 4: 1/f = 1/v - 1/u = 1/45 - 1/(-15).",
+              "Step 5: 1/f = 1/45 + 3/45 = 4/45, so f = 45/4 = 11.25 cm."
+            ],
+            "final_answer": "Object distance u = -15 cm; focal length f = +11.25 cm (convex lens).",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          },
+          {
+            "id": "light-c-3",
+            "kind": "exercise",
+            "question": "A lens of power +2.5 D is placed in contact with a lens of power -4 D. Find the power and focal length of the combination and state its nature.",
+            "steps": [
+              "Step 1: P = P1 + P2 = +2.5 D + (-4 D) = -1.5 D.",
+              "Step 2: f = 1/P = 1/(-1.5) = -0.667 m.",
+              "Step 3: f = -66.7 cm.",
+              "Step 4: A negative power and negative focal length mean the combination is diverging."
+            ],
+            "final_answer": "P = -1.5 D; f = -0.667 m = -66.7 cm; diverging combination.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          },
+          {
+            "id": "light-c-4",
+            "kind": "exercise",
+            "question": "Light travels from water (n = 4/3) into air. If the angle of incidence in water is 30 degrees, find the angle of refraction in air.",
+            "steps": [
+              "Step 1: Use n_water sin i = n_air sin r, with n_air = 1.",
+              "Step 2: (4/3) x sin 30 = 1 x sin r.",
+              "Step 3: (4/3) x (1/2) = 2/3 = 0.667, so sin r = 2/3.",
+              "Step 4: r = sin^-1(0.667), which is about 41.8 degrees.",
+              "Step 5: The ray bends away from the normal because it moves from a denser to a rarer medium."
+            ],
+            "final_answer": "Angle of refraction in air is about 41.8 degrees.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          },
+          {
+            "id": "light-c-5",
+            "kind": "exercise",
+            "question": "An object is placed 10 cm in front of a convex mirror of focal length 15 cm. Find the image distance and magnification.",
+            "steps": [
+              "Step 1: u = -10 cm and f = +15 cm.",
+              "Step 2: 1/v = 1/f - 1/u = 1/15 + 1/10.",
+              "Step 3: 1/v = 2/30 + 3/30 = 5/30 = 1/6, so v = +6 cm.",
+              "Step 4: m = -v/u = -6/(-10) = +0.6.",
+              "Step 5: The image is virtual, erect, and diminished."
+            ],
+            "final_answer": "v = +6 cm behind the mirror; m = +0.6; virtual, erect, diminished.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          },
+          {
+            "id": "light-c-6",
+            "kind": "exercise",
+            "question": "An object is placed 10 cm in front of a convex lens of focal length 15 cm. Find the image distance, magnification, and nature of the image.",
+            "steps": [
+              "Step 1: u = -10 cm and f = +15 cm.",
+              "Step 2: 1/v = 1/f + 1/u = 1/15 - 1/10.",
+              "Step 3: 1/v = 2/30 - 3/30 = -1/30, so v = -30 cm.",
+              "Step 4: A negative v means the image is on the same side as the object, so it is virtual.",
+              "Step 5: m = v/u = -30/(-10) = +3.",
+              "Step 6: The image is virtual, erect, and 3 times magnified."
+            ],
+            "final_answer": "v = -30 cm on the same side as the object; m = +3; virtual, erect, magnified.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Complex Practice - Multi-Step Board-Level Numericals"
+          }
+        ]
       }
     ],
     "formula_sheet": [

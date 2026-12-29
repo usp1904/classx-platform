@@ -159,12 +159,40 @@ export interface Misconception {
   [key: string]: unknown;
 }
 
+export interface NoteProblem {
+  id?: string;
+  kind?: 'worked_example' | 'exercise';
+  question: string;
+  steps: string[];
+  final_answer: string;
+  marks?: number;
+  difficulty?: string;
+  topic?: string;
+  title?: string;
+  group?: string;
+  board_tip?: string;
+  exam_tip?: string;
+  speed_mode?: string;
+  competitive_shortcut?: string;
+  hints?: string[];
+}
+
+export interface NotePracticeSet {
+  id: string;
+  title: string;
+  level?: string;
+  body?: string;
+  questions: NoteProblem[];
+}
+
 export interface NoteSection {
   id: string;
   title: string;
   body: string;
   key_points?: string[];
   memory_hook?: string;
+  problems?: NoteProblem[];
+  practiceSets?: NotePracticeSet[];
 }
 
 export interface ChapterNotes {
@@ -750,6 +778,25 @@ export interface LearningAid {
   };
 }
 
+export interface LearningAidTraceability {
+  board: string;
+  classLevel: string;
+  academicYear: string;
+  subjectId: string | null;
+  chapterId: string | null;
+  chapterName: string | null;
+  syllabus: { topics: Array<{ id: string; name: string; difficulty?: string; tags?: string[]; textbookPages?: number[]; chunkIds?: string[] }> };
+  textbook: {
+    okfVersion: string;
+    correlated: { textbook?: string; okfVersion?: string; [key: string]: unknown } | null;
+    pages: number[];
+    chunks: Array<{ chunkId: string; title: string; type: string; page?: number; book?: string; topicId?: string; topicName?: string }>;
+  };
+  alignedSources: Array<{ chunkId: string; title: string; type: string; topicId?: string; topicName?: string; page?: number; book?: string }>;
+  sourceReferences: Array<{ id: string; title: string; chapter?: string; pages?: string; topics?: string[]; referenceType: string }>;
+  webReferences: Array<{ title: string; url: string; type: string; description?: string }>;
+}
+
 export interface LearningAidAnswer {
   ok: boolean;
   aidId: string;
@@ -765,14 +812,28 @@ export interface LearningAidAnswer {
   followUpStepByStep?: string[];
   example: string;
   whyItMatters: string;
+  additionalNotes?: string;
   followUps: string[];
-  sources: Array<{ chunkId: string; title: string; type: string; chapter?: string; subject?: string; page?: number; book?: string; anchor?: string }>;
+  sources: Array<{ chunkId: string; title: string; type: string; chapter?: string; subject?: string; page?: number; book?: string; anchor?: string; topicId?: string; topicName?: string }>;
   okfTopics: Array<{ id: string; name: string; subjectId?: string; difficulty?: string; tags?: string[] }>;
   focusConcept?: string;
   intent?: string;
   depth?: string;
   marks?: number | null;
-  provider?: { mode: string; model: string; error?: string };
+  provider?: {
+    mode: string;
+    model: string;
+    error?: string;
+    validation?: {
+      ok?: boolean;
+      checkedClaims: number;
+      supportedClaims: number;
+      droppedClaims: number;
+      invalidCitations?: string[];
+      droppedByReason?: Record<string, number>;
+    };
+  };
+  traceability?: LearningAidTraceability;
   matchedTerms?: string[];
   checkpointId?: string;
   evidence?: Array<{ chunkId?: string; title?: string; type?: string; chapter?: string; page?: number | null; book?: string; text: string }>;

@@ -1475,6 +1475,451 @@
           "Soap fails in hard water; detergents work because their salts are soluble."
         ],
         "memory_hook": "Soap micelle: tail grabs oil, head grabs water. Hard water makes soap scum; detergents don't."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Carbon and its Compounds - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Carbon and its Compounds. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Electron-dot structure and bonding in methane; Finding the next member of a homologous series; Identifying functional groups and writing IUPAC names; Balancing the complete combustion of ethanol; Soap, micelles, and hard water.",
+        "key_points": [
+          "All 5 worked examples from Carbon and its Compounds are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Carbon and its Compounds: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-carbon-1",
+            "kind": "worked_example",
+            "question": "Draw the electron-dot structure of methane and explain why it is a covalent compound with four single bonds.",
+            "steps": [
+              "Step 1: Write the valence electrons. Carbon has 4 valence electrons; each hydrogen has 1, so four hydrogen atoms supply 4 electrons.",
+              "Step 2: Carbon needs four more electrons to complete its octet; each hydrogen needs one more electron to complete its duplet.",
+              "Step 3: Carbon shares one pair with each hydrogen, so four shared pairs form around carbon.",
+              "Step 4: The structure is H-C-H with two more H atoms attached to carbon, and each C-H line represents one shared pair.",
+              "Step 5: All four bonds are single covalent bonds, and no ions are formed.",
+              "Step 6: Carbon has 8 electrons around it and each hydrogen has 2, so all atoms satisfy their requirement."
+            ],
+            "final_answer": "CH4 contains four C-H single covalent bonds; carbon shares one electron pair with each hydrogen and completes its octet.",
+            "topic": "Electron-dot structure and bonding in methane",
+            "title": "Electron-dot structure and bonding in methane",
+            "board_tip": "Always show the shared pairs clearly and count electrons around carbon (8) and each hydrogen (2) for full marks.",
+            "exam_tip": "Do not draw CH4 with ionic charges. Carbon and hydrogen both need electrons, so they share rather than transfer.",
+            "speed_mode": "Count valence electrons first, then pair carbon with each hydrogen one at a time.",
+            "competitive_shortcut": "Tetravalency is the key: carbon forms four bonds in methane, and the same rule predicts the structures of ethane, ethene, and ethyne."
+          },
+          {
+            "id": "we-carbon-2",
+            "kind": "worked_example",
+            "question": "The first three members of an alcohol series are CH3OH, C2H5OH, and C3H7OH. Identify the series, write its general formula, and find the molecular formula and name of the fourth member.",
+            "steps": [
+              "Step 1: All three compounds contain the -OH functional group, so they belong to the alcohol family.",
+              "Step 2: Successive formulas differ by one carbon and two hydrogen atoms, which is a CH2 unit.",
+              "Step 3: The general formula of alcohols is CnH2n+1OH.",
+              "Step 4: The fourth member has n = 4, so its formula is C4H9OH.",
+              "Step 5: The name of C4H9OH is butanol.",
+              "Step 6: Check the mass difference: butanol minus propanol is C4H10O - C3H8O = CH2 = 14 u."
+            ],
+            "final_answer": "The series is alcohols; general formula CnH2n+1OH; the fourth member is C4H9OH, butanol.",
+            "topic": "Finding the next member of a homologous series",
+            "title": "Finding the next member of a homologous series",
+            "board_tip": "Show the CH2 difference explicitly; it is the defining feature of a homologous series.",
+            "exam_tip": "Do not confuse a homologous series with isomers. Homologous members have different molecular formulas; isomers have the same formula.",
+            "speed_mode": "Add CH2 to the previous member, then adjust hydrogen to satisfy tetravalency.",
+            "competitive_shortcut": "For any homologous series, molar mass increases by 14 g/mol per CH2 unit."
+          },
+          {
+            "id": "we-carbon-3",
+            "kind": "worked_example",
+            "question": "Identify the functional group and write the IUPAC name of each compound: (i) CH3CH2OH, (ii) CH3CHO, (iii) CH3COOH, (iv) CH3COCH3.",
+            "steps": [
+              "Step 1: (i) The -OH group is attached to a carbon chain, so it is an alcohol. The two-carbon chain gives ethanol.",
+              "Step 2: (ii) The -CHO group is an aldehyde. The two-carbon chain gives ethanal.",
+              "Step 3: (iii) The -COOH group is a carboxylic acid. The two-carbon chain gives ethanoic acid.",
+              "Step 4: (iv) The -CO- group between two carbon atoms is a ketone. The three-carbon chain gives propanone.",
+              "Step 5: Check that the suffix matches the functional group: -ol for alcohol, -al for aldehyde, -oic acid for carboxylic acid, -one for ketone."
+            ],
+            "final_answer": "(i) alcohol, ethanol; (ii) aldehyde, ethanal; (iii) carboxylic acid, ethanoic acid; (iv) ketone, propanone.",
+            "topic": "Identifying functional groups and writing IUPAC names",
+            "title": "Identifying functional groups and writing IUPAC names",
+            "board_tip": "Write the functional group and the name side by side; examiners award marks for both.",
+            "exam_tip": "CH3COOH is ethanoic acid, not ethanol. The -COOH group, not -OH, controls the name.",
+            "speed_mode": "Find the heteroatom group first, then count the longest carbon chain.",
+            "competitive_shortcut": "Aldehyde -CHO is always at the end of a chain; ketone -CO- is always between two carbon atoms."
+          },
+          {
+            "id": "we-carbon-4",
+            "kind": "worked_example",
+            "question": "Write the balanced equation for the complete combustion of ethanol and calculate the mass of carbon dioxide produced when 46 g of ethanol burns completely.",
+            "steps": [
+              "Step 1: Write the skeletal equation: C2H5OH + O2 → CO2 + H2O.",
+              "Step 2: Balance carbon: 2 carbon atoms on the left need 2CO2 on the right.",
+              "Step 3: Balance hydrogen: 6 hydrogen atoms on the left need 3H2O on the right.",
+              "Step 4: Count oxygen on the right: 2 × 2 + 3 × 1 = 7 oxygen atoms. The left already has 1 oxygen in ethanol, so 3O2 supply the remaining 6.",
+              "Step 5: Balanced equation: C2H5OH + 3O2 → 2CO2 + 3H2O.",
+              "Step 6: Molar mass of ethanol = 2 × 12 + 6 × 1 + 16 = 46 g/mol, so 46 g is exactly 1 mol.",
+              "Step 7: 1 mol ethanol gives 2 mol CO2. Mass of CO2 = 2 × 44 = 88 g."
+            ],
+            "final_answer": "C2H5OH + 3O2 → 2CO2 + 3H2O; 46 g of ethanol gives 88 g of carbon dioxide.",
+            "topic": "Balancing the complete combustion of ethanol",
+            "title": "Balancing the complete combustion of ethanol",
+            "board_tip": "Balance C, then H, then O. Remember that ethanol already supplies one oxygen atom.",
+            "exam_tip": "Do not write 2O2 or 4O2; count all seven oxygen atoms on the right before choosing the O2 coefficient.",
+            "speed_mode": "Use moles: 46 g ethanol = 1 mol, and the equation gives 2 mol CO2, so the mass is 88 g.",
+            "competitive_shortcut": "For any alcohol CnH2n+1OH, complete combustion needs (3n/2) O2 and gives n CO2."
+          },
+          {
+            "id": "we-carbon-5",
+            "kind": "worked_example",
+            "question": "Explain how soap removes oil from cloth. Write the equation for the reaction of sodium stearate with calcium ions in hard water and explain why detergents are preferred in hard water.",
+            "steps": [
+              "Step 1: A soap molecule has a long hydrophobic hydrocarbon tail and a hydrophilic -COONa head.",
+              "Step 2: In water, the tails attach to the oil or grease droplet while the heads remain in water, forming a spherical micelle.",
+              "Step 3: The negatively charged heads keep the micelles apart, so the oil droplets do not join again.",
+              "Step 4: Agitation and rinsing carry the micelles away, removing the oil from the cloth.",
+              "Step 5: In hard water, calcium ions react with soap to form insoluble calcium stearate scum: 2C17H35COONa + CaCl2 → (C17H35COO)2Ca↓ + 2NaCl.",
+              "Step 6: The scum wastes soap and deposits on cloth, so cleaning becomes poor.",
+              "Step 7: Detergents are sodium salts of sulphonic acids; their calcium and magnesium salts are soluble, so they do not form scum and work in hard water."
+            ],
+            "final_answer": "Soap forms micelles that trap oil and rinse it away. In hard water, 2C17H35COONa + CaCl2 → (C17H35COO)2Ca↓ + 2NaCl forms scum; detergents avoid this because their calcium salts are soluble.",
+            "topic": "Soap, micelles, and hard water",
+            "title": "Soap, micelles, and hard water",
+            "board_tip": "Label the hydrophobic tail and hydrophilic head in the micelle diagram; the labels carry marks.",
+            "exam_tip": "Scum is calcium or magnesium stearate, not calcium carbonate. Write the correct precipitate formula.",
+            "speed_mode": "Micelle = tails in oil, heads in water. Hard water = Ca2+ or Mg2+ scum. Detergent = no scum.",
+            "competitive_shortcut": "Detergents work in both soft and hard water because their Ca2+ and Mg2+ salts are soluble, unlike those of soap."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_4_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility in Carbon and its Compounds, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: carbon-ex1-1, carbon-ex1-2, carbon-ex1-3, carbon-ex1-4, carbon-ex1-5, carbon-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Carbon and its Compounds: for NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "carbon-ex1-1",
+            "kind": "exercise",
+            "question": "Why does carbon form covalent bonds instead of ionic bonds?",
+            "steps": [
+              "Step 1: Carbon has four valence electrons and needs four more to complete its octet.",
+              "Step 2: Gaining four electrons would create a 4- charge on a small nucleus with only six protons, which is energetically unfavourable.",
+              "Step 3: Losing four electrons would require a very large amount of energy and would leave a 4+ ion.",
+              "Step 4: Therefore carbon shares electrons with other atoms and forms four covalent bonds."
+            ],
+            "final_answer": "Carbon shares electrons rather than transferring them, so it forms covalent bonds and completes its octet.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          },
+          {
+            "id": "carbon-ex1-2",
+            "kind": "exercise",
+            "question": "Define allotropy. Name three allotropes of carbon and give one characteristic property of each.",
+            "steps": [
+              "Step 1: Allotropy is the existence of an element in two or more different structural forms in the same physical state.",
+              "Step 2: Diamond has a giant tetrahedral network, is the hardest natural substance, and does not conduct electricity.",
+              "Step 3: Graphite has hexagonal layers, is soft and slippery, and conducts electricity.",
+              "Step 4: Fullerene is a cage-like C60 molecule with a football-shaped structure."
+            ],
+            "final_answer": "Allotropy is the existence of different structural forms of the same element; diamond (hard, non-conducting), graphite (soft, conducting), and fullerene (C60 cage) are carbon allotropes.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          },
+          {
+            "id": "carbon-ex1-3",
+            "kind": "exercise",
+            "question": "What is catenation? Why does carbon show catenation to a much greater extent than other elements?",
+            "steps": [
+              "Step 1: Catenation is the ability of an element to form covalent bonds with atoms of the same element, producing chains, branches, or rings.",
+              "Step 2: Carbon-carbon bonds are strong and stable because carbon is small and forms effective overlap with other carbon atoms.",
+              "Step 3: Carbon is tetravalent, so each carbon can link to up to four other carbon atoms, allowing complex networks.",
+              "Step 4: No other element combines strong self-bonding with tetravalency to the same extent, so carbon shows catenation most strongly."
+            ],
+            "final_answer": "Catenation is self-linking of atoms; carbon shows it strongly because of strong C-C bonds and tetravalency.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          },
+          {
+            "id": "carbon-ex1-4",
+            "kind": "exercise",
+            "question": "Write the general formula of alkanes, alkenes, alkynes, and alcohols.",
+            "steps": [
+              "Step 1: Alkanes contain only single C-C bonds, so they are saturated: CnH2n+2.",
+              "Step 2: Alkenes contain one C=C double bond: CnH2n.",
+              "Step 3: Alkynes contain one C≡C triple bond: CnH2n-2.",
+              "Step 4: Alcohols contain the -OH group: CnH2n+1OH."
+            ],
+            "final_answer": "Alkanes CnH2n+2; alkenes CnH2n; alkynes CnH2n-2; alcohols CnH2n+1OH.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          },
+          {
+            "id": "carbon-ex1-5",
+            "kind": "exercise",
+            "question": "Identify the functional group present in each compound: (i) CH3COOH, (ii) CH3CHO, (iii) CH3CH2OH, (iv) CH3COCH3.",
+            "steps": [
+              "Step 1: (i) The -COOH group is the carboxylic acid functional group.",
+              "Step 2: (ii) The -CHO group is the aldehyde functional group.",
+              "Step 3: (iii) The -OH group is the alcohol functional group.",
+              "Step 4: (iv) The -CO- group between two carbon atoms is the ketone functional group."
+            ],
+            "final_answer": "(i) carboxylic acid, (ii) aldehyde, (iii) alcohol, (iv) ketone.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          },
+          {
+            "id": "carbon-ex1-6",
+            "kind": "exercise",
+            "question": "Write the balanced chemical equation for the complete combustion of methane.",
+            "steps": [
+              "Step 1: Write the skeletal equation: CH4 + O2 → CO2 + H2O.",
+              "Step 2: Carbon is already balanced with one CO2.",
+              "Step 3: Four hydrogen atoms need two H2O molecules: CH4 + O2 → CO2 + 2H2O.",
+              "Step 4: The right side has 2 + 2 = 4 oxygen atoms, so write 2O2 on the left.",
+              "Step 5: Balanced equation: CH4 + 2O2 → CO2 + 2H2O."
+            ],
+            "final_answer": "CH4 + 2O2 → CO2 + 2H2O.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 4.1 — Bonding, Allotropes, and Carbon Versatility"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_4_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions in Carbon and its Compounds, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: carbon-ex2-1, carbon-ex2-2, carbon-ex2-3, carbon-ex2-4, carbon-ex2-5, carbon-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Carbon and its Compounds: for NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "carbon-ex2-1",
+            "kind": "exercise",
+            "question": "The compounds CH3OH, C2H5OH, and C3H7OH form a homologous series. Name the series, write its general formula, and find the molecular formula of the next member.",
+            "steps": [
+              "Step 1: All three compounds contain the -OH group, so the series is the alcohol series.",
+              "Step 2: Successive members differ by CH2, confirming a homologous series.",
+              "Step 3: The general formula of alcohols is CnH2n+1OH.",
+              "Step 4: The next member has four carbon atoms, so its formula is C4H9OH.",
+              "Step 5: Its name is butanol."
+            ],
+            "final_answer": "Alcohol series; general formula CnH2n+1OH; next member C4H9OH, butanol.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          },
+          {
+            "id": "carbon-ex2-2",
+            "kind": "exercise",
+            "question": "Write the IUPAC names of: (i) CH3CH2Br, (ii) CH3CHO, (iii) CH3COOH, (iv) CH3COCH3, (v) CH3CH2OH.",
+            "steps": [
+              "Step 1: (i) A two-carbon chain with a bromine substituent is bromoethane.",
+              "Step 2: (ii) A two-carbon chain ending in -CHO is ethanal.",
+              "Step 3: (iii) A two-carbon chain ending in -COOH is ethanoic acid.",
+              "Step 4: (iv) A three-carbon chain with a ketone group is propanone.",
+              "Step 5: (v) A two-carbon chain with an -OH group is ethanol."
+            ],
+            "final_answer": "(i) bromoethane, (ii) ethanal, (iii) ethanoic acid, (iv) propanone, (v) ethanol.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          },
+          {
+            "id": "carbon-ex2-3",
+            "kind": "exercise",
+            "question": "Describe the addition reaction of ethene with hydrogen. State the condition and write the balanced equation. How is bromine water used to test for unsaturation?",
+            "steps": [
+              "Step 1: Ethene is unsaturated because it contains a C=C double bond.",
+              "Step 2: In the presence of finely divided nickel, ethene adds one molecule of hydrogen across the double bond.",
+              "Step 3: The equation is C2H4 + H2 → C2H6; the product is ethane.",
+              "Step 4: When bromine water is added to an unsaturated compound, the reddish-brown colour disappears as bromine adds across the double bond.",
+              "Step 5: Saturated compounds such as ethane do not decolourise bromine water under ordinary conditions."
+            ],
+            "final_answer": "C2H4 + H2 → C2H6 over nickel; unsaturated compounds decolourise bromine water, saturated compounds do not.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          },
+          {
+            "id": "carbon-ex2-4",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the substitution reaction of methane with chlorine in sunlight. Why is sunlight necessary?",
+            "steps": [
+              "Step 1: Methane is saturated and does not undergo addition, so chlorine replaces hydrogen atoms one by one.",
+              "Step 2: The first step is CH4 + Cl2 → CH3Cl + HCl.",
+              "Step 3: Chloromethane can react further to form CH2Cl2, CHCl3, and CCl4.",
+              "Step 4: Sunlight supplies the energy needed to break the Cl-Cl bond and start the reaction.",
+              "Step 5: The overall change is a substitution of hydrogen by chlorine, producing HCl as a by-product."
+            ],
+            "final_answer": "CH4 + Cl2 → CH3Cl + HCl in sunlight; light provides energy to break the Cl-Cl bond.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          },
+          {
+            "id": "carbon-ex2-5",
+            "kind": "exercise",
+            "question": "How would you distinguish between ethanol and ethanoic acid using a chemical test? Write the balanced equation involved.",
+            "steps": [
+              "Step 1: Add a small amount of sodium bicarbonate to each liquid.",
+              "Step 2: Ethanoic acid reacts vigorously and produces carbon dioxide bubbles; ethanol does not.",
+              "Step 3: The gas turns lime water milky, confirming CO2.",
+              "Step 4: The equation is CH3COOH + NaHCO3 → CH3COONa + H2O + CO2.",
+              "Step 5: Litmus paper can also be used: ethanoic acid turns blue litmus red, while neutral ethanol does not."
+            ],
+            "final_answer": "Ethanoic acid gives CO2 with sodium bicarbonate: CH3COOH + NaHCO3 → CH3COONa + H2O + CO2; ethanol does not.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          },
+          {
+            "id": "carbon-ex2-6",
+            "kind": "exercise",
+            "question": "Why does soap not work well in hard water? Write the equation for the reaction of sodium stearate with calcium chloride and explain why detergents are preferred.",
+            "steps": [
+              "Step 1: Hard water contains calcium and magnesium ions.",
+              "Step 2: These ions react with soap to form insoluble calcium or magnesium stearate, called scum.",
+              "Step 3: The equation is 2C17H35COONa + CaCl2 → (C17H35COO)2Ca↓ + 2NaCl.",
+              "Step 4: The scum uses up soap and deposits on cloth, so less soap is available for cleaning.",
+              "Step 5: Detergents form soluble calcium and magnesium salts, so they do not produce scum and clean effectively in hard water."
+            ],
+            "final_answer": "Soap forms insoluble scum with Ca2+: 2C17H35COONa + CaCl2 → (C17H35COO)2Ca↓ + 2NaCl; detergents form soluble salts and work in hard water.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 4.2 — Homologous Series, Naming, and Reactions"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_4_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action in Carbon and its Compounds, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: carbon-ex3-1, carbon-ex3-2, carbon-ex3-3, carbon-ex3-4, carbon-ex3-5, carbon-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Carbon and its Compounds: for NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "carbon-ex3-1",
+            "kind": "exercise",
+            "question": "Draw and name the structural isomers of butane (C4H10) and pentane (C5H12). State how many isomers each has.",
+            "steps": [
+              "Step 1: Butane has four carbon atoms. A straight chain gives n-butane, CH3-CH2-CH2-CH3.",
+              "Step 2: A branched chain gives isobutane, CH3-CH(CH3)-CH3, with a methyl branch on the middle carbon.",
+              "Step 3: Therefore butane has two structural isomers.",
+              "Step 4: Pentane has five carbon atoms. The straight chain is n-pentane, CH3-CH2-CH2-CH2-CH3.",
+              "Step 5: A single methyl branch gives isopentane, CH3-CH(CH3)-CH2-CH3.",
+              "Step 6: Two methyl branches on the middle carbon give neopentane, C(CH3)4.",
+              "Step 7: Therefore pentane has three structural isomers."
+            ],
+            "final_answer": "Butane has 2 isomers: n-butane and isobutane. Pentane has 3 isomers: n-pentane, isopentane, and neopentane.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          },
+          {
+            "id": "carbon-ex3-2",
+            "kind": "exercise",
+            "question": "Define esterification and saponification. Write one balanced equation for each and state one use of the product.",
+            "steps": [
+              "Step 1: Esterification is the reaction of a carboxylic acid with an alcohol in the presence of a small amount of concentrated sulphuric acid to form an ester and water.",
+              "Step 2: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O; the product is ethyl ethanoate, used as a fruit flavour and solvent.",
+              "Step 3: Saponification is the alkaline hydrolysis of a fat or oil with sodium hydroxide to form soap and glycerol.",
+              "Step 4: A general equation is C3H5(OOCR)3 + 3NaOH → C3H5(OH)3 + 3RCOONa.",
+              "Step 5: The soap formed is used for washing, and glycerol is used in cosmetics and medicines.",
+              "Step 6: Concentrated sulphuric acid acts as a catalyst and dehydrating agent in esterification, but it is not written as a reactant."
+            ],
+            "final_answer": "Esterification: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O. Saponification: C3H5(OOCR)3 + 3NaOH → C3H5(OH)3 + 3RCOONa.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          },
+          {
+            "id": "carbon-ex3-3",
+            "kind": "exercise",
+            "question": "When 46 g of ethanol is burned completely, calculate the mass of carbon dioxide formed and the volume of CO2 produced at STP. Use C2H5OH + 3O2 → 2CO2 + 3H2O.",
+            "steps": [
+              "Step 1: Calculate the molar mass of ethanol: 2 × 12 + 6 × 1 + 16 = 46 g/mol.",
+              "Step 2: Number of moles of ethanol = 46 g ÷ 46 g/mol = 1 mol.",
+              "Step 3: The balanced equation shows that 1 mol ethanol gives 2 mol CO2.",
+              "Step 4: Mass of CO2 = 2 mol × 44 g/mol = 88 g.",
+              "Step 5: At STP, 1 mol of any gas occupies 22.4 L, so 2 mol CO2 occupies 2 × 22.4 = 44.8 L.",
+              "Step 6: Check oxygen: 3O2 supply 6 oxygen atoms, plus 1 in ethanol, giving 7; the products have 4 in CO2 and 3 in water, also 7."
+            ],
+            "final_answer": "88 g of CO2 is formed, occupying 44.8 L at STP.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          },
+          {
+            "id": "carbon-ex3-4",
+            "kind": "exercise",
+            "question": "Explain micelle formation and the cleansing action of soap. Why does soap fail in hard water, and how do detergents solve the problem?",
+            "steps": [
+              "Step 1: A soap molecule has a long hydrophobic hydrocarbon tail and a hydrophilic ionic head.",
+              "Step 2: In water, soap molecules arrange themselves around an oil droplet with tails inside the oil and heads outside in water.",
+              "Step 3: This spherical arrangement is called a micelle; the negatively charged heads keep the micelles dispersed.",
+              "Step 4: When the cloth is agitated and rinsed, the oil-containing micelles are carried away, cleaning the cloth.",
+              "Step 5: In hard water, Ca2+ and Mg2+ ions form insoluble stearates, so soap is wasted as scum.",
+              "Step 6: Detergents are synthetic sulphonate salts whose calcium and magnesium salts are soluble; they form micelles without scum and work in hard water."
+            ],
+            "final_answer": "Soap forms micelles with tails in oil and heads in water, lifting grease away; hard water forms scum with soap, but detergents form soluble salts and still clean.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          },
+          {
+            "id": "carbon-ex3-5",
+            "kind": "exercise",
+            "question": "Classify each pair as homologous members, isomers, or neither, and justify: (i) CH3OH and C2H5OH, (ii) n-butane and isobutane, (iii) C2H6 and C2H4, (iv) CH3COOH and CH3CHO.",
+            "steps": [
+              "Step 1: (i) Both contain -OH and differ by CH2, so they are homologous members of the alcohol series.",
+              "Step 2: (ii) Both have the formula C4H10 but different structures, so they are structural isomers.",
+              "Step 3: (iii) C2H6 is an alkane and C2H4 is an alkene; they have different formulas and different functional behaviour, so they are neither homologous members nor isomers.",
+              "Step 4: (iv) CH3COOH contains -COOH and CH3CHO contains -CHO; different functional groups and formulas mean they are neither homologous nor isomers.",
+              "Step 5: Homologous members share a functional group and differ by CH2; isomers share a molecular formula but differ in structure."
+            ],
+            "final_answer": "(i) homologous, (ii) isomers, (iii) neither, (iv) neither.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          },
+          {
+            "id": "carbon-ex3-6",
+            "kind": "exercise",
+            "question": "Write balanced equations with conditions for: (i) ethanol to ethene, (ii) ethanol to ethanoic acid, (iii) ethanol to ethyl ethanoate, and (iv) ethanol with sodium.",
+            "steps": [
+              "Step 1: (i) Dehydration with concentrated sulphuric acid at 443 K: C2H5OH → C2H4 + H2O.",
+              "Step 2: (ii) Oxidation with alkaline KMnO4 or acidified K2Cr2O7: C2H5OH + 2[O] → CH3COOH + H2O.",
+              "Step 3: (iii) Esterification with ethanoic acid and concentrated H2SO4: C2H5OH + CH3COOH ⇌ CH3COOC2H5 + H2O.",
+              "Step 4: (iv) Reaction with sodium: 2C2H5OH + 2Na → 2C2H5ONa + H2.",
+              "Step 5: Each reaction changes a different part of the molecule: dehydration removes water, oxidation adds oxygen, esterification joins two molecules, and sodium replaces the acidic hydrogen."
+            ],
+            "final_answer": "(i) C2H5OH → C2H4 + H2O at 443 K; (ii) C2H5OH + 2[O] → CH3COOH + H2O; (iii) C2H5OH + CH3COOH ⇌ CH3COOC2H5 + H2O; (iv) 2C2H5OH + 2Na → 2C2H5ONa + H2.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 4.3 — Isomers, Esterification, Numericals, and Cleansing Action"
+          }
+        ]
       }
     ],
     "formula_sheet": [

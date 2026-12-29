@@ -45,6 +45,415 @@
           "Government funds public services like education, health, and defence through taxes."
         ],
         "memory_hook": "Public = government, welfare-first (railways, SBI); private = owners, profit-first (Tata, Reliance)."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Sectors of the Indian Economy - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Sectors of the Indian Economy. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Primary, secondary, and tertiary classification; Sectoral contribution to GDP; Disguised unemployment; Job quality and social security; MGNREGA employment guarantee.",
+        "key_points": [
+          "All 5 worked examples from Sectors of the Indian Economy are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Sectors of the Indian Economy: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-sec-1",
+            "kind": "worked_example",
+            "question": "Classify these activities: (a) a farmer growing wheat, (b) a sugar mill crushing sugarcane, (c) a truck driver carrying sugar, (d) a teacher in a school, (e) a coal miner, (f) a cement factory, (g) a bank clerk, (h) a fisher catching fish.",
+            "steps": [
+              "Step 1: Identify activities that directly use natural resources. Farming, coal mining, and fishing belong to the primary sector.",
+              "Step 2: Identify activities that transform raw materials. The sugar mill and cement factory manufacture goods, so they belong to the secondary sector.",
+              "Step 3: Identify activities that provide services. The truck driver, teacher, and bank clerk supply transport, education, and finance.",
+              "Step 4: Check each answer against the definition of the sector, not against the product being handled.",
+              "Step 5: A truck carrying sugar is still a transport service, so it is tertiary even though the load is a manufactured good."
+            ],
+            "final_answer": "Primary: farmer, coal miner, fisher. Secondary: sugar mill, cement factory. Tertiary: truck driver, teacher, bank clerk.",
+            "topic": "Primary, secondary, and tertiary classification",
+            "title": "Classifying Activities into Sectors",
+            "board_tip": "Classify by the nature of the activity, not by the object being handled. A transporter of factory goods is still in the tertiary sector."
+          },
+          {
+            "id": "we-sec-2",
+            "kind": "worked_example",
+            "question": "An economy has a GDP of Rs 2,000 crore. The primary sector produces Rs 400 crore, the secondary sector Rs 600 crore, and the tertiary sector Rs 1,000 crore. Calculate each sector's percentage share and identify the largest sector.",
+            "steps": [
+              "Step 1: Check that the parts add up to the whole: 400 + 600 + 1,000 = 2,000 crore.",
+              "Step 2: Primary share = (400 / 2,000) x 100 = 20%.",
+              "Step 3: Secondary share = (600 / 2,000) x 100 = 30%.",
+              "Step 4: Tertiary share = (1,000 / 2,000) x 100 = 50%.",
+              "Step 5: Check the total: 20% + 30% + 50% = 100%.",
+              "Step 6: The tertiary sector has the largest share at 50%."
+            ],
+            "final_answer": "Primary 20%, secondary 30%, tertiary 50%; the tertiary sector is the largest.",
+            "topic": "Sectoral contribution to GDP",
+            "title": "Calculating Sectoral Shares of GDP",
+            "board_tip": "Always verify that the shares add to 100%. A missing check invites avoidable arithmetic errors."
+          },
+          {
+            "id": "we-sec-3",
+            "kind": "worked_example",
+            "question": "Five members of a family work on a three-hectare farm. The farm's total output is worth Rs 90,000, and only three workers are actually needed. Identify the type of unemployment and calculate output per worker before and after the surplus workers leave.",
+            "steps": [
+              "Step 1: All five workers appear employed, but two are surplus because output would not fall if they left.",
+              "Step 2: This situation is disguised unemployment, also called underemployment.",
+              "Step 3: Output per worker with five workers = 90,000 / 5 = Rs 18,000.",
+              "Step 4: Output per worker with three workers = 90,000 / 3 = Rs 30,000.",
+              "Step 5: The two surplus workers could be shifted to non-farm or public works without reducing farm output.",
+              "Step 6: The rise in output per worker shows the productivity gain from reducing disguised unemployment."
+            ],
+            "final_answer": "Disguised unemployment; output per worker rises from Rs 18,000 to Rs 30,000 when the two surplus workers leave.",
+            "topic": "Disguised unemployment",
+            "title": "Disguised Unemployment on a Family Farm",
+            "board_tip": "Do not call disguised unemployment 'no employment'. The workers are busy, but their marginal product is near zero."
+          },
+          {
+            "id": "we-sec-4",
+            "kind": "worked_example",
+            "question": "Compare the working conditions of a permanent worker in a registered textile factory with those of a street vendor selling clothes.",
+            "steps": [
+              "Step 1: The factory is registered and covered by labour laws, so it belongs to the organised sector.",
+              "Step 2: The permanent worker gets fixed hours, regular wages, paid leave, overtime, provident fund, and some job security.",
+              "Step 3: The street vendor works in the unorganised sector with irregular hours and uncertain daily earnings.",
+              "Step 4: The vendor has no provident fund, paid leave, or written contract and can be removed from the site.",
+              "Step 5: Both are engaged in economic activity, but only the factory worker has legal protection and social security.",
+              "Step 6: Policy responses include registration, social security schemes, and access to affordable credit for informal workers."
+            ],
+            "final_answer": "The factory worker has regular wages and social security; the street vendor faces irregular hours, uncertain income, and no social security.",
+            "topic": "Job quality and social security",
+            "title": "Organised Versus Unorganised Employment",
+            "board_tip": "Compare on the same criteria for both workers. A point-by-point table scores better than two unrelated paragraphs."
+          },
+          {
+            "id": "we-sec-5",
+            "kind": "worked_example",
+            "question": "A rural household is entitled to 100 days of MGNREGA work in a financial year at an assumed wage of Rs 220 per day. The household actually gets 70 days of work. Calculate its earnings and the shortfall in days and wages.",
+            "steps": [
+              "Step 1: Entitlement = 100 days per household per financial year.",
+              "Step 2: Actual work = 70 days.",
+              "Step 3: Shortfall in days = 100 - 70 = 30 days.",
+              "Step 4: Earnings = 70 x 220 = Rs 15,400.",
+              "Step 5: Value of the shortfall = 30 x 220 = Rs 6,600.",
+              "Step 6: If work is not provided within the prescribed time, the household may be entitled to an unemployment allowance under the scheme."
+            ],
+            "final_answer": "Earnings are Rs 15,400; the shortfall is 30 days, worth Rs 6,600 at the assumed wage.",
+            "topic": "MGNREGA employment guarantee",
+            "title": "MGNREGA Earnings and Shortfall",
+            "board_tip": "Use the wage given in the question. Do not insert a real-world wage rate from memory."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.1 - Sectors and Activities - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.1 - Sectors and Activities in Sectors of the Indian Economy, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: sec-ex1-1, sec-ex1-2, sec-ex1-3, sec-ex1-4, sec-ex1-5, sec-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.1 - Sectors and Activities are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Sectors of the Indian Economy: for NCERT Exercise 1.1 - Sectors and Activities, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "sec-ex1-1",
+            "kind": "exercise",
+            "question": "Define the primary sector and give two examples.",
+            "steps": [
+              "Step 1: The primary sector includes activities that directly use natural resources.",
+              "Step 2: Examples include agriculture, fishing, forestry, and mining.",
+              "Step 3: These activities produce raw materials for other sectors."
+            ],
+            "final_answer": "The primary sector extracts natural resources directly; examples are agriculture and mining.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          },
+          {
+            "id": "sec-ex1-2",
+            "kind": "exercise",
+            "question": "Why is the tertiary sector called the service sector?",
+            "steps": [
+              "Step 1: Tertiary activities do not produce a physical good.",
+              "Step 2: They provide services such as transport, trade, banking, education, and health.",
+              "Step 3: These services support production and consumption, so the sector is called the service sector."
+            ],
+            "final_answer": "It provides services rather than goods, so it is called the service sector.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          },
+          {
+            "id": "sec-ex1-3",
+            "kind": "exercise",
+            "question": "A sugar mill crushes sugarcane to make sugar. Which sector does it belong to and why?",
+            "steps": [
+              "Step 1: The mill changes a natural product into a manufactured good.",
+              "Step 2: Manufacturing belongs to the secondary sector.",
+              "Step 3: The mill therefore belongs to the secondary sector."
+            ],
+            "final_answer": "Secondary sector, because it manufactures sugar from sugarcane.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          },
+          {
+            "id": "sec-ex1-4",
+            "kind": "exercise",
+            "question": "Distinguish between the primary and secondary sectors with three points.",
+            "steps": [
+              "Step 1: The primary sector uses natural resources directly; the secondary sector transforms raw materials into goods.",
+              "Step 2: Primary examples are farming and mining; secondary examples are factories and construction.",
+              "Step 3: Primary output is often a raw material, while secondary output is a finished or semi-finished product."
+            ],
+            "final_answer": "Primary extracts natural resources; secondary transforms them into manufactured goods.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          },
+          {
+            "id": "sec-ex1-5",
+            "kind": "exercise",
+            "question": "Explain the interdependence of the three sectors using the example of cotton cloth.",
+            "steps": [
+              "Step 1: A farmer grows cotton, which is a primary activity.",
+              "Step 2: A textile mill spins and weaves cotton into cloth, which is a secondary activity.",
+              "Step 3: Transport, trade, and banking services move and finance the cloth, which are tertiary activities.",
+              "Step 4: If any link fails, production and sale are disrupted, showing interdependence."
+            ],
+            "final_answer": "Cotton farming, textile manufacturing, and transport-trade-finance services depend on one another.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          },
+          {
+            "id": "sec-ex1-6",
+            "kind": "exercise",
+            "question": "Why is the primary sector still important even though its share in GDP has declined?",
+            "steps": [
+              "Step 1: It provides food for the population.",
+              "Step 2: It supplies raw materials such as cotton, jute, and sugarcane to industries.",
+              "Step 3: It still employs a very large share of the workforce, especially in rural areas.",
+              "Step 4: It supports exports and rural incomes, so a fall in GDP share does not make it unimportant."
+            ],
+            "final_answer": "It ensures food security, supplies industrial raw materials, and employs a large rural workforce.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.1 - Sectors and Activities"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.2 - Employment and MGNREGA - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.2 - Employment and MGNREGA in Sectors of the Indian Economy, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: sec-ex2-1, sec-ex2-2, sec-ex2-3, sec-ex2-4, sec-ex2-5, sec-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.2 - Employment and MGNREGA are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Sectors of the Indian Economy: for NCERT Exercise 1.2 - Employment and MGNREGA, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "sec-ex2-1",
+            "kind": "exercise",
+            "question": "What is the organised sector?",
+            "steps": [
+              "Step 1: Organised sector enterprises are registered and follow government laws.",
+              "Step 2: Workers get regular wages, fixed hours, leave, and social security.",
+              "Step 3: Examples include registered factories, banks, and government offices."
+            ],
+            "final_answer": "The organised sector consists of registered enterprises with regular, legally protected employment.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          },
+          {
+            "id": "sec-ex2-2",
+            "kind": "exercise",
+            "question": "Define disguised unemployment.",
+            "steps": [
+              "Step 1: Disguised unemployment occurs when more workers are engaged than are needed.",
+              "Step 2: The extra workers appear employed but add little or no output.",
+              "Step 3: It is common in small family farms."
+            ],
+            "final_answer": "It is a situation where surplus workers remain on a job without adding to output.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          },
+          {
+            "id": "sec-ex2-3",
+            "kind": "exercise",
+            "question": "State four differences between organised and unorganised sector employment.",
+            "steps": [
+              "Step 1: Organised units are registered; unorganised units are largely unregistered.",
+              "Step 2: Organised workers get regular wages; unorganised wages are irregular and uncertain.",
+              "Step 3: Organised workers get paid leave and social security; unorganised workers usually do not.",
+              "Step 4: Organised jobs have written terms and some security; unorganised jobs can end without notice."
+            ],
+            "final_answer": "They differ in registration, wage regularity, social security, and job security.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          },
+          {
+            "id": "sec-ex2-4",
+            "kind": "exercise",
+            "question": "Explain three features of MGNREGA.",
+            "steps": [
+              "Step 1: It guarantees at least 100 days of wage employment in a financial year to rural households.",
+              "Step 2: Work is provided to adult members who volunteer for unskilled manual work.",
+              "Step 3: It is demand-driven, and the state must provide work within a prescribed time or pay an unemployment allowance.",
+              "Step 4: It aims to reduce rural distress and create durable assets such as ponds and roads."
+            ],
+            "final_answer": "MGNREGA guarantees 100 days of rural wage work, is demand-driven, and provides an unemployment allowance if work is delayed.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          },
+          {
+            "id": "sec-ex2-5",
+            "kind": "exercise",
+            "question": "Four workers cultivate two hectares, but only two are needed. Identify the type of unemployment and suggest two remedies.",
+            "steps": [
+              "Step 1: All four appear employed, but two are surplus because output would not fall if they left.",
+              "Step 2: This is disguised unemployment, a form of underemployment.",
+              "Step 3: Remedy 1: create rural non-farm employment through small industries, dairy, and food processing.",
+              "Step 4: Remedy 2: provide public work under MGNREGA and improve skills for migration to other sectors.",
+              "Step 5: Land consolidation and mechanisation can also raise productivity per worker."
+            ],
+            "final_answer": "Disguised unemployment; remedies include rural non-farm jobs, MGNREGA work, and skill development.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          },
+          {
+            "id": "sec-ex2-6",
+            "kind": "exercise",
+            "question": "In an economy, the primary sector employs 60% of workers but contributes 20% of GDP, while the tertiary sector employs 25% of workers and contributes 50% of GDP. Interpret the pattern and give two reasons.",
+            "steps": [
+              "Step 1: The primary sector has low productivity because a large workforce produces a small share of output.",
+              "Step 2: The tertiary sector has high productivity because a smaller workforce produces half of GDP.",
+              "Step 3: Reason 1: Agriculture suffers from small holdings, monsoon dependence, and limited mechanisation.",
+              "Step 4: Reason 2: Services benefit from higher skills, technology, and demand from rising incomes.",
+              "Step 5: The pattern shows structural change, but it also signals underemployment in agriculture."
+            ],
+            "final_answer": "Agriculture is overstaffed and low-productivity, while services are high-productivity; causes include small farms, technology, and skills.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.2 - Employment and MGNREGA"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 1.3 - Public Sector, Data, and Policy - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 1.3 - Public Sector, Data, and Policy in Sectors of the Indian Economy, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: sec-ex3-1, sec-ex3-2, sec-ex3-3, sec-ex3-4, sec-ex3-5, sec-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 1.3 - Public Sector, Data, and Policy are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Sectors of the Indian Economy: for NCERT Exercise 1.3 - Public Sector, Data, and Policy, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "sec-ex3-1",
+            "kind": "exercise",
+            "question": "Who owns public sector enterprises?",
+            "steps": [
+              "Step 1: Public sector enterprises are owned and controlled by the government.",
+              "Step 2: They provide public facilities and welfare services.",
+              "Step 3: Examples include Indian Railways and government hospitals."
+            ],
+            "final_answer": "The government owns and controls public sector enterprises.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          },
+          {
+            "id": "sec-ex3-2",
+            "kind": "exercise",
+            "question": "Why is the public sector needed in education and health?",
+            "steps": [
+              "Step 1: Education and health are essential for human development.",
+              "Step 2: Private provision can be costly and may exclude poor households.",
+              "Step 3: Public provision subsidises access and reduces inequality.",
+              "Step 4: These services create benefits for society beyond the individual, so the market alone may underprovide them."
+            ],
+            "final_answer": "Public provision ensures affordable access and reduces inequality in essential services.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          },
+          {
+            "id": "sec-ex3-3",
+            "kind": "exercise",
+            "question": "\"Growth of the tertiary sector alone can solve unemployment.\" Evaluate this statement.",
+            "steps": [
+              "Step 1: The tertiary sector creates many jobs in trade, transport, IT, and health.",
+              "Step 2: However, many service jobs are informal, low-paid, and require skills that rural workers may lack.",
+              "Step 3: Agriculture still employs a large workforce that cannot move instantly to services.",
+              "Step 4: Manufacturing creates jobs for workers with moderate skills and absorbs surplus farm labour.",
+              "Step 5: A balanced strategy needs agriculture, manufacturing, and services, plus education and social security."
+            ],
+            "final_answer": "No; services alone cannot absorb all workers. Balanced growth across sectors with skills and social security is needed.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          },
+          {
+            "id": "sec-ex3-4",
+            "kind": "exercise",
+            "question": "A factory pays low wages, ignores safety rules, and discharges untreated waste. Identify the sector and discuss two problems it creates.",
+            "steps": [
+              "Step 1: The factory is a secondary sector unit because it manufactures goods.",
+              "Step 2: If it is unregistered or violates labour laws, it behaves like an unorganised unit even if it is large.",
+              "Step 3: Problem 1: Workers face low wages, unsafe conditions, and no social security.",
+              "Step 4: Problem 2: Untreated waste causes air and water pollution, imposing costs on the community.",
+              "Step 5: Remedies include labour inspection, pollution standards, and penalties for violations."
+            ],
+            "final_answer": "Secondary sector; it creates worker exploitation and environmental pollution, requiring regulation and enforcement.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          },
+          {
+            "id": "sec-ex3-5",
+            "kind": "exercise",
+            "question": "GDP is Rs 5,000 crore. Primary output is Rs 1,000 crore, secondary Rs 1,500 crore, and tertiary Rs 2,500 crore. Calculate the percentage share of each sector and identify the largest.",
+            "steps": [
+              "Step 1: Check the total: 1,000 + 1,500 + 2,500 = 5,000 crore.",
+              "Step 2: Primary share = (1,000 / 5,000) x 100 = 20%.",
+              "Step 3: Secondary share = (1,500 / 5,000) x 100 = 30%.",
+              "Step 4: Tertiary share = (2,500 / 5,000) x 100 = 50%.",
+              "Step 5: The shares add to 100%, and the tertiary sector is the largest."
+            ],
+            "final_answer": "Primary 20%, secondary 30%, tertiary 50%; tertiary is the largest.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          },
+          {
+            "id": "sec-ex3-6",
+            "kind": "exercise",
+            "question": "A household is entitled to 100 days of MGNREGA work at an assumed wage of Rs 200 per day but gets only 85 days. Calculate its earnings and the shortfall in days and wages.",
+            "steps": [
+              "Step 1: Entitlement = 100 days; actual work = 85 days.",
+              "Step 2: Shortfall in days = 100 - 85 = 15 days.",
+              "Step 3: Earnings = 85 x 200 = Rs 17,000.",
+              "Step 4: Value of shortfall = 15 x 200 = Rs 3,000.",
+              "Step 5: The household may claim an unemployment allowance if work was not provided within the prescribed time."
+            ],
+            "final_answer": "Earnings are Rs 17,000; the shortfall is 15 days, worth Rs 3,000.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 1.3 - Public Sector, Data, and Policy"
+          }
+        ]
       }
     ],
     "formula_sheet": [

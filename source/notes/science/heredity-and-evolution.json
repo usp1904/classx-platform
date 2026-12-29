@@ -56,6 +56,442 @@
           "Humans and chimpanzees share a common ancestor; humans did not evolve from chimpanzees."
         ],
         "memory_hook": "Speciation is a family splitting into two that can no longer mix; humans and chimps are cousins, not parent-child."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Heredity and Evolution - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Heredity and Evolution. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Monohybrid cross between pure tall and pure dwarf pea plants; Using a test cross to find an unknown genotype; Dihybrid cross for seed shape and seed colour; Probability of a boy or a girl; Homologous and analogous organs as evidence.",
+        "key_points": [
+          "All 5 worked examples from Heredity and Evolution are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Heredity and Evolution: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-heredity-1",
+            "kind": "worked_example",
+            "question": "A pure tall pea plant (TT) is crossed with a pure dwarf pea plant (tt). Work out the F1 and F2 generations using Punnett squares, and state the genotypic and phenotypic ratios of F2.",
+            "steps": [
+              "Step 1: Assign alleles. Let T be the dominant allele for tallness and t the recessive allele for dwarfness.",
+              "Step 2: The parents are TT (tall) and tt (dwarf). Their gametes are T and t respectively.",
+              "Step 3: Cross TT with tt. Every F1 offspring receives T from one parent and t from the other, so all F1 plants are Tt.",
+              "Step 4: All F1 plants are Tt, and because T is dominant, all F1 plants are tall.",
+              "Step 5: Self-pollinate the F1 plants: Tt x Tt. Each parent can form gametes T and t.",
+              "Step 6: Draw the 2 x 2 Punnett square with T and t on both sides: TT, Tt, Tt, tt.",
+              "Step 7: Count genotypes: 1 TT, 2 Tt and 1 tt. The genotypic ratio is 1 : 2 : 1.",
+              "Step 8: Count phenotypes: TT and Tt are tall (3 boxes), while tt is dwarf (1 box). The phenotypic ratio is 3 tall : 1 dwarf.",
+              "Step 9: Check that the ratios add up correctly: genotypes 1 + 2 + 1 = 4 boxes, phenotypes 3 + 1 = 4 boxes."
+            ],
+            "final_answer": "F1: all Tt and all tall. F2: genotypes 1 TT : 2 Tt : 1 tt; phenotypes 3 tall : 1 dwarf.",
+            "topic": "Monohybrid cross between pure tall and pure dwarf pea plants",
+            "title": "Monohybrid cross between pure tall and pure dwarf pea plants",
+            "board_tip": "Write the gametes along the edges of the Punnett square and count all four boxes. Never label 3:1 as a genotypic ratio.",
+            "exam_tip": "For a 3-mark question, show the F1 cross, the F2 square and both ratios. Label T and t clearly."
+          },
+          {
+            "id": "we-heredity-2",
+            "kind": "worked_example",
+            "question": "A tall pea plant may be TT or Tt. Explain how a test cross with a dwarf plant can identify its genotype, and predict the offspring in each case.",
+            "steps": [
+              "Step 1: A test cross is a cross of an individual showing the dominant trait with a homozygous recessive individual.",
+              "Step 2: Use a dwarf plant of genotype tt as the tester because it can contribute only the recessive allele t.",
+              "Step 3: If the tall plant is TT, the cross is TT x tt. All offspring receive T from the tall parent and t from the tester, so all are Tt and all are tall.",
+              "Step 4: If the tall plant is Tt, the cross is Tt x tt. The tall parent makes gametes T and t, while the tester makes only t.",
+              "Step 5: The Punnett square gives Tt, Tt, tt and tt, so about half the offspring are tall and half are dwarf.",
+              "Step 6: The appearance of any dwarf offspring proves that the tall parent carried the recessive allele, so its genotype is Tt.",
+              "Step 7: If no dwarf offspring appear in a large sample, the tall parent is probably TT, although a small sample cannot prove it with certainty."
+            ],
+            "final_answer": "TT x tt gives all tall Tt offspring; Tt x tt gives 1 tall : 1 dwarf. Dwarf offspring prove the tall parent is heterozygous Tt.",
+            "topic": "Using a test cross to find an unknown genotype",
+            "title": "Using a test cross to find an unknown genotype",
+            "board_tip": "The tester must be homozygous recessive, not just dwarf-looking, so that it cannot hide a dominant allele.",
+            "exam_tip": "State clearly that the test cross distinguishes TT from Tt; a self-cross of the tall plant would also work but is not a test cross."
+          },
+          {
+            "id": "we-heredity-3",
+            "kind": "worked_example",
+            "question": "In pea plants, round seed shape (R) is dominant over wrinkled (r), and yellow cotyledon colour (Y) is dominant over green (y). Cross a pure round yellow plant (RRYY) with a pure wrinkled green plant (rryy). Give the F1 genotype and the F2 phenotypic ratio.",
+            "steps": [
+              "Step 1: Assign alleles: R = round, r = wrinkled, Y = yellow, y = green.",
+              "Step 2: The parents are RRYY and rryy. Their gametes are RY and ry respectively.",
+              "Step 3: All F1 offspring receive R and Y from one parent and r and y from the other, so all are RrYy.",
+              "Step 4: Because R and Y are dominant, all F1 seeds are round and yellow.",
+              "Step 5: Self-pollinate F1: RrYy x RrYy. Each parent produces four gametes: RY, Ry, rY and ry.",
+              "Step 6: Draw a 4 x 4 Punnett square with these four gametes on both edges, giving 16 boxes.",
+              "Step 7: Count the phenotypes in the 16 boxes: 9 round yellow, 3 round green, 3 wrinkled yellow and 1 wrinkled green.",
+              "Step 8: The F2 phenotypic ratio is therefore 9 : 3 : 3 : 1.",
+              "Step 9: The result supports independent assortment because the two gene pairs behave independently when gametes form."
+            ],
+            "final_answer": "F1: all RrYy (round yellow). F2 phenotypic ratio = 9 round yellow : 3 round green : 3 wrinkled yellow : 1 wrinkled green.",
+            "topic": "Dihybrid cross for seed shape and seed colour",
+            "title": "Dihybrid cross for seed shape and seed colour",
+            "board_tip": "Use a 4 x 4 square and label the gametes RY, Ry, rY and ry on both axes; count phenotypes, not genotypes.",
+            "exam_tip": "9:3:3:1 is an F2 phenotypic ratio for independently assorting gene pairs. Do not apply it to linked genes."
+          },
+          {
+            "id": "we-heredity-4",
+            "kind": "worked_example",
+            "question": "A couple already has two daughters. They believe their next child is more likely to be a boy. Use a Punnett square to find the probability that the next child is a boy, and explain whether the earlier children affect the result.",
+            "steps": [
+              "Step 1: Write the sex chromosomes: mother XX, father XY.",
+              "Step 2: The mother can contribute only an X chromosome in each egg.",
+              "Step 3: The father can contribute either an X or a Y chromosome in his sperm, in roughly equal numbers.",
+              "Step 4: Draw the Punnett square: X from the mother combined with X or Y from the father gives XX and XY.",
+              "Step 5: XX is female and XY is male, so the two outcomes are equally likely.",
+              "Step 6: The probability of a boy is 1/2, or 50 percent, and the probability of a girl is also 1/2.",
+              "Step 7: Each pregnancy is an independent event. The sex of earlier children does not change the sperm's chromosome content, so the probability remains 1/2.",
+              "Step 8: The father, not the mother, determines the sex of the child because only the father can supply a Y chromosome."
+            ],
+            "final_answer": "The probability is 1/2 (50 percent) for a boy. Earlier daughters do not change the probability because each fertilisation is independent and the father determines the sex.",
+            "topic": "Probability of a boy or a girl",
+            "title": "Probability of a boy or a girl",
+            "board_tip": "Show the cross as X from the mother against X and Y from the father; do not draw the father as XX.",
+            "exam_tip": "A common trap is saying the mother determines sex. The mother gives only X; the father gives X or Y."
+          },
+          {
+            "id": "we-heredity-5",
+            "kind": "worked_example",
+            "question": "The forelimbs of a frog, lizard, bird and human have a similar basic bone plan but are used for jumping, running, flying and writing. The wings of a bird and the wings of a butterfly are both used for flight but differ completely in structure. Classify each example as homologous or analogous and state what it indicates about evolution.",
+            "steps": [
+              "Step 1: Compare the basic structure and origin of the organs, not only their function.",
+              "Step 2: The forelimbs of the frog, lizard, bird and human share a similar arrangement of bones and develop from similar embryonic parts.",
+              "Step 3: These forelimbs perform different functions, so they are homologous organs.",
+              "Step 4: Homologous organs indicate divergent evolution from a common ancestor that possessed the basic forelimb plan.",
+              "Step 5: The bird wing and butterfly wing perform the same function, flight, but have entirely different structures and origins.",
+              "Step 6: These wings are analogous organs.",
+              "Step 7: Analogous organs indicate convergent evolution, in which unrelated organisms adapt to similar ways of life.",
+              "Step 8: Therefore anatomy alone is not enough; we must compare structure, development and ancestry."
+            ],
+            "final_answer": "Forelimbs of frog, lizard, bird and human are homologous and indicate common ancestry. Bird and butterfly wings are analogous and indicate convergent evolution.",
+            "topic": "Homologous and analogous organs as evidence",
+            "title": "Homologous and analogous organs as evidence",
+            "board_tip": "Remember the one-line difference: homologous means same origin, different function; analogous means different origin, same function.",
+            "exam_tip": "Do not call analogous organs proof of close relationship. They show similar adaptation, not shared ancestry."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_9_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise - Heredity Basics - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise - Heredity Basics in Heredity and Evolution, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: heredity-ex1-1, heredity-ex1-2, heredity-ex1-3, heredity-ex1-4, heredity-ex1-5, heredity-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise - Heredity Basics are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Heredity and Evolution: for NCERT Exercise - Heredity Basics, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "heredity-ex1-1",
+            "kind": "exercise",
+            "question": "Define heredity and variation.",
+            "steps": [
+              "Step 1: Heredity is the transmission of characters from parents to offspring.",
+              "Step 2: Variation is the difference in characters among individuals of the same species."
+            ],
+            "final_answer": "Heredity is the passing of traits from parents to offspring; variation is the difference in traits among individuals of a species.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          },
+          {
+            "id": "heredity-ex1-2",
+            "kind": "exercise",
+            "question": "What is a gene? Where is it located?",
+            "steps": [
+              "Step 1: A gene is a segment of DNA that controls a particular trait.",
+              "Step 2: Genes are located on chromosomes in the nucleus of a cell.",
+              "Step 3: Each gene normally exists as a pair of alleles in a diploid cell."
+            ],
+            "final_answer": "A gene is a DNA segment that controls a trait and is located on chromosomes in the nucleus.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          },
+          {
+            "id": "heredity-ex1-3",
+            "kind": "exercise",
+            "question": "State Mendel's law of dominance.",
+            "steps": [
+              "Step 1: In a pair of contrasting alleles, one allele may mask the expression of the other.",
+              "Step 2: The allele that is expressed is called dominant.",
+              "Step 3: The allele that is not expressed in the heterozygous condition is called recessive."
+            ],
+            "final_answer": "When two contrasting alleles are present, the dominant allele is expressed and the recessive allele remains hidden.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          },
+          {
+            "id": "heredity-ex1-4",
+            "kind": "exercise",
+            "question": "Differentiate between an acquired trait and an inherited trait with one example of each.",
+            "steps": [
+              "Step 1: An inherited trait is controlled by genes in germ cells and is passed to offspring.",
+              "Step 2: Example: eye colour or earlobe shape.",
+              "Step 3: An acquired trait develops during the lifetime due to environment, use or injury.",
+              "Step 4: Example: a scar or the ability to swim.",
+              "Step 5: Acquired traits generally do not change germ-cell DNA, so they are not inherited."
+            ],
+            "final_answer": "Inherited traits are gene-controlled and transmitted (eye colour); acquired traits develop during life and are usually not transmitted (a scar).",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          },
+          {
+            "id": "heredity-ex1-5",
+            "kind": "exercise",
+            "question": "Define genotype and phenotype.",
+            "steps": [
+              "Step 1: Genotype is the genetic constitution of an organism for a trait.",
+              "Step 2: For example, TT, Tt and tt are different genotypes.",
+              "Step 3: Phenotype is the observable characteristic produced by the genotype.",
+              "Step 4: For example, tall and dwarf are phenotypes."
+            ],
+            "final_answer": "Genotype is the allele combination of an organism; phenotype is its observable characteristic.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          },
+          {
+            "id": "heredity-ex1-6",
+            "kind": "exercise",
+            "question": "Write the phenotypic ratio of the F2 generation of a monohybrid cross.",
+            "steps": [
+              "Step 1: In a monohybrid cross, F1 heterozygous plants are self-pollinated.",
+              "Step 2: The F2 phenotypes are 3 dominant and 1 recessive."
+            ],
+            "final_answer": "3 dominant : 1 recessive.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "NCERT Exercise - Heredity Basics"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_9_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise - Crosses and Sex Determination - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise - Crosses and Sex Determination in Heredity and Evolution, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: heredity-ex2-1, heredity-ex2-2, heredity-ex2-3, heredity-ex2-4, heredity-ex2-5, heredity-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise - Crosses and Sex Determination are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Heredity and Evolution: for NCERT Exercise - Crosses and Sex Determination, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "heredity-ex2-1",
+            "kind": "exercise",
+            "question": "A pure tall pea plant is crossed with a pure dwarf pea plant. Give the genotype and phenotype of the F1 generation.",
+            "steps": [
+              "Step 1: Let T be the dominant tall allele and t the recessive dwarf allele.",
+              "Step 2: The parents are TT and tt, producing gametes T and t.",
+              "Step 3: All offspring receive T from one parent and t from the other, so all are Tt.",
+              "Step 4: Since T is dominant, all F1 plants are tall."
+            ],
+            "final_answer": "All F1 plants are Tt and tall.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          },
+          {
+            "id": "heredity-ex2-2",
+            "kind": "exercise",
+            "question": "Two heterozygous tall pea plants (Tt) are crossed. Give the genotypic and phenotypic ratios of the offspring.",
+            "steps": [
+              "Step 1: Each Tt parent produces gametes T and t.",
+              "Step 2: The Punnett square gives TT, Tt, Tt and tt.",
+              "Step 3: The genotypes are 1 TT : 2 Tt : 1 tt.",
+              "Step 4: TT and Tt are tall, while tt is dwarf, so the phenotypes are 3 tall : 1 dwarf."
+            ],
+            "final_answer": "Genotypic ratio 1 TT : 2 Tt : 1 tt; phenotypic ratio 3 tall : 1 dwarf.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          },
+          {
+            "id": "heredity-ex2-3",
+            "kind": "exercise",
+            "question": "Explain how a test cross can determine whether a tall pea plant is TT or Tt.",
+            "steps": [
+              "Step 1: Cross the unknown tall plant with a dwarf plant of genotype tt.",
+              "Step 2: If the tall plant is TT, all offspring are Tt and tall.",
+              "Step 3: If the tall plant is Tt, the offspring are about half Tt (tall) and half tt (dwarf).",
+              "Step 4: The appearance of dwarf offspring proves that the tall parent was heterozygous."
+            ],
+            "final_answer": "TT x tt gives all tall offspring; Tt x tt gives 1 tall : 1 dwarf. Dwarf offspring prove the parent was Tt.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          },
+          {
+            "id": "heredity-ex2-4",
+            "kind": "exercise",
+            "question": "State the law of independent assortment and give the F2 phenotypic ratio of a dihybrid cross.",
+            "steps": [
+              "Step 1: The law of independent assortment states that alleles of different genes separate independently during gamete formation.",
+              "Step 2: This happens when the genes are on different chromosomes or are far apart on the same chromosome.",
+              "Step 3: A dihybrid F1 cross produces four gamete types, giving 16 F2 combinations.",
+              "Step 4: The F2 phenotypic ratio is 9 : 3 : 3 : 1."
+            ],
+            "final_answer": "Alleles of different genes assort independently; the dihybrid F2 phenotypic ratio is 9 : 3 : 3 : 1.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          },
+          {
+            "id": "heredity-ex2-5",
+            "kind": "exercise",
+            "question": "Explain how the sex of a human child is determined.",
+            "steps": [
+              "Step 1: Human females have XX and males have XY sex chromosomes.",
+              "Step 2: The mother contributes only an X chromosome through the egg.",
+              "Step 3: The father contributes either X or Y through the sperm.",
+              "Step 4: An X-bearing sperm gives XX (girl), and a Y-bearing sperm gives XY (boy).",
+              "Step 5: Therefore the father determines the sex of the child."
+            ],
+            "final_answer": "The father determines sex: an X-bearing sperm gives a girl (XX) and a Y-bearing sperm gives a boy (XY).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          },
+          {
+            "id": "heredity-ex2-6",
+            "kind": "exercise",
+            "question": "Differentiate between homologous and analogous organs with one example of each.",
+            "steps": [
+              "Step 1: Homologous organs have the same basic structure and origin but may perform different functions.",
+              "Step 2: Example: the forelimbs of a frog, lizard, bird and human.",
+              "Step 3: Analogous organs have different structures and origins but perform the same function.",
+              "Step 4: Example: the wings of a bird and the wings of an insect.",
+              "Step 5: Homologous organs indicate common ancestry, while analogous organs indicate convergent evolution."
+            ],
+            "final_answer": "Homologous: same origin, different function (forelimbs of vertebrates); analogous: different origin, same function (bird and insect wings).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise - Crosses and Sex Determination"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_9_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise - Genetics, Evolution and Reasoning - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise - Genetics, Evolution and Reasoning in Heredity and Evolution, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: heredity-ex3-1, heredity-ex3-2, heredity-ex3-3, heredity-ex3-4, heredity-ex3-5, heredity-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise - Genetics, Evolution and Reasoning are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Heredity and Evolution: for NCERT Exercise - Genetics, Evolution and Reasoning, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "heredity-ex3-1",
+            "kind": "exercise",
+            "question": "A pure tall pea plant is crossed with a dwarf plant, and the F1 is self-pollinated. In the F2 generation, what fraction of plants is homozygous tall and what fraction is heterozygous tall?",
+            "steps": [
+              "Step 1: The cross is TT x tt, so all F1 plants are Tt.",
+              "Step 2: Selfing gives Tt x Tt, with F2 genotypes TT, Tt, Tt and tt.",
+              "Step 3: The genotypic ratio is 1 TT : 2 Tt : 1 tt out of 4.",
+              "Step 4: Homozygous tall (TT) is 1 out of 4, so the fraction is 1/4.",
+              "Step 5: Heterozygous tall (Tt) is 2 out of 4, so the fraction is 1/2.",
+              "Step 6: Note that both TT and Tt look tall, so 3/4 of F2 is tall phenotypically, but only 1/4 is homozygous tall."
+            ],
+            "final_answer": "Homozygous tall = 1/4; heterozygous tall = 1/2; dwarf = 1/4.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          },
+          {
+            "id": "heredity-ex3-2",
+            "kind": "exercise",
+            "question": "In a dihybrid cross RrYy x RrYy, find the probability of (a) round green seeds and (b) wrinkled yellow seeds.",
+            "steps": [
+              "Step 1: Treat the two genes separately because they assort independently.",
+              "Step 2: For seed shape, Rr x Rr gives 3/4 round (R_) and 1/4 wrinkled (rr).",
+              "Step 3: For seed colour, Yy x Yy gives 3/4 yellow (Y_) and 1/4 green (yy).",
+              "Step 4: Round green = round x green = 3/4 x 1/4 = 3/16.",
+              "Step 5: Wrinkled yellow = wrinkled x yellow = 1/4 x 3/4 = 3/16.",
+              "Step 6: These probabilities match the 9:3:3:1 ratio: round yellow 9/16, round green 3/16, wrinkled yellow 3/16, wrinkled green 1/16."
+            ],
+            "final_answer": "Round green = 3/16; wrinkled yellow = 3/16.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          },
+          {
+            "id": "heredity-ex3-3",
+            "kind": "exercise",
+            "question": "Explain how a new species can arise when a population becomes divided by a geographical barrier.",
+            "steps": [
+              "Step 1: A river, mountain range or sea can split one population into two isolated groups.",
+              "Step 2: The two groups can no longer interbreed, so gene flow between them stops.",
+              "Step 3: Each group accumulates different variations through mutation and recombination.",
+              "Step 4: Natural selection and genetic drift act differently in the two environments.",
+              "Step 5: Over many generations the genetic differences become large enough that the groups cannot produce fertile offspring even if they meet again.",
+              "Step 6: At that point reproductive isolation is complete, and the two groups are separate species."
+            ],
+            "final_answer": "Geographical isolation stops gene flow; mutation, recombination, natural selection and genetic drift make the populations diverge until reproductive isolation produces new species.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          },
+          {
+            "id": "heredity-ex3-4",
+            "kind": "exercise",
+            "question": "Acquired traits are generally not inherited. Justify this statement using the role of germ cells.",
+            "steps": [
+              "Step 1: Inherited traits must be present in the germ cells, which form the gametes.",
+              "Step 2: Acquired traits arise in body (somatic) cells due to environment, use, disuse or injury.",
+              "Step 3: Changes in somatic cells do not alter the DNA of germ cells.",
+              "Step 4: Since the gametes do not carry the acquired change, the next generation does not inherit it.",
+              "Step 5: Example: a wrestler's developed muscles and a scar are not passed to children.",
+              "Step 6: Inherited traits such as eye colour are carried by genes in germ cells and therefore reappear in offspring."
+            ],
+            "final_answer": "Acquired changes occur in somatic cells and do not change germ-cell DNA, so they are not transmitted; inherited traits are encoded in germ cells.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          },
+          {
+            "id": "heredity-ex3-5",
+            "kind": "exercise",
+            "question": "Explain how fossils, homologous organs and analogous organs each provide evidence for evolution.",
+            "steps": [
+              "Step 1: Fossils are preserved remains or impressions of past organisms found in sedimentary rocks.",
+              "Step 2: Fossils show that organisms and body forms have changed over time and can reveal transitional forms.",
+              "Step 3: Homologous organs have the same basic structure and origin but different functions, indicating descent from a common ancestor.",
+              "Step 4: Analogous organs have different structures and origins but similar functions, indicating independent adaptation to similar environments.",
+              "Step 5: Together, fossils give a historical record, homology shows common ancestry, and analogy explains convergent evolution.",
+              "Step 6: Molecular similarities in DNA and proteins provide additional evidence that living organisms share ancestors."
+            ],
+            "final_answer": "Fossils record past life and change; homologous organs show common ancestry; analogous organs show convergent adaptation; molecular data support the same history.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          },
+          {
+            "id": "heredity-ex3-6",
+            "kind": "exercise",
+            "question": "Describe two broad trends in human evolution and explain why the human evolutionary tree is not a straight ladder.",
+            "steps": [
+              "Step 1: Human evolution is studied from fossils, comparative anatomy and molecular data.",
+              "Step 2: One trend is the shift to bipedal walking, shown by changes in the pelvis, spine and leg bones.",
+              "Step 3: Another trend is an increase in brain size and complexity, linked with tool use and social behaviour.",
+              "Step 4: Several human-like species lived at the same time in different places, and some lineages became extinct.",
+              "Step 5: Modern humans, Homo sapiens, share a common ancestor with other primates rather than descending from modern monkeys or apes.",
+              "Step 6: Therefore the history is branching, not a single straight line of progress."
+            ],
+            "final_answer": "Trends include bipedalism and increasing brain size; the tree is branching because several related species coexisted and some lineages went extinct.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise - Genetics, Evolution and Reasoning"
+          }
+        ]
       }
     ],
     "formula_sheet": [

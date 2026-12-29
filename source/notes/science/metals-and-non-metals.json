@@ -73,6 +73,415 @@
           "Brass = Cu+Zn; bronze = Cu+Sn; stainless steel adds Cr."
         ],
         "memory_hook": "Rust needs oxygen and water; galvanising sacrifices zinc so the iron survives."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Metals and Non-metals - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Metals and Non-metals. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Physical properties; Chemical properties; Reactivity series; Ionic bonding; Metallurgy.",
+        "key_points": [
+          "All 5 worked examples from Metals and Non-metals are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Metals and Non-metals: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-metal-1",
+            "kind": "worked_example",
+            "question": "A shiny solid X is malleable, ductile, and conducts electricity. It does not react with dilute hydrochloric acid. Identify whether X is likely a metal or a non-metal and explain each observation.",
+            "steps": [
+              "Step 1: Shiny appearance, malleability, ductility, and electrical conductivity are typical metal properties.",
+              "Step 2: Therefore X is likely a metal.",
+              "Step 3: The lack of reaction with dilute hydrochloric acid suggests that X is a less reactive metal below hydrogen in the reactivity series, such as copper.",
+              "Step 4: A non-metal would generally be brittle and a poor conductor, so the evidence does not support a non-metal."
+            ],
+            "final_answer": "X is a metal, probably a less reactive one such as copper, because it is shiny, malleable, ductile, conducting, and unreactive with dilute acid.",
+            "topic": "Physical properties",
+            "title": "Identifying a metal from its properties",
+            "board_tip": "Use at least three properties before concluding. One property alone, such as lustre, has exceptions."
+          },
+          {
+            "id": "we-metal-2",
+            "kind": "worked_example",
+            "question": "Write balanced equations for: (i) sodium with oxygen, (ii) sodium with cold water, (iii) zinc with dilute hydrochloric acid.",
+            "steps": [
+              "Step 1: (i) Sodium forms sodium oxide: 4Na + O2 -> 2Na2O.",
+              "Step 2: (ii) Sodium reacts with water to form sodium hydroxide and hydrogen: 2Na + 2H2O -> 2NaOH + H2.",
+              "Step 3: (iii) Zinc reacts with hydrochloric acid to form zinc chloride and hydrogen: Zn + 2HCl -> ZnCl2 + H2.",
+              "Step 4: Check atoms: (i) Na 4, O 2; (ii) Na 2, H 4, O 2; (iii) Zn 1, H 2, Cl 2."
+            ],
+            "final_answer": "(i) 4Na + O2 -> 2Na2O; (ii) 2Na + 2H2O -> 2NaOH + H2; (iii) Zn + 2HCl -> ZnCl2 + H2.",
+            "topic": "Chemical properties",
+            "title": "Balanced equations for metal reactions",
+            "board_tip": "Balance oxygen last when it appears as O2. Check hydrogen and chlorine together in acid reactions."
+          },
+          {
+            "id": "we-metal-3",
+            "kind": "worked_example",
+            "question": "Predict whether these reactions occur: (i) zinc added to copper sulphate solution, (ii) copper added to zinc sulphate solution. Write the equation for the reaction that occurs.",
+            "steps": [
+              "Step 1: In the reactivity series, zinc is above copper.",
+              "Step 2: Therefore zinc can displace copper from copper sulphate: Zn + CuSO4 -> ZnSO4 + Cu.",
+              "Step 3: Copper is below zinc, so copper cannot displace zinc from zinc sulphate.",
+              "Step 4: The blue colour of copper sulphate fades, and a reddish-brown copper deposit forms on the zinc."
+            ],
+            "final_answer": "Zinc displaces copper: Zn + CuSO4 -> ZnSO4 + Cu. Copper cannot displace zinc from ZnSO4, so no reaction occurs in (ii).",
+            "topic": "Reactivity series",
+            "title": "Predicting displacement reactions",
+            "board_tip": "Compare the positions of the two metals, not their physical appearances. The more reactive metal enters solution."
+          },
+          {
+            "id": "we-metal-4",
+            "kind": "worked_example",
+            "question": "Show the electron transfer that forms sodium chloride and magnesium oxide. State the ions present in each compound.",
+            "steps": [
+              "Step 1: Sodium atom has one valence electron; it loses it to form Na+.",
+              "Step 2: Chlorine atom needs one electron; it gains it to form Cl-.",
+              "Step 3: The ions Na+ and Cl- attract each other and form NaCl.",
+              "Step 4: Magnesium has two valence electrons and loses both to form Mg2+.",
+              "Step 5: Oxygen needs two electrons and gains them to form O2-.",
+              "Step 6: The ions Mg2+ and O2- attract each other and form MgO; the charges balance in a 1:1 ratio."
+            ],
+            "final_answer": "NaCl contains Na+ and Cl-; MgO contains Mg2+ and O2-. Each compound is held together by electrostatic attraction.",
+            "topic": "Ionic bonding",
+            "title": "Ionic bond formation in sodium chloride and magnesium oxide",
+            "board_tip": "Balance the charges, not just the atoms. Mg2+ needs one O2-, while Na+ needs one Cl-."
+          },
+          {
+            "id": "we-metal-5",
+            "kind": "worked_example",
+            "question": "Zinc is extracted from zinc sulphide ore. Describe the main steps and write the balanced equations for roasting and reduction.",
+            "steps": [
+              "Step 1: Concentrate the ore to remove gangue.",
+              "Step 2: Roast zinc sulphide in air to convert it to zinc oxide: 2ZnS + 3O2 -> 2ZnO + 2SO2.",
+              "Step 3: Reduce zinc oxide with carbon: ZnO + C -> Zn + CO.",
+              "Step 4: The zinc obtained is impure and is purified by electrolytic refining.",
+              "Step 5: In electrolytic refining, impure zinc is the anode and pure zinc is deposited on the cathode."
+            ],
+            "final_answer": "Roast: 2ZnS + 3O2 -> 2ZnO + 2SO2; reduce: ZnO + C -> Zn + CO; then refine electrolytically.",
+            "topic": "Metallurgy",
+            "title": "Extracting zinc from zinc sulphide",
+            "board_tip": "Roasting is for sulphide ores and uses air; calcination is for carbonate ores and uses limited air."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Foundation Practice - Properties and Reactivity - All problems solved",
+        "body": "This exercise section solves all 6 problems from Foundation Practice - Properties and Reactivity in Metals and Non-metals, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: metal-s-1, metal-s-2, metal-s-3, metal-s-4, metal-s-5, metal-s-6.",
+        "key_points": [
+          "All 6 problems from Foundation Practice - Properties and Reactivity are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Metals and Non-metals: for Foundation Practice - Properties and Reactivity, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "metal-s-1",
+            "kind": "exercise",
+            "question": "State three physical properties that are typical of metals.",
+            "steps": [
+              "Step 1: Metals are usually lustrous, so they have a shiny surface.",
+              "Step 2: Metals are malleable and ductile, so they can be beaten into sheets and drawn into wires.",
+              "Step 3: Metals are good conductors of heat and electricity.",
+              "Step 4: Most metals are also sonorous and have high melting points."
+            ],
+            "final_answer": "Metals are lustrous, malleable and ductile, and good conductors of heat and electricity.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          },
+          {
+            "id": "metal-s-2",
+            "kind": "exercise",
+            "question": "Name one non-metal that conducts electricity and one non-metal that is lustrous.",
+            "steps": [
+              "Step 1: Graphite is a form of carbon and conducts electricity.",
+              "Step 2: Iodine is a non-metal with a shiny, lustrous appearance.",
+              "Step 3: These are exceptions to the general properties of non-metals."
+            ],
+            "final_answer": "Graphite conducts electricity, and iodine is lustrous.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          },
+          {
+            "id": "metal-s-3",
+            "kind": "exercise",
+            "question": "Write the balanced equation for magnesium reacting with oxygen.",
+            "steps": [
+              "Step 1: Magnesium reacts with oxygen to form magnesium oxide.",
+              "Step 2: Skeletal equation: Mg + O2 -> MgO.",
+              "Step 3: Balance oxygen with 2MgO: Mg + O2 -> 2MgO.",
+              "Step 4: Balance magnesium with 2Mg: 2Mg + O2 -> 2MgO."
+            ],
+            "final_answer": "2Mg + O2 -> 2MgO.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          },
+          {
+            "id": "metal-s-4",
+            "kind": "exercise",
+            "question": "Write the balanced equation for zinc reacting with dilute hydrochloric acid.",
+            "steps": [
+              "Step 1: Zinc is above hydrogen in the reactivity series, so it displaces hydrogen.",
+              "Step 2: Skeletal equation: Zn + HCl -> ZnCl2 + H2.",
+              "Step 3: Balance chlorine and hydrogen with 2HCl.",
+              "Step 4: Zn + 2HCl -> ZnCl2 + H2."
+            ],
+            "final_answer": "Zn + 2HCl -> ZnCl2 + H2.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          },
+          {
+            "id": "metal-s-5",
+            "kind": "exercise",
+            "question": "Arrange these metals in decreasing order of reactivity: iron, potassium, copper, zinc.",
+            "steps": [
+              "Step 1: Use the reactivity series: potassium is at the top of the given metals.",
+              "Step 2: Zinc is less reactive than potassium but more reactive than iron.",
+              "Step 3: Iron is more reactive than copper.",
+              "Step 4: Decreasing order: potassium, zinc, iron, copper."
+            ],
+            "final_answer": "Potassium > zinc > iron > copper.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          },
+          {
+            "id": "metal-s-6",
+            "kind": "exercise",
+            "question": "Define an alloy and give two examples with their compositions.",
+            "steps": [
+              "Step 1: An alloy is a homogeneous mixture of a metal with one or more metals or non-metals.",
+              "Step 2: Brass is an alloy of copper and zinc.",
+              "Step 3: Bronze is an alloy of copper and tin.",
+              "Step 4: Alloys are prepared to improve properties such as strength or resistance to corrosion."
+            ],
+            "final_answer": "An alloy is a homogeneous metallic mixture; brass is Cu + Zn, and bronze is Cu + Sn.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Properties and Reactivity"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Board Practice - Reactions, Bonding, and Extraction - All problems solved",
+        "body": "This exercise section solves all 6 problems from Board Practice - Reactions, Bonding, and Extraction in Metals and Non-metals, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: metal-m-1, metal-m-2, metal-m-3, metal-m-4, metal-m-5, metal-m-6.",
+        "key_points": [
+          "All 6 problems from Board Practice - Reactions, Bonding, and Extraction are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Metals and Non-metals: for Board Practice - Reactions, Bonding, and Extraction, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "metal-m-1",
+            "kind": "exercise",
+            "question": "Why is sodium stored in kerosene?",
+            "steps": [
+              "Step 1: Sodium is a very reactive metal.",
+              "Step 2: It reacts vigorously with oxygen and moisture in air.",
+              "Step 3: The reaction can produce heat and even catch fire.",
+              "Step 4: Kerosene keeps air and moisture away from sodium, so it is stored under kerosene."
+            ],
+            "final_answer": "Sodium is stored in kerosene to prevent its reaction with oxygen and moisture in air.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          },
+          {
+            "id": "metal-m-2",
+            "kind": "exercise",
+            "question": "Why does copper not react with dilute hydrochloric acid?",
+            "steps": [
+              "Step 1: A metal reacts with dilute acid only if it is above hydrogen in the reactivity series.",
+              "Step 2: Copper is below hydrogen in the reactivity series.",
+              "Step 3: Therefore copper cannot displace hydrogen from dilute hydrochloric acid.",
+              "Step 4: No reaction is observed with dilute hydrochloric acid."
+            ],
+            "final_answer": "Copper lies below hydrogen in the reactivity series, so it cannot displace hydrogen from dilute HCl.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          },
+          {
+            "id": "metal-m-3",
+            "kind": "exercise",
+            "question": "An iron nail is dipped in copper sulphate solution. State the observation, write the balanced equation, and explain it using the reactivity series.",
+            "steps": [
+              "Step 1: Iron is more reactive than copper, so it displaces copper from copper sulphate.",
+              "Step 2: Fe + CuSO4 -> FeSO4 + Cu.",
+              "Step 3: The blue colour of copper sulphate fades, and a reddish-brown coating of copper appears on the nail.",
+              "Step 4: The solution becomes pale green because iron sulphate forms."
+            ],
+            "final_answer": "Fe + CuSO4 -> FeSO4 + Cu; blue colour fades and reddish-brown copper deposits on the nail.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          },
+          {
+            "id": "metal-m-4",
+            "kind": "exercise",
+            "question": "Explain how sodium chloride is formed by electron transfer and why it conducts electricity when molten.",
+            "steps": [
+              "Step 1: Sodium loses one electron to form Na+, and chlorine gains one electron to form Cl-.",
+              "Step 2: The oppositely charged ions are held in an ionic lattice of NaCl.",
+              "Step 3: In the solid state, ions are fixed and cannot move.",
+              "Step 4: When molten, the ions become free to move and carry charge, so molten NaCl conducts electricity."
+            ],
+            "final_answer": "Na loses an electron and Cl gains it to form Na+Cl-; molten NaCl conducts because its ions are free to move.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          },
+          {
+            "id": "metal-m-5",
+            "kind": "exercise",
+            "question": "Distinguish between roasting and calcination with one example of each.",
+            "steps": [
+              "Step 1: Roasting heats a sulphide ore strongly in the presence of air.",
+              "Step 2: Example: 2ZnS + 3O2 -> 2ZnO + 2SO2.",
+              "Step 3: Calcination heats a carbonate ore in limited air to drive off carbon dioxide.",
+              "Step 4: Example: CaCO3 -> CaO + CO2."
+            ],
+            "final_answer": "Roasting: sulphide ore + air, e.g. 2ZnS + 3O2 -> 2ZnO + 2SO2. Calcination: carbonate ore, e.g. CaCO3 -> CaO + CO2.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          },
+          {
+            "id": "metal-m-6",
+            "kind": "exercise",
+            "question": "State three methods of preventing the rusting of iron.",
+            "steps": [
+              "Step 1: Paint or coat the iron surface to keep out air and moisture.",
+              "Step 2: Galvanise the iron by coating it with a layer of zinc.",
+              "Step 3: Alloy the iron to make stainless steel, which resists rusting.",
+              "Step 4: Oiling or greasing is also useful for tools and machine parts."
+            ],
+            "final_answer": "Painting, galvanising with zinc, alloying to stainless steel, and oiling or greasing prevent rusting.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Reactions, Bonding, and Extraction"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Application Practice - Metallurgy, Alloys, and Corrosion - All problems solved",
+        "body": "This exercise section solves all 6 problems from Application Practice - Metallurgy, Alloys, and Corrosion in Metals and Non-metals, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: metal-c-1, metal-c-2, metal-c-3, metal-c-4, metal-c-5, metal-c-6.",
+        "key_points": [
+          "All 6 problems from Application Practice - Metallurgy, Alloys, and Corrosion are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Metals and Non-metals: for Application Practice - Metallurgy, Alloys, and Corrosion, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "metal-c-1",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the thermite reaction between iron(III) oxide and aluminium. State one industrial use and explain why the reaction is highly exothermic.",
+            "steps": [
+              "Step 1: Write the skeletal equation: Fe2O3 + Al -> Al2O3 + Fe.",
+              "Step 2: Balance oxygen with Al2O3 and Fe2O3: Fe2O3 + 2Al -> Al2O3 + 2Fe.",
+              "Step 3: Check atoms: Fe 2, O 3, Al 2 on both sides.",
+              "Step 4: The reaction is used to weld railway tracks and broken metal parts.",
+              "Step 5: Aluminium is more reactive than iron, so it reduces iron oxide and releases a large amount of heat, producing molten iron."
+            ],
+            "final_answer": "Fe2O3 + 2Al -> Al2O3 + 2Fe; used in thermite welding; the highly exothermic reaction produces molten iron.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          },
+          {
+            "id": "metal-c-2",
+            "kind": "exercise",
+            "question": "Describe the extraction of iron from haematite. Write the equations for the reduction steps and explain the role of limestone.",
+            "steps": [
+              "Step 1: Haematite is Fe2O3 and is reduced in a blast furnace.",
+              "Step 2: Carbon burns to form carbon dioxide, which reacts with more carbon to form carbon monoxide: C + O2 -> CO2 and CO2 + C -> 2CO.",
+              "Step 3: Carbon monoxide reduces iron(III) oxide: Fe2O3 + 3CO -> 2Fe + 3CO2.",
+              "Step 4: Limestone decomposes to calcium oxide, which removes silica as slag: CaCO3 -> CaO + CO2 and CaO + SiO2 -> CaSiO3.",
+              "Step 5: The molten iron is collected at the bottom of the furnace."
+            ],
+            "final_answer": "Fe2O3 + 3CO -> 2Fe + 3CO2; limestone forms CaO, which removes silica as calcium silicate slag.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          },
+          {
+            "id": "metal-c-3",
+            "kind": "exercise",
+            "question": "Explain the process of electrolytic refining of copper. Identify the anode, cathode, and electrolyte, and state what happens at each electrode.",
+            "steps": [
+              "Step 1: The impure copper is made the anode and a thin strip of pure copper is the cathode.",
+              "Step 2: The electrolyte is a solution of copper sulphate containing dilute sulphuric acid.",
+              "Step 3: At the anode, copper atoms lose electrons and dissolve as Cu2+ ions.",
+              "Step 4: At the cathode, Cu2+ ions gain electrons and deposit as pure copper.",
+              "Step 5: Impurities collect as anode mud, while pure copper builds up on the cathode."
+            ],
+            "final_answer": "Anode: impure Cu; cathode: pure Cu; electrolyte: CuSO4 solution. Cu dissolves at the anode and pure Cu deposits at the cathode.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          },
+          {
+            "id": "metal-c-4",
+            "kind": "exercise",
+            "question": "Stainless steel is an alloy of iron with chromium, nickel, and carbon. State two properties improved by alloying and explain why pure iron is not used for most utensils.",
+            "steps": [
+              "Step 1: Pure iron is relatively soft and rusts easily in moist air.",
+              "Step 2: Alloying with chromium and nickel improves resistance to corrosion.",
+              "Step 3: Carbon increases the hardness and strength of the alloy.",
+              "Step 4: Stainless steel is therefore stronger and more rust-resistant than pure iron.",
+              "Step 5: These properties make it suitable for utensils, sinks, and medical instruments."
+            ],
+            "final_answer": "Alloying improves corrosion resistance and strength; pure iron is soft and rusts easily, so stainless steel is preferred.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          },
+          {
+            "id": "metal-c-5",
+            "kind": "exercise",
+            "question": "Aluminium oxide is amphoteric. Write balanced equations for its reaction with hydrochloric acid and with sodium hydroxide.",
+            "steps": [
+              "Step 1: With hydrochloric acid, aluminium oxide behaves as a base: Al2O3 + 6HCl -> 2AlCl3 + 3H2O.",
+              "Step 2: Check atoms: Al 2, O 3, H 6, Cl 6 on both sides.",
+              "Step 3: With sodium hydroxide, it behaves as an acidic oxide: Al2O3 + 2NaOH -> 2NaAlO2 + H2O.",
+              "Step 4: Check atoms: Al 2, Na 2, O 4, H 2 on both sides.",
+              "Step 5: Because it reacts with both acids and bases, Al2O3 is amphoteric."
+            ],
+            "final_answer": "Al2O3 + 6HCl -> 2AlCl3 + 3H2O; Al2O3 + 2NaOH -> 2NaAlO2 + H2O; it reacts with both acids and bases.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          },
+          {
+            "id": "metal-c-6",
+            "kind": "exercise",
+            "question": "An iron gate near the sea rusts faster than an iron gate in a dry desert. Explain why, and suggest two suitable methods to protect the sea-side gate.",
+            "steps": [
+              "Step 1: Rusting requires both oxygen and moisture.",
+              "Step 2: Sea air contains a lot of moisture and salt, which speeds up corrosion.",
+              "Step 3: A dry desert has very little moisture, so rusting is slower.",
+              "Step 4: The sea-side gate can be painted or coated with grease to block air and moisture.",
+              "Step 5: Galvanising with zinc or using stainless steel also protects the iron from corrosion."
+            ],
+            "final_answer": "Moisture and salt near the sea accelerate rusting; protect the gate by painting, greasing, galvanising, or using stainless steel.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Metallurgy, Alloys, and Corrosion"
+          }
+        ]
       }
     ],
     "formula_sheet": [

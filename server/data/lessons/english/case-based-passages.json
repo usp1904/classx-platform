@@ -520,6 +520,178 @@
           "Difference answers keep their label and sign order"
         ],
         "memory_hook": "Units, base, labels: cases punish assumptions."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Case-based Passages - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from Case-based Passages. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Extreme reading; Difference computation; Percentage on stated total.",
+        "key_points": [
+          "All 3 worked examples from Case-based Passages are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Case-based Passages: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "case-based-passages-we-1",
+            "kind": "worked_example",
+            "question": "Library visits Mon 120, Tue 150, Wed 90 — highest day?",
+            "steps": [
+              "Scan the visual column for the maximum.",
+              "Read off the day and value together.",
+              "Answer with label and unit: Tuesday, 150 visits."
+            ],
+            "final_answer": "Tuesday, 150 visits.",
+            "topic": "Extreme reading"
+          },
+          {
+            "id": "case-based-passages-we-2",
+            "kind": "worked_example",
+            "question": "How many more visits on Tuesday than Wednesday?",
+            "steps": [
+              "Take Tuesday = 150, Wednesday = 90.",
+              "Subtract in wording order: 150 − 90.",
+              "State the difference with its label: 60 visits."
+            ],
+            "final_answer": "60 more visits on Tuesday.",
+            "topic": "Difference computation"
+          },
+          {
+            "id": "case-based-passages-we-3",
+            "kind": "worked_example",
+            "question": "In a case, 40 of 200 students chose science. Percentage?",
+            "steps": [
+              "Base is the stated total, 200.",
+              "Compute 40/200 × 100.",
+              "Answer with % unit: 20%."
+            ],
+            "final_answer": "20%.",
+            "topic": "Percentage on stated total"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — Case-based Passages (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — Case-based Passages (mark-weighted) in Case-based Passages, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: case-based-passages-ex1-1, case-based-passages-ex1-2, case-based-passages-ex1-3, case-based-passages-ex1-4, case-based-passages-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — Case-based Passages (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Case-based Passages: for Practice — Case-based Passages (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "case-based-passages-ex1-1",
+            "kind": "exercise",
+            "question": "A case table shows library visits: Mon 120, Tue 150, Wed 90. What was the highest day and its visits?",
+            "steps": [
+              "Scan the visual column for the maximum value."
+            ],
+            "final_answer": "Tuesday, 150 visits.",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — Case-based Passages (mark-weighted)"
+          },
+          {
+            "id": "case-based-passages-ex1-2",
+            "kind": "exercise",
+            "question": "How many more visits did Tuesday record than Wednesday?",
+            "steps": [
+              "Values: Tuesday 150, Wednesday 90.",
+              "Difference: 150 − 90 = 60 visits."
+            ],
+            "final_answer": "60 more visits on Tuesday.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — Case-based Passages (mark-weighted)"
+          },
+          {
+            "id": "case-based-passages-ex1-3",
+            "kind": "exercise",
+            "question": "Describe the trend in library visits from Monday to Wednesday using the case data.",
+            "steps": [
+              "Direction: rose then fell.",
+              "Period and values: 120 (Mon) → 150 (Tue) → 90 (Wed).",
+              "Net change: Wednesday ended 30 below Monday."
+            ],
+            "final_answer": "Visits rose from 120 on Monday to 150 on Tuesday, then fell to 90 on Wednesday.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — Case-based Passages (mark-weighted)"
+          },
+          {
+            "id": "case-based-passages-ex1-4",
+            "kind": "exercise",
+            "question": "The case shows Wednesday footfall fell after a timetable change. Give two conclusions the data supports.",
+            "steps": [
+              "Conclusion 1: Wednesday dropped 40% from Tuesday (150 → 90).",
+              "Conclusion 2: The fall aligns with the timetable-change day named in the case."
+            ],
+            "final_answer": "Wednesday fell 40% from Tuesday, coinciding with the timetable change stated in the case.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — Case-based Passages (mark-weighted)"
+          },
+          {
+            "id": "case-based-passages-ex1-5",
+            "kind": "exercise",
+            "question": "Recommend two measures to raise Wednesday library visits, tying each to a case figure.",
+            "steps": [
+              "Measure 1 tied to the clash: shift activities away from the changed period.",
+              "Measure 2 tied to the 90-visit low: publicity for Wednesday slots like Tuesday's peak.",
+              "State expected check: compare next Wednesday against the 90 baseline."
+            ],
+            "final_answer": "Avoid the clashed period and publicise Wednesday slots as on Tuesday; judge success against the 90-visit baseline.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — Case-based Passages (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — Case-based Passages - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — Case-based Passages in Case-based Passages, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: case-based-passages-ex2-1, case-based-passages-ex2-2.",
+        "key_points": [
+          "All 2 problems from Extension — Case-based Passages are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Case-based Passages: for Extension — Case-based Passages, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "case-based-passages-ex2-1",
+            "kind": "exercise",
+            "question": "The case shows footfall fell after a timetable change. Give one conclusion the data supports.",
+            "steps": [
+              "Name the change day from the case.",
+              "Quote before/after figures.",
+              "Conclude only inside the data: fall coincides with the change."
+            ],
+            "final_answer": "Footfall fell on the timetable-change day, e.g. 150 → 90 visits, coinciding with the change.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Extension — Case-based Passages"
+          },
+          {
+            "id": "case-based-passages-ex2-2",
+            "kind": "exercise",
+            "question": "Recommend one measure to raise Wednesday visits, tied to a case figure.",
+            "steps": [
+              "Tie the measure to the 90-visit low.",
+              "Suggest shifting activities away from the clashed period.",
+              "State the check: compare next Wednesday with 90."
+            ],
+            "final_answer": "Move activities off the clashed period and judge success against the 90-visit Wednesday baseline.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Extension — Case-based Passages"
+          }
+        ]
       }
     ]
   },

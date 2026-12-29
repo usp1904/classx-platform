@@ -517,6 +517,175 @@
           "Read the phrase aloud for a/an sound"
         ],
         "memory_hook": "Class the noun, mention order, sound check."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Determiners - Worked examples solved",
+        "body": "This worked-example section solves 3 authored examples from Determiners. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Sound rule; Countability; Zero article. Read the question, cover the solution, and write your own line-by-line method first.",
+        "key_points": [
+          "All 3 worked examples from Determiners are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Determiners: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "determiners-we-1",
+            "kind": "worked_example",
+            "question": "Fill: \"an honest officer\" vs \"a university\" — why?",
+            "steps": [
+              "Honest: h silent, vowel sound → an.",
+              "University: consonant sound \"yu\" → a.",
+              "Sound decides, spelling misleads."
+            ],
+            "final_answer": "an honest (vowel sound); a university (consonant sound).",
+            "topic": "Sound rule"
+          },
+          {
+            "id": "determiners-we-2",
+            "kind": "worked_example",
+            "question": "Fill: \"There is ___ water.\" (much/many)",
+            "steps": [
+              "Water is uncountable.",
+              "Uncountables take much.",
+              "Answer with much."
+            ],
+            "final_answer": "much",
+            "topic": "Countability"
+          },
+          {
+            "id": "determiners-we-3",
+            "kind": "worked_example",
+            "question": "Why no article in \"Dogs are loyal\"?",
+            "steps": [
+              "Plural general statement about the class.",
+              "General plurals take zero article.",
+              "The would narrow to specific dogs."
+            ],
+            "final_answer": "Zero article: general plural statements name the whole class.",
+            "topic": "Zero article"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Practice — Determiners (mark-weighted) - All problems solved",
+        "body": "This exercise section solves all 5 problems from Practice — Determiners (mark-weighted) in Determiners, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: determiners-ex1-1, determiners-ex1-2, determiners-ex1-3, determiners-ex1-4, determiners-ex1-5.",
+        "key_points": [
+          "All 5 problems from Practice — Determiners (mark-weighted) are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Determiners: for Practice — Determiners (mark-weighted), write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "determiners-ex1-1",
+            "kind": "exercise",
+            "question": "Fill in: \"She is ___ honest officer.\" (a / an)",
+            "steps": [
+              "Honest begins with a vowel sound (h silent)."
+            ],
+            "final_answer": "an",
+            "marks": 1,
+            "difficulty": "simple",
+            "group": "Practice — Determiners (mark-weighted)"
+          },
+          {
+            "id": "determiners-ex1-2",
+            "kind": "exercise",
+            "question": "Fill in: \"There is ___ water in the bottle.\" (much / many)",
+            "steps": [
+              "Water is uncountable.",
+              "Uncountables take much."
+            ],
+            "final_answer": "much",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Practice — Determiners (mark-weighted)"
+          },
+          {
+            "id": "determiners-ex1-3",
+            "kind": "exercise",
+            "question": "Fill in: \"___ students passed.\" meaning almost none passed (few / a few).",
+            "steps": [
+              "Almost none = negative sense.",
+              "Bare few carries negative sense; a few would mean some did."
+            ],
+            "final_answer": "Few students passed.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Practice — Determiners (mark-weighted)"
+          },
+          {
+            "id": "determiners-ex1-4",
+            "kind": "exercise",
+            "question": "Fill in: \"Dogs are loyal animals.\" Why is there no article before Dogs?",
+            "steps": [
+              "Plural general statement about a class.",
+              "General plural statements take zero article."
+            ],
+            "final_answer": "Zero article: general plural statements name the whole class.",
+            "marks": 4,
+            "difficulty": "complex",
+            "group": "Practice — Determiners (mark-weighted)"
+          },
+          {
+            "id": "determiners-ex1-5",
+            "kind": "exercise",
+            "question": "Correct the error: \"The my bicycle needs repair.\"",
+            "steps": [
+              "Two determiners (the + my) before one noun is barred.",
+              "Possessive determiner alone identifies the bicycle.",
+              "Corrected sentence."
+            ],
+            "final_answer": "My bicycle needs repair.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Practice — Determiners (mark-weighted)"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Extension — Determiners - All problems solved",
+        "body": "This exercise section solves all 2 problems from Extension — Determiners in Determiners, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: determiners-ex2-1, determiners-ex2-2. Write the given data before the working.",
+        "key_points": [
+          "All 2 problems from Extension — Determiners are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Determiners: for Extension — Determiners, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "determiners-ex2-1",
+            "kind": "exercise",
+            "question": "Fill: \"___ students passed\" meaning almost none. (few/a few)",
+            "steps": [
+              "Almost none = negative sense.",
+              "Bare few carries negative sense."
+            ],
+            "final_answer": "Few students passed.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Extension — Determiners"
+          },
+          {
+            "id": "determiners-ex2-2",
+            "kind": "exercise",
+            "question": "Correct: \"The my bicycle needs repair.\"",
+            "steps": [
+              "Two determiners before one noun is barred.",
+              "Keep possessive my alone."
+            ],
+            "final_answer": "My bicycle needs repair.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Extension — Determiners"
+          }
+        ]
       }
     ]
   },

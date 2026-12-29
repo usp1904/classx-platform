@@ -73,6 +73,417 @@
           "Keep chlorine and hydrogen apart to avoid explosion."
         ],
         "memory_hook": "Chlor-alkali = chlorine + alkali (NaOH) from brine, with hydrogen as the bonus."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Acids, Bases and Salts - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Acids, Bases and Salts. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Indicators and pH; pH scale; Acid reactions; Neutralisation; Water of crystallisation.",
+        "key_points": [
+          "All 5 worked examples from Acids, Bases and Salts are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Acids, Bases and Salts: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-acid-1",
+            "kind": "worked_example",
+            "question": "Three solutions have pH values 2, 7, and 12. Identify each as acidic, neutral, or basic. State the colour of blue litmus and phenolphthalein in each solution.",
+            "steps": [
+              "Step 1: pH 2 is below 7, so the solution is acidic.",
+              "Step 2: pH 7 is neutral.",
+              "Step 3: pH 12 is above 7, so the solution is basic.",
+              "Step 4: Blue litmus turns red in the acidic solution and stays blue in the neutral and basic solutions.",
+              "Step 5: Phenolphthalein is colourless in the acidic and neutral solutions and pink in the basic solution."
+            ],
+            "final_answer": "pH 2: acidic; pH 7: neutral; pH 12: basic. Blue litmus turns red only at pH 2; phenolphthalein turns pink only at pH 12.",
+            "topic": "Indicators and pH",
+            "title": "Classifying solutions with indicators",
+            "board_tip": "Write the pH rule first, then the indicator colours. Do not say phenolphthalein is pink in acid."
+          },
+          {
+            "id": "we-acid-2",
+            "kind": "worked_example",
+            "question": "Arrange the solutions with pH 2, 6, 8, and 13 in order of increasing acidity. State what happens to the pH of the pH 2 solution when it is diluted with water.",
+            "steps": [
+              "Step 1: Lower pH means greater acidity, so pH 2 is the most acidic.",
+              "Step 2: pH 6 is weakly acidic, pH 8 is weakly basic, and pH 13 is strongly basic.",
+              "Step 3: Increasing acidity order: pH 13, pH 8, pH 6, pH 2.",
+              "Step 4: Dilution reduces the concentration of H+ ions in the acidic solution.",
+              "Step 5: Therefore the pH of the pH 2 solution increases toward 7 but does not become basic."
+            ],
+            "final_answer": "Increasing acidity: pH 13 < pH 8 < pH 6 < pH 2. Diluting the pH 2 solution raises its pH toward 7.",
+            "topic": "pH scale",
+            "title": "pH, acidity, and dilution",
+            "board_tip": "Remember that dilution moves an acid's pH up toward 7 and a base's pH down toward 7."
+          },
+          {
+            "id": "we-acid-3",
+            "kind": "worked_example",
+            "question": "Write balanced equations for: (i) zinc with dilute hydrochloric acid, (ii) sodium carbonate with dilute hydrochloric acid, (iii) sodium bicarbonate with dilute hydrochloric acid. Name the gas produced in each case.",
+            "steps": [
+              "Step 1: (i) Zn + 2HCl -> ZnCl2 + H2. The gas is hydrogen.",
+              "Step 2: (ii) Na2CO3 + 2HCl -> 2NaCl + H2O + CO2. The gas is carbon dioxide.",
+              "Step 3: (iii) NaHCO3 + HCl -> NaCl + H2O + CO2. The gas is carbon dioxide.",
+              "Step 4: Check atoms: (i) Zn 1, H 2, Cl 2; (ii) Na 2, C 1, O 3, H 2, Cl 2; (iii) Na 1, C 1, O 3, H 2, Cl 1.",
+              "Step 5: Carbon dioxide turns lime water milky; hydrogen burns with a pop sound."
+            ],
+            "final_answer": "(i) Zn + 2HCl -> ZnCl2 + H2 (hydrogen); (ii) Na2CO3 + 2HCl -> 2NaCl + H2O + CO2 (carbon dioxide); (iii) NaHCO3 + HCl -> NaCl + H2O + CO2 (carbon dioxide).",
+            "topic": "Acid reactions",
+            "title": "Balanced equations for three acid reactions",
+            "board_tip": "Balance the metal and chlorine first, then check hydrogen and oxygen. Always name the gas."
+          },
+          {
+            "id": "we-acid-4",
+            "kind": "worked_example",
+            "question": "Calcium hydroxide reacts with hydrochloric acid. Write the balanced equation, name the salt formed, and explain why the reaction is called neutralisation.",
+            "steps": [
+              "Step 1: Write the reactants and products: Ca(OH)2 + HCl -> CaCl2 + H2O.",
+              "Step 2: Balance chlorine with 2HCl and hydrogen with 2H2O: Ca(OH)2 + 2HCl -> CaCl2 + 2H2O.",
+              "Step 3: Check atoms: Ca 1, O 2, H 4, Cl 2 on both sides.",
+              "Step 4: The salt formed is calcium chloride.",
+              "Step 5: The acid and base cancel each other's character by forming water, so the reaction is neutralisation."
+            ],
+            "final_answer": "Ca(OH)2 + 2HCl -> CaCl2 + 2H2O; the salt is calcium chloride; acid and base neutralise to form salt and water.",
+            "topic": "Neutralisation",
+            "title": "Neutralisation and naming the salt",
+            "board_tip": "The salt name has two parts: the metal from the base and the acid radical from the acid."
+          },
+          {
+            "id": "we-acid-5",
+            "kind": "worked_example",
+            "question": "Copper sulphate pentahydrate has the formula CuSO4.5H2O. Calculate the percentage by mass of water of crystallisation in it. (Cu = 63.5, S = 32, O = 16, H = 1)",
+            "steps": [
+              "Step 1: Molar mass of CuSO4 = 63.5 + 32 + 4 x 16 = 159.5 g/mol.",
+              "Step 2: Mass of 5H2O = 5 x (2 x 1 + 16) = 5 x 18 = 90 g/mol.",
+              "Step 3: Molar mass of CuSO4.5H2O = 159.5 + 90 = 249.5 g/mol.",
+              "Step 4: Percentage of water = (90 / 249.5) x 100.",
+              "Step 5: Percentage of water is approximately 36.1%.",
+              "Step 6: On heating, the blue crystals lose this water and become white anhydrous CuSO4."
+            ],
+            "final_answer": "CuSO4.5H2O contains about 36.1% water of crystallisation by mass.",
+            "topic": "Water of crystallisation",
+            "title": "Water of crystallisation in copper sulphate",
+            "board_tip": "Do not count the water as 'wetness'. It is chemically fixed in the crystal and is lost only on strong heating."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Foundation Practice - Acids, Bases, and Indicators - All problems solved",
+        "body": "This exercise section solves all 6 problems from Foundation Practice - Acids, Bases, and Indicators in Acids, Bases and Salts, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: acid-s-1, acid-s-2, acid-s-3, acid-s-4, acid-s-5, acid-s-6.",
+        "key_points": [
+          "All 6 problems from Foundation Practice - Acids, Bases, and Indicators are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Acids, Bases and Salts: for Foundation Practice - Acids, Bases, and Indicators, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "acid-s-1",
+            "kind": "exercise",
+            "question": "Define an acid and a base, giving one everyday example of each.",
+            "steps": [
+              "Step 1: An acid is a substance that produces H+ ions in water, tastes sour, and turns blue litmus red.",
+              "Step 2: A base is a substance that produces OH- ions in water, tastes bitter, and turns red litmus blue.",
+              "Step 3: Lemon juice contains citric acid, and soap solution is basic."
+            ],
+            "final_answer": "Acids release H+ ions (example: lemon juice); bases release OH- ions (example: soap solution).",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          },
+          {
+            "id": "acid-s-2",
+            "kind": "exercise",
+            "question": "State the colour change of blue litmus and red litmus in an acidic solution.",
+            "steps": [
+              "Step 1: Blue litmus paper is used to test for acids.",
+              "Step 2: In an acidic solution, blue litmus turns red.",
+              "Step 3: Red litmus remains red in an acidic solution.",
+              "Step 4: Therefore only blue litmus shows a clear colour change."
+            ],
+            "final_answer": "Blue litmus turns red; red litmus stays red.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          },
+          {
+            "id": "acid-s-3",
+            "kind": "exercise",
+            "question": "Classify the following pH values as acidic, neutral, or basic: 3, 7, 11.",
+            "steps": [
+              "Step 1: pH below 7 is acidic, so pH 3 is acidic.",
+              "Step 2: pH equal to 7 is neutral.",
+              "Step 3: pH above 7 is basic, so pH 11 is basic."
+            ],
+            "final_answer": "pH 3 acidic, pH 7 neutral, pH 11 basic.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          },
+          {
+            "id": "acid-s-4",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the reaction of zinc with dilute hydrochloric acid and name the gas produced.",
+            "steps": [
+              "Step 1: Zinc displaces hydrogen from hydrochloric acid.",
+              "Step 2: Skeletal equation: Zn + HCl -> ZnCl2 + H2.",
+              "Step 3: Balance chlorine and hydrogen with 2HCl: Zn + 2HCl -> ZnCl2 + H2.",
+              "Step 4: The gas produced is hydrogen."
+            ],
+            "final_answer": "Zn + 2HCl -> ZnCl2 + H2; the gas is hydrogen.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          },
+          {
+            "id": "acid-s-5",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the reaction of sodium carbonate with dilute hydrochloric acid.",
+            "steps": [
+              "Step 1: Acid + carbonate -> salt + water + carbon dioxide.",
+              "Step 2: Skeletal equation: Na2CO3 + HCl -> NaCl + H2O + CO2.",
+              "Step 3: Balance sodium and chlorine with 2HCl and 2NaCl.",
+              "Step 4: Na2CO3 + 2HCl -> 2NaCl + H2O + CO2."
+            ],
+            "final_answer": "Na2CO3 + 2HCl -> 2NaCl + H2O + CO2.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          },
+          {
+            "id": "acid-s-6",
+            "kind": "exercise",
+            "question": "Write the balanced equation for the neutralisation of hydrochloric acid by sodium hydroxide.",
+            "steps": [
+              "Step 1: Acid + base -> salt + water.",
+              "Step 2: Skeletal equation: HCl + NaOH -> NaCl + H2O.",
+              "Step 3: Count atoms: H 2, Cl 1, Na 1, O 1 on both sides.",
+              "Step 4: The equation is already balanced."
+            ],
+            "final_answer": "HCl + NaOH -> NaCl + H2O.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Acids, Bases, and Indicators"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Board Practice - pH, Salts, and Everyday Applications - All problems solved",
+        "body": "This exercise section solves all 6 problems from Board Practice - pH, Salts, and Everyday Applications in Acids, Bases and Salts, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: acid-m-1, acid-m-2, acid-m-3, acid-m-4, acid-m-5, acid-m-6.",
+        "key_points": [
+          "All 6 problems from Board Practice - pH, Salts, and Everyday Applications are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Acids, Bases and Salts: for Board Practice - pH, Salts, and Everyday Applications, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "acid-m-1",
+            "kind": "exercise",
+            "question": "A turmeric stain on a white shirt turns red when soap is rubbed on it. Explain why.",
+            "steps": [
+              "Step 1: Turmeric is a natural indicator that is yellow in acidic or neutral conditions.",
+              "Step 2: Soap solution is basic because it contains hydroxide ions.",
+              "Step 3: In a basic medium, turmeric changes from yellow to red.",
+              "Step 4: The red colour shows that soap is basic."
+            ],
+            "final_answer": "Soap is basic, and turmeric turns red in a basic medium.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          },
+          {
+            "id": "acid-m-2",
+            "kind": "exercise",
+            "question": "Explain why tooth decay begins when the pH of the mouth falls below about 5.5.",
+            "steps": [
+              "Step 1: Tooth enamel is made of calcium phosphate, which can be attacked by acid.",
+              "Step 2: Bacteria in the mouth convert sugar into acids, lowering the pH.",
+              "Step 3: Below pH 5.5, the acid starts dissolving the enamel.",
+              "Step 4: Brushing with an alkaline toothpaste neutralises the acid and helps protect the enamel."
+            ],
+            "final_answer": "Acid produced by bacteria lowers mouth pH below 5.5 and dissolves enamel; brushing neutralises the acid.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          },
+          {
+            "id": "acid-m-3",
+            "kind": "exercise",
+            "question": "Write the balanced equation for sodium bicarbonate reacting with dilute hydrochloric acid. How would you test the gas produced?",
+            "steps": [
+              "Step 1: Acid + bicarbonate -> salt + water + carbon dioxide.",
+              "Step 2: NaHCO3 + HCl -> NaCl + H2O + CO2.",
+              "Step 3: Check atoms: Na 1, H 2, C 1, O 3, Cl 1 on both sides.",
+              "Step 4: Pass the gas through lime water; it turns milky, confirming carbon dioxide."
+            ],
+            "final_answer": "NaHCO3 + HCl -> NaCl + H2O + CO2; the gas turns lime water milky.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          },
+          {
+            "id": "acid-m-4",
+            "kind": "exercise",
+            "question": "What is water of crystallisation? Explain what happens when blue copper sulphate crystals are heated.",
+            "steps": [
+              "Step 1: Water of crystallisation is the fixed number of water molecules present in one formula unit of a crystal.",
+              "Step 2: Blue copper sulphate is CuSO4.5H2O, with five water molecules per formula unit.",
+              "Step 3: On heating, it loses the water of crystallisation and becomes white anhydrous CuSO4.",
+              "Step 4: Adding water to the white solid restores the blue colour."
+            ],
+            "final_answer": "Water of crystallisation is fixed water in a crystal; heating blue CuSO4.5H2O gives white anhydrous CuSO4.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          },
+          {
+            "id": "acid-m-5",
+            "kind": "exercise",
+            "question": "How is bleaching powder prepared? State two uses.",
+            "steps": [
+              "Step 1: Bleaching powder is prepared by passing chlorine gas over dry slaked lime.",
+              "Step 2: Ca(OH)2 + Cl2 -> CaOCl2 + H2O.",
+              "Step 3: It is used to bleach cotton and linen in the textile industry.",
+              "Step 4: It is also used to disinfect drinking water and make it safe."
+            ],
+            "final_answer": "Ca(OH)2 + Cl2 -> CaOCl2 + H2O; used for bleaching cloth and disinfecting water.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          },
+          {
+            "id": "acid-m-6",
+            "kind": "exercise",
+            "question": "What is baking soda? Write the equation for its heating and state two uses.",
+            "steps": [
+              "Step 1: Baking soda is sodium hydrogen carbonate, NaHCO3.",
+              "Step 2: On heating it decomposes: 2NaHCO3 -> Na2CO3 + H2O + CO2.",
+              "Step 3: It is used in baking because the released carbon dioxide makes the batter rise.",
+              "Step 4: It is also used as a mild antacid to neutralise excess stomach acid."
+            ],
+            "final_answer": "NaHCO3 is baking soda; 2NaHCO3 -> Na2CO3 + H2O + CO2; used in baking and as an antacid.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - pH, Salts, and Everyday Applications"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Application Practice - Industrial Salts and Calculations - All problems solved",
+        "body": "This exercise section solves all 6 problems from Application Practice - Industrial Salts and Calculations in Acids, Bases and Salts, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: acid-c-1, acid-c-2, acid-c-3, acid-c-4, acid-c-5, acid-c-6.",
+        "key_points": [
+          "All 6 problems from Application Practice - Industrial Salts and Calculations are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Acids, Bases and Salts: for Application Practice - Industrial Salts and Calculations, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "acid-c-1",
+            "kind": "exercise",
+            "question": "Describe how washing soda is obtained from baking soda. Write both equations and state two uses of washing soda.",
+            "steps": [
+              "Step 1: Heat baking soda to obtain sodium carbonate: 2NaHCO3 -> Na2CO3 + H2O + CO2.",
+              "Step 2: Dissolve the sodium carbonate in water and recrystallise it.",
+              "Step 3: On crystallisation, washing soda forms: Na2CO3 + 10H2O -> Na2CO3.10H2O.",
+              "Step 4: Washing soda is used for cleaning clothes and softening hard water.",
+              "Step 5: It is also used in the manufacture of glass, soap, and paper."
+            ],
+            "final_answer": "2NaHCO3 -> Na2CO3 + H2O + CO2; Na2CO3 + 10H2O -> Na2CO3.10H2O. Uses: cleaning, water softening, glass and paper manufacture.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          },
+          {
+            "id": "acid-c-2",
+            "kind": "exercise",
+            "question": "How is plaster of Paris prepared from gypsum? Write the equation, explain its setting action, and state why it is stored in a moisture-proof container.",
+            "steps": [
+              "Step 1: Gypsum is calcium sulphate dihydrate, CaSO4.2H2O.",
+              "Step 2: Heating gypsum to about 373 K gives plaster of Paris: 2(CaSO4.2H2O) -> 2(CaSO4.1/2H2O) + 3H2O.",
+              "Step 3: When mixed with water, plaster of Paris rehydrates and sets hard: CaSO4.1/2H2O + 1.5H2O -> CaSO4.2H2O.",
+              "Step 4: Moisture would start this setting reaction in the container itself.",
+              "Step 5: Therefore it is stored in a moisture-proof container to keep it as a usable powder."
+            ],
+            "final_answer": "Gypsum heated to 373 K gives CaSO4.1/2H2O; it sets with water back to CaSO4.2H2O, so it must be kept dry.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          },
+          {
+            "id": "acid-c-3",
+            "kind": "exercise",
+            "question": "Explain the chlor-alkali process. Write the overall balanced equation and state one use of each product.",
+            "steps": [
+              "Step 1: Concentrated sodium chloride solution (brine) is electrolysed.",
+              "Step 2: Chlorine is produced at the anode, hydrogen at the cathode, and sodium hydroxide in the solution.",
+              "Step 3: Overall equation: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2.",
+              "Step 4: Sodium hydroxide is used to make soap and paper.",
+              "Step 5: Chlorine is used to disinfect water, and hydrogen is used to make ammonia for fertilisers."
+            ],
+            "final_answer": "2NaCl + 2H2O -> 2NaOH + Cl2 + H2; uses: NaOH in soap, Cl2 in water treatment, H2 in ammonia.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          },
+          {
+            "id": "acid-c-4",
+            "kind": "exercise",
+            "question": "Calcium hydroxide reacts with hydrochloric acid: Ca(OH)2 + 2HCl -> CaCl2 + 2H2O. How many moles of HCl are needed to neutralise 0.50 mol of Ca(OH)2?",
+            "steps": [
+              "Step 1: The balanced equation shows that 1 mol of Ca(OH)2 reacts with 2 mol of HCl.",
+              "Step 2: The mole ratio HCl : Ca(OH)2 is 2 : 1.",
+              "Step 3: Moles of HCl = 2 x moles of Ca(OH)2.",
+              "Step 4: Moles of HCl = 2 x 0.50 = 1.0 mol.",
+              "Step 5: Therefore 1.0 mol of HCl is required."
+            ],
+            "final_answer": "1.0 mol of HCl is needed to neutralise 0.50 mol of Ca(OH)2.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          },
+          {
+            "id": "acid-c-5",
+            "kind": "exercise",
+            "question": "A white salt X is used in baking. It reacts with dilute acid to release a gas that turns lime water milky. Identify X, write the reaction with hydrochloric acid, and state one other use of X.",
+            "steps": [
+              "Step 1: The gas that turns lime water milky is carbon dioxide.",
+              "Step 2: A baking salt that releases carbon dioxide with acid is sodium hydrogen carbonate, NaHCO3.",
+              "Step 3: Therefore X is baking soda, NaHCO3.",
+              "Step 4: NaHCO3 + HCl -> NaCl + H2O + CO2.",
+              "Step 5: Baking soda is also used as a mild antacid and in fire extinguishers."
+            ],
+            "final_answer": "X is NaHCO3; NaHCO3 + HCl -> NaCl + H2O + CO2; it is also used as an antacid.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          },
+          {
+            "id": "acid-c-6",
+            "kind": "exercise",
+            "question": "A farmer finds that the soil pH is 4. Explain why the soil is unsuitable for many crops and how adding slaked lime helps. Write the neutralisation equation with sulphuric acid in the soil.",
+            "steps": [
+              "Step 1: pH 4 means the soil is strongly acidic.",
+              "Step 2: Most crops grow best in soil close to neutral, so strong acidity reduces nutrient availability and crop growth.",
+              "Step 3: Slaked lime, Ca(OH)2, is a base that neutralises the excess acid.",
+              "Step 4: Ca(OH)2 + H2SO4 -> CaSO4 + 2H2O.",
+              "Step 5: The soil pH rises toward neutral, improving conditions for crops."
+            ],
+            "final_answer": "The soil is too acidic; Ca(OH)2 neutralises it: Ca(OH)2 + H2SO4 -> CaSO4 + 2H2O, raising the pH.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Industrial Salts and Calculations"
+          }
+        ]
       }
     ],
     "formula_sheet": [

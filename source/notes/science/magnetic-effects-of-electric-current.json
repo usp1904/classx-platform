@@ -56,6 +56,412 @@
           "Fuse/MCB in series with live wire melts or trips on overcurrent."
         ],
         "memory_hook": "Live brings power, neutral returns it, earth carries faults away — parallel keeps every appliance independent."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Magnetic Effects of Electric Current - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Magnetic Effects of Electric Current. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Right-hand thumb rule; Solenoid and electromagnet; Fleming's left-hand rule; Electric motor; Electromagnetic induction and generator.",
+        "key_points": [
+          "All 5 worked examples from Magnetic Effects of Electric Current are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Magnetic Effects of Electric Current: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-mag-1",
+            "kind": "worked_example",
+            "question": "A straight wire carries current vertically upward in the plane of the page. Find the direction of the magnetic field at a point to the right of the wire.",
+            "steps": [
+              "Step 1: Point the right thumb upward along the direction of the current.",
+              "Step 2: Curl the fingers of the right hand around the wire.",
+              "Step 3: On the right side of the wire, the curled fingers point into the page.",
+              "Step 4: Therefore the magnetic field at that point is directed into the page."
+            ],
+            "final_answer": "The magnetic field is directed into the page at the point to the right of the wire.",
+            "topic": "Right-hand thumb rule",
+            "title": "Field direction around a straight wire",
+            "board_tip": "Draw the wire as a straight line and mark the current arrow. Then draw one circular field line and put an arrowhead into the page on the right side."
+          },
+          {
+            "id": "we-mag-2",
+            "kind": "worked_example",
+            "question": "A solenoid is held horizontally. When viewed from its left end, the current appears to flow anticlockwise. Identify the magnetic polarity of the left end and state two ways to increase the strength of the electromagnet.",
+            "steps": [
+              "Step 1: Use the right-hand rule for a solenoid: curl the fingers in the direction of the current and the thumb points toward the north pole.",
+              "Step 2: An anticlockwise current viewed from the left end makes the thumb point toward that end.",
+              "Step 3: Therefore the left end acts as the north pole and the right end as the south pole.",
+              "Step 4: Increase the current, increase the number of turns, or use a soft iron core to strengthen the electromagnet."
+            ],
+            "final_answer": "The left end is the north pole. Strength increases with more current, more turns, or a soft iron core.",
+            "topic": "Solenoid and electromagnet",
+            "title": "Poles of a current-carrying solenoid",
+            "board_tip": "Remember the viewing rule: anticlockwise current seen from an end makes that end north; clockwise makes it south."
+          },
+          {
+            "id": "we-mag-3",
+            "kind": "worked_example",
+            "question": "A straight conductor carries conventional current toward the right of the page. The magnetic field is directed into the page. Find the direction of the force on the conductor.",
+            "steps": [
+              "Step 1: Stretch the forefinger, middle finger, and thumb of the left hand mutually perpendicular.",
+              "Step 2: Point the forefinger into the page to represent the magnetic field.",
+              "Step 3: Point the middle finger toward the right to represent the conventional current.",
+              "Step 4: The thumb then points vertically upward, so the force is upward."
+            ],
+            "final_answer": "The force on the conductor acts vertically upward.",
+            "topic": "Fleming's left-hand rule",
+            "title": "Force on a conductor using Fleming's left-hand rule",
+            "board_tip": "Always label field, current, and force on the diagram. Use conventional current, not electron flow, in Fleming's rule."
+          },
+          {
+            "id": "we-mag-4",
+            "kind": "worked_example",
+            "question": "Explain why a simple DC motor uses a split ring commutator and what would happen if the split ring were replaced by two full slip rings.",
+            "steps": [
+              "Step 1: In a motor, the current-carrying coil experiences forces that produce rotation.",
+              "Step 2: After half a rotation, the sides of the coil change their positions relative to the magnetic field, so the direction of the force on each side would reverse.",
+              "Step 3: The split ring reverses the current in the coil at that instant, so the force direction reverses and the coil keeps turning the same way.",
+              "Step 4: With full slip rings, the current would not reverse every half turn, so the coil would stop after half a rotation or oscillate instead of rotating continuously."
+            ],
+            "final_answer": "The split ring reverses the coil current every half turn, maintaining torque in one direction; slip rings would not reverse it, so continuous rotation would fail.",
+            "topic": "Electric motor",
+            "title": "Why a DC motor needs a split ring",
+            "board_tip": "Link the split ring to the reversal of current, not to the reversal of the magnetic field."
+          },
+          {
+            "id": "we-mag-5",
+            "kind": "worked_example",
+            "question": "A coil rotates in a uniform magnetic field. Explain how an emf is induced and why the output of an AC generator reverses direction, while a DC generator gives unidirectional current.",
+            "steps": [
+              "Step 1: As the coil rotates, the magnetic flux linked with it changes continuously.",
+              "Step 2: According to electromagnetic induction, this changing flux induces an emf in the coil.",
+              "Step 3: After every half rotation, the sides of the coil move in the opposite direction relative to the field, so the induced current reverses; this gives alternating current.",
+              "Step 4: In a DC generator, a split ring commutator reverses the connections every half turn, so the external circuit receives current in one direction."
+            ],
+            "final_answer": "Changing flux induces emf; the coil reverses direction every half turn, giving AC. A split ring commutator in a DC generator makes the external current unidirectional.",
+            "topic": "Electromagnetic induction and generator",
+            "title": "AC and DC generators",
+            "board_tip": "Do not confuse the commutator of a motor with that of a generator. Both reverse connections, but the motor uses it to keep torque one-way and the generator uses it to keep output one-way."
+          }
+        ]
+      },
+      {
+        "id": "exercise_simple_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Foundation Practice - Magnetic Field and Current - All problems solved",
+        "body": "This exercise section solves all 6 problems from Foundation Practice - Magnetic Field and Current in Magnetic Effects of Electric Current, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mag-s-1, mag-s-2, mag-s-3, mag-s-4, mag-s-5, mag-s-6.",
+        "key_points": [
+          "All 6 problems from Foundation Practice - Magnetic Field and Current are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Magnetic Effects of Electric Current: for Foundation Practice - Magnetic Field and Current, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mag-s-1",
+            "kind": "exercise",
+            "question": "Define magnetic field. State two properties of magnetic field lines.",
+            "steps": [
+              "Step 1: A magnetic field is the region around a magnet or current-carrying conductor where its magnetic force can be detected.",
+              "Step 2: Outside a magnet, field lines run from the north pole to the south pole.",
+              "Step 3: Field lines never intersect, and their tangent gives the field direction."
+            ],
+            "final_answer": "Magnetic field is the region of magnetic force; field lines run N to S outside a magnet and never cross.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          },
+          {
+            "id": "mag-s-2",
+            "kind": "exercise",
+            "question": "A straight wire carries current from south to north. Using the right-hand thumb rule, state the direction of the magnetic field at a point east of the wire.",
+            "steps": [
+              "Step 1: Point the right thumb from south to north along the current.",
+              "Step 2: Curl the fingers around the wire.",
+              "Step 3: On the east side, the fingers point vertically downward.",
+              "Step 4: Hence the field is directed vertically downward."
+            ],
+            "final_answer": "The magnetic field points vertically downward at the point east of the wire.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          },
+          {
+            "id": "mag-s-3",
+            "kind": "exercise",
+            "question": "Why does a current-carrying solenoid behave like a bar magnet?",
+            "steps": [
+              "Step 1: Each turn of the solenoid produces a magnetic field like a circular loop.",
+              "Step 2: The fields of all turns add up along the axis of the solenoid.",
+              "Step 3: One end becomes a north pole and the other a south pole.",
+              "Step 4: The external field pattern is therefore similar to that of a bar magnet."
+            ],
+            "final_answer": "The combined fields of its turns give the solenoid two poles and an external field like a bar magnet.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          },
+          {
+            "id": "mag-s-4",
+            "kind": "exercise",
+            "question": "State Fleming's left-hand rule.",
+            "steps": [
+              "Step 1: Stretch the forefinger, middle finger, and thumb of the left hand mutually perpendicular.",
+              "Step 2: Point the forefinger along the magnetic field.",
+              "Step 3: Point the middle finger along the conventional current.",
+              "Step 4: The thumb then gives the direction of the force on the conductor."
+            ],
+            "final_answer": "Field along forefinger, current along middle finger, force along thumb of the left hand.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          },
+          {
+            "id": "mag-s-5",
+            "kind": "exercise",
+            "question": "What is electromagnetic induction?",
+            "steps": [
+              "Step 1: Electromagnetic induction is the production of an emf or current due to a changing magnetic field.",
+              "Step 2: It occurs when a magnet and coil move relative to each other.",
+              "Step 3: It also occurs when the current in a nearby coil changes.",
+              "Step 4: The induced current lasts only while the magnetic flux is changing."
+            ],
+            "final_answer": "Electromagnetic induction is the production of emf or current by a changing magnetic flux.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          },
+          {
+            "id": "mag-s-6",
+            "kind": "exercise",
+            "question": "What is the purpose of a fuse in a domestic circuit?",
+            "steps": [
+              "Step 1: A fuse is connected in series in the live wire.",
+              "Step 2: It contains a thin wire of low melting point.",
+              "Step 3: If the current exceeds the safe value, the wire melts and breaks the circuit.",
+              "Step 4: This prevents damage to appliances and reduces the risk of fire."
+            ],
+            "final_answer": "A fuse melts and breaks the circuit when current is too high, protecting appliances and wiring.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "Foundation Practice - Magnetic Field and Current"
+          }
+        ]
+      },
+      {
+        "id": "exercise_medium_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Board Practice - Rules, Motors, and Generators - All problems solved",
+        "body": "This exercise section solves all 6 problems from Board Practice - Rules, Motors, and Generators in Magnetic Effects of Electric Current, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mag-m-1, mag-m-2, mag-m-3, mag-m-4, mag-m-5, mag-m-6.",
+        "key_points": [
+          "All 6 problems from Board Practice - Rules, Motors, and Generators are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Magnetic Effects of Electric Current: for Board Practice - Rules, Motors, and Generators, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mag-m-1",
+            "kind": "exercise",
+            "question": "Draw the magnetic field lines around a bar magnet and state three conclusions that can be drawn from the pattern.",
+            "steps": [
+              "Step 1: Draw field lines from the north pole to the south pole outside the magnet and continue them inside from south to north.",
+              "Step 2: The lines are crowded near the poles, showing that the field is strongest there.",
+              "Step 3: The lines are farther apart near the middle, showing a weaker field.",
+              "Step 4: No two field lines cross, and each line is a closed loop."
+            ],
+            "final_answer": "Field is strongest at poles, weaker away from them, and field lines are closed loops that never intersect.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          },
+          {
+            "id": "mag-m-2",
+            "kind": "exercise",
+            "question": "List three ways to increase the strength of an electromagnet.",
+            "steps": [
+              "Step 1: Increase the current through the coil.",
+              "Step 2: Increase the number of turns of the coil.",
+              "Step 3: Use a soft iron core instead of air inside the solenoid.",
+              "Step 4: These changes increase the magnetic field produced by the electromagnet."
+            ],
+            "final_answer": "Increase current, increase turns, and use a soft iron core.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          },
+          {
+            "id": "mag-m-3",
+            "kind": "exercise",
+            "question": "When is the force on a current-carrying conductor in a magnetic field maximum and when is it zero?",
+            "steps": [
+              "Step 1: The force depends on the angle between the current and the magnetic field.",
+              "Step 2: It is maximum when the conductor is perpendicular to the field.",
+              "Step 3: It is zero when the conductor is parallel to the field.",
+              "Step 4: In general, the force is proportional to the component of current perpendicular to the field."
+            ],
+            "final_answer": "Maximum when current is perpendicular to the field; zero when it is parallel.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          },
+          {
+            "id": "mag-m-4",
+            "kind": "exercise",
+            "question": "Explain the function of the split ring in a simple electric motor.",
+            "steps": [
+              "Step 1: The split ring is a commutator connected to the ends of the coil.",
+              "Step 2: It reverses the direction of current in the coil every half rotation.",
+              "Step 3: This reversal keeps the torque in the same direction.",
+              "Step 4: As a result, the coil continues to rotate continuously."
+            ],
+            "final_answer": "The split ring reverses coil current every half turn so that the motor keeps rotating in one direction.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          },
+          {
+            "id": "mag-m-5",
+            "kind": "exercise",
+            "question": "Distinguish between an AC generator and a DC generator.",
+            "steps": [
+              "Step 1: An AC generator uses two slip rings, while a DC generator uses a split ring commutator.",
+              "Step 2: The current in the coil of an AC generator reverses every half rotation.",
+              "Step 3: Slip rings carry this alternating current to the external circuit.",
+              "Step 4: The split ring in a DC generator reverses connections so the external current stays unidirectional."
+            ],
+            "final_answer": "AC generator uses slip rings and gives alternating current; DC generator uses a split ring commutator and gives unidirectional current.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          },
+          {
+            "id": "mag-m-6",
+            "kind": "exercise",
+            "question": "Why are domestic appliances connected in parallel, and why is the switch placed in the live wire?",
+            "steps": [
+              "Step 1: In parallel, each appliance receives the full supply voltage.",
+              "Step 2: Each appliance can be switched on or off independently, and a fault in one does not stop the others.",
+              "Step 3: The switch is placed in the live wire so that when it is off, the appliance is disconnected from the high potential.",
+              "Step 4: This reduces the risk of shock during maintenance."
+            ],
+            "final_answer": "Parallel connection gives full voltage and independent operation; the live-wire switch isolates the appliance from high potential.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "Board Practice - Rules, Motors, and Generators"
+          }
+        ]
+      },
+      {
+        "id": "exercise_complex_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Application Practice - Devices, Safety, and Calculations - All problems solved",
+        "body": "This exercise section solves all 6 problems from Application Practice - Devices, Safety, and Calculations in Magnetic Effects of Electric Current, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: mag-c-1, mag-c-2, mag-c-3, mag-c-4, mag-c-5, mag-c-6.",
+        "key_points": [
+          "All 6 problems from Application Practice - Devices, Safety, and Calculations are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Magnetic Effects of Electric Current: for Application Practice - Devices, Safety, and Calculations, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "mag-c-1",
+            "kind": "exercise",
+            "question": "Describe Oersted's experiment and explain what it proved about the relationship between electricity and magnetism.",
+            "steps": [
+              "Step 1: Oersted placed a magnetic compass near a straight wire carrying current.",
+              "Step 2: When current was switched on, the compass needle deflected from its original position.",
+              "Step 3: Reversing the current reversed the direction of deflection.",
+              "Step 4: The deflection showed that the current produced a magnetic field around the wire.",
+              "Step 5: This established that electric current has a magnetic effect."
+            ],
+            "final_answer": "A current-carrying wire deflects a compass needle, proving that current produces a magnetic field.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          },
+          {
+            "id": "mag-c-2",
+            "kind": "exercise",
+            "question": "Compare an electromagnet with a permanent magnet, giving two advantages of an electromagnet for use in a scrap-yard crane.",
+            "steps": [
+              "Step 1: A permanent magnet is always magnetic; an electromagnet is magnetic only while current flows.",
+              "Step 2: The strength of an electromagnet can be changed by changing the current or number of turns.",
+              "Step 3: Its polarity can be reversed by reversing the current.",
+              "Step 4: In a crane, the electromagnet can be switched on to lift iron and switched off to release it.",
+              "Step 5: This makes handling quick and avoids the need to pull the load away from a permanent magnet."
+            ],
+            "final_answer": "An electromagnet can be switched on and off and its strength controlled, which makes loading and unloading scrap iron easy.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          },
+          {
+            "id": "mag-c-3",
+            "kind": "exercise",
+            "question": "Compare an electric motor and an electric generator in terms of energy conversion, driving rule, and the rule used to find the direction of the main quantity.",
+            "steps": [
+              "Step 1: A motor converts electrical energy into mechanical energy.",
+              "Step 2: In a motor, current is supplied to a coil in a magnetic field, producing a force.",
+              "Step 3: A generator converts mechanical energy into electrical energy.",
+              "Step 4: In a generator, motion of a coil in a magnetic field changes the flux and induces an emf.",
+              "Step 5: The motor uses Fleming's left-hand rule for the force, while the generator uses Fleming's right-hand rule for the induced current."
+            ],
+            "final_answer": "Motor: electrical to mechanical, left-hand rule. Generator: mechanical to electrical, right-hand rule.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          },
+          {
+            "id": "mag-c-4",
+            "kind": "exercise",
+            "question": "An electric iron rated 2000 W is used on a 220 V supply. Calculate the current drawn and choose a suitable fuse rating from 5 A, 10 A, and 15 A. Justify the choice.",
+            "steps": [
+              "Step 1: Use P = V x I.",
+              "Step 2: I = P / V = 2000 / 220 A.",
+              "Step 3: I = 9.09 A approximately.",
+              "Step 4: A 5 A fuse would melt during normal operation because 9.09 A is larger.",
+              "Step 5: A 10 A fuse or a 15 A fuse can carry the current; the 10 A fuse is the closest suitable rating, while the 15 A fuse gives more margin and is often used for high-power appliances."
+            ],
+            "final_answer": "Current is about 9.1 A. Use a 10 A fuse (or 15 A from the given choices) because a 5 A fuse is too small.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          },
+          {
+            "id": "mag-c-5",
+            "kind": "exercise",
+            "question": "A coil is moved quickly into a magnetic field and then held stationary inside it. State when a current is induced and how the induced current can be increased.",
+            "steps": [
+              "Step 1: A current is induced while the magnetic flux through the coil is changing.",
+              "Step 2: While the coil is moving into the field, the flux changes and a current flows.",
+              "Step 3: When the coil is held stationary inside the field, the flux does not change, so no current is induced.",
+              "Step 4: The induced current can be increased by moving the coil faster, using more turns, or using a stronger magnetic field.",
+              "Step 5: A faster change of flux gives a larger induced emf."
+            ],
+            "final_answer": "Current flows only during motion; increase it with faster motion, more turns, or a stronger field.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          },
+          {
+            "id": "mag-c-6",
+            "kind": "exercise",
+            "question": "Explain why a short circuit causes excessive current and how a fuse and earthing protect a domestic circuit.",
+            "steps": [
+              "Step 1: A short circuit occurs when the live and neutral wires touch directly, giving a path of very low resistance.",
+              "Step 2: According to I = V / R, a very small resistance causes a very large current.",
+              "Step 3: The large current heats the wires and can cause a fire.",
+              "Step 4: A fuse in the live wire melts and breaks the circuit when the current exceeds its rating.",
+              "Step 5: Earthing connects metal appliance bodies to the earth, so leakage current flows safely to the ground instead of through a user."
+            ],
+            "final_answer": "A short circuit lowers resistance and raises current; the fuse breaks the circuit, and earthing diverts leakage current to the ground.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "Application Practice - Devices, Safety, and Calculations"
+          }
+        ]
       }
     ],
     "formula_sheet": [

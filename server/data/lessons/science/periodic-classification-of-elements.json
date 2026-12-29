@@ -1473,6 +1473,449 @@
           "Trends plus exceptions give full marks."
         ],
         "memory_hook": "Learn the trend, then name the exception—hydrogen and the noble gases are the classic two."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Periodic Classification of Elements - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Periodic Classification of Elements. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Using Dobereiner's triad to find the middle atomic mass; Explaining the argon-potassium anomaly; Finding period, group, and valency from atomic number; Comparing atomic radius and metallic character across a period; Testing Dobereiner's law with the halogen triad.",
+        "key_points": [
+          "All 5 worked examples from Periodic Classification of Elements are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Periodic Classification of Elements: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-periodic-1",
+            "kind": "worked_example",
+            "question": "Lithium (atomic mass 7) and potassium (atomic mass 39) form a Dobereiner triad with sodium. Calculate the expected atomic mass of sodium and state whether the triad supports Dobereiner's law.",
+            "steps": [
+              "Step 1: Dobereiner's law states that in a triad the atomic mass of the middle element is approximately the mean of the other two.",
+              "Step 2: Expected atomic mass of sodium = (7 + 39) ÷ 2.",
+              "Step 3: (7 + 39) = 46, and 46 ÷ 2 = 23.",
+              "Step 4: The actual atomic mass of sodium is about 23, so the prediction is accurate.",
+              "Step 5: The triad supports Dobereiner's law, but only a few such triads exist, which limits the law."
+            ],
+            "final_answer": "Expected atomic mass of sodium = 23; the Li-Na-K triad supports Dobereiner's law, though the law applies to very few triads.",
+            "topic": "Using Dobereiner's triad to find the middle atomic mass",
+            "title": "Using Dobereiner's triad to find the middle atomic mass",
+            "board_tip": "Show the averaging calculation clearly; one mark is usually for the formula and one for the result.",
+            "exam_tip": "Dobereiner's law is approximate and limited, so do not claim it applies to all elements.",
+            "speed_mode": "Middle mass = average of the two outer masses.",
+            "competitive_shortcut": "Known triads: Li-Na-K (7, 23, 39), Ca-Sr-Ba (40, 88, 137), Cl-Br-I (35.5, 80, 127)."
+          },
+          {
+            "id": "we-periodic-2",
+            "kind": "worked_example",
+            "question": "Argon has atomic mass 39.9 and potassium has atomic mass 39.1, yet argon is placed before potassium in the modern periodic table. Explain why Mendeleev had to place argon before potassium and how the modern table justifies this order.",
+            "steps": [
+              "Step 1: Strict ordering by atomic mass would place potassium (39.1) before argon (39.9).",
+              "Step 2: But argon is a noble gas with a full outer shell, while potassium is a highly reactive alkali metal; their chemical properties are completely different.",
+              "Step 3: To keep chemically similar elements in the same group, Mendeleev placed argon before potassium, creating an anomaly in the mass order.",
+              "Step 4: The modern table orders elements by atomic number: argon has Z = 18 and potassium has Z = 19.",
+              "Step 5: Therefore argon naturally comes before potassium, and the anomaly disappears.",
+              "Step 6: The same reasoning resolves the cobalt-nickel pair, where Co (Z = 27) precedes Ni (Z = 28)."
+            ],
+            "final_answer": "Mendeleev reversed the mass order to keep chemical families together; the modern table places Ar (Z = 18) before K (Z = 19) by atomic number, so the anomaly vanishes.",
+            "topic": "Explaining the argon-potassium anomaly",
+            "title": "Explaining the argon-potassium anomaly",
+            "board_tip": "State both the Mendeleev compromise and the modern atomic-number solution; the comparison earns full marks.",
+            "exam_tip": "Do not say Mendeleev was wrong about argon. He made a deliberate adjustment, but his basis could not explain it.",
+            "speed_mode": "Ar/K anomaly: mass says K first, chemistry says Ar first; atomic number says Ar (18) first.",
+            "competitive_shortcut": "Modern anomalies are resolved by Z, not by mass. Remember Ar 18/K 19 and Co 27/Ni 28."
+          },
+          {
+            "id": "we-periodic-3",
+            "kind": "worked_example",
+            "question": "An element has atomic number 17. Write its electronic configuration and determine its period, group, valency, and whether it is a metal or a non-metal.",
+            "steps": [
+              "Step 1: The atomic number 17 means there are 17 electrons.",
+              "Step 2: Fill the shells: 2 in the first, 8 in the second, and 7 in the third, so the configuration is 2, 8, 7.",
+              "Step 3: Three shells means the element is in period 3.",
+              "Step 4: Seven valence electrons place it in group 17, the halogen group.",
+              "Step 5: It needs one electron to complete its octet, so its valency is 1.",
+              "Step 6: With seven valence electrons and a strong tendency to gain one, the element is a non-metal; it is chlorine."
+            ],
+            "final_answer": "Configuration 2, 8, 7; period 3; group 17; valency 1; non-metal (chlorine).",
+            "topic": "Finding period, group, and valency from atomic number",
+            "title": "Finding period, group, and valency from atomic number",
+            "board_tip": "Write the configuration first. Period equals the number of shells, and group follows from the valence electrons.",
+            "exam_tip": "For groups 13 to 17, group number is not simply the number of valence electrons; group 17 has 7 valence electrons, not 17.",
+            "speed_mode": "Shells = period, valence electrons = group for main-group elements, valency = 8 minus valence electrons for non-metals.",
+            "competitive_shortcut": "Z = 17 gives Cl: period 3, group 17, valency 1, and it forms Cl- by gaining one electron."
+          },
+          {
+            "id": "we-periodic-4",
+            "kind": "worked_example",
+            "question": "Arrange Na, Mg, Al, Si, P, S, and Cl in order of decreasing atomic radius and in order of increasing metallic character. Explain the trends.",
+            "steps": [
+              "Step 1: All seven elements are in period 3, so their outer electrons are in the same shell.",
+              "Step 2: Nuclear charge increases from Na to Cl, so the outer electrons are pulled closer and the atomic radius decreases.",
+              "Step 3: Decreasing atomic radius order: Na > Mg > Al > Si > P > S > Cl.",
+              "Step 4: Metallic character decreases as the tendency to lose electrons decreases across the period.",
+              "Step 5: Increasing metallic character order is the reverse: Cl < S < P < Si < Al < Mg < Na.",
+              "Step 6: Sodium is the most metallic and chlorine is the most non-metallic of the set."
+            ],
+            "final_answer": "Decreasing radius: Na > Mg > Al > Si > P > S > Cl. Increasing metallic character: Cl < S < P < Si < Al < Mg < Na.",
+            "topic": "Comparing atomic radius and metallic character across a period",
+            "title": "Comparing atomic radius and metallic character across a period",
+            "board_tip": "Mention that all are in the same period and that nuclear charge increases while the shell number stays the same.",
+            "exam_tip": "Do not reverse the two orders. Radius and metallic character both decrease left to right, so their increasing order is right to left.",
+            "speed_mode": "Left to right in a period: radius down, metallic character down, non-metallic character up.",
+            "competitive_shortcut": "Across a period, effective nuclear charge rises and radius falls; down a group, new shells dominate and radius rises."
+          },
+          {
+            "id": "we-periodic-5",
+            "kind": "worked_example",
+            "question": "Chlorine (35.5), bromine (80), and iodine (127) form a triad. Calculate the atomic mass predicted for bromine from chlorine and iodine, compare it with the actual value, and comment on Dobereiner's law.",
+            "steps": [
+              "Step 1: In a Dobereiner triad, the middle atomic mass should be the average of the outer two.",
+              "Step 2: Predicted mass of bromine = (35.5 + 127) ÷ 2.",
+              "Step 3: 35.5 + 127 = 162.5, and 162.5 ÷ 2 = 81.25.",
+              "Step 4: The actual atomic mass of bromine is about 80, which is close to 81.25 but not exact.",
+              "Step 5: The triad supports the general idea of a periodic relationship but shows that Dobereiner's law is only approximate.",
+              "Step 6: Because only a few such triads exist, the law could not organise all elements."
+            ],
+            "final_answer": "Predicted mass of Br = 81.25; actual value is about 80. The close match supports Dobereiner's law approximately, but the law is limited to a few triads.",
+            "topic": "Testing Dobereiner's law with the halogen triad",
+            "title": "Testing Dobereiner's law with the halogen triad",
+            "board_tip": "Show the substitution and the average, then state both the agreement and the deviation.",
+            "exam_tip": "A close value is not an exact value. Call the law approximate, not exact.",
+            "speed_mode": "Average the outer masses and compare with the middle one.",
+            "competitive_shortcut": "Cl-Br-I also illustrates that all three are halogens, so chemical similarity is strong even when the mass rule is imperfect."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 5.1 — Early Classification and Periodic Laws - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 5.1 — Early Classification and Periodic Laws in Periodic Classification of Elements, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: periodic-ex1-1, periodic-ex1-2, periodic-ex1-3, periodic-ex1-4, periodic-ex1-5, periodic-ex1-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 5.1 — Early Classification and Periodic Laws are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Periodic Classification of Elements: for NCERT Exercise 5.1 — Early Classification and Periodic Laws, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "periodic-ex1-1",
+            "kind": "exercise",
+            "question": "State Dobereiner's law of triads with one example.",
+            "steps": [
+              "Step 1: Dobereiner arranged elements with similar properties in groups of three called triads.",
+              "Step 2: In a triad, the atomic mass of the middle element is approximately the average of the other two.",
+              "Step 3: Example: lithium (7), sodium (23), and potassium (39); the average of 7 and 39 is 23.",
+              "Step 4: The law worked only for a few triads, so it could not classify all elements."
+            ],
+            "final_answer": "In a triad, the middle atomic mass is about the mean of the other two, as in Li (7), Na (23), K (39).",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          },
+          {
+            "id": "periodic-ex1-2",
+            "kind": "exercise",
+            "question": "State Newlands' law of octaves.",
+            "steps": [
+              "Step 1: Newlands arranged the known elements in order of increasing atomic mass.",
+              "Step 2: He observed that every eighth element had properties similar to the first, like the eighth note of a musical scale.",
+              "Step 3: He called this pattern the law of octaves.",
+              "Step 4: The pattern held only up to calcium and did not apply to heavier elements."
+            ],
+            "final_answer": "Newlands' law of octaves states that every eighth element, when arranged by increasing atomic mass, resembles the first.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          },
+          {
+            "id": "periodic-ex1-3",
+            "kind": "exercise",
+            "question": "State Mendeleev's periodic law.",
+            "steps": [
+              "Step 1: Mendeleev arranged the elements in order of increasing atomic mass.",
+              "Step 2: He found that elements with similar properties appeared at regular intervals.",
+              "Step 3: He stated that the properties of elements are a periodic function of their atomic mass.",
+              "Step 4: His table left gaps for undiscovered elements and predicted their properties."
+            ],
+            "final_answer": "Mendeleev's periodic law: the properties of elements are a periodic function of their atomic mass.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          },
+          {
+            "id": "periodic-ex1-4",
+            "kind": "exercise",
+            "question": "State the modern periodic law and name the property on which the modern table is based.",
+            "steps": [
+              "Step 1: Moseley showed that atomic number, not atomic mass, is the fundamental property of an element.",
+              "Step 2: The modern periodic law states that the properties of elements are a periodic function of their atomic number.",
+              "Step 3: The modern table is therefore arranged by increasing atomic number.",
+              "Step 4: This removes anomalies such as the Ar/K and Co/Ni mass-order reversals."
+            ],
+            "final_answer": "Modern periodic law: properties are a periodic function of atomic number; the table is based on atomic number.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          },
+          {
+            "id": "periodic-ex1-5",
+            "kind": "exercise",
+            "question": "How many periods and groups are there in the modern periodic table?",
+            "steps": [
+              "Step 1: The modern periodic table is arranged in horizontal rows called periods.",
+              "Step 2: There are 7 periods.",
+              "Step 3: The vertical columns are called groups.",
+              "Step 4: There are 18 groups."
+            ],
+            "final_answer": "The modern periodic table has 7 periods and 18 groups.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          },
+          {
+            "id": "periodic-ex1-6",
+            "kind": "exercise",
+            "question": "Why is hydrogen placed separately in the modern periodic table?",
+            "steps": [
+              "Step 1: Hydrogen has one valence electron, like the alkali metals of group 1.",
+              "Step 2: It can lose one electron to form H+, which resembles alkali-metal behaviour.",
+              "Step 3: It can also gain one electron to form H-, which resembles halogen behaviour.",
+              "Step 4: Hydrogen is a non-metal gas and forms covalent bonds, so it does not fit completely in either group.",
+              "Step 5: Therefore it is placed separately above the table rather than inside group 1 or group 17."
+            ],
+            "final_answer": "Hydrogen resembles both alkali metals and halogens, so it is placed separately.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 5.1 — Early Classification and Periodic Laws"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 5.2 — Limitations, Position, and Trends - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 5.2 — Limitations, Position, and Trends in Periodic Classification of Elements, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: periodic-ex2-1, periodic-ex2-2, periodic-ex2-3, periodic-ex2-4, periodic-ex2-5, periodic-ex2-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 5.2 — Limitations, Position, and Trends are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Periodic Classification of Elements: for NCERT Exercise 5.2 — Limitations, Position, and Trends, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "periodic-ex2-1",
+            "kind": "exercise",
+            "question": "State any three limitations of Mendeleev's periodic table.",
+            "steps": [
+              "Step 1: Mendeleev could not explain the position of hydrogen, which resembles both alkali metals and halogens.",
+              "Step 2: His table could not accommodate isotopes, because isotopes of an element have different atomic masses but the same chemical properties.",
+              "Step 3: Some pairs, such as Ar/K and Co/Ni, had to be placed out of strict atomic-mass order to keep similar elements together.",
+              "Step 4: Lanthanides and actinides did not fit naturally into the main table and were difficult to place.",
+              "Step 5: The table could not explain the underlying cause of periodicity."
+            ],
+            "final_answer": "Limitations include hydrogen's position, isotopes, mass-order anomalies such as Ar/K, and the placement of lanthanides and actinides.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          },
+          {
+            "id": "periodic-ex2-2",
+            "kind": "exercise",
+            "question": "An element has atomic number 12. Write its electronic configuration and determine its period, group, valency, and type (metal or non-metal).",
+            "steps": [
+              "Step 1: Atomic number 12 means 12 electrons.",
+              "Step 2: The configuration is 2, 8, 2.",
+              "Step 3: Three shells mean period 3.",
+              "Step 4: Two valence electrons place it in group 2.",
+              "Step 5: It loses two electrons to complete its octet, so its valency is 2.",
+              "Step 6: It is a metal; the element is magnesium."
+            ],
+            "final_answer": "Configuration 2, 8, 2; period 3; group 2; valency 2; metal (magnesium).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          },
+          {
+            "id": "periodic-ex2-3",
+            "kind": "exercise",
+            "question": "Arrange lithium, sodium, and potassium in increasing order of atomic radius and explain the order.",
+            "steps": [
+              "Step 1: Lithium, sodium, and potassium are in group 1 and lie one below the other.",
+              "Step 2: Moving down a group adds a new electron shell, so the outer electron is farther from the nucleus.",
+              "Step 3: The increasing number of shells outweighs the increase in nuclear charge.",
+              "Step 4: Therefore atomic radius increases in the order Li < Na < K.",
+              "Step 5: Potassium has the largest radius and lithium the smallest."
+            ],
+            "final_answer": "Li < Na < K; radius increases down the group because new shells are added.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          },
+          {
+            "id": "periodic-ex2-4",
+            "kind": "exercise",
+            "question": "Describe the trend of metallic character across a period and down a group. Give one example for each trend.",
+            "steps": [
+              "Step 1: Across a period from left to right, metallic character decreases and non-metallic character increases.",
+              "Step 2: Example: in period 3, sodium is a metal while chlorine is a non-metal.",
+              "Step 3: Down a group, metallic character increases because the atoms become larger and lose valence electrons more easily.",
+              "Step 4: Example: potassium is more metallic and more reactive than sodium.",
+              "Step 5: The opposite trend holds for non-metallic character."
+            ],
+            "final_answer": "Metallic character decreases across a period and increases down a group; Na is more metallic than Cl, and K is more metallic than Na.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          },
+          {
+            "id": "periodic-ex2-5",
+            "kind": "exercise",
+            "question": "Define electronegativity. State its trend across a period and down a group, and name the most electronegative element.",
+            "steps": [
+              "Step 1: Electronegativity is the tendency of an atom to attract a shared pair of electrons toward itself in a bond.",
+              "Step 2: Across a period, electronegativity increases because nuclear charge increases and atomic radius decreases.",
+              "Step 3: Down a group, electronegativity decreases because atomic radius increases and the outer electrons are farther from the nucleus.",
+              "Step 4: Fluorine is the most electronegative element.",
+              "Step 5: Noble gases are generally not assigned electronegativity values because they do not readily form bonds."
+            ],
+            "final_answer": "Electronegativity increases across a period and decreases down a group; fluorine is the most electronegative element.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          },
+          {
+            "id": "periodic-ex2-6",
+            "kind": "exercise",
+            "question": "An element has atomic number 13. Identify its group and period, and predict the formulas of its oxide and chloride.",
+            "steps": [
+              "Step 1: Atomic number 13 gives the configuration 2, 8, 3.",
+              "Step 2: Three shells mean period 3; three valence electrons place it in group 13.",
+              "Step 3: It loses three electrons to form a 3+ ion, so its valency is 3.",
+              "Step 4: The oxide is M2O3, and the chloride is MCl3.",
+              "Step 5: The element is aluminium, so its oxide is Al2O3 and its chloride is AlCl3."
+            ],
+            "final_answer": "Period 3, group 13; valency 3; oxide M2O3 (Al2O3); chloride MCl3 (AlCl3).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 5.2 — Limitations, Position, and Trends"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_5_3_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning - All problems solved",
+        "body": "This exercise section solves all 6 problems from NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning in Periodic Classification of Elements, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: periodic-ex3-1, periodic-ex3-2, periodic-ex3-3, periodic-ex3-4, periodic-ex3-5, periodic-ex3-6.",
+        "key_points": [
+          "All 6 problems from NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Periodic Classification of Elements: for NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "periodic-ex3-1",
+            "kind": "exercise",
+            "question": "Compare Mendeleev's periodic table with the modern periodic table on any four points.",
+            "steps": [
+              "Step 1: Basis: Mendeleev used atomic mass; the modern table uses atomic number.",
+              "Step 2: Anomalies: Mendeleev had to place Ar before K and Co before Ni; the modern table resolves these because Z increases in the correct order.",
+              "Step 3: Isotopes: Mendeleev's table could not place isotopes, while the modern table gives all isotopes of an element the same position because they have the same atomic number.",
+              "Step 4: Gaps: Mendeleev left gaps and predicted unknown elements; the modern table is complete for naturally occurring elements up to oganesson.",
+              "Step 5: Cause of periodicity: Mendeleev could not explain it, while the modern table explains periodicity through valence-shell electron configuration."
+            ],
+            "final_answer": "Mendeleev used atomic mass and had anomalies; the modern table uses atomic number, naturally places isotopes, and explains periodicity through electron configuration.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          },
+          {
+            "id": "periodic-ex3-2",
+            "kind": "exercise",
+            "question": "Explain why atomic radius decreases across a period and increases down a group.",
+            "steps": [
+              "Step 1: Across a period, electrons are added to the same outermost shell.",
+              "Step 2: At the same time, the number of protons in the nucleus increases, so the effective nuclear charge increases.",
+              "Step 3: The stronger pull draws the outer electrons closer, so atomic radius decreases from left to right.",
+              "Step 4: Down a group, a new shell is added at each step, so the outermost electrons are farther from the nucleus.",
+              "Step 5: Although nuclear charge also increases, the extra shells and increased shielding outweigh it, so atomic radius increases down the group.",
+              "Step 6: Small irregularities such as the Ga/Al comparison arise from intervening d-block contraction, but the overall trends hold."
+            ],
+            "final_answer": "Across a period, increasing nuclear charge with the same shell decreases radius; down a group, added shells increase radius.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          },
+          {
+            "id": "periodic-ex3-3",
+            "kind": "exercise",
+            "question": "An element X has atomic number 19. Write its electronic configuration and state its period, group, valency, and type. Predict the formulas of its oxide and chloride, and compare its reactivity with sodium.",
+            "steps": [
+              "Step 1: Atomic number 19 gives the configuration 2, 8, 8, 1.",
+              "Step 2: Four shells mean period 4; one valence electron places it in group 1.",
+              "Step 3: It loses one electron, so its valency is 1.",
+              "Step 4: It is a metal; the element is potassium.",
+              "Step 5: Its oxide is K2O and its chloride is KCl.",
+              "Step 6: Potassium is below sodium in group 1, so it is larger and loses its valence electron more easily; therefore potassium is more reactive than sodium."
+            ],
+            "final_answer": "Configuration 2, 8, 8, 1; period 4, group 1, valency 1, metal (K); oxide K2O, chloride KCl; more reactive than sodium.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          },
+          {
+            "id": "periodic-ex3-4",
+            "kind": "exercise",
+            "question": "Explain how the modern periodic table deals with the anomalies of Mendeleev's table: the Ar/K pair, the Co/Ni pair, isotopes, and hydrogen.",
+            "steps": [
+              "Step 1: Ar/K: atomic masses are Ar 39.9 and K 39.1, but atomic numbers are Ar 18 and K 19, so ordering by Z places Ar before K and preserves chemical families.",
+              "Step 2: Co/Ni: cobalt has Z = 27 and nickel has Z = 28, so Co comes before Ni even though their masses are close and reversed in mass order.",
+              "Step 3: Isotopes: isotopes have the same atomic number but different masses, so they occupy the same position in the modern table.",
+              "Step 4: Hydrogen: it has one valence electron but also behaves like a halogen, so it is placed separately rather than forced into group 1 or group 17.",
+              "Step 5: The modern table therefore replaces a mass-based rule with an atomic-number rule and treats special cases explicitly."
+            ],
+            "final_answer": "Ordering by atomic number resolves Ar/K and Co/Ni, gives isotopes one position, and hydrogen is placed separately.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          },
+          {
+            "id": "periodic-ex3-5",
+            "kind": "exercise",
+            "question": "Chlorine (35.5), bromine (80), and iodine (127) form a Dobereiner triad. Calculate the mass predicted for bromine, compare it with the actual value, and evaluate the strength of Dobereiner's law.",
+            "steps": [
+              "Step 1: Predicted middle mass = average of the outer masses.",
+              "Step 2: Predicted Br mass = (35.5 + 127) ÷ 2 = 162.5 ÷ 2 = 81.25.",
+              "Step 3: The actual atomic mass of bromine is about 80.",
+              "Step 4: The prediction is close but not exact, showing that Dobereiner's law is approximate.",
+              "Step 5: The triad works because all three are halogens with similar chemical properties, but only a few such triads exist.",
+              "Step 6: Therefore Dobereiner's law was a useful first step but could not serve as a general classification."
+            ],
+            "final_answer": "Predicted Br mass = 81.25; actual is about 80. The close match supports the triad idea, but the law is approximate and limited to a few triads.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          },
+          {
+            "id": "periodic-ex3-6",
+            "kind": "exercise",
+            "question": "Explain why metallic character increases down a group and decreases across a period. Arrange Li, Na, K, and Rb in increasing order of metallic character, and state which reacts most vigorously with water.",
+            "steps": [
+              "Step 1: Metallic character depends on how easily an atom loses its valence electrons.",
+              "Step 2: Down a group, atomic radius increases and the valence electron is farther from the nucleus, so it is lost more easily; metallic character increases.",
+              "Step 3: Across a period, nuclear charge increases and atomic radius decreases, so electrons are held more tightly; metallic character decreases.",
+              "Step 4: Li, Na, K, and Rb are all group 1 metals, so metallic character increases down the group.",
+              "Step 5: Increasing metallic character order: Li < Na < K < Rb.",
+              "Step 6: Rubidium is the largest and most metallic, so it reacts most vigorously with water."
+            ],
+            "final_answer": "Metallic character decreases across a period and increases down a group; Li < Na < K < Rb, and Rb reacts most vigorously with water.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 5.3 — Anomalies, Comparisons, and Numerical Reasoning"
+          }
+        ]
       }
     ],
     "formula_sheet": [

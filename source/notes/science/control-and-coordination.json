@@ -73,6 +73,582 @@
           "Negative feedback keeps hormone levels stable."
         ],
         "memory_hook": "Negative feedback is a thermostat: too high, switch off; too low, switch on."
+      },
+      {
+        "id": "worked_examples_solved",
+        "generatedBy": "notes-solutions",
+        "title": "Control and Coordination - Worked examples solved",
+        "body": "This worked-example section solves 5 authored examples from Control and Coordination. Each entry restates the original problem, then gives the complete worked method in source order: given data, relation or formula, substitution and result. The final answer is printed separately so students can check their own work before reading ahead. Teachers can switch to Teacher view for board tips, exam guidance and alternate methods attached to the example. Use these examples to learn the expected presentation before attempting the chapter exercises. Examples covered: Tracing a reflex arc; Auxin and phototropism; Nervous versus hormonal coordination; Blood glucose negative feedback; Brain regions and case interpretation.",
+        "key_points": [
+          "All 5 worked examples from Control and Coordination are included in source order.",
+          "Each example states the problem, full method and final answer separately.",
+          "Teacher view shows board tips, speed methods and alternate shortcuts where authored."
+        ],
+        "memory_hook": "Control and Coordination: identify the given data, write the relation, then show every step before the final answer.",
+        "problems": [
+          {
+            "id": "we-cc-1",
+            "kind": "worked_example",
+            "question": "A student accidentally touches a hot iron. Describe the pathway of the reflex action that pulls the hand away, and explain why the pain is felt slightly later.",
+            "steps": [
+              "Step 1: Identify the stimulus and receptor. Heat is the stimulus; heat-sensitive receptors in the skin of the hand detect it.",
+              "Step 2: The receptor generates a nerve impulse that travels along the sensory (afferent) neuron toward the spinal cord.",
+              "Step 3: In the spinal cord, the impulse passes through a relay neuron, which connects the sensory pathway to the motor pathway.",
+              "Step 4: The relay neuron activates a motor (efferent) neuron that carries the impulse away from the spinal cord.",
+              "Step 5: The motor neuron ends at the effector, the muscles of the arm, which contract and withdraw the hand.",
+              "Step 6: A copy of the sensory signal also travels up the spinal cord to the brain, where the sensation of pain is registered.",
+              "Step 7: Because the spinal reflex circuit is shorter and does not wait for conscious decision-making, the hand moves before the pain is perceived.",
+              "Conclusion: The pathway is receptor → sensory neuron → spinal cord → motor neuron → effector, and it is involuntary and rapid."
+            ],
+            "final_answer": "Conclusion: The pathway is receptor → sensory neuron → spinal cord → motor neuron → effector, and it is involuntary and rapid.",
+            "topic": "Tracing a reflex arc",
+            "speed_mode": "Memorise the chain as R-S-S-M-E: Receptor, Sensory neuron, Spinal cord, Motor neuron, Effector.",
+            "competitive_shortcut": "In MCQ options, eliminate any pathway that places the brain before the spinal cord or the effector before the motor neuron; reflexes bypass conscious brain processing."
+          },
+          {
+            "id": "we-cc-2",
+            "kind": "worked_example",
+            "question": "A potted plant is kept near a window. Explain, using auxin, why the shoot bends toward the light.",
+            "steps": [
+              "Step 1: Light falls unequally on the shoot because the window is on one side.",
+              "Step 2: Auxin is produced at the shoot tip and moves downward along the stem.",
+              "Step 3: Auxin moves away from the illuminated side and accumulates on the shaded side.",
+              "Step 4: Auxin stimulates cell elongation, so cells on the shaded side elongate more than cells on the illuminated side.",
+              "Step 5: The unequal elongation makes the shoot bend toward the light source.",
+              "Step 6: This directional growth response is called positive phototropism.",
+              "Step 7: If the shoot tip is cut off, auxin production stops and the shoot no longer bends toward light."
+            ],
+            "final_answer": "Step 7: If the shoot tip is cut off, auxin production stops and the shoot no longer bends toward light.",
+            "topic": "Auxin and phototropism",
+            "speed_mode": "Say it in one line: auxin accumulates on the shaded side → cells elongate more there → shoot bends toward light.",
+            "competitive_shortcut": "Remember the experiment logic: tip present = bending; tip removed = no bending; tip covered = no bending. This identifies the tip as the auxin source and the sensor of light."
+          },
+          {
+            "id": "we-cc-3",
+            "kind": "worked_example",
+            "question": "Compare nervous and hormonal coordination in a table, using at least four points of difference.",
+            "steps": [
+              "Step 1: Define nervous coordination. It uses neurons and electrical impulses, with neurotransmitters at synapses.",
+              "Step 2: Define hormonal coordination. It uses endocrine glands and hormones carried by blood.",
+              "Step 3: Compare the pathway. Nervous signals travel along neurons; hormonal signals travel through the bloodstream.",
+              "Step 4: Compare speed. Nervous responses are very fast; hormonal responses are slower.",
+              "Step 5: Compare duration. Nervous effects are usually short-lived; hormonal effects are long-lasting.",
+              "Step 6: Compare reach. Nervous signals act on specific muscles or glands; hormones can reach many organs but act only on target cells with receptors.",
+              "Step 7: Compare control. Nervous coordination is often voluntary or reflex; hormonal coordination is involuntary and chemical.",
+              "Conclusion: Nervous coordination is fast, electrical, and short-lived; hormonal coordination is slower, chemical, and long-lasting."
+            ],
+            "final_answer": "Conclusion: Nervous coordination is fast, electrical, and short-lived; hormonal coordination is slower, chemical, and long-lasting.",
+            "topic": "Nervous versus hormonal coordination",
+            "speed_mode": "Four axes: signal type, route, speed, duration. Electrical-neuron-fast-short versus chemical-blood-slow-long.",
+            "competitive_shortcut": "For comparison questions, write one row per axis instead of two long paragraphs; examiners award marks per valid point of contrast."
+          },
+          {
+            "id": "we-cc-4",
+            "kind": "worked_example",
+            "question": "Explain how blood glucose is brought back to normal after a carbohydrate-rich meal and after a long fast.",
+            "steps": [
+              "Step 1: After a meal, digested carbohydrates raise blood glucose above the normal set point.",
+              "Step 2: The beta cells of the islets of Langerhans in the pancreas detect the rise and secrete insulin.",
+              "Step 3: Insulin stimulates body cells to take up glucose and the liver to store glucose as glycogen.",
+              "Step 4: Blood glucose falls toward the normal range, so the stimulus for insulin secretion decreases; this is negative feedback.",
+              "Step 5: During a fast, blood glucose falls below the set point.",
+              "Step 6: The alpha cells of the pancreatic islets secrete glucagon.",
+              "Step 7: Glucagon stimulates the liver to convert glycogen back into glucose and release it into the blood.",
+              "Step 8: Blood glucose rises toward normal, and glucagon secretion is reduced.",
+              "Conclusion: Insulin lowers blood glucose; glucagon raises it; each opposes the deviation and keeps glucose within a narrow range."
+            ],
+            "final_answer": "Conclusion: Insulin lowers blood glucose; glucagon raises it; each opposes the deviation and keeps glucose within a narrow range.",
+            "topic": "Blood glucose negative feedback",
+            "speed_mode": "High glucose → insulin → cells and liver store glucose; low glucose → glucagon → liver releases glucose.",
+            "competitive_shortcut": "Pair the hormone with its action first: insulin = store, glucagon = release. Then assign the gland: insulin from beta cells, glucagon from alpha cells."
+          },
+          {
+            "id": "we-cc-5",
+            "kind": "worked_example",
+            "question": "A patient can think and speak normally but staggers while walking and cannot maintain balance. Another patient has normal balance but breathing stops temporarily during sleep. Identify the affected brain regions.",
+            "steps": [
+              "Step 1: Recall the major brain parts: cerebrum, cerebellum, and medulla oblongata.",
+              "Step 2: The cerebrum controls thinking, memory, intelligence, and voluntary movement.",
+              "Step 3: The cerebellum controls posture, balance, and coordination of voluntary movements.",
+              "Step 4: The medulla oblongata controls involuntary activities such as breathing, heartbeat, and blood pressure.",
+              "Step 5: The first patient has normal thinking and speech, so the cerebrum is largely unaffected; staggering and loss of balance point to the cerebellum.",
+              "Step 6: The second patient has a breathing disturbance during sleep with normal balance, which points to the medulla oblongata.",
+              "Step 7: Conclusion: patient one has cerebellar dysfunction; patient two has medullary dysfunction."
+            ],
+            "final_answer": "Step 7: Conclusion: patient one has cerebellar dysfunction; patient two has medullary dysfunction.",
+            "topic": "Brain regions and case interpretation",
+            "speed_mode": "Map function to part: think = cerebrum, balance = cerebellum, automatic life support = medulla.",
+            "competitive_shortcut": "In injury-based questions, first list the preserved functions; the affected part is the one whose function is lost, not the one whose function remains."
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_1_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 2.1 — Nervous System and Reflexes - All problems solved",
+        "body": "This exercise section solves all 9 problems from NCERT Exercise 2.1 — Nervous System and Reflexes in Control and Coordination, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: cc-ex1-1, cc-ex1-2, cc-ex1-3, cc-ex1-4, cc-ex1-5, cc-ex1-6, cc-ex1-7, cc-ex1-8, cc-ex1-9.",
+        "key_points": [
+          "All 9 problems from NCERT Exercise 2.1 — Nervous System and Reflexes are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Control and Coordination: for NCERT Exercise 2.1 — Nervous System and Reflexes, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "cc-ex1-1",
+            "kind": "exercise",
+            "question": "What is the difference between a reflex action and walking?",
+            "steps": [
+              "Step 1: A reflex action is an automatic, involuntary response to a stimulus.",
+              "Step 2: It is controlled by the spinal cord and does not require conscious thought.",
+              "Step 3: Walking is a voluntary action initiated and controlled by the cerebrum.",
+              "Step 4: Walking can be stopped or modified at will, while a reflex action occurs immediately and cannot be prevented by conscious decision in the moment."
+            ],
+            "final_answer": "Reflex action is involuntary and spinal-cord-mediated; walking is voluntary and controlled by the cerebrum.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-2",
+            "kind": "exercise",
+            "question": "Describe the structure of a neuron and state the function of its dendrites and axon.",
+            "steps": [
+              "Step 1: A neuron has a cell body (cyton) containing the nucleus and cytoplasm.",
+              "Step 2: Short branching extensions called dendrites arise from the cell body and receive impulses.",
+              "Step 3: A long projection called the axon carries the impulse away from the cell body.",
+              "Step 4: The axon is covered by a myelin sheath, which insulates it and speeds up conduction.",
+              "Step 5: The axon ends in axon terminals that release neurotransmitters at a synapse.",
+              "Step 6: Dendrites receive signals; the axon transmits signals to the next neuron, muscle, or gland."
+            ],
+            "final_answer": "Dendrites receive impulses; the axon conducts impulses away from the cell body toward the axon terminal.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-3",
+            "kind": "exercise",
+            "question": "What happens at the synapse between two neurons?",
+            "steps": [
+              "Step 1: The axon terminal of the first neuron and the dendrite of the second neuron are separated by a small gap called the synaptic cleft.",
+              "Step 2: When the electrical impulse reaches the axon terminal, it causes vesicles to release neurotransmitters into the cleft.",
+              "Step 3: The neurotransmitter molecules diffuse across the cleft and bind to receptors on the next neuron.",
+              "Step 4: This binding generates a new electrical impulse in the second neuron.",
+              "Step 5: The neurotransmitter is then removed or broken down, allowing the synapse to reset."
+            ],
+            "final_answer": "The electrical impulse triggers release of neurotransmitters, which cross the synaptic cleft and start a new impulse in the next neuron.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-4",
+            "kind": "exercise",
+            "question": "Why is the spinal cord important? How is it protected?",
+            "steps": [
+              "Step 1: The spinal cord is part of the central nervous system and connects the brain to the peripheral nerves.",
+              "Step 2: It carries sensory impulses from the body to the brain and motor impulses from the brain to effectors.",
+              "Step 3: It also contains relay neurons that mediate reflex actions, allowing rapid responses without waiting for the brain.",
+              "Step 4: The spinal cord lies inside the vertebral column, which provides bony protection.",
+              "Step 5: It is also covered by meninges and cushioned by cerebrospinal fluid."
+            ],
+            "final_answer": "The spinal cord conducts impulses and coordinates reflexes; it is protected by the vertebral column, meninges, and cerebrospinal fluid.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-5",
+            "kind": "exercise",
+            "question": "Name the three major parts of the human brain and give one function of each.",
+            "steps": [
+              "Step 1: The cerebrum is the largest part and controls thinking, memory, intelligence, and voluntary movement.",
+              "Step 2: The cerebellum lies below the cerebrum and controls posture, balance, and coordination of movement.",
+              "Step 3: The medulla oblongata is the lowest part and controls involuntary actions such as breathing, heartbeat, and blood pressure.",
+              "Step 4: The brain is protected by the skull, meninges, and cerebrospinal fluid."
+            ],
+            "final_answer": "Cerebrum: thinking and voluntary action; cerebellum: balance and coordination; medulla: involuntary life processes.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-6",
+            "kind": "exercise",
+            "question": "How does a plant detect light and respond to it? Explain with reference to auxin.",
+            "steps": [
+              "Step 1: Light is detected mainly by the shoot tip, which is sensitive to the direction and intensity of light.",
+              "Step 2: Auxin is synthesised at the shoot tip and moves downward along the stem.",
+              "Step 3: In unilateral light, auxin moves laterally away from the illuminated side and accumulates on the shaded side.",
+              "Step 4: Auxin promotes cell elongation, so cells on the shaded side elongate more than those on the lit side.",
+              "Step 5: The unequal growth causes the shoot to bend toward the light, a response called positive phototropism.",
+              "Step 6: Roots show negative phototropism, growing away from light, which helps them stay in soil.",
+              "Step 7: If the tip is removed, auxin is not produced and the shoot does not bend toward light."
+            ],
+            "final_answer": "The shoot tip senses light; auxin accumulates on the shaded side and causes greater elongation there, bending the shoot toward light.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-7",
+            "kind": "exercise",
+            "question": "What are plant hormones? Name five plant growth regulators and state one function of each.",
+            "steps": [
+              "Step 1: Plant hormones are chemical substances produced in one part of a plant and transported to another part, where they regulate growth and development.",
+              "Step 2: Auxin promotes cell elongation and apical dominance and is involved in phototropism and geotropism.",
+              "Step 3: Gibberellin promotes stem elongation, seed germination, and fruit growth.",
+              "Step 4: Cytokinin promotes cell division and delays ageing of leaves.",
+              "Step 5: Abscisic acid inhibits growth, closes stomata during water stress, and promotes seed dormancy.",
+              "Step 6: Ethylene promotes fruit ripening, leaf fall, and senescence.",
+              "Step 7: These hormones often act together or in opposition to control plant responses."
+            ],
+            "final_answer": "Auxin: elongation; gibberellin: stem elongation and germination; cytokinin: cell division; abscisic acid: dormancy and stomatal closure; ethylene: ripening.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-8",
+            "kind": "exercise",
+            "question": "Why is iodised salt advisable in the diet?",
+            "steps": [
+              "Step 1: The thyroid gland needs iodine to synthesise thyroxine.",
+              "Step 2: Iodine is not made by the human body and must be obtained from food and water.",
+              "Step 3: A deficiency of iodine reduces thyroxine production and causes enlargement of the thyroid gland called goitre.",
+              "Step 4: Iodised salt supplies the small amount of iodine needed, preventing goitre and supporting normal metabolism and growth."
+            ],
+            "final_answer": "Iodine is needed for thyroxine synthesis; iodised salt prevents iodine deficiency and goitre.",
+            "marks": 2,
+            "difficulty": "simple",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          },
+          {
+            "id": "cc-ex1-9",
+            "kind": "exercise",
+            "question": "How does negative feedback control hormone secretion? Explain using insulin and glucagon.",
+            "steps": [
+              "Step 1: Negative feedback means that a change in a controlled variable triggers a response that reverses the change.",
+              "Step 2: After a meal, blood glucose rises above the normal set point.",
+              "Step 3: The beta cells of the pancreatic islets secrete insulin in response.",
+              "Step 4: Insulin increases glucose uptake by cells and glycogen formation in the liver, so blood glucose falls.",
+              "Step 5: When blood glucose falls below the set point, insulin secretion decreases and alpha cells secrete glucagon.",
+              "Step 6: Glucagon stimulates the breakdown of glycogen and release of glucose into the blood, raising blood glucose.",
+              "Step 7: As glucose returns to normal, glucagon secretion decreases.",
+              "Step 8: This opposing control keeps blood glucose within a narrow range."
+            ],
+            "final_answer": "Insulin lowers high blood glucose and glucagon raises low blood glucose; each opposes the deviation, so the level stays near normal.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.1 — Nervous System and Reflexes"
+          }
+        ]
+      },
+      {
+        "id": "exercise_exercise_2_2_solved",
+        "generatedBy": "notes-solutions",
+        "title": "NCERT Exercise 2.2 — Coordination in Plants and Animals - All problems solved",
+        "body": "This exercise section solves all 9 problems from NCERT Exercise 2.2 — Coordination in Plants and Animals in Control and Coordination, in the original textbook order. Each entry includes the exact question, the authored step-by-step working and the final answer. Attempt each problem on paper first, then compare every line; if your answer differs, trace the first step where your working diverges. Teachers can switch to Teacher view for board tips, speed methods and exam guidance where the source lesson provides them. Every entry is derived from the chapter's authored lesson data. Problems covered: cc-ex2-1, cc-ex2-2, cc-ex2-3, cc-ex2-4, cc-ex2-5, cc-ex2-6, cc-ex2-7, cc-ex2-8, cc-ex2-9.",
+        "key_points": [
+          "All 9 problems from NCERT Exercise 2.2 — Coordination in Plants and Animals are included in source order.",
+          "Steps and final answers match the authored lesson data.",
+          "Teacher view shows board tips and exam guidance where authored."
+        ],
+        "memory_hook": "Control and Coordination: for NCERT Exercise 2.2 — Coordination in Plants and Animals, write the given data and relation first, then every step before the answer.",
+        "problems": [
+          {
+            "id": "cc-ex2-1",
+            "kind": "exercise",
+            "question": "Trace the sequence of events that occur when you touch a hot object and pull your hand away.",
+            "steps": [
+              "Step 1: Heat-sensitive receptors in the skin detect the high temperature.",
+              "Step 2: The receptor generates an impulse in a sensory neuron.",
+              "Step 3: The impulse reaches the spinal cord, where a relay neuron passes it to a motor neuron.",
+              "Step 4: The motor neuron carries the impulse to the arm muscles.",
+              "Step 5: The muscles contract and the hand is withdrawn.",
+              "Step 6: A signal also travels to the brain, so the pain is felt after the reflex."
+            ],
+            "final_answer": "Receptor → sensory neuron → spinal cord relay neuron → motor neuron → arm muscle contracts; the hand is withdrawn.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-2",
+            "kind": "exercise",
+            "question": "A patient can feel a touch on the leg but cannot move the leg. Which type of neuron is most likely damaged? Explain.",
+            "steps": [
+              "Step 1: Sensation is carried from the skin to the central nervous system by sensory neurons.",
+              "Step 2: Movement is produced when motor neurons carry impulses from the central nervous system to muscles.",
+              "Step 3: The patient can feel touch, so the sensory pathway and the relevant part of the brain are working.",
+              "Step 4: The patient cannot move the leg, so the impulse is not reaching the muscles.",
+              "Step 5: The most likely damage is to motor neurons supplying the leg muscles, or to the motor pathway in the spinal cord."
+            ],
+            "final_answer": "Motor neurons are most likely damaged, because sensation is intact but the muscle command is not reaching the leg.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-3",
+            "kind": "exercise",
+            "question": "Compare nervous and hormonal coordination with at least four points of difference.",
+            "steps": [
+              "Step 1: Nature of signal — nervous coordination uses electrical impulses along neurons, with neurotransmitters at synapses; hormonal coordination uses chemicals called hormones.",
+              "Step 2: Route — nervous signals travel along neurons; hormones travel through the bloodstream.",
+              "Step 3: Speed — nervous responses are very rapid; hormonal responses are slower.",
+              "Step 4: Duration — nervous effects are usually short-lived; hormonal effects are long-lasting.",
+              "Step 5: Target — nervous signals act on specific muscles or glands; hormones reach all body cells but act only on target cells with receptors.",
+              "Step 6: Control — nervous coordination may be voluntary or reflex; hormonal coordination is involuntary and regulates growth, metabolism, and reproduction.",
+              "Step 7: Example — pulling the hand from a flame is nervous; insulin controlling blood glucose is hormonal."
+            ],
+            "final_answer": "Nervous: electrical, neuronal, fast, short-lived, specific. Hormonal: chemical, blood-borne, slow, long-lasting, target-receptor based.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-4",
+            "kind": "exercise",
+            "question": "Explain geotropism and hydrotropism with one example of each.",
+            "steps": [
+              "Step 1: Geotropism is the directional growth response of a plant part to gravity.",
+              "Step 2: Roots grow downward toward gravity, so they show positive geotropism.",
+              "Step 3: Shoots grow upward away from gravity, so they show negative geotropism.",
+              "Step 4: Hydrotropism is the directional growth response of roots toward water.",
+              "Step 5: Roots of a plant growing near a leaking pipe bend toward the moist region, which is positive hydrotropism.",
+              "Step 6: Hydrotropism can sometimes override geotropism when water is scarce."
+            ],
+            "final_answer": "Roots grow down toward gravity (positive geotropism) and toward water (positive hydrotropism); shoots grow up away from gravity (negative geotropism).",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-5",
+            "kind": "exercise",
+            "question": "Describe an experiment to show that the shoot tip is responsible for phototropism and that auxin is involved.",
+            "steps": [
+              "Step 1: Take two healthy potted seedlings of the same age and keep them in identical conditions.",
+              "Step 2: Leave the shoot tip intact on plant A and remove the shoot tip from plant B.",
+              "Step 3: Expose both plants to light coming from one side only.",
+              "Step 4: After a few days, plant A bends toward the light source, showing positive phototropism.",
+              "Step 5: Plant B shows little or no bending toward light because the tip, which produces auxin and senses light, has been removed.",
+              "Step 6: A third plant with the tip covered by an opaque cap also fails to bend, confirming that the tip detects light.",
+              "Step 7: These results show that the shoot tip is the site of light perception and auxin production."
+            ],
+            "final_answer": "Intact-tip seedlings bend toward unilateral light, while tip-removed or tip-covered seedlings do not; this proves the tip produces auxin and perceives light.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-6",
+            "kind": "exercise",
+            "question": "What is the role of adrenaline in the body? Name three target organs and their responses.",
+            "steps": [
+              "Step 1: Adrenaline is secreted by the adrenal glands, especially during fear, excitement, or stress.",
+              "Step 2: It prepares the body for a rapid response, often called the fight-or-flight response.",
+              "Step 3: It increases heart rate and blood pressure, supplying more blood to muscles.",
+              "Step 4: It dilates the pupils and increases breathing rate, improving awareness and oxygen supply.",
+              "Step 5: It stimulates the liver to break down glycogen and release glucose, providing extra energy.",
+              "Step 6: It redirects blood flow away from the digestive system toward skeletal muscles."
+            ],
+            "final_answer": "Adrenaline raises heart rate, breathing rate, and blood glucose, dilates pupils, and diverts blood to muscles for fight or flight.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-7",
+            "kind": "exercise",
+            "question": "Why does blood glucose not keep rising after a carbohydrate-rich meal? Explain the feedback loop.",
+            "steps": [
+              "Step 1: Digestion of carbohydrates releases glucose into the blood, raising blood glucose.",
+              "Step 2: The rise is detected by the beta cells of the pancreatic islets of Langerhans.",
+              "Step 3: Beta cells secrete insulin into the blood.",
+              "Step 4: Insulin stimulates cells to take up glucose and the liver to store it as glycogen.",
+              "Step 5: Blood glucose falls toward the normal set point.",
+              "Step 6: As glucose falls, insulin secretion decreases, preventing an excessive drop.",
+              "Step 7: This negative feedback keeps blood glucose within a narrow range."
+            ],
+            "final_answer": "Rising glucose triggers insulin, which promotes glucose uptake and glycogen storage, lowering glucose; falling glucose then reduces insulin secretion.",
+            "marks": 3,
+            "difficulty": "medium",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-8",
+            "kind": "exercise",
+            "question": "A potted plant is kept near a window. It bends toward the window. Explain the response. What would happen if the pot were rotated by 180° every day?",
+            "steps": [
+              "Step 1: The plant receives stronger light on the window side than on the room side.",
+              "Step 2: The shoot tip senses the unequal light and produces auxin.",
+              "Step 3: Auxin accumulates on the shaded side of the shoot.",
+              "Step 4: Cells on the shaded side elongate more, causing the shoot to bend toward the window.",
+              "Step 5: This is positive phototropism.",
+              "Step 6: If the pot is rotated by 180° every day, the direction of stronger light changes relative to the plant.",
+              "Step 7: Auxin redistributes toward the shaded side after each rotation, so the shoot keeps bending toward the light.",
+              "Step 8: The stem may become twisted or grow more upright as successive bends cancel or alternate, rather than making one large bend."
+            ],
+            "final_answer": "Auxin accumulates on the shaded side and bends the shoot toward light; daily 180° rotation changes the lit side and produces alternating or twisting growth instead of one fixed bend.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          },
+          {
+            "id": "cc-ex2-9",
+            "kind": "exercise",
+            "question": "A student sets up three seedlings in unilateral light: A has an intact tip, B has the tip removed, and C has the tip covered with an opaque cap. Predict and explain the growth of each after five days.",
+            "steps": [
+              "Step 1: In unilateral light, the tip senses the direction of light and produces auxin.",
+              "Step 2: Seedling A has an intact tip, so auxin accumulates on its shaded side.",
+              "Step 3: The shaded-side cells elongate more, so seedling A bends toward the light.",
+              "Step 4: Seedling B has no tip, so it cannot produce auxin at the shoot apex and shows little or no bending toward light.",
+              "Step 5: Seedling C has a tip that cannot receive light because of the opaque cap, so light direction is not perceived and bending is absent or greatly reduced.",
+              "Step 6: All three may still grow vertically due to other growth factors, but only A shows clear positive phototropism.",
+              "Step 7: Conclusion: the tip is both the light sensor and the source of auxin for phototropic bending."
+            ],
+            "final_answer": "A bends toward light; B and C do not show clear bending because the tip is absent or unable to perceive light.",
+            "marks": 5,
+            "difficulty": "complex",
+            "group": "NCERT Exercise 2.2 — Coordination in Plants and Animals"
+          }
+        ]
+      },
+      {
+        "id": "additional_practice",
+        "generatedBy": "notes-solutions",
+        "title": "Additional Practice - Control and Coordination (solved)",
+        "body": "This additional-practice section collects solved model-paper questions for Control and Coordination. Questions are grouped by level and retain the authored steps and final answers. Attempt each set under timed conditions, then check the complete working and revise any step that differs. Teachers can use the same sets for board-style practice and marking discussions. Every question is derived from the chapter's authored lesson data. Sets included: Control and Coordination - Simple level; Control and Coordination - Medium level; Control and Coordination - Complex level. Write the known values, choose the relation, and keep every intermediate equation visible for full marks.",
+        "key_points": [
+          "Solved practice sets cover 6 model-paper questions.",
+          "Each question keeps its authored steps and final answer.",
+          "Use the sets for timed board-style revision."
+        ],
+        "memory_hook": "Control and Coordination: practise timed, show every step, and check the final answer against the worked solution.",
+        "practiceSets": [
+          {
+            "id": "additional_practice_simple",
+            "title": "Control and Coordination - Simple level",
+            "level": "simple",
+            "body": "Solved simple-level model-paper questions for Control and Coordination. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-cc-s-1",
+                "question": "Name the hormone that lowers blood glucose and the gland that secretes it.",
+                "steps": [
+                  "Recall the two pancreatic hormones that control blood glucose: insulin and glucagon.",
+                  "Insulin lowers blood glucose by promoting glucose uptake and glycogen storage.",
+                  "It is secreted by the beta cells of the pancreatic islets of Langerhans."
+                ],
+                "final_answer": "Insulin, secreted by the beta cells of the islets of Langerhans in the pancreas.",
+                "hints": [
+                  "Think of the hormone that acts after a sugary meal.",
+                  "The gland is both an exocrine and an endocrine gland."
+                ]
+              },
+              {
+                "id": "mp-cc-s-2",
+                "question": "What is a reflex action? Give one example.",
+                "steps": [
+                  "State that the response is rapid and involuntary.",
+                  "Mention that it is coordinated through the spinal cord.",
+                  "Give a protective example such as blinking or pulling the hand away from heat."
+                ],
+                "final_answer": "A reflex action is a rapid, involuntary response to a stimulus that is mediated by a reflex arc. Example: withdrawing the hand from a hot object.",
+                "hints": [
+                  "The key words are rapid, involuntary, and protective.",
+                  "Use an example that happens before conscious thought."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_medium",
+            "title": "Control and Coordination - Medium level",
+            "level": "medium",
+            "body": "Solved medium-level model-paper questions for Control and Coordination. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-cc-m-1",
+                "question": "Explain how auxin causes a shoot to bend toward light.",
+                "steps": [
+                  "Auxin is produced at the shoot tip.",
+                  "In unilateral light, auxin moves to the shaded side.",
+                  "Auxin stimulates cell elongation.",
+                  "Shaded-side cells elongate more than illuminated-side cells.",
+                  "The shoot bends toward the light, showing positive phototropism."
+                ],
+                "final_answer": "Auxin produced at the shoot tip accumulates on the shaded side, stimulates greater cell elongation there, and the unequal growth bends the shoot toward light.",
+                "hints": [
+                  "Follow the auxin from the tip to the shaded side.",
+                  "Link auxin to cell elongation, not cell division."
+                ]
+              },
+              {
+                "id": "mp-cc-m-2",
+                "question": "Distinguish between sensory and motor neurons.",
+                "steps": [
+                  "Define sensory neurons and state the direction of their impulse.",
+                  "Define motor neurons and state the direction of their impulse.",
+                  "Give one example of each pathway: skin receptor to spinal cord, and spinal cord to arm muscle.",
+                  "Mention that both are part of the peripheral nervous system."
+                ],
+                "final_answer": "Sensory neurons carry impulses from receptors to the CNS; motor neurons carry impulses from the CNS to effectors such as muscles and glands.",
+                "hints": [
+                  "Use the direction of the impulse as the main difference.",
+                  "Afferent means toward the CNS; efferent means away from the CNS."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "additional_practice_complex",
+            "title": "Control and Coordination - Complex level",
+            "level": "complex",
+            "body": "Solved complex-level model-paper questions for Control and Coordination. Each question includes the authored steps and final answer for timed practice and board-style marking.",
+            "questions": [
+              {
+                "id": "mp-cc-x-1",
+                "question": "Trace the reflex arc for touching a hot object. Explain why the hand is withdrawn before pain is felt, and state what would happen if the motor neuron were damaged.",
+                "steps": [
+                  "Identify the heat receptors in the skin as the receptor.",
+                  "Trace the impulse along the sensory neuron to the spinal cord.",
+                  "Describe the relay neuron connecting to the motor neuron.",
+                  "State that the motor neuron carries the impulse to the arm muscles, which contract.",
+                  "Explain that the spinal pathway is shorter than the pathway to the cerebral cortex, so withdrawal precedes pain perception.",
+                  "Explain that a damaged motor neuron blocks the command to the muscle, causing weakness or paralysis while sensation may remain intact."
+                ],
+                "final_answer": "Receptor → sensory neuron → spinal cord relay neuron → motor neuron → arm muscle. The spinal cord completes the reflex before the brain registers pain. Damage to the motor neuron would prevent the muscle response, although sensation could remain.",
+                "hints": [
+                  "Write the pathway as a chain before explaining the timing.",
+                  "Separate the sensory pathway from the motor pathway when predicting the effect of damage."
+                ]
+              },
+              {
+                "id": "mp-cc-x-2",
+                "question": "Blood glucose rises after a meal and falls during fasting. Explain how negative feedback involving insulin and glucagon keeps it stable.",
+                "steps": [
+                  "Define negative feedback as a response that opposes a change.",
+                  "After a meal, blood glucose rises and stimulates pancreatic beta cells.",
+                  "Insulin promotes glucose uptake by cells and glycogen storage in the liver.",
+                  "Blood glucose falls, reducing the stimulus for insulin secretion.",
+                  "During fasting, low blood glucose stimulates pancreatic alpha cells.",
+                  "Glucagon promotes glycogen breakdown and glucose release from the liver.",
+                  "Blood glucose rises, reducing glucagon secretion.",
+                  "The opposing actions of insulin and glucagon maintain blood glucose within a narrow range."
+                ],
+                "final_answer": "High glucose stimulates insulin, which increases cellular glucose uptake and glycogen storage, lowering glucose. Low glucose stimulates glucagon, which promotes glycogen breakdown and glucose release, raising glucose. Each hormone opposes the deviation, so glucose stays near the set point.",
+                "hints": [
+                  "Use the stimulus → sensor → hormone → response → correction sequence.",
+                  "Remember insulin stores glucose; glucagon releases glucose."
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "formula_sheet": [

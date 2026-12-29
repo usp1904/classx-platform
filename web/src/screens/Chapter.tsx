@@ -29,9 +29,9 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import { normalizeAcademicPayload } from '../lib/sanitize';
-import type { ChapterDetail, Lesson } from '../types';
+import type { ChapterDetail, Lesson, NoteProblem } from '../types';
 import { useApp } from '../lib/store';
-import { Badge, Button, Callout, Card, ProgressRing, SectionHeader, Tabs } from '../components/ui';
+import { Badge, Button, Callout, Card, ProgressRing, SectionHeader, Segmented, Tabs } from '../components/ui';
 import { RichText } from '../components/RichText';
 import { PracticeRunner } from '../components/PracticeRunner';
 import { VisualBlock } from '../components/VisualBlock';
@@ -210,14 +210,57 @@ function WorkedExamples({ lesson }: { lesson: Lesson }) {
   );
 }
 
+function NoteProblemList({ problems, audience }: { problems: NoteProblem[]; audience: 'student' | 'teacher' }) {
+  if (!problems?.length) return null;
+  return (
+    <div className="note-problems">
+      {problems.map((problem, index) => (
+        <details key={problem.id || index} className="note-problem">
+          <summary>
+            <span className="note-problem-number">Q{index + 1}</span>
+            <span><RichText text={problem.question} /></span>
+            {problem.marks ? <Badge tone="saffron">{problem.marks} mark{problem.marks === 1 ? '' : 's'}</Badge> : null}
+          </summary>
+          {problem.steps?.length > 0 && (
+            <ol className="note-problem-steps">
+              {problem.steps.map((step, stepIndex) => <li key={stepIndex}><RichText text={step} /></li>)}
+            </ol>
+          )}
+          {problem.final_answer && (
+            <div className="answer-chip"><CheckCircle2 size={15} /> <RichText text={problem.final_answer} /></div>
+          )}
+          {audience === 'teacher' && (problem.board_tip || problem.exam_tip || problem.speed_mode || problem.competitive_shortcut) && (
+            <Callout tone="mint" title="Teacher note">
+              {problem.board_tip && <p>{problem.board_tip}</p>}
+              {problem.exam_tip && <p>{problem.exam_tip}</p>}
+              {problem.speed_mode && <p>{problem.speed_mode}</p>}
+              {problem.competitive_shortcut && <p>{problem.competitive_shortcut}</p>}
+            </Callout>
+          )}
+        </details>
+      ))}
+    </div>
+  );
+}
+
 function Notes({ lesson }: { lesson: Lesson }) {
   const notes = lesson.notes;
   const questions = lesson.exam_questions || [];
+  const [audience, setAudience] = useState<'student' | 'teacher'>('student');
   if (!notes && questions.length === 0) {
     return <Card className="empty-state small"><h3>Notes not authored yet</h3><p>This chapter is still a syllabus map. Authored notes and mark-weighted exam answers appear here once added.</p></Card>;
   }
   return (
     <div className="lesson-stack">
+      <div className="notes-toolbar">
+        <span className="eyebrow">Notes view</span>
+        <Segmented<'student' | 'teacher'>
+          items={[{ id: 'student', label: 'Student' }, { id: 'teacher', label: 'Teacher' }]}
+          value={audience}
+          onChange={setAudience}
+          ariaLabel="Notes view"
+        />
+      </div>
       {notes?.overview && (
         <Card className="lesson-card">
           <div className="eyebrow">Chapter notes</div>
@@ -236,6 +279,14 @@ function Notes({ lesson }: { lesson: Lesson }) {
             <ul className="usage-list">{section.key_points.map((point, i) => <li key={i}>{point}</li>)}</ul>
           )}
           {section.memory_hook && <Callout tone="mint" title="Never forget">{section.memory_hook}</Callout>}
+          {section.problems && section.problems.length > 0 && <NoteProblemList problems={section.problems} audience={audience} />}
+          {section.practiceSets?.map((set) => (
+            <div key={set.id} className="note-practice-set">
+              <h4>{set.title}</h4>
+              {set.body && <div className="note-body"><RichText text={set.body} /></div>}
+              <NoteProblemList problems={set.questions} audience={audience} />
+            </div>
+          ))}
         </Card>
       ))}
       {notes?.formula_sheet && notes.formula_sheet.length > 0 && (
