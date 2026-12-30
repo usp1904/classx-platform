@@ -548,33 +548,50 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   });
 
   // ---- TL;DR ----
-  // Built as a rich, student-facing summary (what-the-chapter-is-about,
-  // key-concepts, why-it-matters, quick-example) so it serves its purpose
-  // instead of a one-line compressed sentence.
+  // Each field carries unique content only: the renderer shows every field
+  // under its own subheading, so no field may repeat the summary (or another
+  // field). Summary = polished overview alone; outcomes and the quick
+  // example live in their own fields (points / example), never stuffed into
+  // the summary and repeated. simpleExplanation and memoryHook are omitted:
+  // both embed the summary text by construction, which read as duplication.
   const tldrChapterSummary = safeStr(polishedOverview || chapter?.summary || '');
   const tldrOutcomes = lesson?.outcomes || [];
   const tldrConcepts = lesson?.concepts || [];
   const firstConceptExample = (tldrConcepts[0]?.real_life_example || tldrConcepts[0]?.real_life_application || '').trim();
   const tldrKeyConcepts = tldrConcepts.slice(0, 5).map((c) => c.name || c.title || 'Concept').filter(Boolean);
-  const tldrWhyItMatters = (tldrConcepts[0]?.purpose || tldrConcepts[0]?.explanation || chapter?.summary || '').slice(0, 200);
-  const tldrQuickExample = firstConceptExample ? `Example: ${firstConceptExample.slice(0, 160)}` : '';
+  let tldrQuickExample = '';
+  if (firstConceptExample) {
+    let exampleText = firstConceptExample.slice(0, 160);
+    if (firstConceptExample.length > 160) exampleText = exampleText.slice(0, Math.max(exampleText.lastIndexOf(' '), 0)).trim();
+    tldrQuickExample = `Example: ${exampleText}`;
+  }
 
-  const tldrSummaryParts = [];
-  if (tldrChapterSummary) tldrSummaryParts.push(tldrChapterSummary);
-  if (tldrOutcomes.length) tldrSummaryParts.push(`You will learn to: ${tldrOutcomes.slice(0, 4).join('; ')}.`);
-  if (tldrWhyItMatters) tldrSummaryParts.push(`Why it matters: ${tldrWhyItMatters}.`);
-  if (tldrQuickExample) tldrSummaryParts.push(tldrQuickExample);
-  const tldrSummary = tldrSummaryParts.length
-    ? tldrSummaryParts.join(' ')
-    : `This chapter covers ${chapter.name}. Study the concepts, solve the exercises, and revise using the learning aids below.`;
+  let tldrSummary = tldrChapterSummary
+    || `This chapter covers ${chapter.name}. Study the concepts, solve the exercises, and revise using the learning aids below.`;
+  // Enrich the summary with the first concept's purpose sentences (unique to
+  // the summary field; sentence-boundary cut, never repeated in other fields).
+  const tldrWhyText = String(tldrConcepts[0]?.purpose || tldrConcepts[0]?.explanation || '').replace(/\s+/g, ' ').trim();
+  if (tldrWhyText) {
+    const seen = new Set([tldrSummary.replace(/\s+/g, ' ').trim().toLowerCase()]);
+    for (const sentence of tldrWhyText.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean)) {
+      const n = sentence.toLowerCase();
+      if ([...seen].some((s) => s.includes(n))) continue;
+      if (tldrSummary.length + sentence.length + 1 > 360) break;
+      tldrSummary = `${tldrSummary} ${sentence}`;
+      seen.add(tldrSummary.toLowerCase());
+    }
+  }
 
   const tldrPoints = tldrKeyConcepts.length
     ? tldrKeyConcepts
     : tldrOutcomes.slice(0, 5).map((o) => o.split('.')[0].trim()).filter(Boolean);
-  const tldrTakeaway = (tldrOutcomes.slice(-1)[0] || tldrChapterSummary || 'Master the concepts and practise the exercises.').trim();
+  const tldrSummaryNorm = tldrSummary.replace(/\s+/g, ' ').trim().toLowerCase();
+  const tldrTakeawayCandidate = [...tldrOutcomes].reverse().find((o) => {
+    const n = String(o).replace(/\s+/g, ' ').trim().toLowerCase();
+    return n && !tldrSummaryNorm.includes(n);
+  });
+  const tldrTakeaway = (tldrTakeawayCandidate || 'Master the concepts and practise the exercises.').trim();
 
-  // Simple-in-words summary: one plain sentence a Class X student can repeat.
-  const tldrSimple = simpleExplain(tldrSummary, 40);
   // Analogy to anchor the chapter in everyday life.
   const tldrAnalogy = tldrConcepts[0] ? makeAnalogy(tldrConcepts[0].name || tldrConcepts[0].title || chapter.name, chapter.name, tldrChapterSummary) : makeAnalogy(tldrKeyConcepts[0] || chapter.name, chapter.name, tldrChapterSummary);
   // Concrete worked example students can picture.
@@ -587,11 +604,9 @@ export function buildLearningAids(subjectId, chapterId, opts = {}) {
   const tldr = {
     title: 'TL;DR',
     summary: tldrSummary,
-    simpleExplanation: tldrSimple,
     analogy: tldrAnalogy,
     example: tldrExample,
     realWorldApplication: tldrRealWorld,
-    memoryHook: memoryHook(tldrSummary, tldrKeyConcepts[0] || chapter.name),
     points: tldrPoints,
     takeaway: tldrTakeaway,
   };

@@ -287,7 +287,7 @@ async function loadMockLearningAids(subjectId: string, chapterId: string): Promi
     explanation: q.explanation?.correct || q.explanation || '', difficulty: q.difficulty || 'medium',
   }));
   const byId: Record<string, any> = {
-    tldr: { title: 'TL;DR', summary, points: names.slice(0, 5), takeaway: summary },
+    tldr: { title: 'TL;DR', summary, points: names.slice(0, 5), takeaway: names[0] ? `Start with ${names[0]}, then practise each idea step by step.` : 'Master the concepts and practise the exercises.' },
     keyideas: names,
     bigpicture: { summary },
     chapteroverview: { summary, outcomes: lesson?.outcomes || [] },

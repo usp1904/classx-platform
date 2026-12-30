@@ -34,6 +34,36 @@ test('tldr summary is compressed relative to full source content', () => {
   );
 });
 
+test('tldr fields do not duplicate each other under different subheadings', () => {
+  const norm = (v) => String(v ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const samples = [
+    ['mathematics', 'real-numbers'],
+    ['mathematics', 'triangles'],
+    ['science', 'life-processes'],
+    ['social-science', 'nationalism-in-india'],
+    ['english', 'formal-letter'],
+  ];
+  for (const [subject, chapter] of samples) {
+    const payload = buildLearningAids(subject, chapter);
+    const tldr = payload.aids.find((a) => a.id === 'tldr')?.data;
+    assert.ok(tldr, `tldr missing for ${subject}/${chapter}`);
+    const summary = norm(tldr.summary);
+    // No field may repeat the summary (or another field) as a substring.
+    for (const key of ['simpleExplanation', 'example', 'memoryHook', 'takeaway']) {
+      const value = norm(tldr[key]).replace(/^example:\s*/, '');
+      if (!value) continue;
+      assert.ok(!summary.includes(value), `${subject}/${chapter}: tldr.${key} duplicates summary`);
+      assert.ok(!value.includes(summary), `${subject}/${chapter}: tldr.${key} embeds the whole summary`);
+    }
+    if (tldr.simpleExplanation && tldr.example) {
+      assert.notEqual(norm(tldr.simpleExplanation), norm(tldr.example).replace(/^example:\s*/, ''), `${subject}/${chapter}: simpleExplanation duplicates example`);
+    }
+    // Summary sentences themselves must be unique.
+    const sentences = String(tldr.summary).split(/(?<=[.!?])\s+/).map(norm).filter(Boolean);
+    assert.equal(new Set(sentences).size, sentences.length, `${subject}/${chapter}: summary repeats a sentence`);
+  }
+});
+
 test('bigpicture and chapteroverview summaries are bounded and non-empty', () => {
   const payload = buildLearningAids(SUBJECT, CHAPTER);
   const bp = payload.aids.find((a) => a.id === 'bigpicture').data;
