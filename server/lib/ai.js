@@ -1,5 +1,5 @@
 import { getChapter, getLesson } from './data.js';
-import { getCitations, getIndex } from './rag.js';
+import { getCitations, getIndex, tokenize, SYNONYMS } from './rag.js';
 import { getMultimodelRag } from './rag-multimodel.js';
 import { sanitizePromptInput } from './security.js';
 
@@ -300,6 +300,45 @@ export async function askTutor({ question, mode = 'socratic', subjectId, chapter
       sources: [],
       retrieval: { ...diagnostics, usedChunkIds: [] },
     };
+  }
+  // Answerability floor for this fallback path: vector search returns
+  // collision hits for gibberish/off-syllabus text with no lexical evidence
+  // in any retrieved chunk. Refuse instead of presenting collision chunks
+  // as a grounded answer (mirrors the agentic-rag coverage gate's intent;
+  // the zero-match floor avoids false refusals on synonym paraphrases).
+  const queryTerms = [...new Set(tokenize(cleanQuestion).filter((t) => !t.includes('_')))];
+  if (queryTerms.length) {
+    const haystack = new Set();
+    for (const r of results) {
+      for (const t of tokenize(`${r.title || ''} ${r.text || ''} ${r.chapterName || ''}`)) haystack.add(t);
+    }
+    const termMatched = (term) => {
+      const group = new Set([term]);
+      for (const [key, values] of SYNONYMS) {
+        if (term === key || term.startsWith(key) || (term.length >= 4 && key.startsWith(term))) {
+          for (const v of values) tokenize(v).forEach((t) => group.add(t));
+        }
+      }
+      // Exact stem/synonym membership only: fuzzy matching at this floor
+      // would let gibberish terms match unrelated words (tarn -> turn).
+      for (const g of group) {
+        if (haystack.has(g)) return true;
+      }
+      return false;
+    };
+    if (!queryTerms.some(termMatched)) {
+      return {
+        ok: false,
+        answer: 'I could not find grounded curriculum context for that question yet. Try naming the chapter, or ask about a topic in the Class X syllabus.',
+        sources: [],
+        retrieval: {
+          ...diagnostics,
+          usedChunkIds: [],
+          answerability: { coverage: 0, matchedTerms: [], missingTerms: queryTerms.slice(0, 5) },
+        },
+        provider: { mode: 'grounded-fallback', model: 'curriculum-ranker' },
+      };
+    }
   }
   const context = results
     .map((r, i) => `[S${i + 1}] ${r.subjectName} - ${r.chapterName} - ${r.type}${r.page ? ` - page ${r.page}` : ''} - ${r.title}
