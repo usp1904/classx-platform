@@ -5,7 +5,7 @@ import { findClosestVocabularyTerm } from './fuzzy-match.js';
 import crypto from 'node:crypto';
 
 const STOP = new Set('a an and are as at be but by for from has have how in into is it its of on or that the their then there these this to was were what when where which who why will with you your'.split(' '));
-const SYNONYMS = new Map(Object.entries({
+export const SYNONYMS = new Map(Object.entries({
   hcf: ['gcd', 'highest common factor', 'greatest common divisor'],
   gcd: ['hcf', 'highest common factor'],
   lcm: ['lowest common multiple', 'least common multiple'],

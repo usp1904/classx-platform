@@ -43,6 +43,10 @@ export function findClosestVocabularyTerm(term, vocabulary) {
   for (const raw of candidates) {
     const candidate = normalized(raw);
     if (!candidate) continue;
+    // Require a shared 2-letter prefix: distance-only neighbours sharing a
+    // single first letter are usually different words (steepness ->
+    // sleepiness, beaker -> breaker), not misspellings of the query term.
+    if (candidate[0] !== value[0] || candidate[1] !== value[1]) continue;
     if (!isFuzzyTermMatch(value, candidate)) continue;
     const distance = levenshteinDistance(value, candidate);
     if (distance < bestDistance) {

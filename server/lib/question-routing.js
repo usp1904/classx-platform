@@ -200,17 +200,38 @@ function getRoutingIndex() {
 
 let cachedIndex = null;
 
+const TYPO_PROTECTED_TERMS = new Set([
+  'jee', 'neet', 'upsc', 'dsc', 'cbse', 'icse', 'olympiad', 'competitive',
+]);
+
+function commonPrefixLength(a, b) {
+  const left = String(a || '');
+  const right = String(b || '');
+  let i = 0;
+  while (i < left.length && i < right.length && left[i] === right[i]) i += 1;
+  return i;
+}
+
 export function normalizeQueryTypos(text) {
   const value = clean(text);
   if (!value) return '';
   const index = getRoutingIndex();
   return value.replace(/[A-Za-z]+/g, (word) => {
     const lowerWord = word.toLowerCase();
+    // Never rewrite exam names/acronyms: they are legitimate out-of-corpus
+    // terms (NEET/JEE/UPSC/DSC) and intent patterns match on them verbatim.
+    if (TYPO_PROTECTED_TERMS.has(lowerWord)) return word;
+    if (word.length >= 2 && word === word.toUpperCase()) return word;
     if (index.surfaceTokens.has(lowerWord)) return word;
     const wordStem = stem(lowerWord);
     if (index.vocabulary.has(wordStem)) return word;
     const match = findClosestVocabularyTerm(wordStem, index.vocabulary);
     if (!match) return word;
+    // A distance-1 neighbour sharing only the first letter is usually a
+    // different legitimate word (beaker -> breaker), not a typo. Require a
+    // shared prefix of at least 2 so real misspellings (traingles,
+    // pythagorus) still canonicalise while distinct words survive intact.
+    if (commonPrefixLength(wordStem, match) < 2) return word;
     return index.surfaceByStem.get(match)?.form || match;
   });
 }
