@@ -164,6 +164,13 @@ try {
   // Node tests run without Vite: glob loaders stay empty, file-URL fallback used.
 }
 
+// Node-only fallback for tests without Vite's import.meta.glob. Built from
+// path segments so Vite does not statically match `new URL(...)` and emit a
+// duplicate asset copy of every JSON file (it previously doubled build output).
+function nodeDataModuleUrl(segments: string[]): string {
+  return new URL(segments.join('/'), import.meta.url).href;
+}
+
 function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | null> {
   const key = `${subjectId}:${chapterId}`;
   if (!mockLessonCache.has(key)) {
@@ -178,7 +185,7 @@ function loadMockLesson(subjectId: string, chapterId: string): Promise<Lesson | 
           .then((mod) => (mod as { default: Lesson }).default)
           .catch(() => fallback()));
       } else {
-        mockLessonCache.set(key, import(/* @vite-ignore */ new URL(`../../../server/data/lessons/${subjectId}/${chapterId}.json`, import.meta.url).href, { with: { type: 'json' } })
+        mockLessonCache.set(key, import(/* @vite-ignore */ nodeDataModuleUrl(['..', '..', '..', 'server', 'data', 'lessons', subjectId, `${chapterId}.json`]), { with: { type: 'json' } })
           .then((mod) => (mod as unknown as { default: Lesson }).default)
           .catch(() => fallback()));
       }
@@ -257,7 +264,7 @@ function loadGeneratedLearningAids(subjectId: string, chapterId: string): Promis
       const globLoader = generatedLearningAidModules[`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`];
       const load = globLoader
         ? globLoader().then((mod) => withDerivedAidFields((mod as { default: LearningAidsData }).default))
-        : import(/* @vite-ignore */ new URL(`../../../server/data/learning-aids/${subjectId}/${chapterId}.json`, import.meta.url).href, { with: { type: 'json' } })
+        : import(/* @vite-ignore */ nodeDataModuleUrl(['..', '..', '..', 'server', 'data', 'learning-aids', subjectId, `${chapterId}.json`]), { with: { type: 'json' } })
           .then((mod) => withDerivedAidFields((mod as { default: LearningAidsData }).default));
       mockLearningAidCache.set(key, load.catch(() => null));
     }
@@ -3015,9 +3022,8 @@ export async function handleMockRequest<T>(url: string, init?: RequestInit): Pro
   // 30. SPEC-32 deterministic ITS (Real Numbers only)
   if (pathname.startsWith('/api/its/')) {
     const lesson = await loadMockLesson('mathematics', 'real-numbers');
-    const questionsModule = await import('../../../server/data/questions.json', { with: { type: 'json' } });
-    const allQuestions = (questionsModule.default as unknown as Array<Record<string, unknown>>) || [];
-    const questions = allQuestions.filter((q) => q.subjectId === 'mathematics' && q.chapterId === 'real-numbers');
+    const questionsModule = await import('../data/its-real-numbers-questions.json', { with: { type: 'json' } });
+    const questions = (questionsModule.default as unknown as Array<Record<string, unknown>>) || [];
     const seed = buildRealNumbersSeed(lesson, questions);
     const engine = getItsEngine(seed);
     const userId = String(body.userId || searchParams.get('userId') || 'guest').slice(0, 80);

@@ -575,6 +575,10 @@ function buildCurriculum() {
   curriculum.subjects.sort((a, b) => SUBJECTS.findIndex((s) => s.id === a.id) - SUBJECTS.findIndex((s) => s.id === b.id));
   fs.writeFileSync(path.join(OUT, 'curriculum.json'), JSON.stringify(curriculum, null, 2));
   fs.writeFileSync(path.join(OUT, 'questions.json'), JSON.stringify(allQuestions, null, 2));
+  fs.writeFileSync(
+    path.join(ROOT, 'web', 'src', 'data', 'its-real-numbers-questions.json'),
+    JSON.stringify(allQuestions.filter((q) => q.subjectId === 'mathematics' && q.chapterId === 'real-numbers'), null, 2),
+  );
   fs.writeFileSync(path.join(OUT, 'sources.json'), JSON.stringify(sourceIndex, null, 2));
   const supplements = buildSupplementIndex(curriculum);
   fs.writeFileSync(path.join(OUT, 'supplements.json'), JSON.stringify(supplements, null, 2));

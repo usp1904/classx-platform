@@ -45,10 +45,12 @@ async function ensureServer() {
     stdio: 'ignore',
     windowsHide: true,
   });
-  for (let attempt = 0; attempt < 60; attempt += 1) {
+  for (let attempt = 0; attempt < 120; attempt += 1) {
     await sleep(500);
     const status = await health();
-    if (status?.ok) return child;
+    // The post-listen RAG warmup builds the index synchronously for ~25s;
+    // wait for it so the first browser navigation is not blocked by it.
+    if (status?.ok && status.rag?.indexed !== false) return child;
     if (child.exitCode != null) throw new Error(`server exited with code ${child.exitCode}`);
   }
   child.kill();
