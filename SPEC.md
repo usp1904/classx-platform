@@ -423,7 +423,7 @@ Relevant to this spec: `classx-platform`, `elephant-goldfish`, `awesome-spec-dri
 - Multimodel retrieval stays local/offline by default (`RAG_EMBEDDING_PROVIDER=local`, `RAG_RERANK_PROVIDER=none`). An OpenAI-compatible embedding provider and a provider reranker are used only when explicitly configured with credentials; failures fall back to local hashed vectors and lexical rerank without throwing.
 - When configured, the provider endpoint is actually called and its output differs from `local`; `hyde_passage` is embedded with the retrieval query.
 - A per-persona golden set (student/teacher/parent/DSC/UPSC, minimum 10 questions; currently 14) checks expected chapter hits, depth floors, first-layer order, and out-of-syllabus refusals. `GET /api/eval/persona` exposes the metrics and `/api/health` includes the last snapshot.
-- Grounded answers return a renderable `visualAid` block when the chapter has one: a lesson visualization, a concept-map fragment, or a worked-step visual. The answer text includes an `Inline Visual` section and the verified video clip remains attached.
+- Grounded answers return a renderable `visualAid` block when the chapter has one: a lesson visualization, a concept-map fragment, or a worked-step visual. The answer text includes an `Inline Visual` section. Tutor answers never attach longer videos or clips cut from longer videos; the only tutor video is a curated concept short under `SPEC-36`.
 - The fallback never presents the student's question as the answer; it gives a grounded skeleton and discloses the limit.
 - Citation links open the correct subject/chapter/anchor.
 - Out-of-syllabus claims in the UI are prohibited.
@@ -761,6 +761,17 @@ npm run verify:sync:docker
 - Documentation contract: every implementation/update checkpoint must be logged in `INSTRUCTIONS.md`; requirement changes must be reflected in this spec. Local, Docker, Git and Render copies must be kept in sync; nginx changes are limited to those actually required for runtime behavior.
 - Acceptance evidence: `tests/learning-aids-grounding-hardening.test.js` (deterministic depth/generality/quality, provider grounding, Additional Notes, scope guard), `tests/outcome-eval.test.js` (201/201 with notes rate), `tests/learning-aids-expert-tutor.test.js`, plus typecheck, check, build, full suite and sync checks recorded in `INSTRUCTIONS.md`.
 
+### SPEC-36 Unlimited tutor detail expansion and 8-20s concept shorts
+
+- Status: **Implemented; gates and synchronization recorded in `INSTRUCTIONS.md`**.
+- Ask Tutor (`/api/tutor`, `runAgenticRag`) answers have no artificial word or sentence cap. Explicit mark-weighted questions keep exact `[N Mark]` totals (exam fidelity); open-ended questions and detail-intent questions additionally expand with the matched worked example steps, further grounded lesson sentences and concept purpose, so measured answers reach roughly 400-580 words with specific proof/value-point content instead of a 3-step outline. ELI5 mode stays deliberately simple and is exempt from expansion.
+- Expansion must stay grounded and conflict-safe: detail sentences come only from the already-filtered lesson step pool and the overlap-matched worked example; worked-example selection refuses conflicting actions (for example a withdraw example for a launch question).
+- Ask Tutor may attach a YouTube concept short only when **all** of these hold: total duration is between 8 and 20 seconds inclusive, the video is a curated catalog entry (`server/lib/youtube-shorts.js`) verified for duration and oEmbed existence, and the entry matches the resolved subject/chapter (relevance ranked by question keywords). Longer videos — including 10-20s clips cut from longer videos — must never be attached to a tutor answer at any cost. Chapters without a qualifying short show no video block; nothing is substituted.
+- The web player re-enforces the cap at runtime: with `maxDurationSec={20}` it reads the real duration via the IFrame API `getDuration()` before playback and swaps a longer video out without playing it. (The opt-in education embed mode relies on the server catalog gate, since a plain iframe exposes no duration API.)
+- `visualAidVideo` in tutor responses is always `null` under this spec; the legacy `VideoGroundingCatalog`/`ConceptVideoPlayer` remain for their own surfaces/tests but are no longer fed by Ask Tutor.
+- Video Lessons and other non-tutor surfaces are unchanged and may still use longer lesson videos.
+- Acceptance evidence: `tests/tutor-detail-expansion.test.js` (open/detail expansion, explicit-mark fidelity, ELI5 exemption), `tests/tutor-shorts.test.js` (catalog invariant 8-20s, relevance picks, null-instead-of-longer-video, runtime gate source contract), `tests/answer-benchmark.test.js`, `tests/tutor-mark-weight.test.js`, plus typecheck, check, build, e2e and sync checks recorded in `INSTRUCTIONS.md`.
+
 ---
 
 ## 9. Complete RAG model
@@ -1074,6 +1085,7 @@ npm run verify:sync:docker
 | SPEC-33 | `tests/agentic-rag-answerability.test.js`, `tests/tutor-routing-okf.test.js`, `tests/test_agentic_rag.py` | Framing-term answerability and explicit chapter routing; targeted JS 11/11, Python 30/30; uncommitted. |
 | SPEC-34 | `tests/notes-completeness.test.js`, `tests/notes-schema.test.js`, `tests/sync.test.js` | Subject-wise solved notes for all 67 chapters; implemented locally, notes-completeness 2/2 + schema/sync 7/7 green. |
 | SPEC-35 | `tests/learning-aids-grounding-hardening.test.js`, `tests/outcome-eval.test.js`, `tests/learning-aids-expert-tutor.test.js` | Syllabus-scoped core answers, Additional Notes with beyond-textbook and +1/+2 foundation, provider parity, quality rubric, docs and sync contract. |
+| SPEC-36 | `tests/tutor-detail-expansion.test.js`, `tests/tutor-shorts.test.js` | Unlimited detailed tutor expansion with explicit-mark fidelity; curated 8-20s concept shorts only in Ask Tutor, runtime duration gate, longer videos never attached. |
 
 ---
 
@@ -1197,6 +1209,7 @@ npm run verify:sync:docker
 
 | Version | Date | Change |
 |---|---|---|
+| 2.6 | 2026-12-30 | Added `SPEC-36`: unlimited Ask Tutor detail expansion (explicit-mark fidelity, ELI5 exempt) and curated 8-20s YouTube concept shorts as the only tutor video, with server catalog gate and runtime player duration block; longer videos/clips never attached to tutor answers. |
 | 2.5 | 2026-12-29 | Added `SPEC-35`: syllabus-scoped full explanations, mandatory Additional Notes (why required, beyond-textbook reasoning, +1/+2 intermediate foundation with scope guard), provider/deterministic parity, stronger quality rubric, 201-case notes evaluation, documentation and synchronization contract. |
 | 2.4 | 2026-12-28 | Completed local SPEC-34 notes repair implementation: deterministic solved notes/practice sets for all 67 chapters, student/teacher Notes UI, sync matcher root-cause fix, and notes-completeness test; recorded gates and pending commit/push/Render. |
 | 2.1 | 2026-12-25 | Added `SPEC-32` planned deterministic ITS Real Numbers vertical slice using existing UI surfaces and authored content only; recorded acceptance gates and doc-checkpoint rule. No runtime behavior change. |
