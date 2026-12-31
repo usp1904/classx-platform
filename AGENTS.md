@@ -17,6 +17,20 @@ Repo root is `C:\Users\Admin` (the project is untracked there; do not commit unr
 8. **Stop & escalate.** Ambiguous scope, an unexpected red gate, or a security finding: stop and ask; do not guess and proceed.
 9. **Leave it reviewable.** Keep reasoning explicit; prefer small, one-concern commits a human can review.
 
+### Core principles (mandatory, all agents)
+| # | Principle | Failure mode solved | Behavioral rule |
+|---|-----------|---------------------|-----------------|
+| 1 | **Think Before Coding** | Silent assumptions and hidden confusion | Do not assume. Explicitly state assumptions, surface tradeoffs, and stop to ask if requirements are ambiguous. Push back if a simpler approach exists. |
+| 2 | **Simplicity First** | Bloated abstractions (e.g., 1,000 lines where 100 work) | Minimum viable code. Write zero speculative features, unrequested configurability, or single-use abstractions. If 200 lines can be 50, rewrite it. |
+| 3 | **Surgical Changes** | Orthogonal edits and unintended deletions | Touch only what you must. Every changed line must trace directly to the user request. Do not reformat adjacent code or delete pre-existing dead code unless asked; clean up only orphans your changes created. |
+| 4 | **Goal-Driven Execution** | Vague plans that drift without verification | Loop until verified. Convert imperative instructions ("fix the bug") into declarative, verifiable targets ("write a failing reproduction test, then loop until it passes"). |
+
+Common mistakes and the principle that prevents each:
+- Code solves the wrong problem (hidden assumptions) -> #1 Think Before Coding.
+- 300-line solution instead of 50 (over-engineering) -> #2 Simplicity First.
+- Review takes 2 hours, diff is huge (scope creep) -> #3 Surgical Changes.
+- "Works but doesn't verify to requirements" (vague goals) -> #4 Goal-Driven Execution.
+
 ### Elephant/Goldfish loop
 Elephant = this working session with full context and memory. Goldfish = a fresh-context subagent given only a problem doc, design doc, or diff. Use the asymmetry as a cheap correctness test: if a cold reader lands elsewhere, the doc or the assumption is wrong, not the goldfish. Capture a bug as a failing test before fixing; review the diff independently before commit. Source: `C:\Users\Admin\src\elephant-goldfish` (no opencode adapter is installed; map its stages onto the existing `.agents/skills` + `google-skills` routers in `INSTRUCTIONS.md` §14, do not add a parallel framework).
 
