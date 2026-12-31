@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # ClassX Platform - Enterprise Docker build
 
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS builder
@@ -15,9 +16,12 @@ ENV NPM_CONFIG_FETCH_RETRIES=6 \
     NPM_CONFIG_AUDIT=false \
     NPM_CONFIG_FUND=false
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci
 ENV VITE_API_BASE_URL=/api
-COPY . .
+# Only the SPA and generated server data are needed to build the bundle;
+# copying the whole repo invalidated the build layer on every docs/content edit.
+COPY web ./web
+COPY server ./server
 RUN npm run build && npm prune --omit=dev
 
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
