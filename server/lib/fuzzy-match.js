@@ -1,5 +1,9 @@
 function normalized(value) {
-  return String(value || '').toLowerCase().replace(/['’]/g, '').trim();
+  let out = String(value || '');
+  if (!out) return '';
+  if (out.includes("'") || out.includes('\u2019')) out = out.replace(/['\u2019]/g, '');
+  out = out.trim();
+  return out === out.toLowerCase() ? out : out.toLowerCase();
 }
 
 export function levenshteinDistance(a, b) {

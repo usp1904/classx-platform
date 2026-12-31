@@ -181,6 +181,7 @@ export class HybridIndex {
     this.activeCount = 0;
     this.graphVersion = null;
     this.built = false;
+    this.vocabPrefix = null;
   }
 
   // Building the index over ~4k chunks costs seconds. Defer it until the first
@@ -236,6 +237,17 @@ export class HybridIndex {
     chunk.len = tokens.length;
     chunk.vector = vector;
     chunk.deleted = false;
+    // Lowercased search fields are reused on every query; recomputing
+    // text.toLowerCase() across ~8k chunks was the dominant search cost.
+    Object.defineProperty(chunk, '_lower', {
+      value: {
+        title: String(chunk.title || '').toLowerCase(),
+        chapterName: String(chunk.chapterName || '').toLowerCase(),
+        text: String(chunk.text || '').toLowerCase(),
+      },
+      enumerable: false,
+      configurable: true,
+    });
     this.chunks.push(chunk);
     // tf keys are already unique per chunk, so one pass builds df + postings.
     for (let k = 0; k < unique.length; k += 1) {
@@ -245,6 +257,7 @@ export class HybridIndex {
       if (list === undefined) {
         list = [];
         this.postings.set(token, list);
+        this.vocabPrefix = null;
       }
       list.push(id);
     }
@@ -281,8 +294,10 @@ export class HybridIndex {
           else this.postings.delete(token);
         }
         const df = this.df.get(token) || 0;
-        if (df <= 1) this.df.delete(token);
-        else this.df.set(token, df - 1);
+        if (df <= 1) {
+          this.df.delete(token);
+          this.vocabPrefix = null;
+        } else this.df.set(token, df - 1);
       }
       chunk.deleted = true;
       deleted += 1;
@@ -336,6 +351,7 @@ export class HybridIndex {
     this.docChunks = new Map();
     this.activeCount = 0;
     this.graphVersion = null;
+    this.vocabPrefix = null;
     for (const subject of subjects) {
       for (const chapter of subject.chapters) {
         const chapterOkfTopics = okfIndex.topicsForChapter(subject.id, chapter);
@@ -657,11 +673,33 @@ export class HybridIndex {
       .slice(0, 16);
   }
 
+  prefixBucket(term) {
+    if (!this.vocabPrefix) {
+      const buckets = new Map();
+      for (const key of this.postings.keys()) {
+        const prefix = key.slice(0, 2);
+        let bucket = buckets.get(prefix);
+        if (!bucket) {
+          bucket = [];
+          buckets.set(prefix, bucket);
+        }
+        bucket.push(key);
+      }
+      this.vocabPrefix = buckets;
+    }
+    return this.vocabPrefix.get(term.slice(0, 2));
+  }
+
   expandQuery(query) {
     const base = tokenize(query);
     const expanded = new Set(base);
     for (const term of base) {
-      const match = findClosestVocabularyTerm(term, this.postings);
+      // Fuzzy correction only applies to real words; compound bigrams and
+      // tokens already in the vocabulary cannot resolve to a closer term.
+      if (term.length < 4 || term.includes('_') || this.postings.has(term)) continue;
+      const bucket = this.prefixBucket(term);
+      if (!bucket) continue;
+      const match = findClosestVocabularyTerm(term, bucket);
       if (match) expanded.add(match);
     }
     for (const term of [...expanded]) {
@@ -704,13 +742,21 @@ export class HybridIndex {
     let norm = 0;
     for (let i = 0; i < query.length; i += 1) norm += query[i] * query[i];
     norm = Math.sqrt(norm) || 1;
-    for (let i = 0; i < query.length; i += 1) query[i] /= norm;
+    const activeDims = [];
+    const activeWeights = [];
+    for (let i = 0; i < query.length; i += 1) {
+      if (query[i] !== 0) {
+        activeDims.push(i);
+        activeWeights.push(query[i] / norm);
+      }
+    }
     const scores = new Float32Array(this.chunks.length);
     for (let i = 0; i < this.vectors.length; i += 1) {
       const chunk = this.chunks[i];
       if (!chunk || chunk.deleted) continue;
+      const vec = this.vectors[i];
       let dot = 0;
-      for (let j = 0; j < 512; j += 1) dot += query[j] * this.vectors[i][j];
+      for (let k = 0; k < activeDims.length; k += 1) dot += activeWeights[k] * vec[activeDims[k]];
       scores[i] = dot;
     }
     return scores;
@@ -762,12 +808,14 @@ export class HybridIndex {
       const chunk = this.chunks[id];
       if (!chunk || chunk.deleted) continue;
       let bonus = 0;
-      if (queryNorm && chunk.title.toLowerCase().includes(queryNorm)) bonus += 0.14;
-      if (queryNorm && chunk.chapterName.toLowerCase().includes(queryNorm)) bonus += 0.12;
-      if (queryNorm && queryNorm.includes(chunk.chapterName.toLowerCase())) bonus += 0.1;
+      const titleLower = chunk._lower ? chunk._lower.title : chunk.title.toLowerCase();
+      const chapterLower = chunk._lower ? chunk._lower.chapterName : chunk.chapterName.toLowerCase();
+      if (queryNorm && titleLower.includes(queryNorm)) bonus += 0.14;
+      if (queryNorm && chapterLower.includes(queryNorm)) bonus += 0.12;
+      if (queryNorm && queryNorm.includes(chapterLower)) bonus += 0.1;
       if (hintedTypes.includes(chunk.type)) bonus += 0.05;
       if (options.chapterId && chunk.chapterId === options.chapterId) bonus += 0.06;
-      const textLower = chunk.text.toLowerCase();
+      const textLower = chunk._lower ? chunk._lower.text : chunk.text.toLowerCase();
       let coverage = 0;
       for (const token of qTokens) if (textLower.includes(token)) coverage += 1;
       bonus += Math.min(0.08, (coverage / Math.max(qTokens.size, 1)) * 0.08);
@@ -795,12 +843,13 @@ export class HybridIndex {
     }
 
     const qLexical = new Set(tokens);
+    const qLexicalList = [...qLexical];
     const vectorOnlyThreshold = 0.27;
     const maxPerChapter = Math.max(1, Number(options.maxPerChapter) || 3);
     const maxTextbookPerChapter = Math.max(1, Number(options.maxTextbookPerChapter) || 1);
     const ranked = [...scores.entries()]
       .map(([id, score]) => ({ id, item: this.chunks[id], score }))
-      .filter(({ id, item }) => item && !item.deleted && (item.tokens.some((token) => qLexical.has(token)) || vector[id] >= vectorOnlyThreshold))
+      .filter(({ id, item }) => item && !item.deleted && (qLexicalList.some((token) => item.tf && item.tf[token] !== undefined) || vector[id] >= vectorOnlyThreshold))
       .sort((a, b) => b.score - a.score);
     const perChapter = new Map();
     const perChapterTextbook = new Map();
