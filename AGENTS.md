@@ -20,6 +20,16 @@ Repo root is `C:\Users\Admin` (the project is untracked there; do not commit unr
 ### Elephant/Goldfish loop
 Elephant = this working session with full context and memory. Goldfish = a fresh-context subagent given only a problem doc, design doc, or diff. Use the asymmetry as a cheap correctness test: if a cold reader lands elsewhere, the doc or the assumption is wrong, not the goldfish. Capture a bug as a failing test before fixing; review the diff independently before commit. Source: `C:\Users\Admin\src\elephant-goldfish` (no opencode adapter is installed; map its stages onto the existing `.agents/skills` + `google-skills` routers in `INSTRUCTIONS.md` §14, do not add a parallel framework).
 
+### Multi-agent evaluation architecture (mandatory, all agents)
+All agents must follow this four-role structure for evaluation and improvement work. Map roles onto existing agent types/skills; do not invent a parallel framework.
+
+1. **Orchestrator (evaluation lead).** Defines the rules; writes the pass/fail specification before work starts; builds datasets from real production examples; runs baseline experiments; compares results across iterations; decides whether an iteration advances.
+2. **Workers (execution).** Run the agent/task once per dataset example; start every run from a clean state; capture complete execution traces; record every model and tool interaction.
+3. **Judges (evaluation).** Decide whether the agent actually performed correctly; use code-based checks for objective rules and LLM-based evaluation for subjective quality; validate the final goal/outcome state, not just individual execution steps; evaluate results, not process alone.
+4. **Advisor (learning loop).** Reviews flagged execution traces; audits disagreements between LLM and human scores; converts production failures into new evaluation examples; identifies opportunities to improve agent behavior.
+
+An agent that can execute, verify, learn from failures, and improve through systematic evaluation is a complete agent. Every evaluation-changing change must leave: a written pass/fail spec, a dataset (or dataset delta) grounded in production examples, baseline numbers, iteration comparison, execution traces, and the judge verdict.
+
 ## Stack
 - Node 26, Express 4, React 18, Vite 6, TypeScript 5, KaTeX, lucide-react.
 - API: `http://localhost:8787`. Dev UI: `http://localhost:5173` with `/api` proxy.
