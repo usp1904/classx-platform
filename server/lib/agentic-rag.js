@@ -10,6 +10,7 @@ import { refineAnalysisWithProvider } from './rag-planner.js';
 import { okfIndex } from './okf-metadata.js';
 import { sanitizePromptInput } from './security.js';
 import { isValidVideoId } from './youtube.js';
+import { findConceptShort } from './youtube-shorts.js';
 import { resolveProvider, tutorTemperature } from './ai.js';
 import { composePersonaAnswer } from './persona-composer.js';
 import { verifyGroundedLayers } from './grounding-verifier.js';
@@ -1195,7 +1196,10 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     termWeights,
     question,
   );
-  const matchedWorked = matchedWorkedRes.score >= 2 ? matchedWorkedRes.item : null;
+  const matchedWorked = matchedWorkedRes.score >= 2 && matchedWorkedRes.item
+    && !hasConflictingAction(question, `${matchedWorkedRes.item.problem || ''} ${matchedWorkedRes.item.topic || ''}`)
+    ? matchedWorkedRes.item
+    : null;
 
   const matchedMiscRes = pickBestByOverlap(
     lesson?.common_misconceptions || [],
@@ -1516,6 +1520,53 @@ function synthesizePedagogicalAnswerWithMeta(input) {
     boardAnswer += `\n**Balanced equation:** ${matchedFormula.formula}`;
   }
 
+  // Detail expansion for open-ended tutor asks: the mark-proportional
+  // skeleton above stays exam-faithful (explicit marks keep exact
+  // [N Mark] totals), but questions without a mark weight — or asking for
+  // detail — also receive the matched worked example and further grounded
+  // lesson sentences so the answer is complete, not a 3-step outline.
+  // ELI5 keeps its deliberately simple form.
+  const hasExplicitMarks = /\b\d{1,2}\s*marks?\b/i.test(question);
+  const hasDetailIntent = /\b(in detail|detailed|thorough|in-depth|deep dive|fully explain|explain fully|expand on|elaborate)\b/i.test(question);
+  if (personaDepth !== 'eli5' && (!hasExplicitMarks || hasDetailIntent)) {
+    const boardSentences = sentencesOf(boardAnswer);
+    const alreadyInAnswer = (text) => {
+      const cleanText = stripMarkTags(text).replace(/\s+/g, ' ').trim();
+      if (cleanText.length < 18) return true;
+      if (boardAnswer.toLowerCase().includes(cleanText.toLowerCase().slice(0, 60))) return true;
+      return boardSentences.some((s) => isNearDuplicateSentence(s, cleanText));
+    };
+    const detailParts = [];
+    const workedRawSteps = (Array.isArray(matchedWorked?.solution) ? matchedWorked.solution : Array.isArray(matchedWorked?.board_mode) ? matchedWorked.board_mode : [])
+      .map((s) => stripMarkTags(s).replace(/^\s*Step \d+:\s*/i, '').trim())
+      .filter(Boolean);
+    const freshWorkedSteps = workedRawSteps.filter((s) => !alreadyInAnswer(s));
+    if (matchedWorked?.problem && workedRawSteps.length >= 2 && freshWorkedSteps.length >= Math.ceil(workedRawSteps.length / 2)) {
+      detailParts.push(`Worked example — ${stripMarkTags(matchedWorked.problem)}\n${freshWorkedSteps.slice(0, 12).join('\n')}`);
+    }
+    const detailSoFar = () => detailParts.join(' ').toLowerCase();
+    const freshKeyPoints = conceptPoints
+      .map((s) => stripMarkTags(s).replace(/^\s*Step \d+:\s*/i, '').trim())
+      .filter((s) => s && !alreadyInAnswer(s) && !detailSoFar().includes(s.toLowerCase().slice(0, 40)))
+      .slice(0, 3);
+    const rankTermsDetail = askedTopicWords.size ? askedTopicWords : queryTerms;
+    const rankedExtras = stepPool
+      .map((s, i) => ({ text: stripMarkTags(s.text).replace(/^\s*Step \d+:\s*/i, '').trim(), score: [...rankTermsDetail].filter((t) => s.text.toLowerCase().includes(t)).length + s.bonus, i }))
+      .sort((a, b) => b.score - a.score || a.i - b.i)
+      .map((x) => x.text)
+      .filter((text) => !alreadyInAnswer(text) && !/State qualifying NCERT conditions/i.test(text) && !/\bFALSE:/.test(text)
+        && !detailSoFar().includes(text.toLowerCase().slice(0, 40)));
+    const extraSentences = [...freshKeyPoints, ...rankedExtras]
+      .filter((text, idx, arr) => arr.findIndex((t) => isNearDuplicateSentence(t, text)) === idx)
+      .slice(0, 5);
+    if (extraSentences.length) detailParts.push(extraSentences.join(' '));
+    if (detailParts.length) boardAnswer += `\nDetailed explanation:\n${detailParts.join('\n')}`;
+    const purposeSentence = sentencesOf(matchedConcept?.purpose)[0];
+    if (purposeSentence && !alreadyInAnswer(purposeSentence) && !coreIntuition.toLowerCase().includes(purposeSentence.toLowerCase().slice(0, 40))) {
+      coreIntuition = `${coreIntuition} ${purposeSentence}`;
+    }
+  }
+
   let competitiveBridge;
   if (subject === 'social-science') {
     const label = targetExam === 'DSC_STATE' ? 'State DSC / UPSC' : 'UPSC CSE / State DSC';
@@ -1714,7 +1765,7 @@ export function buildAnswerVisual({ subjectId, chapterId, analysis, lesson } = {
   return null;
 }
 
-function formatLayersAsMarkdown(layers, visualAidVideo, visualAid) {
+function formatLayersAsMarkdown(layers, conceptShort, visualAid) {
   if (!layers) return '';
   const parts = [
     `### 1. Core Intuition (The 'Why')\n${layers.coreIntuition}`,
@@ -1727,9 +1778,9 @@ function formatLayersAsMarkdown(layers, visualAidVideo, visualAid) {
       `### Inline Visual\n**${visualAid.visualizationProperties?.title || 'Concept visual'}** (${visualAid.visualizationProperties?.type || visualAid.rendererType}): rendered in the answer pane.`,
     );
   }
-  if (visualAidVideo) {
+  if (conceptShort) {
     parts.push(
-      `### Visual Aid Clip\n**${visualAidVideo.concept_title}** (${visualAidVideo.start_sec}s–${visualAidVideo.end_sec}s): ${visualAidVideo.observation_cue}`,
+      `### Concept Short (${conceptShort.durationSec}s)\n**${conceptShort.title}** — ${conceptShort.concept}`,
     );
   }
   return parts.join('\n\n');
@@ -2179,6 +2230,7 @@ async function runAgenticRagCore({
       answerLayers: null,
       visualAid: null,
       visualAidVideo: null,
+      conceptShort: null,
       pipelineStages: [{ node: 'query_analyzer', status: 'failed', output: 'BLOCKED' }],
     };
   }
@@ -2241,6 +2293,7 @@ async function runAgenticRagCore({
       answerLayers: null,
       visualAid: null,
       visualAidVideo: null,
+      conceptShort: null,
       pipelineStages: [
         { node: 'query_analyzer', status: 'completed', output: analysis.intent_mode },
         { node: 'retrieval_grader', status: 'completed', output: 'REWRITE_QUERY' },
@@ -2284,6 +2337,11 @@ async function runAgenticRagCore({
             chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
             analysis: pyResult.analysis || analysis,
           });
+          const pyShort = findConceptShort({
+            subjectId: subject,
+            chapterId: pyResult.analysis?.okf_filters?.chapter_id || resolvedChapter,
+            question: cleanQuestion,
+          });
           const pyStages = [...(pyResult.pipelineStages || [])];
           pyStages.push({
             node: 'claim_verifier',
@@ -2297,9 +2355,10 @@ async function runAgenticRagCore({
             graderVerdict: pyResult.graderVerdict,
             answerLayers: pyLayers,
             visualAid: pyVisual,
-            visualAidVideo: pyResult.visualAidVideo ?? null,
+            visualAidVideo: null,
+            conceptShort: pyShort,
             pipelineStages: pyStages,
-            answer: formatLayersAsMarkdown(pyLayers, pyResult.visualAidVideo, pyVisual),
+            answer: formatLayersAsMarkdown(pyLayers, pyShort, pyVisual),
             sources: pySources,
             retrieval: { ...diagnostics, engine: 'langgraph-python', usedChunkIds: pyUsedChunkIds },
             provider: { mode: 'langgraph-python', model: 'langgraph-okf-v0.2' },
@@ -2356,6 +2415,7 @@ async function runAgenticRagCore({
       answerLayers: null,
       visualAid: null,
       visualAidVideo: null,
+      conceptShort: null,
       pipelineStages,
     };
   }
@@ -2399,11 +2459,18 @@ async function runAgenticRagCore({
     output: groundingValidation.ok ? 'SUPPORTED' : `DROPPED_${groundingValidation.droppedClaims}`,
   });
 
-  const visualAidVideo = defaultVideoCatalog.groundTopic(analysis.okf_filters.topic_tag);
+  // Ask Tutor video rule: only curated 8-20s concept Shorts attach.
+  // Longer videos and clips cut from longer videos never attach here.
+  const conceptShort = findConceptShort({
+    subjectId: resolvedSubject,
+    chapterId: resolvedChapter,
+    question: cleanQuestion,
+  });
+  const visualAidVideo = null;
   pipelineStages.push({
     node: 'video_grounder',
     status: 'completed',
-    output: visualAidVideo ? 'ATTACHED' : 'OMITTED_CLEANLY',
+    output: conceptShort ? 'SHORT_ATTACHED' : 'OMITTED_CLEANLY',
   });
 
   const visualAid = buildAnswerVisual({
@@ -2429,8 +2496,9 @@ async function runAgenticRagCore({
     answerLayers,
     visualAid,
     visualAidVideo,
+    conceptShort,
     pipelineStages,
-    answer: formatLayersAsMarkdown(answerLayers, visualAidVideo, visualAid),
+    answer: formatLayersAsMarkdown(answerLayers, conceptShort, visualAid),
     sources,
     retrieval: { ...diagnostics, engine: 'js-agentic-fallback', usedChunkIds },
     provider,

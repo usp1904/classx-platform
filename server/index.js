@@ -26,6 +26,7 @@ import { sessionSet, sessionGet, sessionStoreKind, initRedis, getRedis, isRedisR
 import { getVideoEntry, catalogStats } from './lib/video-catalog.js';
 import { buildKnowledgeHub } from './lib/knowledge-hub.js';
 import { getPlayerConfig, searchVideos, validateVideo } from './lib/youtube.js';
+import { findConceptShort } from './lib/youtube-shorts.js';
 import { resolveCommit } from './lib/runtime-info.js';
 import { resolveRole, canAccess, identityKey, createQuota, moderateText, createAuditLog } from './lib/control-plane.js';
 import { applyValidationGate, createTutorCache, createHybridTutorCache, tutorCacheKey } from './lib/response-guard.js';
@@ -642,6 +643,11 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         graderVerdict: fallbackOk ? 'PASS' : 'REWRITE_QUERY',
         answerLayers,
         visualAidVideo: null,
+        conceptShort: findConceptShort({
+          subjectId: fallbackAnalysis.okf_filters?.subject,
+          chapterId: fallbackAnalysis.okf_filters?.chapter_id,
+          question: question.trim(),
+        }),
         pipelineStages: [
           { node: 'query_analyzer', status: fallbackAnalysis.is_valid ? 'completed' : 'failed', output: fallbackAnalysis.is_valid ? fallbackAnalysis.intent_mode : 'BLOCKED' },
           { node: 'retrieval_grader', status: 'completed', output: fallbackOk ? 'PASS' : 'REWRITE_QUERY' },
@@ -666,6 +672,7 @@ app.post('/api/tutor', tutorRateLimit, async (req, res) => {
         graderVerdict: 'REWRITE_QUERY',
         answerLayers: null,
         visualAidVideo: null,
+        conceptShort: null,
         pipelineStages: [{ node: 'query_analyzer', status: 'failed', output: 'ERROR' }],
       };
       if (process.env.NODE_ENV !== 'production') payload.detail = error.message;

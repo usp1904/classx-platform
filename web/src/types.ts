@@ -336,6 +336,20 @@ export interface VisualAidVideo {
   observation_cue: string;
 }
 
+// Curated Ask Tutor concept short: total duration always within 8-20s
+// (server catalog gate + player runtime backstop). Absent/null means no
+// qualifying short — never substitute a longer video.
+export interface ConceptShort {
+  videoId: string;
+  subjectId: string;
+  chapterId: string;
+  title: string;
+  author?: string;
+  durationSec: number;
+  concept: string;
+  keywords?: string[];
+}
+
 export interface PipelineStage {
   node: string;
   status: 'pending' | 'running' | 'completed' | 'rewrite' | 'failed' | string;
@@ -391,6 +405,7 @@ export interface TutorResponse {
   answerLayers?: LayeredAnswer | null;
   visualAid?: Visualization | null;
   visualAidVideo?: VisualAidVideo | null;
+  conceptShort?: ConceptShort | null;
   pipelineStages?: PipelineStage[];
   persona?: { role: string; exam: string; depth: string; ageBand?: string | null };
   answerPlan?: Record<string, unknown>;

@@ -15,6 +15,7 @@ import type { AnswerLayerTabId } from '../lib/studyWorkspace.ts';
 import type {
   ChapterDetail,
   Citation,
+  ConceptShort,
   IntentMode,
   LayeredAnswer,
   PipelineStage,
@@ -22,7 +23,7 @@ import type {
   TutorResponse,
   VisualAidVideo,
 } from '../types.ts';
-import { ConceptVideoPlayer } from './ConceptVideoPlayer';
+import YouTubePlayer from './YouTubePlayer';
 import { PipelineStatus } from './PipelineStatus';
 import { RichText } from './RichText';
 import { VisualBlock } from './VisualBlock';
@@ -237,6 +238,7 @@ export function StudyWorkspace({
   }, [response]);
 
   const visualAidVideo: VisualAidVideo | null = response?.visualAidVideo ?? null;
+  const conceptShort: ConceptShort | null = response?.conceptShort ?? null;
 
   const model = renderStudyWorkspaceModel({
     syllabus: {
@@ -248,6 +250,7 @@ export function StudyWorkspace({
       citations: fallbackCitations,
       chunks: chapterDetail?.lesson?.concepts || activeChapter?.topics || [],
       visualAidVideo,
+      conceptShort,
     },
     answerLayers: resolvedLayers,
     activeTab,
@@ -402,14 +405,20 @@ export function StudyWorkspace({
           )}
         </div>
 
-        {/* Distraction-locked verified video block (cleanly omitted if null) */}
-        {visualAidVideo && (
+        {/* Concept Short block: curated 8-20s shorts only, hard-capped in
+            the player at runtime. No qualifying short -> no video at all;
+            longer videos are never substituted. */}
+        {conceptShort && (
           <div className="mb-4">
-            <div className="eyebrow mb-2">Verified Visual Demonstration</div>
-            <ConceptVideoPlayer
-              video={visualAidVideo}
-              onTestYourself={() => onTestYourself?.(subjectId, chapterId)}
-            />
+            <div className="eyebrow mb-2">Concept Short · {conceptShort.durationSec}s</div>
+            <div className="mx-auto w-full max-w-[320px]">
+              <YouTubePlayer
+                videoId={conceptShort.videoId}
+                title={conceptShort.title}
+                maxDurationSec={20}
+              />
+            </div>
+            <p className="mt-1.5 text-center text-xs text-[#52525B]">{conceptShort.concept}</p>
           </div>
         )}
 

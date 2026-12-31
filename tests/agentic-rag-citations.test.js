@@ -603,6 +603,7 @@ test('B6 Citation Alignment (Bug 3): StudyWorkspace invalidates citation memo wh
         './PipelineStatus',
         './RichText',
         './VisualBlock',
+        './YouTubePlayer',
         './ui',
         'lucide-react',
       ]);
@@ -650,6 +651,16 @@ test('B6 Citation Alignment (Bug 3): StudyWorkspace invalidates citation memo wh
               export const FileText = Icon;
               export const Send = Icon;
               export const ShieldAlert = Icon;
+            `,
+            loader: 'js',
+          };
+        }
+        if (args.path === './YouTubePlayer') {
+          return {
+            contents: `
+              import React from 'react';
+              const Dummy = () => React.createElement('div', null);
+              export default Dummy;
             `,
             loader: 'js',
           };

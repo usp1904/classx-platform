@@ -27,12 +27,17 @@ interface YouTubePlayerProps {
   title: string;
   start?: number;
   className?: string;
+  // Hard runtime cap (seconds): when set, the player reads the real
+  // duration via the IFrame API on ready and refuses to play anything
+  // longer — the video is swapped out before playback, never played.
+  maxDurationSec?: number;
 }
 
 interface YouTubePlayerInstance {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   playVideo: () => void;
   destroy: () => void;
+  getDuration: () => number;
 }
 
 interface YouTubeApi {
@@ -97,7 +102,7 @@ function loadIframeApi(): Promise<void> {
   return iframeApiPromise;
 }
 
-export default function YouTubePlayer({ videoId, title, start = 0, className = '' }: YouTubePlayerProps) {
+export default function YouTubePlayer({ videoId, title, start = 0, className = '', maxDurationSec }: YouTubePlayerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const facadeRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubePlayerInstance | null>(null);
@@ -107,6 +112,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
   const [playerError, setPlayerError] = useState<string | null>(null);
   const [apiFailed, setApiFailed] = useState(false);
   const [activated, setActivated] = useState(false);
+  const [durationBlocked, setDurationBlocked] = useState(false);
   const [buffering, setBuffering] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
 
@@ -117,6 +123,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
     setPlayerError(null);
     setApiFailed(false);
     setActivated(false);
+    setDurationBlocked(false);
     setBuffering(false);
     setThumbFailed(false);
 
@@ -154,7 +161,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
     : '';
 
   useEffect(() => {
-    if (!activated || blockedBeforePlay || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
+    if (!activated || blockedBeforePlay || durationBlocked || playerError || !isValidVideoId(videoId) || mode === 'education' || apiFailed) return;
     let active = true;
     const container = containerRef.current;
     if (!container) return;
@@ -177,7 +184,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
             modestbranding: 1,
             playsinline: 1,
             controls: 1,
-            autoplay: 1,
+            autoplay: maxDurationSec ? 0 : 1,
             iv_load_policy: 3,
             origin,
             start: Math.max(0, Math.floor(startRef.current)),
@@ -185,6 +192,15 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
           events: {
             onReady: (event: { target: YouTubePlayerInstance }) => {
               if (!active) return;
+              if (maxDurationSec) {
+                let duration = 0;
+                try { duration = event.target.getDuration(); } catch { duration = 0; }
+                if (Number.isFinite(duration) && duration > maxDurationSec) {
+                  setDurationBlocked(true);
+                  event.target.destroy();
+                  return;
+                }
+              }
               setBuffering(true);
               event.target.playVideo();
             },
@@ -211,7 +227,7 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
       playerRef.current = null;
       if (container) container.replaceChildren();
     };
-  }, [activated, blockedBeforePlay, playerError, mode, videoId, origin, apiFailed]);
+  }, [activated, blockedBeforePlay, durationBlocked, playerError, mode, videoId, origin, apiFailed, maxDurationSec]);
 
   // Warm connections + IFrame API as soon as the facade scrolls into view, so
   // tap-to-play (no hover on touch devices) does not pay the cold-load cost.
@@ -241,6 +257,10 @@ export default function YouTubePlayer({ videoId, title, start = 0, className = '
 
   if (blockedBeforePlay) {
     return <Fallback message={describeValidationFailure(validation)} videoId={videoId} />;
+  }
+
+  if (durationBlocked) {
+    return <Fallback message={`This video is longer than ${maxDurationSec} seconds, so it will not play here. Only short concept videos are shown in Ask Tutor.`} videoId={videoId} />;
   }
 
   if (playerError) {

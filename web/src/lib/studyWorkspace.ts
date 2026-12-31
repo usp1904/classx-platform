@@ -1,6 +1,6 @@
 import { renderPipelineStatusModel } from './pipelineStatus.ts';
 import type { PipelineStatusModel } from './pipelineStatus.ts';
-import type { LayeredAnswer, PipelineStage, VisualAidVideo } from '../types.ts';
+import type { ConceptShort, LayeredAnswer, PipelineStage, VisualAidVideo } from '../types.ts';
 
 export type AnswerLayerTabId =
   | 'coreIntuition'
@@ -24,6 +24,7 @@ export interface StudyWorkspaceModelProps {
     citations: unknown[];
     chunks: unknown[];
     visualAidVideo: VisualAidVideo | null;
+    conceptShort?: ConceptShort | null;
   };
   answerLayers?: Partial<LayeredAnswer> | null;
   activeTab?: AnswerLayerTabId;
@@ -52,6 +53,7 @@ export interface StudyWorkspaceModel {
     citationsCount: number;
     chunksCount: number;
     visualAidVideo: VisualAidVideo | null;
+    conceptShort: ConceptShort | null;
   };
   mainPane: {
     id: 'answer-workspace';
@@ -104,6 +106,7 @@ export function renderStudyWorkspaceModel(
       citationsCount: Array.isArray(referenceContext.citations) ? referenceContext.citations.length : 0,
       chunksCount: Array.isArray(referenceContext.chunks) ? referenceContext.chunks.length : 0,
       visualAidVideo: referenceContext.visualAidVideo ?? null,
+      conceptShort: referenceContext.conceptShort ?? null,
     },
     mainPane: {
       id: 'answer-workspace',
