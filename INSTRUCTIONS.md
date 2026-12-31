@@ -1340,3 +1340,16 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 **Checkpoint map:** detail measurement -> completed (no hard cap, de-facto skeleton limit found); detail expansion -> completed + RED-first gate pass; explicit-mark fidelity + ELI5 exemption -> gated; shorts catalog verification -> completed (4 entries, durations + oEmbed); tutor attach rule (short-only, null otherwise) -> gated; runtime duration gate -> implemented + source contract; build/e2e/full suite/Docker/Render -> see closure below.
 
 **Closure (2026-12-30):** Shipped `03f0bc7` (detail expansion + concept shorts) and `e8c2613` (SPEC-36 docs) to `main` and mirror `Siri_ClassX-Platform`. `npm run verify:sync:docker` PASS at `e8c26137f819` (image healthy, `/api/health.commit` == HEAD, v1.0.0); Render live smoke MATCH on first poll: `https://classx-platform.onrender.com/api/health` ok=true, commit `e8c26137f819ee937536d0d95a92686cfc2cccce`. Full suite 606/606, build clean, e2e PASS (Chrome 56 / Edge 34 / Firefox 34). A follow-up docs-only closure commit re-runs Docker parity and Render poll at its own HEAD per the sync contract.
+
+## 7af. Session Update - Zero-vulnerability dependency closure (2026-12-30)
+
+**Objective:** Fix every vulnerability reported under Git/npm so `npm audit` reports zero, with no scope left for newly introduced advisories.
+
+**Audit findings (before):** 4 vulnerabilities — `vite` 6.4.5 critical (network-exposed dev server RCE, GHSA-p4f5-76q4-ffq7, range <6.4.6), `semver` 6.3.1 moderate (ReDoS in range parsing, GHSA-rfgr-cjwv-66j6, via `@babel/helper-compilation-targets`), `katex` low (prototype pollution bypassing trust restrictions, GHSA-238p-pmpm-9mq7; the direct dependency was already patched at 0.19.1, the vulnerable 0.16.47 copy was nested under `mermaid`), and `mermaid` low via that nested katex. GitHub push banners reported the same set (1 critical, 1 low counted by advisory).
+
+**Fixes (minimal, no major upgrades):**
+- `npm audit fix` (non-breaking): `vite` 6.4.5 -> 6.4.6 within the existing `^6.0.5` range; `semver` 6.3.1 -> 6.3.2 within the babel dependency range.
+- `package.json` `overrides: { "katex": "^0.19.1" }` + `npm install`: mermaid's nested katex dedupes to the patched 0.19.6 already used directly; the breaking `mermaid@13` major bump suggested by audit was deliberately not taken. `npm audit` now reports **0 vulnerabilities** (313 packages audited).
+- Scope check: the repo has no `dependabot.yml` and no Python requirements/lockfiles (GitHub Actions workflows pin action tags); npm is the only audited ecosystem in git, so zero npm vulnerabilities leaves no other in-repo advisory scope.
+
+**Validation after the fix:** `npm run build` -> succeeded (mermaid chunk renders with katex 0.19.6; existing >500 kB warnings only); `npm run typecheck` -> 0; `npm run check` -> ok; full `npm test` -> **606/606 pass**; `npm run e2e` -> PASS Chrome 56 / Edge 34 / Firefox 34 (two transient flakes en route — Firefox Google-Fonts download and a Chrome goto timeout under host load — each green on rerun with no code change). Docker parity (clean `npm ci` from the new lockfile+overrides in the builder) and Render smoke are recorded in the closure entry below.
