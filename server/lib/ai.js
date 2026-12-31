@@ -61,13 +61,14 @@ function buildPrompt({ question, mode, context, chapter, history = [] }) {
     eli5: 'Explain like I am five. Use tiny words, short sentences, and real-life things a child already knows (toys, food, games, family). No big words, no jargon. If you must use a hard word, explain it right away with a simple example. Make it warm, friendly, and easy to picture.',
   };
   const prior = (Array.isArray(history) ? history : [])
+    .slice(-8)
     .map((message) => {
       if (typeof message === 'string') {
-        const content = sanitizePromptInput(message).sanitized;
+        const content = sanitizePromptInput(message).sanitized.slice(0, 2000);
         return content ? `Student: ${content}` : '';
       }
       if (!message || typeof message !== 'object') return '';
-      const content = sanitizePromptInput(String(message.content || message.text || '')).sanitized;
+      const content = sanitizePromptInput(String(message.content || message.text || '')).sanitized.slice(0, 2000);
       if (!content) return '';
       return `${message.role === 'assistant' || message.role === 'tutor' ? 'Tutor' : 'Student'}: ${content}`;
     })
@@ -340,10 +341,16 @@ export async function askTutor({ question, mode = 'socratic', subjectId, chapter
       };
     }
   }
-  const context = results
-    .map((r, i) => `[S${i + 1}] ${r.subjectName} - ${r.chapterName} - ${r.type}${r.page ? ` - page ${r.page}` : ''} - ${r.title}
-${r.text}`)
-    .join('\n\n');
+  let contextChars = 0;
+  const context = [];
+  for (let i = 0; i < results.length; i += 1) {
+    const r = results[i];
+    const body = String(r.text || '').slice(0, 1600);
+    if (contextChars + body.length > 9000 && context.length) break;
+    contextChars += body.length;
+    context.push(`[S${i + 1}] ${r.subjectName} - ${r.chapterName} - ${r.type}${r.page ? ` - page ${r.page}` : ''} - ${r.title}\n${body}`);
+  }
+  const contextText = context.join('\n\n');
   const provider = resolveProvider();
   if (provider) {
     const controller = new AbortController();
@@ -359,7 +366,7 @@ ${r.text}`)
           model: provider.model,
           temperature: tutorTemperature(0.1),
           stream: typeof onToken === 'function',
-          messages: buildPrompt({ question: cleanQuestion, mode: effectiveMode, context, chapter, history: cleanHistory }),
+          messages: buildPrompt({ question: cleanQuestion, mode: effectiveMode, context: contextText, chapter, history: cleanHistory }),
         }),
         signal: controller.signal,
       });

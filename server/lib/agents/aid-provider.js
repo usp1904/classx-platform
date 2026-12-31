@@ -98,10 +98,22 @@ export function buildAidProviderMessages({
     misconception ? `Common misconception: ${clean(typeof misconception === 'string' ? misconception : misconception.misconception || misconception.statement || misconception.correction || '')}` : '',
   ].filter(Boolean);
 
-  const passageLines = (Array.isArray(evidence) ? evidence : [])
-    .filter((item) => clean(item?.text))
-    .slice(0, 6)
-    .map((item, index) => `[S${index + 1}] ${clean(item.title) || 'Source passage'} (${clean(item.type) || 'source'}${item.page != null ? `, page ${item.page}` : ''}): ${clean(item.text).slice(0, 1800)}`);
+  // Bound the prompt token budget: dedupe identical passages and cap each
+  // passage plus the total evidence block (was 6 x 1800 = 10.8k chars max).
+  const seenPassages = new Set();
+  const passageLines = [];
+  let evidenceChars = 0;
+  for (const item of (Array.isArray(evidence) ? evidence : [])) {
+    if (passageLines.length >= 6) break;
+    const text = clean(item?.text);
+    if (!text) continue;
+    const clipped = text.slice(0, 1200);
+    if (seenPassages.has(clipped)) continue;
+    if (evidenceChars + clipped.length > 6000 && passageLines.length) break;
+    seenPassages.add(clipped);
+    evidenceChars += clipped.length;
+    passageLines.push(`[S${passageLines.length + 1}] ${clean(item.title) || 'Source passage'} (${clean(item.type) || 'source'}${item.page != null ? `, page ${item.page}` : ''}): ${clipped}`);
+  }
 
   const user = [
     `Student question: ${safeQuestion}`,

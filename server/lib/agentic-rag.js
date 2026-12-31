@@ -2156,9 +2156,16 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
   const { needsSi: requiresSiUnits } = buildSiUnitStep(question, '', subject);
   // B6: capture the exact 6-chunk slice placed in LLM context so citations never exceed used chunks
   const llmChunks = dedupeChunks((Array.isArray(chunks) ? chunks : []).slice(0, 6));
-  const contextText = llmChunks
-    .map((c, idx) => `[S${idx + 1} ${c.source_type}] ${c.text || c.content || ''}`)
-    .join('\n\n');
+  const contextParts = [];
+  let contextChars = 0;
+  for (let idx = 0; idx < llmChunks.length; idx += 1) {
+    const c = llmChunks[idx];
+    const body = String(c.text || c.content || '').slice(0, 1600);
+    if (contextChars + body.length > 9000 && contextParts.length) break;
+    contextChars += body.length;
+    contextParts.push(`[S${idx + 1} ${c.source_type}] ${body}`);
+  }
+  const contextText = contextParts.join('\n\n');
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 18000);
@@ -2186,7 +2193,7 @@ async function synthesizeWithLlmIfConfigured({ question, analysis, chunks, subje
           },
           {
             role: 'user',
-            content: `Prior conversation:\n${(Array.isArray(history) ? history : []).map((m) => `${m.role === 'assistant' ? 'Tutor' : 'Student'}: ${m.content}`).join('\n') || '(none)'}\n\nQuestion: ${question}\nIntent: ${analysis.intent_mode}\nContext:\n${contextText}`,
+            content: `Prior conversation:\n${(Array.isArray(history) ? history : []).slice(-8).map((m) => `${m.role === 'assistant' ? 'Tutor' : 'Student'}: ${String(m.content || '').slice(0, 2000)}`).join('\n') || '(none)'}\n\nQuestion: ${question}\nIntent: ${analysis.intent_mode}\nContext:\n${contextText}`,
           },
         ],
       }),
