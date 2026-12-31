@@ -54,6 +54,9 @@
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   },
+  "overrides": {
+    "katex": "^0.19.1"
+  },
   "engines": {
     "node": ">=22.18.0"
   }
