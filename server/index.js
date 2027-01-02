@@ -11,6 +11,7 @@ import session from 'express-session';
 import { curriculum, subjects, getChapter, getLesson, getPlan, getStats, getSubject, sources, getQuestions } from './lib/data.js';
 import { getConceptGraph, getIndex, ragStats } from './lib/rag.js';
 import { getMultimodelRag } from './lib/rag-multimodel.js';
+import { qdrantStatus } from './lib/qdrant-store.js';
 import { okfIndex, OKF_VERSION } from './lib/okf-metadata.js';
 import { getLearningAids, getAllAidIds, getAidLabel, getAidGroups, getAidGroup, getAgentSpecs, AID_LABELS } from './lib/learning-aids.js';
 import { answerLearningAidQuestion, streamLearningAidAnswer } from './lib/agents/aid-answer.js';
@@ -344,6 +345,7 @@ app.get('/api/health', (req, res) => {
     uptimeSec: Math.round((Date.now() - startedAt) / 1000),
     curriculum: getStats(),
     rag: ragStats(),
+    qdrant: qdrantStatus(),
     sessionStore: sessionStoreKind(),
     videos: catalogStats(),
     aiProvider: Boolean(process.env.OPENAI_API_KEY || process.env.openAI_API_KEY || process.env.OPENROUTER_API_KEY),
@@ -1288,6 +1290,13 @@ app.listen(PORT, () => {
       try {
         getIndex().search('real numbers');
         console.log('[rag] index warmed in background');
+        if (process.env.QDRANT_URL) {
+          const mm = getMultimodelRag();
+          void mm.scheduleQdrantSync().then((out) => {
+            if (out) console.log(`[qdrant] ${out.skipped ? 'collection in sync' : 'synced'} (${out.points} chunks)`);
+            else if (mm.qdrantSyncError) console.warn('[qdrant] unavailable, using in-memory RAG:', mm.qdrantSyncError);
+          });
+        }
       } catch (err) {
         console.warn('[rag] background warmup failed:', err.message);
       }

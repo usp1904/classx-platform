@@ -1,7 +1,8 @@
 import { getLesson, getChapter, subjects, sources, supplements } from './data.js';
-import { textbookChunks } from './textbook-okf.js';
+import { textbookChunks, splitLong } from './textbook-okf.js';
 import { okfIndex } from './okf-metadata.js';
 import { findClosestVocabularyTerm } from './fuzzy-match.js';
+import { getQdrantStore } from './qdrant-store.js';
 import crypto from 'node:crypto';
 
 const STOP = new Set('a an and are as at be but by for from has have how in into is it its of on or that the their then there these this to was were what when where which who why will with you your'.split(' '));
@@ -143,27 +144,10 @@ const flatten = (value) => {
   return '';
 };
 
-// Semantic chunking: split large text into chunks under 500kB with overlap of 100
+// Semantic chunking: split large text on sentence/word boundaries with whole-token overlap.
 function splitIntoChunks(text, maxChunkSize = 500 * 1024, overlap = 100) {
   if (!text) return [''];
-  const maxSize = Math.max(maxChunkSize - overlap, 100);
-  const chunks = [];
-  let start = 0;
-  while (start < text.length) {
-    let end = Math.min(start + maxChunkSize, text.length);
-    if (end < text.length) {
-      const lastPeriod = text.lastIndexOf('.', end);
-      const lastNewline = text.lastIndexOf('\n', end);
-      const breakPoint = Math.max(lastPeriod, lastNewline);
-      if (breakPoint > start && breakPoint > start + maxSize / 2) {
-        end = breakPoint + 1;
-      }
-    }
-    chunks.push(text.slice(start, end));
-    if (end >= text.length) break;
-    start = Math.max(0, end - overlap);
-  }
-  return chunks.length === 0 ? [''] : chunks;
+  return splitLong(text, maxChunkSize, overlap);
 }
 
 export class HybridIndex {
@@ -178,6 +162,8 @@ export class HybridIndex {
     this.conceptNodes = new Map();
     this.docChunkCounters = new Map();
     this.docChunks = new Map();
+    this.byId = new Map();
+    this.byKey = new Map();
     this.activeCount = 0;
     this.graphVersion = null;
     this.built = false;
@@ -249,6 +235,8 @@ export class HybridIndex {
       configurable: true,
     });
     this.chunks.push(chunk);
+    if (chunk.id) this.byId.set(chunk.id, id);
+    this.byKey.set(`${chunk.docId}:${chunk.chunkIndex}`, id);
     // tf keys are already unique per chunk, so one pass builds df + postings.
     for (let k = 0; k < unique.length; k += 1) {
       const token = unique[k];
@@ -278,7 +266,7 @@ export class HybridIndex {
     this.avgdl = total / Math.max(this.activeCount, 1);
   }
 
-  deleteDocument(docId) {
+  deleteDocument(docId, { propagate = true } = {}) {
     this.ensureBuilt();
     const ids = this.docChunks.get(docId);
     if (!ids || !ids.size) return { docId, deleted: 0 };
@@ -286,6 +274,8 @@ export class HybridIndex {
     for (const id of ids) {
       const chunk = this.chunks[id];
       if (!chunk || chunk.deleted) continue;
+      if (chunk.id) this.byId.delete(chunk.id);
+      this.byKey.delete(`${chunk.docId}:${chunk.chunkIndex}`);
       for (const token of Object.keys(chunk.tf || {})) {
         const list = this.postings.get(token);
         if (list) {
@@ -305,20 +295,29 @@ export class HybridIndex {
     }
     this.docChunks.delete(docId);
     this.recomputeAvgdl();
+    if (propagate) {
+      const qdrant = getQdrantStore();
+      if (qdrant.enabled && qdrant.ready) qdrant.queue(qdrant.deleteDocument(docId));
+    }
     return { docId, deleted };
   }
 
   upsertDocument(docId, chunks) {
     this.ensureBuilt();
-    const { deleted } = this.deleteDocument(docId);
+    const { deleted } = this.deleteDocument(docId, { propagate: false });
     const list = Array.isArray(chunks) ? chunks : [chunks];
+    const addedChunks = [];
     let added = 0;
     for (const raw of list) {
       if (!raw) continue;
-      this.add({ ...raw, docId });
+      const chunk = { ...raw, docId };
+      this.add(chunk);
+      addedChunks.push(chunk);
       added += 1;
     }
     this.recomputeAvgdl();
+    const qdrant = getQdrantStore();
+    if (qdrant.enabled && qdrant.ready) qdrant.queue(qdrant.upsertDocument(docId, addedChunks));
     return { docId, deleted, added };
   }
 
@@ -349,6 +348,8 @@ export class HybridIndex {
     this.conceptNodes = new Map();
     this.docChunkCounters = new Map();
     this.docChunks = new Map();
+    this.byId = new Map();
+    this.byKey = new Map();
     this.activeCount = 0;
     this.graphVersion = null;
     this.vocabPrefix = null;
@@ -730,6 +731,39 @@ export class HybridIndex {
       }
     }
     return scores;
+  }
+
+  queryVector(tokens = []) {
+    const query = new Float32Array(512);
+    for (const token of tokens) {
+      const tv = tokenVec(token);
+      query[tv.single] += 1;
+      for (const idx of tv.trigrams) query[idx] += 0.35;
+    }
+    let norm = 0;
+    for (let i = 0; i < query.length; i += 1) norm += query[i] * query[i];
+    norm = Math.sqrt(norm) || 1;
+    for (let i = 0; i < query.length; i += 1) query[i] /= norm;
+    return query;
+  }
+
+  chunkById(id) {
+    if (!id) return null;
+    const index = this.byId.get(id);
+    if (index !== undefined) {
+      const chunk = this.chunks[index];
+      if (chunk && !chunk.deleted) return chunk;
+    }
+    const chunk = this.chunks.find((item) => item && !item.deleted && item.id === id);
+    return chunk || null;
+  }
+
+  chunkByKey(key) {
+    if (!key) return null;
+    const index = this.byKey.get(key);
+    if (index === undefined) return null;
+    const chunk = this.chunks[index];
+    return chunk && !chunk.deleted ? chunk : null;
   }
 
   vectorSearch(tokens) {

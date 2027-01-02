@@ -43,21 +43,83 @@ function parseFrontmatter(raw) {
   return { meta, body };
 }
 
-function splitLong(text, max = 1200, overlap = 140) {
-  if (text.length <= max) return [text];
-  const sentences = text.split(/(?<=[.!?])\s+/);
+export function splitLong(text, max = 1200, overlap = 140) {
+  const source = String(text || '');
+  if (!source) return [''];
+  const maxSize = Math.max(1, Number(max) || 1);
+  const overlapBudget = Math.max(0, Math.min(Number(overlap) || 0, Math.floor(maxSize / 2)));
+  if (source.length <= maxSize) return [source];
+
+  const unitMax = Math.max(1, maxSize - overlapBudget);
+  const splitOversized = (unit) => {
+    if (unit.length <= unitMax) return [unit];
+    const pieces = [];
+    let current = '';
+    for (const word of unit.split(/\s+/).filter(Boolean)) {
+      if (word.length > unitMax) {
+        if (current) {
+          pieces.push(current);
+          current = '';
+        }
+        for (let i = 0; i < word.length; i += unitMax) pieces.push(word.slice(i, i + unitMax));
+        continue;
+      }
+      if (current && current.length + word.length + 1 > unitMax) {
+        pieces.push(current);
+        current = word;
+      } else {
+        current = current ? `${current} ${word}` : word;
+      }
+    }
+    if (current) pieces.push(current);
+    return pieces.length ? pieces : [unit.slice(0, unitMax)];
+  };
+
+  const pickOverlap = (chunk, budget) => {
+    if (budget <= 0) return '';
+    const sentences = chunk.split(/(?<=[.!?])\s+/).filter(Boolean);
+    let picked = '';
+    for (let i = sentences.length - 1; i >= 0; i -= 1) {
+      const candidate = picked ? `${sentences[i]} ${picked}` : sentences[i];
+      if (candidate.length > budget) break;
+      picked = candidate;
+    }
+    if (picked) return picked;
+    const words = chunk.split(/\s+/).filter(Boolean);
+    const tail = [];
+    let length = 0;
+    for (let i = words.length - 1; i >= 0; i -= 1) {
+      const nextLength = length ? length + 1 + words[i].length : words[i].length;
+      if (nextLength > budget) break;
+      tail.unshift(words[i]);
+      length = nextLength;
+    }
+    return tail.join(' ');
+  };
+
+  const units = [];
+  for (const sentence of source.split(/(?<=[.!?])\s+/).filter(Boolean)) {
+    units.push(...splitOversized(sentence));
+  }
+
   const parts = [];
   let current = '';
-  for (const sentence of sentences) {
-    if (current && current.length + sentence.length + 1 > max) {
-      parts.push(current.trim());
-      current = current.slice(-overlap) + ' ' + sentence;
-    } else {
-      current = current ? `${current} ${sentence}` : sentence;
+  for (const unit of units) {
+    if (!current) {
+      current = unit;
+      continue;
     }
+    if (current.length + unit.length + 1 <= maxSize) {
+      current = `${current} ${unit}`;
+      continue;
+    }
+    parts.push(current.trim());
+    const budget = Math.min(overlapBudget, Math.max(0, maxSize - unit.length - 1));
+    const overlapText = pickOverlap(current, budget);
+    current = overlapText ? `${overlapText} ${unit}` : unit;
   }
   if (current.trim()) parts.push(current.trim());
-  return parts.length ? parts : [text.slice(0, max)];
+  return parts.length ? parts : [source.slice(0, maxSize)];
 }
 
 function pageChunks(meta, body) {

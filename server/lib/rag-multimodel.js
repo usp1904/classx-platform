@@ -1,5 +1,6 @@
 import { getIndex as getBaseIndex, projectChunk } from './rag.js';
 import { okfIndex, okfAlignResult, okfFilter } from './okf-metadata.js';
+import { getQdrantStore } from './qdrant-store.js';
 
 const EMBEDDING_DIM = 512;
 const DEFAULT_EMBEDDING_BATCH_SIZE = 32;
@@ -217,9 +218,36 @@ const rankLocally = ({ query, queryVec, chunks, vectors, useVectors }) => {
 };
 
 export class MultimodelRag {
-  constructor() {
+  constructor(options = {}) {
     this.base = getBaseIndex();
     this.okf = okfIndex;
+    this.qdrant = options.qdrant ?? getQdrantStore();
+    this.qdrantSyncPromise = null;
+    this.qdrantSyncError = null;
+    this.qdrantSyncResult = null;
+  }
+
+  scheduleQdrantSync() {
+    if (!this.qdrant?.enabled) return Promise.resolve(null);
+    if (this.qdrant.ready) return Promise.resolve(this.qdrantSyncResult);
+    if (this.qdrantSyncPromise) return this.qdrantSyncPromise;
+    if (typeof this.qdrant.syncFromIndex !== 'function') {
+      this.qdrantSyncError = 'Qdrant store does not support syncFromIndex';
+      return Promise.resolve(null);
+    }
+    this.base.ensureBuilt();
+    this.qdrantSyncPromise = this.qdrant.syncFromIndex(this.base)
+      .then((out) => {
+        this.qdrantSyncResult = out;
+        this.qdrantSyncError = null;
+        return out;
+      })
+      .catch((error) => {
+        this.qdrantSyncError = errorMessage(error);
+        this.qdrantSyncPromise = null;
+        return null;
+      });
+    return this.qdrantSyncPromise;
   }
 
   stats() {
@@ -235,6 +263,7 @@ export class MultimodelRag {
       graphVersion: base.graphVersion,
       embeddingProvider: process.env.RAG_EMBEDDING_PROVIDER || 'local',
       rerankProvider: process.env.RAG_RERANK_PROVIDER || 'none',
+      qdrant: this.qdrant?.snapshot ? this.qdrant.snapshot() : { enabled: false, status: 'disabled' },
       okf: this.okf.stats(),
     };
   }
@@ -242,12 +271,45 @@ export class MultimodelRag {
   async search(query, options = {}) {
     const started = performance.now();
     const limit = Math.min(Math.max(Number(options.limit) || 12, 1), 50);
-    const { results, diagnostics } = this.base.search(query, {
+    let { results, diagnostics } = this.base.search(query, {
       subjectId: options.subjectId,
       chapterId: options.chapterId,
       chapters: options.chapters,
       limit,
     });
+    let qdrantInfo = { enabled: Boolean(this.qdrant?.enabled), mode: this.qdrant?.enabled ? 'pending' : 'disabled' };
+    if (this.qdrant?.enabled) {
+      if (this.qdrant.ready) {
+        try {
+          const queryVector = this.base.queryVector(this.base.expandQuery(query));
+          const hits = await this.qdrant.search(queryVector, {
+            limit,
+            subjectId: options.subjectId,
+            chapterId: options.chapterId,
+            chapters: options.chapters,
+          });
+          const seen = new Set(results.map((result) => result.id));
+          const extra = [];
+          hits.forEach((hit, rank) => {
+            const key = hit?.chunkKey || hit?.chunkId;
+            if (!key || seen.has(key)) return;
+            const chunk = hit?.chunkKey ? this.base.chunkByKey(hit.chunkKey) : this.base.chunkById(hit.chunkId);
+            if (!chunk) return;
+            seen.add(key);
+            extra.push({ ...chunk, qdrantScore: hit.score, score: 0.78 / (12 + rank) });
+          });
+          results = results.concat(extra);
+          qdrantInfo = { enabled: true, mode: 'qdrant-hybrid', hits: hits.length, added: extra.length };
+        } catch (error) {
+          qdrantInfo = { enabled: true, mode: 'local-fallback', error: errorMessage(error) };
+        }
+      } else {
+        this.scheduleQdrantSync();
+        qdrantInfo = this.qdrantSyncError
+          ? { enabled: true, mode: 'local-fallback', error: this.qdrantSyncError }
+          : { enabled: true, mode: 'syncing' };
+      }
+    }
 
     const embeddingQuery = [query, options.hydePassage].filter(Boolean).join('\n').trim() || String(query || '');
     const documentTexts = results.map((result) => `${result.title || ''}\n${result.text || ''}`.slice(0, 4000));
@@ -301,7 +363,8 @@ export class MultimodelRag {
       })),
       diagnostics: {
         ...diagnostics,
-        strategy: `multimodel-${embedding.provider}+okf-metadata+rerank-${rerankMode}`,
+        qdrant: qdrantInfo,
+        strategy: `multimodel-${embedding.provider}${qdrantInfo.mode === 'qdrant-hybrid' ? '+qdrant' : ''}+okf-metadata+rerank-${rerankMode}`,
         candidateCount: aligned.length,
         topScore: Math.round((Number(aligned[0]?.score) || 0) * 10000) / 10000,
         hyde: Boolean(options.hydePassage),

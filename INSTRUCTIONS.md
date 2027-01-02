@@ -682,7 +682,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 2. `guest` behaviour kept for the public app; authenticated users remain pinned to their session id (existing routes unchanged). Tenant = identity namespace within the one deployment; SaaS multi-tenancy, KMS, and Redis/edge persistence of quota/audit/rate-limits remain out of scope until a multi-instance deployment needs them.
 3. Gate: `tests/control-plane.test.js` 6/6 + live HTTP smoke (guest 401 / user 403 / admin 200 on admin endpoints, moderation 400, quota 429 after limit, audit sequence recorded). Gate tail DONE 2026-12-09: Docker parity PASS (`verify-c4e1e5fc2e3f`) and Render smoke MATCH at `c4e1e5f` (see §15.5 ship entry).
 
-### Current phase status (2026-12-09)
+### Current phase status (updated 2027-01-02)
 
 | Phase | Status | Next action |
 |-------|--------|-------------|
@@ -694,6 +694,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 | 5 Validation gates | DONE | B6 citation alignment + B3 answerability gate + B10 depth floor + B11 claim verifier (`grounding-verifier.js`) DONE; input moderation shipped in Phase 7 |
 | 6 Observability/eval | DONE | B9 golden set + `/api/eval/persona` + `/api/health.ragTelemetry` aggregates DONE; Recall@K/traces/A-B/drift remain out of scope |
 | 7 Control plane | DONE | RBAC + per-identity quota + moderation + audit/retention (`control-plane.js`) DONE 2026-12-09; Docker parity + Render smoke DONE at ship `c4e1e5f`; SaaS multi-tenancy/KMS/multi-instance persistence out of scope |
+| 8 Optional Qdrant vector layer | IN PROGRESS (2027-01-02) | Code + 5/5 targeted tests + compose config + health/warmup wiring + SPEC-37/AGENTS/INSTRUCTIONS updated; check/typecheck/full 616-test suite, live Qdrant container smoke (full 7854-chunk sync, filtered search, qdrant-hybrid merge, upsert/delete propagation, health), build and e2e green; Docker parity pending (see §7ah checkpoint table) |
 
 Full alignment is **not** achieved. Missing layers and reasons are in `AGENTS.md` ("Alignment verdict").
 
@@ -701,7 +702,7 @@ Full alignment is **not** achieved. Missing layers and reasons are in `AGENTS.md
 
 1. `npm run verify:sync` and `npm run verify:sync:docker`.
 2. Read `artifacts/sync-status.json` and the phase table above.
-3. Pick the first `PENDING` step from the canonical order in §15. For the persona/answer-quality goal follow §13; canonical cross-track order is §15; tool/skill routing is §14.
+3. Pick the first `PENDING` step from the canonical order in §15. For the persona/answer-quality goal follow §13; canonical cross-track order is §15; tool/skill routing is §14. Current open checkpoints are in §7ah.
 4. Use the start/end prompts in `AGENTS.md` ("Session protocol") to keep every session repeatable.
 
 ## 12. Modular Subsystem Instructions (instructions.d)
@@ -820,13 +821,18 @@ Prevents discrepancy: one source of truth per concern; route each task to the mi
 ### 14.3 Available inventories (paths)
 
 - Repo skill: `skills/classx-knowledge-rag` (query-graph, topological-sort, prereq-chain, search-chunks, verify-rag, schemas).
-- `C:\Users\Admin\.agents\skills` — 65 skills: caveman-*, curriculum-guard, dual-mode-router, master-architectural-system-prompt, math-formatter, viz-generator, historical-paper-tags, learn/check-understanding/course-guide, investigate-first, lean-build, surgical-patch, safe-refactor, migration, verify-and-stop, review/review-security, multimodal-review, graphify, guard, loop.
-- `C:\Users\Admin\.config\opencode\skills\google-skills\skills` — 25 engineering skills (spec/TDD/review/security/perf/observability/CI/deploy/context).
-- `C:\Users\Admin\.claude\skills` — 11 learner/certification skills.
-- `C:\Users\Admin\ECC\agents` — 71 agents (planner, architect, code-reviewer, security-reviewer, tdd-guide, rag-pipeline-reviewer, mle-reviewer, pr-test-analyzer, performance-optimizer, silent-failure-hunter, code-explorer, spec-miner, loop-operator, harness-optimizer, agent-evaluator, e2e-runner).
-- `C:\Users\Admin\ECC\skills` — 311 skills; relevant: eval-harness, iterative-retrieval, verification-loop, autonomous-loops, continuous-agent-loop, benchmark-optimization-loop, ai-regression-testing, plan-orchestrate, test-collaboration.
-- `C:\Users\Admin\ECC\commands` — 98 commands; relevant: `/plan`, `/prp-plan`, `/feature-dev`, `/epic-*`, `/quality-gate`, `/test-coverage`, `/security-scan`, `/review-pr`, `/loop-start`, `/harness-audit`, `/model-route`.
-- Tools: `graphify` (`graphify-out/` present; `graphify update .`), Playwright (`npm run e2e`), n8n (workflows; needs credentials), offline-by-default (no key needed).
+- Skill roots (updated 2027-01-02; 463 unique names loaded by opencode, 464 loaded entries per `opencode debug skill`):
+  - `C:\Users\Admin\ECC\skills` — 330 skills (ECC full profile source; catalog/copy also under `.config\opencode\skills`).
+  - `C:\Users\Admin\.config\opencode\skills` — 358 installed skill directories (ECC copies + obsidian-* / wiki-* / graphify / caveman / google-skills engineering set).
+  - `C:\Users\Admin\.agents\skills` — 72 skill directories (caveman-*, curriculum-guard, dual-mode-router, master-architectural-system-prompt, math-formatter, viz-generator, historical-paper-tags, learn/check-understanding/course-guide, investigate-first, lean-build, surgical-patch, safe-refactor, migration, verify-and-stop, review/review-security, multimodal-review, graphify, guard, loop, Superpowers/ECC extras).
+  - `C:\Users\Admin\src\superpowers\skills` — 15 Superpowers skills (brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, finishing-a-development-branch, dispatching-parallel-agents, subagent-driven-development, receiving/requesting-code-review, using-superpowers, diagnosing-superpowers, writing-skills; linked into opencode via `node_modules\superpowers`).
+  - `C:\Users\Admin\.claude\skills` — 11 learner/certification skills (check-understanding, claude-certification, course-guide, find-your-level, graphify, learn, learn-agent-skills, learn-mcp, mcpa-certification, start-learning, vs-markdown-collab).
+  - `C:\Users\Admin\src\classx-platform\.agents\skills` — project-local `webapp-testing`.
+- `C:\Users\Admin\ECC\agents` — 72 agents (planner, architect, code-reviewer, security-reviewer, tdd-guide, rag-pipeline-reviewer, mle-reviewer, pr-test-analyzer, performance-optimizer, silent-failure-hunter, code-explorer, spec-miner, loop-operator, harness-optimizer, agent-evaluator, e2e-runner).
+- `C:\Users\Admin\ECC\commands` — 99 command directories; relevant: `/plan`, `/prp-plan`, `/feature-dev`, `/epic-*`, `/quality-gate`, `/test-coverage`, `/security-scan`, `/review-pr`, `/loop-start`, `/harness-audit`, `/model-route`.
+- Tools: `graphify` (`C:\Users\Admin\.local\bin\graphify.exe`, 0.9.140; `graphify-out/` present; `graphify update .`), RTK 1.4.0 (`C:\Users\Admin\.local\bin\rtk.exe`; auto-rewrite plugin `plugins\rtk.ts`; does not replace Unix `ls`/`grep` on Windows), Playwright (`npm run e2e`), Ollama 0.6.3 (`C:\Users\Admin\AppData\Local\Programs\Ollama\ollama.exe`, local models `qwen3:4b` / `qwen3:14b`), uv/uvx 1.4.0 (`C:\Users\Admin\.local\bin\uv.exe`), MCP git server (`Python312\Scripts\mcp-server-git.exe`), n8n (workflows; needs credentials), offline-by-default (no key needed).
+- Plugins/config: `C:\Users\Admin\.config\opencode\plugins\{caveman\plugin.js,rtk.ts,graphify.js,ecc-hooks.ts,index.ts,lib\}`; `superpowers` linked plugin; `ecc-universal`; ECC adapters `C:\Users\Admin\ECC\plugins\{ecc,devin}`. OpenCode config files `C:\Users\Admin\.config\opencode\opencode.jsonc` (MCP git, plugins, skills path, provider) + ECC-generated `opencode.json` (merged at runtime); restart opencode after config/plugin edits.
+- Full grouped-by-purpose asset inventory (all 463 skill names, tools, MCP catalog, plugins, connectors, repos, path roots): see `AGENTS.md` section "Tooling, skills, MCP, plugins & connectors inventory (2027-01-02)".
 
 ### 14.4 Anti-discrepancy rules
 
@@ -1372,3 +1378,49 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 **Gates:** `npm run typecheck` 0; `npm run check` ok (4/67/3079 + 14 packs); `npm test` **608/608 pass**; `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34).
 
 **Closure:** Commits `328ab95` (RAG), `56e097e` (tutor prompts), `9ed005f` (web assets/e2e), `a00b48c` (Docker), `44b8874` (docs) pushed to `main` + `Siri_ClassX-Platform`. `npm run verify:sync:docker` PASS at `44b8874d3c60` (image healthy, `/api/health.commit` == HEAD, v1.0.0). Honest Docker timing: first build with the new cache mount and narrowed context took 54m59s in this host's 2GB Docker VM (was 33-53m), so the Docker edits are cache/layer hygiene, not a measured wall-clock win here; the frontend asset removal cut emitted assets to ~32MB and Docker context no longer includes `source/**` (~10MB) or docs/tests/.agents. Render live smoke MATCH: `https://classx-platform.onrender.com/api/health` ok=true, commit `44b8874d3c60f348081264b113fa5ba1ceac19d5`, `rag.indexed=true`.
+
+## 7ah. Session Update - Tooling/ECC activation, optional Qdrant vector layer, inventory (2027-01-02)
+
+**Scope:** uncommitted session work in progress; no commit/push/deploy done (repo rule: only on explicit request).
+
+### [COMPLETED] Changes made
+- **Caveman ultra actually active:** root cause of silent `full` mode was a UTF-8 BOM written by Windows PowerShell `Set-Content`, which broke `JSON.parse` and made config loader fall back to `full`. Rewrote `C:\Users\Admin\AppData\Roaming\caveman\config.json` and `C:\Users\Admin\.config\caveman\config.json` BOM-less with `{ "defaultMode": "ultra" }`; verified `getDefaultMode()` -> `ultra`; `.caveman-active` = `ultra`.
+- **RTK:** 1.4.0 installed at `C:\Users\Admin\.local\bin\rtk.exe`; `rtk init -g --opencode` wrote `C:\Users\Admin\.config\opencode\plugins\rtk.ts`; `rtk git status` / `rtk gain` work, `rtk ls`/`rtk grep` fail on Windows (no Unix `ls`/`grep`) — use native tools.
+- **Superpowers:** repo updated; plugin linked at `C:\Users\Admin\.config\opencode\node_modules\superpowers`; 15 `superpowers\skills` loaded.
+- **ECC full profile applied:** `node C:\Users\Admin\ECC\scripts\install-apply.js --target opencode --profile full --enable-hooks --json` exit 0 (1253 copy-file ops) into `C:\Users\Admin\.config\opencode` (`commands`, `agents`, `skills`, `prompts`, `instructions`, `tools`, `hooks`, `scripts`, `dist`, `plugins`, `mcp-configs`, `ecc-install-state.json`, generated `opencode.json` merged with existing `opencode.jsonc`; backup `opencode.jsonc.bak`). `opencode debug skill` reports 464 loaded entries / 463 unique names across 806 scanned SKILL.md files/directories; `opencode debug config` shows merged config.
+- **Git MCP connected:** `C:\Users\Admin\AppData\Local\Programs\Python\Python312\Scripts\mcp-server-git.exe` configured in `opencode.jsonc`; `opencode mcp list` shows `git` connected. Project `.mcp.json` still carries `markdown-collab` HTTP connector (bearer token env).
+- **Graphify/repos:** `graphify` 0.9.140 refreshed `graphify-out\` (`graphify update .`); all tooling repos fast-forward synced to upstream (`ECC`, `rtk`, `graphify`, `superpowers`, `jev-ultrafast`, `obsidian-skills`, `claude-obsidian`, `classx-platform`).
+- **Jev audit (no-key constraint):** `C:\Users\Admin\src\jev-ultrafast` requires `TYPESAFE_API_KEY` for proprietary `https://api.typesafe.ai/v1/systemone` (`model.py:119`), no local fallback in repo. Local Ollama 0.6.3 is installed and serving `127.0.0.1:11434` (HTTP 200) with `qwen3:4b`, `qwen3:14b`; text-model helper can use `TEXT_MODEL_BASE_URL=http://127.0.0.1:11434/v1`, dummy non-empty `TEXT_MODEL_API_KEY=ollama`, `TEXT_MODEL=qwen3:4b`. `.env` not created; `TYPESAFE_API_KEY` remains unavoidable upstream blocker.
+- **Optional Qdrant vector layer code (new, zero npm deps):**
+  - Added `server/lib/qdrant-store.js`: `QdrantStore` REST client (built-in `fetch`), `resolveQdrantConfig`, `getQdrantStore`, `qdrantStatus`, `qdrantPointId`, `QDRANT_VECTOR_SIZE=512`; collection `classx_chunks` default, Cosine, `/collections/{c}` + `/points` + `/points/delete` + `/points/search`; incremental sync skips unchanged points_count, recreate when count changes; async queue/flush for lifecycle propagation; snapshot/status for health.
+  - `server/lib/rag.js`: added `byId`/`byKey` maps, `chunkByKey`, `queryVector`, `deleteDocument(docId, { propagate = true })`, `upsertDocument` propagation queue. Root-cause fix: 17 duplicate textbook chunk ids (same `id` across different `docId`s) collided Qdrant point IDs when hashed from `chunk.id`; point key is now `${docId}:${chunkIndex}` (point payload keeps `chunkId` + `chunkKey`) and lookup uses `chunkByKey`.
+  - `server/lib/rag-multimodel.js`: accepts injected Qdrant store, schedules background sync, merges Qdrant hits into hybrid ranking (`score: 0.78/(12+rank)`), exposes `diagnostics.qdrant { enabled, mode, hits, added, error }`, falls back to local in-memory hashed vectors on error.
+  - `server/index.js`: `/api/health` now includes `qdrant: qdrantStatus()`; background RAG warmup schedules `mm.scheduleQdrantSync()` when `QDRANT_URL` is set and logs sync/skip/unavailable status.
+  - `docker-compose.yml`: added internal-only `qdrant` service (`qdrant/qdrant:v1.21.0`, `qdrant-data` volume, 512M limit, telemetry disabled, no host port), API env `QDRANT_URL=${QDRANT_URL:-http://qdrant:6333}`, API `depends_on.qdrant: service_started`; `docker compose config --quiet` passed.
+  - `.env.production.example`: documented optional `QDRANT_URL`, `QDRANT_COLLECTION`, `QDRANT_API_KEY`, `QDRANT_TIMEOUT_MS`, `QDRANT_BATCH_SIZE`; default stays in-memory BM25 + 512-dim hashed vectors when unset.
+  - Added `tests/qdrant-rag.test.js` (5 tests, all green): disabled/default zero-dep config + stable point id; 512-dim sync batches + unique point ids + unchanged skip; subject-filtered search + delete by docId; RAG document lifecycle propagation to ready Qdrant store; MultimodelRag merge + local fallback on Qdrant error. Run: `node --test tests/qdrant-rag.test.js` = 5/5 pass (~12s).
+- **Inventory scan:** scanned cwd (`classx-platform`), parent (`C:\Users\Admin\src`), super-parent (`C:\Users\Admin`) for skills, agents, commands, tools, plugins, MCP configs, connectors, repos; all 463 unique skills assigned to 12 purpose groups (0 unassigned). Grouped tables added to `AGENTS.md` under "Tooling, skills, MCP, plugins & connectors inventory (2027-01-02)".
+- **Boundary-safe chunk overlap (SPEC-38):** Fixed `server/lib/textbook-okf.js` `splitLong` and routed `server/lib/rag.js` `splitIntoChunks` through it. Old raw character overlap (`current.slice(-overlap)`) produced continuation chunks starting mid-word (for example `wer is found`, `ther segment`, `he angle`) and broke boundary keywords in hybrid keyword/vector retrieval. New splitter packs sentence units, splits oversized sentences/long unpunctuated text on whole words, and repeats trailing complete sentences when they fit the overlap budget else complete whole words only; chunks stay within max size with no dropped words. RED-first `tests/chunk-overlap.test.js` 3/3 (boundary keyword is a whole token in both adjacent chunks, unpunctuated long text keeps whole words, all real textbook continuation chunks start on whole-word overlap boundaries); targeted `chunk-overlap + textbook-rag + retrieval-relax + rag-lifecycle` 9/9.
+- **Gates completed this pass:** `npm run typecheck` 0 errors; `npm run check` ok (4/67/3079 + 14 supplements); full `npm test` **616/616 pass** (~473s) including `tests/qdrant-rag.test.js` 5/5 after changing its mock sync batch size 4000->512 (the 4000-point mock hit test-server ECONNRESET at ~32s) and the new chunk-overlap suite; `npm run build` pass; `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34).
+- **Live Qdrant smoke completed (2027-01-02):** pulled and ran `qdrant/qdrant:v1.21.0` on loopback `127.0.0.1:16333`; `QdrantStore.syncFromIndex` mirrored the full 7854 active chunks in 21.6s with default batch 128/timeout 5000ms; unchanged resync skipped in 24.6ms; filtered search returned 5 hits; `MultimodelRag.search` reported `qdrant-hybrid` (5 added); live `upsertDocument`/`deleteDocument` propagated through Qdrant and final collection count returned to 7854; separate API on `:8798` returned `/api/health.qdrant status=ready points=7854` and `/api/search/multimodel` `qdrant-hybrid` (10 hits/10 added); temporary container and probe container removed.
+
+### [IN PROGRESS]
+- `npm run verify:sync:docker` parity and compose-stack `qdrant` service check remain (standalone live Qdrant smoke, build, and e2e are green). Docker Desktop container starts return slowly/intermittently at `Created` on this host before the container becomes `Up`; standalone Qdrant did start eventually and was removed after smoke.
+- Jev local `.env` not yet written.
+
+### [INCOMPLETE] Next actions (ordered)
+1. ~~Run a real Qdrant container smoke~~ - DONE 2027-01-02: `qdrant/qdrant:v1.21.0` on loopback mirrored all 7854 active chunks (21.6s defaults), resync skipped (24.6ms), filtered search, `qdrant-hybrid` merge, live upsert/delete propagation, `/api/health.qdrant` ready, `/api/search/multimodel` `qdrant-hybrid` (10 hits/10 added); temporary containers removed. Remaining: compose `qdrant` service check and `npm run verify:sync:docker`.
+2. ~~Run remaining gates: `npm run build`, `npm run e2e`~~ - DONE 2027-01-02: build pass; e2e PASS (Chrome 56 / Edge 34 / Firefox 34).
+3. Add Jev `.env` local Ollama vars if desired (`TYPESAFE_API_KEY` remains external blocker).
+4. On explicit approval: commit/push `main` + mirror, update `artifacts/sync-status.json` via `verify:sync`, and Render smoke.
+
+### Checkpoints (keep/update these details)
+
+| ID | Checkpoint | Status | Evidence / detail | Next / owner |
+|---|---|---|---|---|
+| CP-01 | Caveman ultra config | DONE | `%APPDATA%\caveman\config.json` + `.config\caveman\config.json` BOM-less `ultra`; `getDefaultMode()=ultra`; `.caveman-active=ultra` | none |
+| CP-02 | RTK + Superpowers + ECC full + Git MCP + Graphify | DONE | RTK 1.4.0 (`rtk.exe`), `plugins\rtk.ts`; Superpowers plugin linked; ECC full install 1253 ops; config merged; `git` MCP connected; graphify-out refreshed | restart opencode after config edits |
+| CP-03 | Jev keyless audit | BLOCKED (external) | Ollama 0.6.3 running `127.0.0.1:11434` with `qwen3:4b`/`qwen3:14b`; Jev `TYPESAFE_API_KEY` proprietary `api.typesafe.ai/v1/systemone` has no local fallback | configure `.env` text vars; TYPESAFE key needed for full loop |
+| CP-04 | Optional Qdrant vector layer | LIVE + BUILD/E2E DONE; PARITY PENDING | `qdrant-store.js`, `rag.js`, `rag-multimodel.js` merge/fallback, health `qdrant`, compose `qdrant:v1.21.0`, env docs, RED/GREEN `tests/qdrant-rag.test.js` 5/5 (batch 512), duplicate chunk-id collision fixed via `docId:chunkIndex` keys, SPEC-37 + AGENTS rows/Last verified updated; live `qdrant/qdrant:v1.21.0` smoke verified full 7854-chunk sync (21.6s), unchanged skip (24.6ms), filtered search, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`; build + e2e PASS | compose `qdrant` service check; `verify:sync:docker` |
+| CP-05 | Tooling inventory | SCAN DONE / DOC DONE | 463 unique skill names across 6 roots (806 SKILL.md scanned), 12 purpose groups; 72 ECC agents, 99 command dirs, MCP catalog + active connectors, plugins, repos, tools; emitted into `AGENTS.md` 2027-01-02 | verify table rendering; keep counts in sync on future installs |
+| CP-06 | Gate/ship closure | PARTIAL GREEN | Green: typecheck 0; check ok; full `npm test` 616/616; chunk-overlap 3/3; Qdrant 5/5; `npm run build` pass; `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34); live Qdrant smoke passed; docs updated (SPEC-37/38, AGENTS, INSTRUCTIONS). Pending: `verify:sync:docker`, commit/push/Render | run `verify:sync:docker`; commit only on explicit user approval |

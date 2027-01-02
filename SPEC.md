@@ -1,7 +1,7 @@
 # ClassX Platform - Acceptance and Engineering Specification
 
-**Document version:** 2.5
-**Date:** 2026-12-28
+**Document version:** 2.7
+**Date:** 2027-01-02
 **Status:** As-built + roadmap specification
 **Owner:** ClassX Platform maintainers
 **Source of truth:** This file for automated checks and acceptance behavior. `AGENTS.md` and `INSTRUCTIONS.md` remain the operating and recovery guides.
@@ -772,6 +772,23 @@ npm run verify:sync:docker
 - Video Lessons and other non-tutor surfaces are unchanged and may still use longer lesson videos.
 - Acceptance evidence: `tests/tutor-detail-expansion.test.js` (open/detail expansion, explicit-mark fidelity, ELI5 exemption), `tests/tutor-shorts.test.js` (catalog invariant 8-20s, relevance picks, null-instead-of-longer-video, runtime gate source contract), `tests/answer-benchmark.test.js`, `tests/tutor-mark-weight.test.js`, plus typecheck, check, build, e2e and sync checks recorded in `INSTRUCTIONS.md`.
 
+### SPEC-37 Optional self-hosted Qdrant vector layer
+
+- Status: **Implemented locally (targeted tests 5/5, full unit suite 616/616, live `qdrant/qdrant:v1.21.0` smoke, build and e2e green); Docker parity pending (see `INSTRUCTIONS.md` §7ah)**.
+- Optional and zero-dependency: when `QDRANT_URL` is set, `server/lib/qdrant-store.js` mirrors the existing in-memory index's 512-dim hashed vectors to Qdrant over REST (`fetch`), collection `classx_chunks` (overridable via `QDRANT_COLLECTION`), Cosine distance, no new npm package. When unset or unavailable, local BM25 + hashed-vector retrieval remains the default and fallback.
+- Chunk identity must be unique across documents: Qdrant point ID hashes `${docId}:${chunkIndex}` (not repeated textbook `chunkId`s), payload carries `docId`/`chunkIndex`/`chunkId`/`chunkKey`; search results resolve by `chunkKey` (or `chunkId` fallback) and preserve the local chunk shape.
+- Lifecycle propagation: `deleteDocument`/`upsertDocument` propagate to a ready Qdrant mirror; `syncFromIndex` skips unchanged collections, batches upserts, and recreates when point counts differ. Qdrant search hits merge into hybrid ranking (`0.78/(12+rank)`) and errors degrade silently to local retrieval.
+- Observability/ops: `/api/health` exposes `qdrant: qdrantStatus()`; RAG warmup schedules sync when configured; `docker-compose.yml` adds internal-only `qdrant/qdrant:v1.21.0` with persistent `qdrant-data` volume and `QDRANT_URL=http://qdrant:6333`; `.env.production.example` documents optional vars.
+- Acceptance evidence: `tests/qdrant-rag.test.js` (config/point-key stability, 512-dim batched sync with unique keys and unchanged skip, filtered search + delete by docId, RAG lifecycle propagation to ready store, MultimodelRag merge + local fallback), `docker compose config --quiet`, `node --check`, `npm run typecheck`; live `qdrant/qdrant:v1.21.0` smoke (full 7,854-chunk sync in 21.6s with defaults, unchanged resync skip 24.6ms, filtered search hits, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`), `npm run build`, `npm run e2e` (Chrome 56 / Edge 34 / Firefox 34); record Docker parity (`verify:sync:docker`) in `INSTRUCTIONS.md`.
+
+### SPEC-38 Boundary-safe semantic chunk overlap
+
+- Status: **Implemented; gates recorded in `INSTRUCTIONS.md` §7ah**.
+- Long textbook pages and oversized RAG items split on sentence boundaries where available; sentences longer than the chunk budget fall back to whole-word boundaries and never split mid-word unless a single token exceeds the chunk budget.
+- Adjacent chunks repeat a trailing overlap selected from complete sentences that fit the overlap budget, otherwise complete trailing words only. The repeated context must start a continuation chunk with whole tokens so BM25 keywords and hashed-vector context remain searchable in both adjacent chunks.
+- Every emitted chunk stays within the requested maximum size with no dropped words and no tail-overlap loop. Defaults remain `1200` chars / `140` overlap for textbook extraction and `500 * 1024` chars / `100` overlap for RAG item splitting call sites.
+- Acceptance evidence: `tests/chunk-overlap.test.js` (sentence-boundary keyword appears as a whole token in both adjacent chunks; unpunctuated long text preserves whole words; all real textbook continuation chunks start on whole-word overlap boundaries), `tests/textbook-rag.test.js`, and the full unit suite.
+
 ---
 
 ## 9. Complete RAG model
@@ -783,7 +800,7 @@ npm run verify:sync:docker
 | 1 Sources and connectors | `source/**` JSON + 4 PDFs; no LMS/S3/Drive adapters | Partial: files only |
 | 2 Ingestion | `scripts/sync-content.mjs` text normalization; no OCR, malware scan, vision, audio transcripts | Partial |
 | 3 Structure-aware extraction | chapter/type/anchor chunks, OKF metadata, `docId`/`sectionPath`/`chunkIndex`/SHA-256 `checksum`, textbook `page`/`pdfPage`/`book`; no bbox/OCR coordinates | Partial |
-| 4 Graph and indexes | BM25 postings, 512-dim hashed vectors, concept co-occurrence graph, deterministic `graphVersion`, in-memory document lifecycle (`deleteDocument`/`upsertDocument`); no vector DB/object store or persistence | Partial |
+| 4 Graph and indexes | BM25 postings, 512-dim hashed vectors, concept co-occurrence graph, deterministic `graphVersion`, in-memory document lifecycle (`deleteDocument`/`upsertDocument`); optional self-hosted Qdrant REST mirror (`qdrant-store.js`, same 512-dim vectors, point key `docId:chunkIndex`, local fallback) when `QDRANT_URL` is set; no object store or learned entity-resolution graph | Partial |
 | 5 Query understanding | tokenizer, synonym expansion, structured `plan {intent, chapters, needsGraph}`, capped one-hop unit expansion, chapter filters; opt-in OpenAI-compatible LLM planner with local fallback; no query decomposition/tool routing | Partial |
 | 6 Hybrid retrieval | BM25 + vector RRF fusion, title/chapter boosts, graph neighbor boost, parameterized per-chapter caps, lexical boost + vector-only threshold, expanded synonyms; opt-in embeddings + provider/HyDE rerank with local fallback | Partial |
 | 7 Grounded generation | OpenAI-compatible provider call + `grounded-fallback` with citation alignment (`sources subset usedChunkIds`), answerability gate, persona depth floor, post-generation claim verifier, input moderation | Partial |
@@ -811,6 +828,7 @@ npm run verify:sync:docker
 - Chunk fields include: `chunkId`, `docId`, `sectionPath`, `chunkIndex`, `checksum` (SHA-256), `type`, `anchor`, `subjectId`, `chapterId`, `title`, `text`; textbook chunks add `page`, `pdfPage`, `book`.
 - Chunk types include curriculum concepts, notes, formula rows, exam questions, textbook pages, supplements, and lesson visualizations (`visual`).
 - `splitIntoChunks()` must break at the tail chunk; do not reintroduce the tail-overlap infinite loop.
+- Chunk splitting uses sentence boundaries where available and whole-word boundaries otherwise; overlap repeats complete trailing sentences when they fit, else whole words only, so boundary keywords remain whole tokens in both adjacent chunks (`SPEC-38`).
 - Indexing is lazy; `ensureBuilt()` builds on first `search()`/`similar()`; `/api/health` reports `rag.indexed=false` until built.
 - Background warmup runs 2s after listen unless `RAG_WARMUP=false`.
 
@@ -1086,6 +1104,8 @@ npm run verify:sync:docker
 | SPEC-34 | `tests/notes-completeness.test.js`, `tests/notes-schema.test.js`, `tests/sync.test.js` | Subject-wise solved notes for all 67 chapters; implemented locally, notes-completeness 2/2 + schema/sync 7/7 green. |
 | SPEC-35 | `tests/learning-aids-grounding-hardening.test.js`, `tests/outcome-eval.test.js`, `tests/learning-aids-expert-tutor.test.js` | Syllabus-scoped core answers, Additional Notes with beyond-textbook and +1/+2 foundation, provider parity, quality rubric, docs and sync contract. |
 | SPEC-36 | `tests/tutor-detail-expansion.test.js`, `tests/tutor-shorts.test.js` | Unlimited detailed tutor expansion with explicit-mark fidelity; curated 8-20s concept shorts only in Ask Tutor, runtime duration gate, longer videos never attached. |
+| SPEC-37 | `tests/qdrant-rag.test.js` | Optional self-hosted Qdrant REST mirror (zero npm deps, 512-dim vectors, `docId:chunkIndex` point keys, lifecycle propagation, hybrid merge + local fallback, `/api/health.qdrant`, compose service); targeted 5/5, live Qdrant smoke, build and e2e green; Docker parity pending. |
+| SPEC-38 | `tests/chunk-overlap.test.js`, `tests/textbook-rag.test.js` | Boundary-safe sentence/whole-word chunk overlap; whole-token duplicated boundary context for hybrid keyword + vector retrieval; fixed-size chunks with no dropped words or tail loop. |
 
 ---
 
@@ -1209,6 +1229,7 @@ npm run verify:sync:docker
 
 | Version | Date | Change |
 |---|---|---|
+| 2.7 | 2027-01-02 | Added `SPEC-37`: optional self-hosted Qdrant REST mirror (zero npm deps, 512-dim vectors, `docId:chunkIndex` point keys, lifecycle propagation, hybrid merge with local fallback, `/api/health.qdrant`, compose service); added `SPEC-38`: boundary-safe semantic chunk overlap with whole-sentence/whole-word overlap tokens (fixed raw character slicing that produced mid-word chunk starts and missed boundary keywords); documented the 2027-01-02 tooling inventory/ECC activation checkpoint in `INSTRUCTIONS.md` §7ah and `AGENTS.md`. |
 | 2.6 | 2026-12-30 | Added `SPEC-36`: unlimited Ask Tutor detail expansion (explicit-mark fidelity, ELI5 exempt) and curated 8-20s YouTube concept shorts as the only tutor video, with server catalog gate and runtime player duration block; longer videos/clips never attached to tutor answers. |
 | 2.5 | 2026-12-29 | Added `SPEC-35`: syllabus-scoped full explanations, mandatory Additional Notes (why required, beyond-textbook reasoning, +1/+2 intermediate foundation with scope guard), provider/deterministic parity, stronger quality rubric, 201-case notes evaluation, documentation and synchronization contract. |
 | 2.4 | 2026-12-28 | Completed local SPEC-34 notes repair implementation: deterministic solved notes/practice sets for all 67 chapters, student/teacher Notes UI, sync matcher root-cause fix, and notes-completeness test; recorded gates and pending commit/push/Render. |

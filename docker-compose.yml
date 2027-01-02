@@ -1,6 +1,7 @@
 # Local production-parity stack. Source of truth for runtime contract.
-# Code currently uses MemoryStore (Redis/Qdrant commented out in server/index.js),
-# so no DB services are started here. Re-add them only when the code re-enables them.
+# Redis (optional L2 cache/session) and Qdrant (optional self-hosted vector
+# layer, REST via server/lib/qdrant-store.js) run internally on classx-net.
+# Without QDRANT_URL the API keeps its zero-dep in-memory BM25 + hashed vectors.
 
 services:
   classx-api:
@@ -35,6 +36,7 @@ services:
       - PORT=8787
       - HOST=0.0.0.0
       - REDIS_URL=redis://redis:6379
+      - QDRANT_URL=${QDRANT_URL:-http://qdrant:6333}
       - COOKIE_SECURE=${COOKIE_SECURE:-false}
       - SESSION_SECRET=${SESSION_SECRET:-classx-dev-secret-change-me}
       - TUTOR_TEMPERATURE=${TUTOR_TEMPERATURE:-0.1}
@@ -49,6 +51,8 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      qdrant:
+        condition: service_started
     networks:
       - classx-net
     deploy:
@@ -112,6 +116,32 @@ services:
         limits:
           memory: 128M
 
+  qdrant:
+    # Self-hosted vector layer (free, no API key). Internal network only;
+    # API mirrors the local 512-dim hashed vectors here when QDRANT_URL is set.
+    image: qdrant/qdrant:v1.21.0
+    container_name: classx-qdrant
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - QDRANT__TELEMETRY_DISABLED=true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    networks:
+      - classx-net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+
   redis:
     # L2 tutor cache + session-store backend. Internal network only:
     # never publish a host port for Redis.
@@ -146,3 +176,4 @@ networks:
 
 volumes:
   redis-data:
+  qdrant-data:
