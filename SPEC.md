@@ -774,12 +774,12 @@ npm run verify:sync:docker
 
 ### SPEC-37 Optional self-hosted Qdrant vector layer
 
-- Status: **Implemented locally (targeted tests 5/5, full unit suite 616/616, live `qdrant/qdrant:v1.21.0` smoke, build and e2e green); Docker parity pending (see `INSTRUCTIONS.md` §7ah)**.
+- Status: **Implemented and shipped in `1027425` (targeted tests 5/5, full unit suite 616/616, live `qdrant/qdrant:v1.21.0` smoke, build and e2e green; `verify:sync:docker` PASS at `1027425de8d4`); Render `/api/health` retry returned HTTP 429, live smoke pending; compose-stack `qdrant` service check pending (see `INSTRUCTIONS.md` §7ah)**.
 - Optional and zero-dependency: when `QDRANT_URL` is set, `server/lib/qdrant-store.js` mirrors the existing in-memory index's 512-dim hashed vectors to Qdrant over REST (`fetch`), collection `classx_chunks` (overridable via `QDRANT_COLLECTION`), Cosine distance, no new npm package. When unset or unavailable, local BM25 + hashed-vector retrieval remains the default and fallback.
 - Chunk identity must be unique across documents: Qdrant point ID hashes `${docId}:${chunkIndex}` (not repeated textbook `chunkId`s), payload carries `docId`/`chunkIndex`/`chunkId`/`chunkKey`; search results resolve by `chunkKey` (or `chunkId` fallback) and preserve the local chunk shape.
 - Lifecycle propagation: `deleteDocument`/`upsertDocument` propagate to a ready Qdrant mirror; `syncFromIndex` skips unchanged collections, batches upserts, and recreates when point counts differ. Qdrant search hits merge into hybrid ranking (`0.78/(12+rank)`) and errors degrade silently to local retrieval.
 - Observability/ops: `/api/health` exposes `qdrant: qdrantStatus()`; RAG warmup schedules sync when configured; `docker-compose.yml` adds internal-only `qdrant/qdrant:v1.21.0` with persistent `qdrant-data` volume and `QDRANT_URL=http://qdrant:6333`; `.env.production.example` documents optional vars.
-- Acceptance evidence: `tests/qdrant-rag.test.js` (config/point-key stability, 512-dim batched sync with unique keys and unchanged skip, filtered search + delete by docId, RAG lifecycle propagation to ready store, MultimodelRag merge + local fallback), `docker compose config --quiet`, `node --check`, `npm run typecheck`; live `qdrant/qdrant:v1.21.0` smoke (full 7,854-chunk sync in 21.6s with defaults, unchanged resync skip 24.6ms, filtered search hits, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`), `npm run build`, `npm run e2e` (Chrome 56 / Edge 34 / Firefox 34); record Docker parity (`verify:sync:docker`) in `INSTRUCTIONS.md`.
+- Acceptance evidence: `tests/qdrant-rag.test.js` (config/point-key stability, 512-dim batched sync with unique keys and unchanged skip, filtered search + delete by docId, RAG lifecycle propagation to ready store, MultimodelRag merge + local fallback), `docker compose config --quiet`, `node --check`, `npm run typecheck`; live `qdrant/qdrant:v1.21.0` smoke (full 7,854-chunk sync in 21.6s with defaults, unchanged resync skip 24.6ms, filtered search hits, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`), `npm run build`, `npm run e2e` (Chrome 56 / Edge 34 / Firefox 34), and `npm run verify:sync:docker` PASS at `1027425de8d4`; Render `/api/health` 429 pending retry (recorded in `INSTRUCTIONS.md` A7ah).
 
 ### SPEC-38 Boundary-safe semantic chunk overlap
 
@@ -917,7 +917,7 @@ npm run verify:sync:docker
 | Knowledge hub | 67 hubs | 37 in `knowledge-hub-a.json` + 30 in `knowledge-hub-b.json`. |
 | Learning Aids | 32 aids / 7 groups | Agent registry is catalog source of truth. |
 | Science experiment recipes | 33 | Authored chapter-specific practicals. |
-| RAG chunks | Documented/unverified: ~7,596 local (5,802 curriculum + 1,780 textbook + 14 supplements); ~5,816 Render | Textbook OKF bundle is gitignored and not redistributed. |
+| RAG chunks | Active: 7,854 local (6,073 curriculum incl. notes/formula/examq + 1,767 textbook + 14 supplements); ~5,816 Render | Textbook OKF bundle is gitignored and not redistributed. |
 | Tests | 557 JS tests recorded; 29 Python tests documented | Re-run gates for current counts. |
 | E2E | Chrome 56 / Edge 34 / Firefox 34 checks recorded | `npm run e2e` uses port 8799. |
 
@@ -1104,7 +1104,7 @@ npm run verify:sync:docker
 | SPEC-34 | `tests/notes-completeness.test.js`, `tests/notes-schema.test.js`, `tests/sync.test.js` | Subject-wise solved notes for all 67 chapters; implemented locally, notes-completeness 2/2 + schema/sync 7/7 green. |
 | SPEC-35 | `tests/learning-aids-grounding-hardening.test.js`, `tests/outcome-eval.test.js`, `tests/learning-aids-expert-tutor.test.js` | Syllabus-scoped core answers, Additional Notes with beyond-textbook and +1/+2 foundation, provider parity, quality rubric, docs and sync contract. |
 | SPEC-36 | `tests/tutor-detail-expansion.test.js`, `tests/tutor-shorts.test.js` | Unlimited detailed tutor expansion with explicit-mark fidelity; curated 8-20s concept shorts only in Ask Tutor, runtime duration gate, longer videos never attached. |
-| SPEC-37 | `tests/qdrant-rag.test.js` | Optional self-hosted Qdrant REST mirror (zero npm deps, 512-dim vectors, `docId:chunkIndex` point keys, lifecycle propagation, hybrid merge + local fallback, `/api/health.qdrant`, compose service); targeted 5/5, live Qdrant smoke, build and e2e green; Docker parity pending. |
+| SPEC-37 | `tests/qdrant-rag.test.js` | Optional self-hosted Qdrant REST mirror (zero npm deps, 512-dim vectors, `docId:chunkIndex` point keys, lifecycle propagation, hybrid merge + local fallback, `/api/health.qdrant`, compose service); targeted 5/5, live Qdrant smoke, build and e2e green; `verify:sync:docker` PASS at `1027425`; Render smoke 429 pending. |
 | SPEC-38 | `tests/chunk-overlap.test.js`, `tests/textbook-rag.test.js` | Boundary-safe sentence/whole-word chunk overlap; whole-token duplicated boundary context for hybrid keyword + vector retrieval; fixed-size chunks with no dropped words or tail loop. |
 
 ---

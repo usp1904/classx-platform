@@ -694,7 +694,7 @@ Work one phase per commit. Do not start a phase until the previous gate passes.
 | 5 Validation gates | DONE | B6 citation alignment + B3 answerability gate + B10 depth floor + B11 claim verifier (`grounding-verifier.js`) DONE; input moderation shipped in Phase 7 |
 | 6 Observability/eval | DONE | B9 golden set + `/api/eval/persona` + `/api/health.ragTelemetry` aggregates DONE; Recall@K/traces/A-B/drift remain out of scope |
 | 7 Control plane | DONE | RBAC + per-identity quota + moderation + audit/retention (`control-plane.js`) DONE 2026-12-09; Docker parity + Render smoke DONE at ship `c4e1e5f`; SaaS multi-tenancy/KMS/multi-instance persistence out of scope |
-| 8 Optional Qdrant vector layer | IN PROGRESS (2027-01-02) | Code + 5/5 targeted tests + compose config + health/warmup wiring + SPEC-37/AGENTS/INSTRUCTIONS updated; check/typecheck/full 616-test suite, live Qdrant container smoke (full 7854-chunk sync, filtered search, qdrant-hybrid merge, upsert/delete propagation, health), build and e2e green; Docker parity pending (see §7ah checkpoint table) |
+| 8 Optional Qdrant vector layer | DONE (2027-01-02; Render smoke pending) | Code + 5/5 targeted tests + compose config + health/warmup wiring + SPEC-37/AGENTS/INSTRUCTIONS updated; check/typecheck/full 616-test suite, live Qdrant container smoke (full 7854-chunk sync, filtered search, qdrant-hybrid merge, upsert/delete propagation, health), build and e2e green; shipped `1027425` to `main` + mirror; `verify:sync:docker` PASS at `1027425de8d4`; Render `/api/health` returned HTTP 429 pending retry; compose-stack `qdrant` service check unverified (see §7ah checkpoint table) |
 
 Full alignment is **not** achieved. Missing layers and reasons are in `AGENTS.md` ("Alignment verdict").
 
@@ -1381,7 +1381,7 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 
 ## 7ah. Session Update - Tooling/ECC activation, optional Qdrant vector layer, inventory (2027-01-02)
 
-**Scope:** uncommitted session work in progress; no commit/push/deploy done (repo rule: only on explicit request).
+**Scope:** shipped commit `1027425` (`1027425de8d4f3910df11cfcd92aa5b8f6d946d0`) to `main` + `Siri_ClassX-Platform` after explicit user approval; `verify:sync:docker` PASS at `1027425de8d4`. Render `/api/health` retry returned HTTP 429, so live Render smoke remains unproven.
 
 ### [COMPLETED] Changes made
 - **Caveman ultra actually active:** root cause of silent `full` mode was a UTF-8 BOM written by Windows PowerShell `Set-Content`, which broke `JSON.parse` and made config loader fall back to `full`. Rewrote `C:\Users\Admin\AppData\Roaming\caveman\config.json` and `C:\Users\Admin\.config\caveman\config.json` BOM-less with `{ "defaultMode": "ultra" }`; verified `getDefaultMode()` -> `ultra`; `.caveman-active` = `ultra`.
@@ -1405,14 +1405,15 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 - **Live Qdrant smoke completed (2027-01-02):** pulled and ran `qdrant/qdrant:v1.21.0` on loopback `127.0.0.1:16333`; `QdrantStore.syncFromIndex` mirrored the full 7854 active chunks in 21.6s with default batch 128/timeout 5000ms; unchanged resync skipped in 24.6ms; filtered search returned 5 hits; `MultimodelRag.search` reported `qdrant-hybrid` (5 added); live `upsertDocument`/`deleteDocument` propagated through Qdrant and final collection count returned to 7854; separate API on `:8798` returned `/api/health.qdrant status=ready points=7854` and `/api/search/multimodel` `qdrant-hybrid` (10 hits/10 added); temporary container and probe container removed.
 
 ### [IN PROGRESS]
-- `npm run verify:sync:docker` parity and compose-stack `qdrant` service check remain (standalone live Qdrant smoke, build, and e2e are green). Docker Desktop container starts return slowly/intermittently at `Created` on this host before the container becomes `Up`; standalone Qdrant did start eventually and was removed after smoke.
+- Compose-stack `qdrant` service check remains (standalone live Qdrant smoke, image build/run parity, and e2e are green).
+- Render live smoke retry remains blocked by HTTP 429. Docker parity PASS: image `classx-platform:verify-1027425de8d4` healthy with `/api/health.commit` == `1027425de8d4` and v1.0.0.
 - Jev local `.env` not yet written.
 
 ### [INCOMPLETE] Next actions (ordered)
 1. ~~Run a real Qdrant container smoke~~ - DONE 2027-01-02: `qdrant/qdrant:v1.21.0` on loopback mirrored all 7854 active chunks (21.6s defaults), resync skipped (24.6ms), filtered search, `qdrant-hybrid` merge, live upsert/delete propagation, `/api/health.qdrant` ready, `/api/search/multimodel` `qdrant-hybrid` (10 hits/10 added); temporary containers removed. Remaining: compose `qdrant` service check and `npm run verify:sync:docker`.
 2. ~~Run remaining gates: `npm run build`, `npm run e2e`~~ - DONE 2027-01-02: build pass; e2e PASS (Chrome 56 / Edge 34 / Firefox 34).
 3. Add Jev `.env` local Ollama vars if desired (`TYPESAFE_API_KEY` remains external blocker).
-4. On explicit approval: commit/push `main` + mirror, update `artifacts/sync-status.json` via `verify:sync`, and Render smoke.
+4. ~~On explicit approval: commit/push `main` + mirror and `verify:sync:docker`~~ - DONE 2027-01-02: shipped `1027425`; parity PASS at `1027425de8d4`. Remaining: retry Render `/api/health` (429) and verify compose-stack `qdrant` service.
 
 ### Checkpoints (keep/update these details)
 
@@ -1421,6 +1422,6 @@ Known pre-existing unrelated failures remain: `tests/persona-eval.test.mjs` (x2)
 | CP-01 | Caveman ultra config | DONE | `%APPDATA%\caveman\config.json` + `.config\caveman\config.json` BOM-less `ultra`; `getDefaultMode()=ultra`; `.caveman-active=ultra` | none |
 | CP-02 | RTK + Superpowers + ECC full + Git MCP + Graphify | DONE | RTK 1.4.0 (`rtk.exe`), `plugins\rtk.ts`; Superpowers plugin linked; ECC full install 1253 ops; config merged; `git` MCP connected; graphify-out refreshed | restart opencode after config edits |
 | CP-03 | Jev keyless audit | BLOCKED (external) | Ollama 0.6.3 running `127.0.0.1:11434` with `qwen3:4b`/`qwen3:14b`; Jev `TYPESAFE_API_KEY` proprietary `api.typesafe.ai/v1/systemone` has no local fallback | configure `.env` text vars; TYPESAFE key needed for full loop |
-| CP-04 | Optional Qdrant vector layer | LIVE + BUILD/E2E DONE; PARITY PENDING | `qdrant-store.js`, `rag.js`, `rag-multimodel.js` merge/fallback, health `qdrant`, compose `qdrant:v1.21.0`, env docs, RED/GREEN `tests/qdrant-rag.test.js` 5/5 (batch 512), duplicate chunk-id collision fixed via `docId:chunkIndex` keys, SPEC-37 + AGENTS rows/Last verified updated; live `qdrant/qdrant:v1.21.0` smoke verified full 7854-chunk sync (21.6s), unchanged skip (24.6ms), filtered search, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`; build + e2e PASS | compose `qdrant` service check; `verify:sync:docker` |
+| CP-04 | Optional Qdrant vector layer | LIVE + BUILD/E2E + DOCKER PARITY DONE; COMPOSE QDRANT CHECK PENDING | `qdrant-store.js`, `rag.js`, `rag-multimodel.js` merge/fallback, health `qdrant`, compose `qdrant:v1.21.0`, env docs, RED/GREEN `tests/qdrant-rag.test.js` 5/5 (batch 512), duplicate chunk-id collision fixed via `docId:chunkIndex` keys, SPEC-37 + AGENTS rows/Last verified updated; live `qdrant/qdrant:v1.21.0` smoke verified full 7854-chunk sync (21.6s), unchanged skip (24.6ms), filtered search, `qdrant-hybrid` merge, upsert/delete propagation, `/api/health.qdrant` ready and `/api/search/multimodel` `qdrant-hybrid`; build + e2e PASS; `verify:sync:docker` PASS at `1027425de8d4` | compose `qdrant` service check |
 | CP-05 | Tooling inventory | SCAN DONE / DOC DONE | 463 unique skill names across 6 roots (806 SKILL.md scanned), 12 purpose groups; 72 ECC agents, 99 command dirs, MCP catalog + active connectors, plugins, repos, tools; emitted into `AGENTS.md` 2027-01-02 | verify table rendering; keep counts in sync on future installs |
-| CP-06 | Gate/ship closure | PARTIAL GREEN | Green: typecheck 0; check ok; full `npm test` 616/616; chunk-overlap 3/3; Qdrant 5/5; `npm run build` pass; `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34); live Qdrant smoke passed; docs updated (SPEC-37/38, AGENTS, INSTRUCTIONS). Pending: `verify:sync:docker`, commit/push/Render | run `verify:sync:docker`; commit only on explicit user approval |
+| CP-06 | Gate/ship closure | SHIPPED; RENDER 429 PENDING | Green: typecheck 0; check ok; full `npm test` 616/616; chunk-overlap 3/3; Qdrant 5/5; `npm run build` pass; `npm run e2e` PASS (Chrome 56 / Edge 34 / Firefox 34); live Qdrant smoke passed; docs updated (SPEC-37/38, AGENTS, INSTRUCTIONS); commit `1027425` pushed to `main` + mirror; `verify:sync:docker` PASS at `1027425de8d4`. Pending: Render `/api/health` HTTP 429 retry; compose-stack `qdrant` service check | retry Render smoke; verify compose qdrant |
